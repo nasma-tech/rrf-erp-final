@@ -789,8 +789,17 @@ $router->mount('/CargoExit', function () use ($router) {
         ]
     ]);
 });
-$router->get('/valad', function () {
-    $instance = new WarehouseInventory();
-
-    echo json_encode($instance->inventoryInquiry(13), JSON_UNESCAPED_UNICODE);
+$router->mount('/PackagingConversion', function () use ($router) {
+    dynamicRoute($router, App\Controllers\PackagingConversion\PackagingConversion::class, [
+        [
+            'method' => 'GET',
+            'path' => '/addIndex',
+            'action' => 'addIndex'
+        ],
+        [
+            'method' => 'POST',
+            'path' => '/inventoryInquiryForm',
+            'action' => 'inventoryInquiryForm'
+        ],
+    ]);
 });

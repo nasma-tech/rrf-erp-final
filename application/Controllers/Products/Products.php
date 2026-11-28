@@ -390,6 +390,7 @@ class Products extends ControllerScheme
             ->select([
                 'id',
                 'label',
+                'serial_number',
                 'measurement_unit_id',
             ])
             ->with([
@@ -401,8 +402,8 @@ class Products extends ControllerScheme
                 return [
                     'id' => $product->id,
                     'title' => $product->label,
+                    'serial_number' => $product->serial_number,
                     'unit_title' => $product->measurementUnit?->label,
-
                     'children' => $product->productChildren->map(function ($child) {
                         return [
                             'id' => $child->id,
