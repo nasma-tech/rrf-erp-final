@@ -39,7 +39,7 @@ class EntryWarehouse extends ControllerScheme
             ])->display('EntryWarehouse/EntryWarehouse.tpl');
     }
 
-    public function addIndex()
+    public function addIndex(): void
     {
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
@@ -53,7 +53,7 @@ class EntryWarehouse extends ControllerScheme
         )->display('EntryWarehouse/add-EntryWarehouse.tpl');
     }
 
-    public function editIndex($id)
+    public function editIndex($id): void
     {
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
@@ -68,10 +68,9 @@ class EntryWarehouse extends ControllerScheme
     }
 
 
-    public function add()
+    public function add(): void
     {
         csrf->csrfValidate();
-
         $data = $this->requestArray();
 
         $needle = [
@@ -83,24 +82,57 @@ class EntryWarehouse extends ControllerScheme
 
         if (!validator->validateRequestsData($needle)) {
             $this->failedCallBack("main");
-            return;
         }
 
-        $entrydatePackageData = [
-            "title" => $data["title"],
-            "warehouse_id" => $data["warehouse_id"],
-            "description" => $data['wareHousePartDescription'],
-            "entry_datetime" => $data['entryDateTime'],
-            "driver_plaques" => json_encode($data['driver_plaques'] ?? []),
+        //add package
+        $add = $this->addEntryPackage(
+            $data["title"],
+            $data["warehouse_id"],
+            $data['wareHousePartDescription'],
+            date("Y-m-d H:i:s", $data['entryDateTime']),
+            ($data['driver_plaques'] ?? []),
+            ($data['files'] ?? []),
+        );
+
+        //add product
+        foreach ($data['product_data'] as $value) {
+            if ($this->addEntryProduct(
+                $add->id,
+                $value["product_id"],
+                numberNormalizer->removePriceSeparator($value["amount"]),
+                ($value['product_child_id'] ?: null)
+            )) {
+                $this->failedCallBack("main");
+            }
+        }
+
+        $this->successCallBack("/EntryWarehouse/main");
+    }
+
+    public function addEntryPackage(
+        string     $title,
+        int        $warehouseId,
+        string     $description,
+        string     $entryDateTime,
+        array|null $driverPlaques = null,
+        array|null $fileData = null
+    )
+    {
+        $data = [
+            "title" => trim($title),
+            "warehouse_id" => $warehouseId,
+            "description" => trim($description),
+            "entry_datetime" => $entryDateTime,
+            "driver_plaques" => json_encode($driverPlaques),
             "user_id" => userObject()->userId
         ];
 
-        $add = EntryWarehousePackageModel::query()->create($entrydatePackageData);
+        $add = EntryWarehousePackageModel::query()->create($data);
 
         $rawFiles = fileHelper->normalizeUploadedFiles("files");
         $files = [];
 
-        foreach (($data['files'] ?? []) as $key => $file) {
+        foreach (($fileData ?? []) as $key => $file) {
 
             if (
                 !isset($rawFiles[$key]) ||
@@ -126,90 +158,63 @@ class EntryWarehouse extends ControllerScheme
             }
         }
 
-        if (!empty($files)) {
-            $add->update([
-                "documents" => json_encode($files, JSON_UNESCAPED_UNICODE)
-            ]);
-        }
+        $add->update([
+            "documents" => json_encode($files, JSON_UNESCAPED_UNICODE)
+        ]);
 
-        foreach ($data['product_data'] as $key => $value) {
-
-//            $productData = productModel::query()->find($value["product_id"]);
-
-//            if (!$productData) {
-//                $this->failedCallBack("main");
-//                return;
-//            }
-//
-//            $detailData = [
-//                "entry_package_id" => $add->id,
-//                "product_id" => $value["product_id"],
-//                "amount" => numberNormalizer->removePriceSeparator($value["amount"]),
-//                "unit_id" => $productData->measurement_unit_id,
-//                "user_id" => userObject()->userId,
-//            ];
-//
-//            $addDetail = entrywarehouseModel::query()->create($detailData);
-
-            $productData = ProductModel::query()
-                ->with('productChildren')
-                ->find($value["product_id"]);
-
-            if (!$productData) {
-                throw new \InvalidArgumentException('محصول موردنظر پیدا نشد.');
-            }
-
-            $productChildId = !empty($value['product_child_id'])
-                ? (int)$value['product_child_id']
-                : null;
-
-            $productChild = null;
-
-            if ($productChildId) {
-
-                $productChild = $productData->productChildren()
-                    ->where('id', $productChildId)
-                    ->first();
-
-                if (!$productChild) {
-                    throw new \InvalidArgumentException(
-                        'بسته‌بندی انتخاب‌شده متعلق به این محصول نیست.'
-                    );
-                }
-            }
-
-            $amount = numberNormalizer->removePriceSeparator(
-                $value["amount"] ?? 0
-            );
-
-            if ((float)$amount <= 0) {
-                throw new \InvalidArgumentException(
-                    'مقدار ورود به انبار باید بزرگ‌تر از صفر باشد.'
-                );
-            }
-
-            $detailData = [
-                "entry_package_id" => $add->id,
-                "product_id" => $productData->id,
-                "product_child_id" => $productChild?->id,
-                "amount" => $amount,
-                "unit_id" => $productData->measurement_unit_id,
-                "user_id" => userObject()->userId,
-            ];
-
-            $addDetail = EntryWarehouseModel::query()->create($detailData);
-
-            if (!$addDetail) {
-                $this->failedCallBack("main");
-                return;
-            }
-        }
-
-        $this->successCallBack("/EntryWarehouse/main");
+        return $add;
     }
 
+    public function addEntryProduct(
+        int      $entryPackageId,
+        int      $productId,
+        int      $amount,
+        int|null $productChildId = null,
+    )
+    {
+        $productData = ProductModel::query()
+            ->with('productChildren')
+            ->find($productId);
 
-    public function viewIndex($id)
+        if (!$productData) {
+            throw new \InvalidArgumentException('محصول موردنظر پیدا نشد.');
+        }
+
+        $productChild = null;
+
+        if ($productChildId) {
+
+            $productChild = $productData->productChildren()
+                ->where('id', $productChildId)
+                ->first();
+
+            if (!$productChild) {
+                throw new \InvalidArgumentException(
+                    'بسته‌بندی انتخاب‌شده متعلق به این محصول نیست.'
+                );
+            }
+        }
+
+        if ((float)$amount <= 0) {
+            throw new \InvalidArgumentException(
+                'مقدار ورود به انبار باید بزرگ‌تر از صفر باشد.'
+            );
+        }
+
+        $detailData = [
+            "entry_package_id" => $entryPackageId,
+            "product_id" => $productData->id,
+            "product_child_id" => $productChild?->id,
+            "amount" => $amount,
+            "unit_id" => $productData->measurement_unit_id,
+            "user_id" => userObject()->userId,
+        ];
+
+        return EntryWarehouseModel::query()->create($detailData);
+
+    }
+
+    public function viewIndex($id): void
     {
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
@@ -224,7 +229,7 @@ class EntryWarehouse extends ControllerScheme
         )->display('EntryWarehouse/view-EntryWarehouse.tpl');
     }
 
-    public function EntryWarehouseEdit($id)
+    public function EntryWarehouseEdit($id): void
     {
         csrf->csrfValidate();
 
@@ -277,7 +282,7 @@ class EntryWarehouse extends ControllerScheme
         echo json_encode($output, JSON_UNESCAPED_UNICODE);
     }
 
-    public function EntryWarehouseDelete($id)
+    public function EntryWarehouseDelete($id): void
     {
         csrf->csrfValidate();
 
