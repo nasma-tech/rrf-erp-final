@@ -213,7 +213,13 @@ $router->mount('/ProductGrad', function () use ($router) {
     ]);
 });
 $router->mount('/brands', function () use ($router) {
-    dynamicRoute($router, App\Controllers\brands\brands::class);
+    dynamicRoute($router, App\Controllers\brands\brands::class,[
+        [
+            'method' => 'GET',
+            'path' => '/getBrandData/(\d+)',
+            'action' => 'getBrandData'
+        ]
+    ]);
 });
 
 $router->mount('/ProductQualities', function () use ($router) {
