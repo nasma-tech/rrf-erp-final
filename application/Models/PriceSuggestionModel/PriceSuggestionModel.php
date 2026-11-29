@@ -4,8 +4,10 @@ namespace App\Models\PriceSuggestionModel;
 
 use App\Models\ContactProjectsFollowUpModel\ContactProjectsFollowUpModel;
 use App\Models\CustomerContactInformationModel\CustomerContactInformationModel;
+use App\Models\PriceSuggestionProductModel\PriceSuggestionProductModel;
 use App\Models\ProformaInvoiceModel\ProformaInvoiceModel;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -39,6 +41,11 @@ class PriceSuggestionModel extends Model
     public function contactData(): HasOne
     {
         return $this->hasOne(CustomerContactInformationModel::class,'id','contact_id');
+    }
+
+    public function priceSuggestionProducts(): HasMany
+    {
+        return $this->hasMany(PriceSuggestionProductModel::class,'price_suggestion_id','id');
     }
 
     public function followUpData(): HasOne

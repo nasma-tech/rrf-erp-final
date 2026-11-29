@@ -18,7 +18,7 @@
                     <select class="form-control select2" id="sale_team_id" name="sale_team_id">
                         <option selected disabled>یک تیم را انتخاب کنید</option>
                         {foreach $salesTeam|default:[] as $item}
-                            <option value="{$item.id}" {($getData.sale_team_id|default:null == $item.id)?'selected':''}>{$item.team_title}</option>
+                            <option value="{$item.id}" {($priceSuggestionData.sale_team_id|default:'' == $item.id)?'selected':''} {($getData.sale_team_id|default:null == $item.id)?'selected':''}>{$item.team_title}</option>
                         {/foreach}
                     </select>
                 </div>
@@ -45,7 +45,8 @@
                                         class="bx bx-search"></i></button>
                         </div>
                     </div>
-                    <input readonly="readonly" id="customer_company_id" value="{$getData.company_id|default:''}" name="customer_company_id" type="hidden">
+                    <input readonly="readonly" id="customer_company_id" value="{$getData.company_id|default:''}"
+                           name="customer_company_id" type="hidden">
                 </div>
                 <div class="col-md-2 mt-2">
                     <label for="">تاریخ صدور</label>
@@ -59,6 +60,15 @@
                         {/for}
                     </select>
                 </div>
+                {if !$getData|default:''}
+                    <div class="col-md-12 mt-2 justify-content-center d-flex">
+                        <div class="custom-control custom-switch">
+                            <p class="mb-0">ارسال نمونه</p>
+                            <input type="checkbox" value="1" class="custom-control-input" name="sample_invoice" id="sample_invoice">
+                            <label class="custom-control-label" for="sample_invoice"></label>
+                        </div>
+                    </div>
+                {/if}
             </div>
         </div>
     </div>
