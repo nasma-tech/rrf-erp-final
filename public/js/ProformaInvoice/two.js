@@ -166,8 +166,7 @@ $(function () {
                 <option
                     value="${child.id}"
                     data-price="${child.unitPrice}"
-                    data-unit="${child.unitName || ''}"
-                >
+                    data-unit="${child.unitName || ''}">
                     ${child.label} - ${child.unitName || ''}
                 </option>
             `);
@@ -233,6 +232,70 @@ $(function () {
         sumAllRow();
     };
 
+    const calculateProductRow = ($row, calculateSummary = true) => {
+        const productAmount = normalizePrice(
+            $row.find('.product_amount').val()
+        );
+
+        const productUnitPrice = normalizePrice(
+            $row.find('.product_unit_price').val()
+        );
+
+        const discountType = $row.find('.discountType').val();
+
+        const discountAmount = normalizePrice(
+            $row.find('.discountUnitAmount').val()
+        );
+
+        let discountPerUnit = 0;
+
+        if (discountType === 'percentage') {
+
+            discountPerUnit = productUnitPrice * discountAmount / 100;
+
+        } else if (discountType === 'cash') {
+
+            discountPerUnit = discountAmount;
+
+        }
+
+        discountPerUnit = Math.max(
+            0,
+            Math.min(productUnitPrice, discountPerUnit)
+        );
+
+        const unitPriceAfterDiscount = productUnitPrice - discountPerUnit;
+
+        const totalDiscount = discountPerUnit * productAmount;
+
+        const totalPrice = productUnitPrice * productAmount;
+
+        const totalPriceAfterDiscount = unitPriceAfterDiscount * productAmount;
+
+        $row.find('.unitPriceAfterDiscount').val(
+            formatPrice(unitPriceAfterDiscount)
+        );
+
+        $row.find('.discountAmount').val(
+            ['percentage', 'cash'].includes(discountType)
+                ? formatPrice(totalDiscount)
+                : ''
+        );
+
+        $row.find('.productSumRow').val(
+            formatPrice(totalPriceAfterDiscount)
+        );
+
+        $row.find('.productSumRowWithOutDiscount').val(
+            formatPrice(totalPrice)
+        );
+
+        if (calculateSummary) {
+            sumAllRow();
+        }
+
+    };
+
     /*
     |--------------------------------------------------------------------------
     | Existing rows initialization
@@ -240,35 +303,43 @@ $(function () {
     */
 
     const initializeExistingRows = () => {
-        ensureProductsLoaded(result => {
-
+        ensureProductsLoaded(() => {
             $("#mainProduct tr").each(function () {
-                let $row = $(this);
-                let product = getSelectedProduct($row);
+                const $row = $(this);
+                const product = getSelectedProduct($row);
+                const $productSelect = $row.find('.product_id');
+                const $childSelect = $row.find('.product_child_id');
+                if (product) {
+                    const selectedChildId =
+                        $productSelect.attr('data-selected-child') ||
+                        $childSelect.val() ||
+                        '';
 
-                if (!product) {
-                    return;
+                    fillProductChildren(
+                        $row,
+                        product,
+                        selectedChildId
+                    );
+
+                    $row.find('.product_unit_id').val(
+                        product.unitId || ''
+                    );
+                    if ($productSelect.hasClass('select2-hidden-accessible')) {
+                        $productSelect.trigger('change.select2');
+                    }
+                    if ($childSelect.hasClass('select2-hidden-accessible')) {
+                        $childSelect.trigger('change.select2');
+                    }
                 }
-
-                let $productSelect = $row.find('.product_id');
-
-                let selectedChildId =
-                    $productSelect.attr('data-selected-child') ||
-                    $row.find('.product_child_id').val() ||
-                    '';
-
-                fillProductChildren($row, product, selectedChildId);
-
-                // در ردیف‌های قبلی قیمت ذخیره‌شده را دست‌کاری نمی‌کنیم.
-                // فقط واحد اصلی محصول را در فیلد مخفی قرار می‌دهیم.
-                $row.find('.product_unit_id').val(product.unitId || '');
-
-                if ($row.find('.product_id').hasClass('select2-hidden-accessible')) {
-                    $row.find('.product_id').trigger('change.select2');
-                }
+                // Calculate row without changing saved price or discount
+                calculateProductRow($row, false);
             });
 
+            // Calculate summary after initializing all rows
+            sumAllRow();
+
         });
+
     };
 
     /*
@@ -302,15 +373,12 @@ $(function () {
 
         $("#mainProduct tr").each(function () {
             let $row = $(this);
-
             let sumRow = normalizePrice(
                 $row.find('.productSumRowWithOutDiscount').val()
             );
-
             let discountAmount = normalizePrice(
                 $row.find('.discountAmount').val()
             );
-
             result.sumRow += sumRow;
             result.sumDiscount += discountAmount;
         });
@@ -325,20 +393,16 @@ $(function () {
             let coefficient = Number($(this).data('coefficient'));
             let merge = $(this).data('merge');
             let identifier = $(this).data('identifier');
-
             if (this.checked) {
                 let percentageAmount = 0;
-
                 if (merge) {
                     percentageAmount = result.netSumAllProduct * (coefficient - 1);
                 } else {
                     percentageAmount = finalSum * (coefficient - 1);
                 }
-
                 $(`#${identifier}_tr`).text(
                     Math.round(percentageAmount).toLocaleString()
                 );
-
                 finalSum += percentageAmount;
             } else {
                 $(`#${identifier}_tr`).text(0);
@@ -673,6 +737,7 @@ $(function () {
         });
     });
 
+
     /*
     |--------------------------------------------------------------------------
     | Add product
@@ -777,6 +842,9 @@ $(function () {
         }
 
         fillProductChildren($row, product);
+        $(".product_child_id").select2({
+            width: '100%'
+        })
 
         $row.find('.product_amount')
             .prop('readonly', false)
@@ -818,58 +886,17 @@ $(function () {
     |--------------------------------------------------------------------------
     */
 
-    $("#mainProduct").on('input', '.product_amount, .product_unit_price', function () {
+    $("#mainProduct").on(
+        'input',
+        '.product_amount, .product_unit_price',
+        function () {
 
-        let $row = $(this).closest('tr');
+            calculateProductRow(
+                $(this).closest('tr')
+            );
 
-        let productAmount = normalizePrice(
-            $row.find('.product_amount').val()
-        );
-
-        let productUnitPrice = normalizePrice(
-            $row.find('.product_unit_price').val()
-        );
-
-        let discountType = $row.find('.discountType').val();
-
-        let discountAmount = normalizePrice(
-            $row.find('.discountUnitAmount').val()
-        );
-
-        let discountPerUnit = 0;
-
-        if (discountType === 'percentage') {
-            discountPerUnit = productUnitPrice * discountAmount / 100;
-        } else if (discountType === 'cash') {
-            discountPerUnit = discountAmount;
         }
-
-        let unitPriceAfterDiscount = Math.max(
-            0,
-            productUnitPrice - discountPerUnit
-        );
-
-        let totalDiscount = discountPerUnit * productAmount;
-
-        $row.find('.unitPriceAfterDiscount').val(
-            formatPrice(unitPriceAfterDiscount)
-        );
-
-        $row.find('.discountAmount').val(
-            discountType ? formatPrice(totalDiscount) : ''
-        );
-
-        $row.find('.productSumRow').val(
-            formatPrice(unitPriceAfterDiscount * productAmount)
-        );
-
-        $row.find('.productSumRowWithOutDiscount').val(
-            formatPrice(productUnitPrice * productAmount)
-        );
-
-        sumAllRow();
-
-    });
+    );
 
     /*
     |--------------------------------------------------------------------------
@@ -1051,8 +1078,12 @@ $(function () {
 
     if ($("#mainProduct tr").length && $("#brand_id").val()) {
         initializeExistingRows();
+    } else {
+        sumAllRow();
     }
 
-    sumAllRow();
+    $("#marketer_id").trigger('change');
+    $("#brand_id").trigger('change');
+
 
 });
