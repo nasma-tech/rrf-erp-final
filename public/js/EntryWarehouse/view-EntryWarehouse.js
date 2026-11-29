@@ -57,31 +57,31 @@ $(function () {
             confirmButtonText: 'تایید',
             preConfirm: () => {
 
-                    let formData = new FormData($("#mainForm")[0])
-                    formData.append('csrfToken', csrfToken())
+                let formData = new FormData($("#mainForm")[0])
+                formData.append('csrfToken', csrfToken())
 
-                    swal.fire({
-                        title: 'در انتظار تایید نهایی ',
-                        icon: 'warning',
-                        text: 'از انتخاب خود اطمینان دارید؟',
-                        showDenyButton: true,
-                        reverseButtons: true,
-                        denyButtonText: 'انصراف',
-                        confirmButtonText: 'تایید',
-                        preConfirm: () => {
-                            $.ajax({
-                                url: `/EntryWarehouse/EntryWarehouseEdit/${id}`,
-                                method: "POST",
-                                data: formData,
-                                processData: false,
-                                contentType: false,
-                                cache: false,
-                                success: result => {
-                                    handeOfAjaxJsonResponse(result)
-                                }
-                            })
-                        }
-                    })
+                swal.fire({
+                    title: 'در انتظار تایید نهایی ',
+                    icon: 'warning',
+                    text: 'از انتخاب خود اطمینان دارید؟',
+                    showDenyButton: true,
+                    reverseButtons: true,
+                    denyButtonText: 'انصراف',
+                    confirmButtonText: 'تایید',
+                    preConfirm: () => {
+                        $.ajax({
+                            url: `/EntryWarehouse/EntryWarehouseEdit/${id}`,
+                            method: "POST",
+                            data: formData,
+                            processData: false,
+                            contentType: false,
+                            cache: false,
+                            success: result => {
+                                handeOfAjaxJsonResponse(result)
+                            }
+                        })
+                    }
+                })
             }
         })
 
@@ -116,12 +116,21 @@ $(function () {
                         $.ajax({
                             url: `/EntryWarehouse/EntryWarehouseDelete/${id}`,
                             method: "POST",
+                            dataType:'json',
                             data: formData,
                             processData: false,
                             contentType: false,
                             cache: false,
                             success: result => {
-                                handeOfAjaxJsonResponse(result)
+                                if (result.status == "main") {
+                                    window.location.href = result.redirect;
+                                    return false;
+                                }
+                                else{
+                                    handeOfAjaxJsonResponse(result)
+                                }
+
+
                             }
                         })
                     }
@@ -131,7 +140,7 @@ $(function () {
         console.log(id)
     })
 
-    $(".plates").on('click',function (){
+    $(".plates").on('click', function () {
         let data = $(this).data('text');
 
         data = typeof data === 'string' ? JSON.parse(data) : data;
