@@ -34,6 +34,7 @@ class ProformaInvoiceModel extends Model
 
     protected $fillable = [
         'invoice_number',
+        'sample_invoice',
         'price_suggestion_id',
         'contact_id',
         'company_id',
