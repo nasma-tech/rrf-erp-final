@@ -34,6 +34,7 @@ class ProformaInvoiceModel extends Model
 
     protected $fillable = [
         'invoice_number',
+        'sample_invoice',
         'price_suggestion_id',
         'contact_id',
         'company_id',
@@ -133,4 +134,5 @@ class ProformaInvoiceModel extends Model
     {
         return $this->hasOne(ProformaInvoiceSettingsModel::class ,'brand_id' , 'brand_id');
     }
+
 }

@@ -28,7 +28,8 @@ use App\Models\SalesTeamModel\SalesTeamModel;
 use App\Models\StateModel\StateModel;
 use App\Models\WarehousesModel\WarehousesModel;
 use Mpdf\MpdfException;
-
+use Packages\Http\Response;
+use const Dom\VALIDATION_ERR;
 
 class ProformaInvoice extends ControllerScheme
 {
@@ -39,7 +40,6 @@ class ProformaInvoice extends ControllerScheme
 
     public function main(): void
     {
-        $_ENV['APP_DEBUG'] = 1;
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
@@ -66,6 +66,7 @@ class ProformaInvoice extends ControllerScheme
 
     public function createProformaInvoice($priceSuggestionId): void
     {
+        $_ENV['APP_DEBUG'] = 1;
         $getPriceSuggestionData = PriceSuggestionModel::query()->find($priceSuggestionId);
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
@@ -85,7 +86,8 @@ class ProformaInvoice extends ControllerScheme
                 'state' => StateModel::query()->where('country_id', $getPriceSuggestionData->country_id)->get(),
                 'cities' => CityModel::query()->where('state_id', $getPriceSuggestionData->state_id)->get(),
                 'salesTeam' => SalesTeamModel::query()->get(),
-                'marketers' => marketersModel::query()->get()
+                'marketers' => marketersModel::query()->get(),
+                'products' => ProductModel::query()->get(),
             ]
         )->display('ProformaInvoice/add|edit-ProformaInvoice.tpl');
     }
@@ -93,6 +95,7 @@ class ProformaInvoice extends ControllerScheme
     public function editIndex($id): void
     {
         $getData = ProformaInvoiceModel::query()->find($id);
+        $getPriceSuggestionData = PriceSuggestionModel::query()->find($getData->price_suggestion_id);
         $invoiceSetting = ProformaInvoiceSettingsModel::query()->where('brand_id', $getData->brand_id)->first();
         $decodeInvoiceSetting = json_decode($invoiceSetting->charges_deductions_order, true);
         $result = [];
@@ -116,6 +119,7 @@ class ProformaInvoice extends ControllerScheme
             'js/ProformaInvoice/two',
             'js/ProformaInvoice/three',
         ], [], [
+            'priceSuggestionData' => $getPriceSuggestionData,
             'brands' => brandsModel::query()->get(),
             'country' => CountryModel::query()->get(),
             'state' => StateModel::query()->where('country_id', $getData->country_id)->get(),
@@ -139,13 +143,15 @@ class ProformaInvoice extends ControllerScheme
 
     public function add(): void
     {
-        $_ENV['APP_DEBUG'] = 1;
-
         csrf->csrfValidate();
 
         $data = $this->requestArray();
+        $this->checkRequired([
+            'productList' => 'محصولات انتخاب نشده اند'
+        ], $data);
 
         $makeProformaInvoiceData = [
+            'sample_invoice' => $data['sample_invoice'] ?? 0,
             'price_suggestion_id' => $data['price_suggestion_id'],
             'contact_id' => $data['contact_id'],
             'company_id' => !empty($data['customer_company_id']) ? $data['customer_company_id'] : null,
@@ -216,6 +222,7 @@ class ProformaInvoice extends ControllerScheme
         $invoice_sum = 0;
         $invoice_sum_discount = 0;
         $invoice_net_sum = 0;
+
 
         foreach ($data['productList'] as $item) {
 
@@ -646,6 +653,9 @@ class ProformaInvoice extends ControllerScheme
         try {
             $find = ProformaInvoiceModel::query()->findOrFail($id);
             $data = $this->requestArray();
+            $this->checkRequired([
+                'productList' => 'محصولات انتخاب نشده اند'
+            ], $data);
             $toNumber = static function ($value): float {
                 $value = $value ?? 0;
                 return (float)persianTextNormalizer->persianNumberToEnglish(
@@ -974,7 +984,6 @@ class ProformaInvoice extends ControllerScheme
 
     public function process(int $invoiceId): void
     {
-        $_ENV['APP_DEBUG'] = 1;
         $getData = ProformaInvoiceModel::query()
             ->with([
                 'invoiceDetail',
@@ -1311,7 +1320,7 @@ class ProformaInvoice extends ControllerScheme
         }
     }
 
-    public function getInvoicePaymentData($id)
+    public function getInvoicePaymentData($id): array
     {
         $invoiceData = ProformaInvoiceModel::query()->find($id);
         $paymentAllocation = PaymentAllocationModel::query()->where('invoice_id', $id);
@@ -1510,7 +1519,7 @@ class ProformaInvoice extends ControllerScheme
         return true;
     }
 
-    public function AddressAnnouncement($id)
+    public function AddressAnnouncement($id): void
     {
         $data = $this->requestArray();
         $makeData = [
@@ -1537,7 +1546,7 @@ class ProformaInvoice extends ControllerScheme
      * @throws MpdfException
      * @throws \Throwable
      */
-    public function ExportInvoice($invoiceId)
+    public function ExportInvoice($invoiceId): void
     {
 
         $getInvoice = $this->defaultModel::query()->find($invoiceId);
@@ -1651,6 +1660,18 @@ class ProformaInvoice extends ControllerScheme
             $mpdf->Output('quotation.pdf', 'I');
 
         }
+    }
+
+    #[NoReturn]
+    public function getInvoiceList(): void
+    {
+        Response::success(
+            ProformaInvoiceModel::query()
+                ->select([
+                    'id',
+                    'invoice_number as invoiceNumber'
+                ])->get()->toArray()
+        );
     }
 
 }
