@@ -827,3 +827,6 @@ $router->mount('/TotalSalesReport', function () use ($router) {
         ]
     ]);
 });
+$router->mount('/PriceSuggestionSetting', function () use ($router) {
+    dynamicRoute($router, App\Controllers\PriceSuggestionSetting\PriceSuggestionSetting::class);
+});
