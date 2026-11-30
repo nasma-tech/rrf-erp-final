@@ -96,7 +96,7 @@ class samplesReport extends ControllerScheme
                             'productId' => $row->product_id,
                             'title' => $row->product->label,
                             'amount'=>$row->amount,
-                            'unit'
+                            'unit'=>$row->product->measurementUnit->label
                         ];
                     }
                     return $output;
