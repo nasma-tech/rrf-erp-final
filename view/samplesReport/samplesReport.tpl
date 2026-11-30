@@ -89,7 +89,7 @@
                 </form>
             </div>
             <div class="col-md-12">
-                {foreach $reportData as $item}
+                {foreach $reportData|default:[] as $item}
                     <div class="card shadow invoice-detail-card" style="margin-top: 3px">
                         <div class="card-content">
                             <div class="card-body">
@@ -120,7 +120,7 @@
                                                         {$product['title']}
                                                     </td>
                                                     <td class="border" colspan="2">
-                                                        {number_format($product['amount'])}
+                                                        {number_format($product['amount'])} {$product['unit']}
                                                     </td>
                                                 </tr>
                                             {/foreach}
@@ -130,6 +130,14 @@
                             </div>
                         </div>
                     </div>
+                    {foreachelse}
+                <div class="card shadow invoice-detail-card" style="margin-top: 3px">
+                    <div class="card-content">
+                        <div class="card-body text-center">
+                            داده ای یافت نشد!
+                        </div>
+                    </div>
+                </div>
                 {/foreach}
             </div>
         </div>
