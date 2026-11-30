@@ -133,30 +133,69 @@ $(function () {
         let result = {
             sumRow: 0,
             sumDiscount: 0,
+            netSumAllProduct: 0,
+            finalSum: 0
         };
 
         $("#mainProduct tr").each(function () {
 
             let sumRow = parseFloat(
-                $(this).find('td').eq(5).find('.productSumRow').val().replaceAll(',', '')
-            );
+                $(this).find('.productSumRow').val().replaceAll(',', '')
+            ) || 0;
 
             let discountAmount = parseFloat(
-                $(this).find('td').eq(5).find('.discountAmount').val().replaceAll(',', '')
+                $(this).find('.discountAmount').val().replaceAll(',', '')
+            ) || 0;
+
+            result.sumRow += sumRow;
+            result.sumDiscount += discountAmount;
+
+        });
+
+        result.netSumAllProduct = result.sumRow - result.sumDiscount;
+
+        result.finalSum = result.netSumAllProduct;
+
+        $("#mainChargesDeductions tr").each(function () {
+
+            let $row = $(this);
+
+            let $checkbox = $row.find('.chargesDeductionCheckBox');
+
+            if (!$checkbox.is(':checked')) {
+                $row.find('.calculationAmount').text('0');
+                return;
+            }
+
+            let coefficient = parseFloat($checkbox.data('coefficient')) || 1;
+
+            let merge = Number($checkbox.data('merge'));
+
+            let identifier = $checkbox.data('identifier');
+
+            let baseAmount = merge
+                ? result.netSumAllProduct
+                : result.finalSum;
+
+            let calculationAmount = baseAmount * (coefficient - 1);
+
+            result.finalSum += calculationAmount;
+
+            $row.find('.calculationAmount').text(
+                calculationAmount.toLocaleString()
             );
-
-            if (!isNaN(sumRow)) {
-                result.sumRow += sumRow;
-            }
-
-            if (!isNaN(discountAmount)) {
-                result.sumDiscount += discountAmount;
-            }
 
         });
 
         $("#sumAllProductRow").text(result.sumRow.toLocaleString());
+
         $("#sumAllDiscountRow").text(result.sumDiscount.toLocaleString());
+
+        $("#netSumAllProductRow").text(
+            result.netSumAllProduct.toLocaleString()
+        );
+
+        $("#finalSum").text(result.finalSum.toLocaleString());
 
         return result;
     };
@@ -865,6 +904,13 @@ $(function () {
     // Edit: load existing products and packaging
     // --------------------------------------------------
 
+    $("#mainChargesDeductions").on(
+        'change',
+        '.chargesDeductionCheckBox',
+        function () {
+            sumAllRow();
+        }
+    );
     loadProducts(success => {
 
         if (!success) {

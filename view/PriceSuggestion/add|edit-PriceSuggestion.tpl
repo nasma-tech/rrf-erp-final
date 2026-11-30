@@ -337,6 +337,7 @@
                             </div>
                         </div>
                     </div>
+
                     <div class="card shadow no-cardLoader" style="margin-top: 3px">
                         <div class="card-content">
                             <div class="card-body">
@@ -365,6 +366,60 @@
                                             </table>
                                         </div>
                                     </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card border" style="margin-top: 3px">
+                        <div class="card-content">
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover table-striped text-center">
+                                        <thead class="thead-dark">
+                                        <tr>
+                                            <th class="border text-center" colspan="2">
+                                                اعمال محاسبات
+                                            </th>
+                                        </tr>
+                                        </thead>
+                                        <tbody id="mainChargesDeductions">
+                                        {assign var="decodeChargesDeductions" value=json_decode($getData.invoiceDetail.charges_deductions|default:'[]', true)}
+                                        {foreach $invoiceSettings|default:[] as $item}
+                                            {assign var="isChecked" value=false}
+                                            {foreach $decodeChargesDeductions as $selectedItem}
+                                                {if $selectedItem.charges_deduction_id == $item.charges_deduction_id}
+                                                    {assign var="isChecked" value=true}
+                                                    {break}
+                                                {/if}
+                                            {/foreach}
+                                            <tr>
+                                                <td class="border">{$item.title}</td>
+                                                <td class="border">
+                                                    <div class="custom-control custom-switch custom-switch-success">
+                                                        <input type="checkbox"
+                                                               name="chargesDeductionCheckBox[{$item.identifier}]"
+                                                               value="{$item.identifier}"
+                                                               class="custom-control-input chargesDeductionCheckBox"
+                                                               data-merge="{$item.netSumMerge}"
+                                                               data-coefficient="{$item.coefficient}"
+                                                               data-identifier="{$item.identifier}"
+                                                               {if $isChecked}checked{/if}
+                                                               id="chargesDeduction_{$item.charges_deduction_id}">
+
+                                                        <label class="custom-control-label"
+                                                               for="chargesDeduction_{$item.charges_deduction_id}">
+                                                            <span class="switch-icon-left"><i
+                                                                        class="bx bx-check"></i></span>
+                                                            <span class="switch-icon-right"><i
+                                                                        class="bx bx-x"></i></span>
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        {/foreach}
+                                        </tbody>
+                                    </table>
                                 </div>
                             </div>
                         </div>

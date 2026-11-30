@@ -4,6 +4,7 @@ namespace App\Controllers\PriceSuggestion;
 
 use App\Controllers\scheme\ControllerScheme;
 use App\Models\brandsModel\brandsModel;
+use App\Models\ChargesDeductionsModel\ChargesDeductionsModel;
 use App\Models\CityModel\CityModel;
 use App\Models\ContactProjectsFollowUpModel\ContactProjectsFollowUpModel;
 use App\Models\ContactProjectsModel\ContactProjectsModel;
@@ -11,7 +12,9 @@ use App\Models\CountryModel\CountryModel;
 use App\Models\marketersModel\marketersModel;
 use App\Models\PriceSuggestionModel\PriceSuggestionModel;
 use App\Models\PriceSuggestionProductModel\PriceSuggestionProductModel;
+use App\Models\PriceSuggestionSettingModel\PriceSuggestionSettingModel;
 use App\Models\ProductModel\ProductModel;
+use App\Models\ProformaInvoiceModel\ProformaInvoiceModel;
 use App\Models\SalesTeamModel\SalesTeamModel;
 use App\Models\StateModel\StateModel;
 
