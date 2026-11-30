@@ -177,7 +177,6 @@ $router->mount('/IssuingPlace', function () use ($router) {
         ]
     ]);
 });
-
 $router->mount('/UserContactTypes', function () use ($router) {
     dynamicRoute($router, App\Controllers\UserContactTypes\UserContactTypes::class);
 });
@@ -213,13 +212,17 @@ $router->mount('/ProductGrad', function () use ($router) {
     ]);
 });
 $router->mount('/brands', function () use ($router) {
-    dynamicRoute($router, App\Controllers\brands\brands::class);
+    dynamicRoute($router, App\Controllers\brands\brands::class,[
+        [
+            'method' => 'GET',
+            'path' => '/getBrandData/(\d+)',
+            'action' => 'getBrandData'
+        ]
+    ]);
 });
-
 $router->mount('/ProductQualities', function () use ($router) {
     dynamicRoute($router, App\Controllers\ProductQualities\ProductQualities::class);
 });
-
 $router->mount('/ProductsPriceList', function () use ($router) {
     dynamicRoute($router, App\Controllers\ProductsPriceList\ProductsPriceList::class);
 });
@@ -693,7 +696,6 @@ $router->mount('/SaleContracts', function () use ($router) {
 $router->mount('/AddendumSaleContracts', function () use ($router) {
     dynamicRoute($router, App\Controllers\AddendumSaleContracts\AddendumSaleContracts::class);
 });
-
 //$router->get('/mpdfTest', function () {
 //
 //
@@ -821,5 +823,34 @@ $router->mount('/PackagingConversion', function () use ($router) {
             'path' => '/inventoryInquiryForm',
             'action' => 'inventoryInquiryForm'
         ],
+    ]);
+$router->mount('/TotalSalesReport', function () use ($router) {
+    dynamicRoute($router, \App\Controllers\TotalSalesReport\TotalSalesReport::class);
+});
+$router->mount('/TotalSalesReport', function () use ($router) {
+    dynamicRoute($router, App\Controllers\TotalSalesReport\TotalSalesReport::class,[
+        [
+            'method' => 'POST',
+            'path' => '/getReport',
+            'action' => 'getReport'
+        ]
+    ]);
+});
+$router->mount('/samplesReport', function () use ($router) {
+    dynamicRoute($router, App\Controllers\samplesReport\samplesReport::class,[
+        [
+            'method' => 'POST',
+            'path' => '/getReport',
+            'action' => 'getReport'
+        ]
+    ]);
+});
+$router->mount('/MarketersCommissionReport', function () use ($router) {
+    dynamicRoute($router, App\Controllers\MarketersCommissionReport\MarketersCommissionReport::class,[
+        [
+            'method' => 'POST',
+            'path' => '/getReport',
+            'action' => 'getReport'
+        ]
     ]);
 });

@@ -19,7 +19,7 @@ class EntryWarehouse extends ControllerScheme
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
-        view->setModel(EntryWarehousePackageModel::query()->get());
+        view->setModel(EntryWarehousePackageModel::query()->orderBy('id')->get());
         view->ui([
             'vendors/js/tables/datatable/datatables.min',
             'vendors/js/tables/datatable/dataTables.bootstrap4.min',
@@ -307,10 +307,27 @@ class EntryWarehouse extends ControllerScheme
                 'modify_log' => json_encode($decode, JSON_UNESCAPED_UNICODE),
                 'deleted_at' => date('Y-m-d H:i:s')
             ])) {
-                $output = [
-                    'status' => 'success',
-                    'message' => 'حذف با موفقیت انجام شد'
-                ];
+
+                $counter = entrywarehouseModel::query()
+                    ->where('entry_package_id', $get->entry_package_id)
+                    ->count();
+
+                if ($counter == 0) {
+                    EntryWarehousePackageModel::query()
+                        ->where('id', $get->entry_package_id)
+                        ->delete();
+
+                    $output = [
+                        'status' => 'main',
+                        'redirect' => "/EntryWarehouse/viewIndex/{$id}",
+                        'message' => 'حذف با موفقیت انجام شد'
+                    ];
+                } else {
+                    $output = [
+                        'status' => 'success',
+                        'message' => 'حذف با موفقیت انجام شد'
+                    ];
+                }
             }
 
         } else {

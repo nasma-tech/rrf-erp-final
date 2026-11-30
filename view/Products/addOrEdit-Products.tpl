@@ -6,7 +6,7 @@
         <div class="container">
             <div class="row">
                 <div class="col-md-12">
-                    <div class="card shadow">
+                    <div class="card shadow no-cardLoader">
                         <div class="card-header">
                             <h4 class="card-title" style="float: right">
                                 {if $getData}
@@ -82,6 +82,9 @@
                                         <option value="{$brand->id}" {(($getData.brand_id|default:'' == $brand->id) ? 'selected' : '')}>{$brand->label}</option>
                                     {/foreach}
                                 </select>
+                                <small class="text-danger">درصد افزایش قیمت</small>
+                                <small class="text-danger" id="BrandPercent">0</small>
+                                <small class="text-danger">%</small>
                             </div>
                             <div class="col-md-3 mt-1">
                                 <label for="quality_level_id">سطح کیفی</label>
@@ -119,7 +122,9 @@
                                 <div class="input-group">
                                     <input class="form-control" type="text" name="cost_price" id="cost_price"
                                            value="{((isset($getData.cost_price)) ? number_format($getData.cost_price) : '')}"
-                                           required>
+                                           required
+                                           disabled
+                                    >
                                     <div class="input-group-append">
                                         <span class="input-group-text">ریال</span>
                                     </div>
@@ -130,7 +135,9 @@
                                 <div class="input-group">
                                     <input class="form-control" type="text" name="sale_price" id="sale_price"
                                            value="{((isset($getData.sale_price)) ? number_format($getData.sale_price) : '')}"
-                                           required>
+                                           required
+                                           disabled
+                                    >
                                     <div class="input-group-append">
                                         <span class="input-group-text">ریال</span>
                                     </div>
@@ -140,6 +147,7 @@
                                 <label for="customer_price">قیمت مصرف کننده</label>
                                 <div class="input-group">
                                     <input class="form-control" type="text" name="customer_price"
+                                           disabled
                                            value="{((isset($getData.customer_price)) ? number_format($getData.customer_priceault) : '')}"
                                            id="customer_price"
                                            required>
@@ -165,7 +173,7 @@
                     </div>
                 </div>
 
-                <div class="card shadow mt-1">
+                <div class="card shadow mt-1 no-cardLoader">
                     <div class="card-header">
                         <h4 class="card-title">بسته‌بندی‌های محصول</h4>
                     </div>
@@ -406,7 +414,7 @@
                     </div>
                 </template>
 
-                <div class="card mt-1">
+                <div class="card mt-1 no-cardLoader">
                     <div class="card-body">
                         <label class="form-label">گالری تصاویر محصول</label>
 

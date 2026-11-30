@@ -3,7 +3,7 @@
 
 class CLI
 {
-    public function makeController($name)
+    public function makeController($name): void
     {
         $folderPath = __DIR__ . "/application/Controllers/$name";
         $fileName = "$name.php";
@@ -17,7 +17,7 @@ class $name extends ControllerScheme{
         const string pluralName = '';
         protected string \$defaultModel = {$name}Model::class;
         
-        public function main(){
+        public function main() : void{
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
@@ -40,7 +40,7 @@ class $name extends ControllerScheme{
                 ])->display('$name/$name.tpl');
     }
     
-        public function addIndex(){
+        public function addIndex() : void{
                 view->setPageTitle(self::pluralName);
                 view->setSingleName(self::singleName);
                 view->setPluralName(self::pluralName);
@@ -52,7 +52,7 @@ class $name extends ControllerScheme{
                 )->display('$name/add-$name.tpl');
             }
             
-        public function editIndex(\$id){
+        public function editIndex(\$id) : void{
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
@@ -83,7 +83,7 @@ PHP;
         }
     }
 
-    public function makeModel($name)
+    public function makeModel($name): void
     {
         $modelName = $name . 'Model';
         $folderPath = __DIR__ . "/application/Models/$modelName";
@@ -99,7 +99,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class $modelName extends Model
 {
-    protected \$table = '';
+    protected \$table = "";
     protected \$primaryKey = 'id';
     public \$timestamps = false;
     
@@ -127,7 +127,7 @@ PHP;
         }
     }
 
-    public function makeRoute($name)
+    public function makeRoute($name): void
     {
         $filePath = __DIR__ . "/application/core/route.php";
         $contentToAppend = <<<PHP
@@ -146,18 +146,19 @@ PHP;
 
     }
 
-    public function makeAll($name)
+    public function makeAll($name): void
     {
         if ($name) {
             $this->makeController($name);
             $this->makeModel($name);
             $this->makeRoute($name);
+            $this->makeAllView($name);
         } else
             echo " name not valid\n";
     }
 
 
-    public function makeService($name)
+    public function makeService($name): void
     {
         if (!$name || !preg_match('/^[A-Z][a-zA-Z0-9]*$/', $name)) {
             echo "name not valid\n";
@@ -199,7 +200,7 @@ PHP;
         }
     }
 
-    public function makeView($name)
+    public function makeMainSample($name): void
     {
         if (!$name || !preg_match('/^[a-zA-Z][a-zA-Z0-9_-]*$/', $name)) {
             echo "name not valid\n";
@@ -215,37 +216,48 @@ PHP;
     <div class="content-overlay"></div>
     <div class="content-wrapper">
         {$flashMessageHelper->formCallBack()}
-
         <div class="row">
             <div class="col-md-12">
-                <div class="card">
+                <div class="card shadow">
                     <div class="card-header">
-                        <h4 class="card-title">لیست {$pluralName}</h4>
-
+                        <h4 class="card-title">{$pluralName}</h4>
                         <div class="heading-elements">
-                            {$buttonHelper->refreshAndAddButton($singleName)}
+                            {$buttonHelper->refreshAndAddButton({$singleName})}
                         </div>
                     </div>
-
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="card shadow" style="margin-top: 3px">
                     <div class="card-content">
                         <div class="card-body">
-                            <table class="table tableDataShow"
-                                   style="background-color: #fff; border-radius: 5px;">
-                                <thead class="thead-dark">
+                            <div class="table-responsive">
+                                <table class="table table-hover table-striped text-center" id="table"
+                                       style="background-color: #fff;border-radius: 5px;">
+                                    <thead class="thead-dark">
                                     <tr>
                                         <th class="border">#</th>
+                                        <th class="border">-</th>
+                                        <th class="border">-</th>
+                                        <th class="border">-</th>
+                                        <th class="border">-</th>
                                     </tr>
-                                </thead>
-                                <tbody>
-                                </tbody>
-                            </table>
+                                    </thead>
+                                    <tbody>
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
+                    </div>
+                    <div class="card-footer border-top d-flex justify-content-center">
+                        <small class="font-size-xsmall">لیست اطلاعات {$pluralName}</small>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
+
 
 {include 'sections/footer.tpl'}
 TPL;
@@ -260,12 +272,142 @@ TPL;
             }
 
             file_put_contents($fullPath, $content);
-            echo "view append success.\n";
+            echo "view (main) append success.\n";
         }
     }
 
+    public function makeAddSample($name): void
+    {
+        if (!$name || !preg_match('/^[a-zA-Z][a-zA-Z0-9_-]*$/', $name)) {
+            echo "name not valid\n";
+            return;
+        }
 
-    public function help()
+        $content = <<<'TPL'
+{include 'sections/header.tpl'}
+{include 'sections/top-bar.tpl'}
+{include 'sections/side-menu.tpl'}
+
+<div class="app-content content">
+    <div class="content-wrapper">
+        {$flashMessageHelper->formCallBack()}
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card shadow">
+                    <div class="card-header">
+                        <h4 class="card-title" style="float: right">افزودن {$singleName} جدید</h4>
+                        {$buttonHelper->refreshAndBackButton()}
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <form action="" enctype="multipart/form-data">
+                    {$csrf->csrfTokenInput()}
+                    <div class="card shadow" style="margin-top: 3px">
+                        <div class="card-content">
+                            <div class="card-body">
+                                <div class="row">
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer border-top d-flex justify-content-end">
+                            <button type="submit"
+                                    class="btn btn-primary btn-sm glow">
+                                ثبت {$singleName}</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{include 'sections/footer.tpl'}
+TPL;
+
+        $directory = __DIR__ . "/view/{$name}";
+        $filename = "add-{$name}.tpl";
+        $fullPath = $directory . "/" . $filename;
+
+        if (!file_exists($fullPath)) {
+            if (!is_dir($directory)) {
+                mkdir($directory, 0777, true);
+            }
+
+            file_put_contents($fullPath, $content);
+            echo "view (add) append success.\n";
+        }
+    }
+
+    public function makeEditSample($name): void
+    {
+        if (!$name || !preg_match('/^[a-zA-Z][a-zA-Z0-9_-]*$/', $name)) {
+            echo "name not valid\n";
+            return;
+        }
+        $content = <<<'TPL'
+{include 'sections/header.tpl'}
+{include 'sections/top-bar.tpl'}
+{include 'sections/side-menu.tpl'}
+
+<div class="app-content content">
+    <div class="content-wrapper">
+        {$flashMessageHelper->formCallBack()}
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card shadow">
+                    <div class="card-header">
+                        <h4 class="card-title" style="float: right">افزودن {$singleName} جدید</h4>
+                        {$buttonHelper->refreshAndBackButton()}
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <form action="" enctype="multipart/form-data">
+                    {$csrf->csrfTokenInput()}
+                    <div class="card shadow" style="margin-top: 3px">
+                        <div class="card-content">
+                            <div class="card-body">
+                                <div class="row">
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer border-top d-flex justify-content-end">
+                            <button type="submit"
+                                    class="btn btn-primary btn-sm glow">
+                                ثبت {$singleName}</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{include 'sections/footer.tpl'}
+TPL;
+
+        $directory = __DIR__ . "/view/{$name}";
+        $filename = "edit-{$name}.tpl";
+        $fullPath = $directory . "/" . $filename;
+        if (!file_exists($fullPath)) {
+            if (!is_dir($directory)) {
+                mkdir($directory, 0777, true);
+            }
+            file_put_contents($fullPath, $content);
+            echo "view (edit) append success.\n";
+        }
+    }
+
+    public function makeAllView($name): void
+    {
+        $this->makeMainSample($name);
+        $this->makeAddSample($name);
+        $this->makeEditSample($name);
+    }
+
+
+    public function help(): void
     {
         echo "Available commands:\n";
         echo " - make:controller [name]\n";
@@ -273,6 +415,10 @@ TPL;
         echo " - make:route [name] / make route and append to end of route file\n";
         echo " - make:all [name] / make model and controller\n";
         echo " - make:service [name] / make service\n";
+        echo " - make:allView [name] / make views tpl\n";
+        echo " - make:mainView [name] / make just main views tpl\n";
+        echo " - make:addView [name] / make just add views tpl\n";
+        echo " - make:editView [name] / make just edit views tpl\n";
     }
 }
 
@@ -290,7 +436,10 @@ if (php_sapi_name() === 'cli') {
         'make:all' => 'makeAll',
         'make:route' => 'makeRoute',
         'make:service' => 'makeService',
-        'make:view' => 'makeView'
+        'make:allView' => 'makeAllView',
+        'make:mainView' => 'makeMainSample',
+        'make:addView' => 'makeAddSample',
+        'make:editView' => 'makeEditSample',
     ];
 
     if (isset($map[$command])) {

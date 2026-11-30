@@ -19,6 +19,7 @@ class brandsModel extends Model
     protected $fillable = [
         "label",
         "logo_address",
+        'customerPricePercent',
         "user_id",
         "created_at",
         "update_at",

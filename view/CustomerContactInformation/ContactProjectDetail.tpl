@@ -143,6 +143,11 @@
                                                                    style="cursor: pointer">
                                                                     <i class="bx bxs-file-blank mr-1 text-warning"></i>ویرایش
                                                                     پیشفاکتور</a>
+                                                                <a class="dropdown-item text-secondary"
+                                                                   href="/ProformaInvoice/ExportInvoice/{$item.priceSuggestionData.proformaInvoice.id}"
+                                                                   style="cursor: pointer">
+                                                                    <i class="bx bxs-file-pdf mr-1 text-secondary"></i>خروجی
+                                                                    پیشفاکتور</a>
                                                                 {else}
                                                                 <a class="dropdown-item text-success"
                                                                    href="/PriceSuggestion/createPriceSuggestion/{$getData.id}/{$item.id}"
