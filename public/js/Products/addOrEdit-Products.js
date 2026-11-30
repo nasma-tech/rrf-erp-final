@@ -417,3 +417,37 @@ $(function () {
     updateChildNames();
 
 });
+
+$(function () {
+    $("#brand_id").on('change', function () {
+        let id = $(this).val();
+
+        $.ajax({
+            url: `/brands/getBrandData/${id}`,
+            method: "GET",
+            dataType: "json",
+            success: result => {
+                let percent = parseFloat(result.customerPricePercent) || 0;
+
+                $("#customer_price").attr('data-percent', percent);
+                $("#BrandPercent").text(percent);
+
+                $("#sale_price").prop('disabled', false);
+                $("#cost_price").prop('disabled', false);
+
+                $("#sale_price").trigger('input');
+            }
+        });
+    });
+
+    $("#sale_price").on('input', function () {
+        let percent = parseFloat($("#customer_price").attr('data-percent')) || 0;
+        let salePrice = parseFloat($(this).valWithRemovePriceSeparator()) || 0;
+
+        let customerPrice = salePrice + ((salePrice * percent) / 100);
+
+        $("#customer_price").val(
+            Math.round(customerPrice).toLocaleString('en-US')
+        );
+    });
+})
