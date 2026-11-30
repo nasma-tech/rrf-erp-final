@@ -1318,11 +1318,11 @@ class ProformaInvoice extends ControllerScheme
         $paymentAllocation = PaymentAllocationModel::query()->where('invoice_id', $id);
         $makeData = [
             "invoice_sum" => $invoiceData->invoice_sum,
-            "invoice_sum_discount" => $invoiceData->invoice_sum_discount,
-            "invoice_net_sum" => $invoiceData->invoice_net_sum,
-            "invoice_sum_tax" => $invoiceData->invoice_sum_tax,
-            "invoice_sum_tax_details" => $invoiceData->invoice_sum_tax_details,
-            "invoice_sum_total" => $invoiceData->invoice_sum_total,
+            "invoice_sum_discount" => $invoiceData->invoiceDetail->invoice_sum_discount,
+            "invoice_net_sum" => $invoiceData->invoiceDetail->invoice_net_sum,
+            "invoice_sum_tax" => $invoiceData->invoiceDetail->invoice_sum_tax,
+            "invoice_sum_tax_details" => $invoiceData->invoiceDetail->invoice_sum_tax_details,
+            "invoice_sum_total" => $invoiceData->invoiceDetail->invoice_sum_total,
             "approvedPayment" => PaymentAllocationModel::query()->where('invoice_id', $id)->where('status', 1)->sum('payment_amount'),
             "preparingPayment" => PaymentAllocationModel::query()->where('invoice_id', $id)->where('status', 0)->sum('payment_amount'),
             "canceledPayment" => PaymentAllocationModel::query()->where('invoice_id', $id)->where('status', 2)->sum('payment_amount'),

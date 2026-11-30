@@ -3,6 +3,7 @@
 namespace App\Models\PaymentAllocationModel;
 
 use App\Models\PaymentManagementModel\PaymentManagementModel;
+use App\Models\ProformaInvoiceDetailsModel\ProformaInvoiceDetailsModel;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -36,4 +37,6 @@ class PaymentAllocationModel extends Model
     {
         return $this->belongsTo(PaymentManagementModel::class, 'payment_management_id');
     }
+
+
 }

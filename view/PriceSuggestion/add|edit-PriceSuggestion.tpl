@@ -7,7 +7,7 @@
         {$flashMessageHelper->formCallBack()}
         <div class="row">
             <div class="col-md-12">
-                <div class="card shadow">
+                <div class="card shadow no-cardLoader">
                     <div class="card-header">
                         <h4 class="card-title" style="float: right">{$singleName} | مشتری :
                             <code>{$contactProjectData.contactData.first_name} {$contactProjectData.contactData.last_name}</code>
@@ -288,7 +288,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="card shadow" style="margin-top: 3px">
+                    <div class="card shadow no-cardLoader" style="margin-top: 3px">
                         <div class="card-content">
                             <div class="card-body">
                                 <div class="row">
@@ -305,7 +305,7 @@
                     </div>
                 </div>
                 <div class="col-md-4 pl-md-0">
-                    <div class="card shadow" style="margin-top: 3px">
+                    <div class="card shadow no-cardLoader" style="margin-top: 3px">
                         <div class="card-content">
                             <div class="card-body">
                                 <div class="row">
@@ -337,7 +337,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="card shadow" style="margin-top: 3px">
+                    <div class="card shadow no-cardLoader" style="margin-top: 3px">
                         <div class="card-content">
                             <div class="card-body">
                                 <div class="row">
