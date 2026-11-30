@@ -651,6 +651,11 @@ $router->mount('/WarehouseInventory', function () use ($router) {
             'method' => 'POST',
             'path' => "/checkProductAvailabilityForm",
             'action' => 'checkProductAvailabilityForm'
+        ],
+        [
+            'method' => 'POST',
+            'path' => "/main",
+            'action' => 'getReportForm'
         ]
     ]);
 });
