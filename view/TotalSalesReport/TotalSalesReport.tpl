@@ -82,13 +82,22 @@
                                             <th class="border">#</th>
                                             <th class="border">کارشناس</th>
                                             <th class="border">تعداد قرارداد</th>
-                                            <th class="border">ریال قرارداد</th>
-                                            <th class="border">تسویه شده</th>
-                                            <th class="border">بدهی</th>
+                                            <th class="border">ریال قرارداد (ریال)</th>
+                                            <th class="border">تسویه شده (ریال)</th>
+                                            <th class="border">بدهی (ریال)</th>
                                         </tr>
                                         </thead>
                                         <tbody>
+                                        {assign var = 'sumAllContract' value=0}
+                                        {assign var = 'sumAllPaid' value=0}
+                                        {assign var = 'sumAllContractDebt' value=0}
                                         {foreach $reportData|default:[] as $item}
+                                            {assign var='contractSum' value=$item.data|@array_column:'contractPrice'|@array_sum}
+                                            {assign var='paidSum' value=$item.data|@array_column:'paid'|@array_sum}
+                                            {assign var='debtSum' value=$contractSum - $paidSum}
+                                            {assign var='sumAllContract' value=$sumAllContract + $contractSum}
+                                            {assign var='sumAllPaid' value=$sumAllPaid + $paidSum}
+                                            {assign var='sumAllContractDebt' value=$sumAllContractDebt + $debtSum}
                                             <tr>
                                                 <td class="border">
                                                     <img class="round"
@@ -101,7 +110,8 @@
                                                 <td class="border">
                                                     {$item['expertName']}
                                                 </td>
-                                                <td class="border cursor-pointer showDataContract" data-row='{json_encode($item.data)}'>
+                                                <td class="border cursor-pointer showDataContract"
+                                                    data-row='{json_encode($item.data)}'>
                                                     <a class="text-danger">
                                                         {count($item.data)}
                                                     </a>
@@ -116,6 +126,14 @@
                                             </tr>
                                         {/foreach}
                                         </tbody>
+                                        <tfoot class="thead-dark">
+                                            <tr>
+                                                <th class="border" colspan="3">جمع کل</th>
+                                                <th class="border">{number_format($sumAllContract)}</th>
+                                                <th class="border">{number_format($sumAllPaid)}</th>
+                                                <th class="border">{number_format($sumAllContractDebt)}</th>
+                                            </tr>
+                                        </tfoot>
                                     </table>
                                 </div>
                             </div>
