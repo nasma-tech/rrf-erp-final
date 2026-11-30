@@ -1012,7 +1012,7 @@ $(function () {
         });
 
         if (discountType == 'percentage') {
-            $("#discountAmount").priceInput(2);
+            $("#discountAmount").numberInputAndDecimal();
         }
 
         if (discountType == 'cash') {

@@ -714,8 +714,21 @@
                 <span class="pd-stat-caption">مانده قابل پرداخت</span>
             </div>
             <div class="pd-stat-value">
-                {number_format($paymentData['invoice_sum_total'] - $paymentData['approvedPayment'])}
-                <small>ریال</small>
+                {$finalPrice = $paymentData['invoice_sum_total'] - $paymentData['approvedPayment']}
+
+                {if $finalPrice < 0}
+                    <span class="text-success">
+            {number_format(abs($finalPrice))}
+            <small>ریال | بستانکار</small>
+            </span>
+                {elseif $finalPrice > 0}
+                    <span class="text-danger">
+            {number_format($finalPrice)}
+            <small>ریال | بدهکار</small>
+                    </span>
+                {else}
+                    <span class="text-primary">تسویه</span>
+                {/if}
             </div>
             <div class="pd-stat-footer">مبلغ کل منهای واریزی تأییدشده</div>
         </div>

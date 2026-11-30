@@ -68,10 +68,11 @@ class brands extends ControllerScheme
         $data = $this->requestArray();
         $makeData = [
             'label' => $data['label'],
+            'customerPricePercent' => $data['customerPricePercent'] ?? 0,
             'user_id' => userObject()->userId
         ];
         $add = brandsModel::query()->create($makeData);
-            $fileInfo = fileHelper->fileUpload('brands','logo_address');
+        $fileInfo = fileHelper->fileUpload('brands', 'logo_address');
         if ($add->save()) {
             $add->update([
                 'logo_address' => $fileInfo,
@@ -85,17 +86,28 @@ class brands extends ControllerScheme
         $data = $this->requestArray();
         $findData = brandsModel::query()->find($id);
         if ($_FILES['logo_address']) {
-            $fileInfo = fileHelper->fileUpload('brands','logo_address');
+            $fileInfo = fileHelper->fileUpload('brands', 'logo_address');
             $findData = $findData->update([
                 'logo_address' => $fileInfo,
                 'label' => $data['label'] ?? $findData['label'],
+                'customerPricePercent' => $data['customerPricePercent'] ?? 0,
             ]);
-            $this->successCallBack("/brands/main",'ویرایش با موفقیت انجام شد');
-        }else{
+            $this->successCallBack("/brands/main", 'ویرایش با موفقیت انجام شد');
+        } else {
             $findData = $findData->update([
                 'label' => $data['label'],
             ]);
-            $this->successCallBack("/brands/main",'ویرایش با موفقیت انجام شد');
+            $this->successCallBack("/brands/main", 'ویرایش با موفقیت انجام شد');
         }
+    }
+
+    public function getBrandData($id = null)
+    {
+        if ($id){
+            $data = brandsModel::query()->find($id);
+        }else{
+            $data = brandsModel::all();
+        }
+        echo json_encode($data);
     }
 }

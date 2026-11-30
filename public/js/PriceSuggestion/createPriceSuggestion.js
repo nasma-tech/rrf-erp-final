@@ -679,7 +679,7 @@ $(function () {
 
                         if (discountType == 'percentage') {
 
-                            $("#discountAmount").priceInput(2);
+                            $("#discountAmount").numberInputAndDecimal();
 
                             $row.find('td').eq(5).find('.discountType').val(discountType);
 
@@ -732,7 +732,7 @@ $(function () {
             });
 
             if (discountType == 'percentage') {
-                $("#discountAmount").priceInput(2);
+                $("#discountAmount").numberInputAndDecimal();
             }
 
             if (discountType == 'cash') {
