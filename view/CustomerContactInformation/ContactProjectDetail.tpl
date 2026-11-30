@@ -59,7 +59,7 @@
                                     {foreach $getData.followUpData|default:[] as $item}
                                         <tr>
                                             <td class="border">{$item.followUpActionTitleData.title}</td>
-                                            <td class="border">{jdate("Y/m/d",strtotime($item.created_at))}</td>
+                                            <td class="border">{jdate("H:m:s Y/m/d",strtotime($item.created_at))}</td>
                                             <td class="border">{jdate("Y/m/d",$item.next_followUp_date)}</td>
                                             <td class="border">{$item.userData.full_name}</td>
                                             <td class="border">

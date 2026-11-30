@@ -51,6 +51,83 @@ $(function () {
 
     };
 
+    const getSelectedProducts = (excludeSelect = null) => {
+
+        let selected = new Set();
+
+        $("#mainProduct .product_id").each(function () {
+
+            if (excludeSelect && this === excludeSelect[0]) {
+                return;
+            }
+
+            let productId = $(this).val();
+
+            if (productId) {
+                selected.add(String(productId));
+            }
+
+        });
+
+        return selected;
+
+    };
+
+    const populateProductOptions = ($select, selectedProductId = null) => {
+
+        let selectedProducts = getSelectedProducts($select);
+
+        $select.empty().append(`
+        <option value="">انتخاب کنید</option>
+    `);
+
+        $.each(productsById, function (key, product) {
+
+            let productId = String(product.id);
+
+            if (selectedProducts.has(productId)) {
+                return;
+            }
+
+            $select.append(`
+            <option value="${product.id}">
+                ${product.serialNumber} - ${product.title}
+            </option>
+        `);
+
+        });
+
+        if (selectedProductId && productsById[selectedProductId]) {
+
+            let product = productsById[selectedProductId];
+
+            $select.append(`
+            <option value="${product.id}">
+                ${product.serialNumber} - ${product.title}
+            </option>
+        `);
+
+        }
+
+        $select.val(selectedProductId ? String(selectedProductId) : '');
+
+        $select.trigger('change.select2');
+
+    };
+
+    const refreshProductOptions = () => {
+
+        $("#mainProduct .product_id").each(function () {
+
+            let $select = $(this);
+            let selectedProductId = $select.val();
+
+            populateProductOptions($select, selectedProductId);
+
+        });
+
+    };
+
     const sumAllRow = () => {
 
         let result = {
@@ -417,21 +494,7 @@ $(function () {
 
                 let $select = $row.find('.product_id');
 
-                $select.empty().append(`
-                    <option value="">انتخاب کنید</option>
-                `);
-
-                $.each(productsById, function (key, product) {
-
-                    $select.append(`
-                        <option value="${product.id}">
-                            ${product.serialNumber} - ${product.title}
-                        </option>
-                    `);
-
-                });
-
-                $select.trigger('change.select2');
+                populateProductOptions($select);
 
             });
 
@@ -479,6 +542,7 @@ $(function () {
 
                                 sumAllRow();
                                 countProductRow();
+                                refreshProductOptions();
 
                                 customAlert('success', 'حذف با موفقیت انجام شد');
 
@@ -500,7 +564,7 @@ $(function () {
 
             sumAllRow();
             countProductRow();
-
+            refreshProductOptions();
         }
 
     });
@@ -515,6 +579,8 @@ $(function () {
 
         let productId = $(this).val();
         let product = productsById[productId];
+        refreshProductOptions();
+
 
         if (!product) {
             return;
@@ -816,21 +882,8 @@ $(function () {
             let selectedChildId = $productSelect.data('selected-child');
 
             // پر کردن محصولات
-            $productSelect.empty().append(`
-                <option value="">انتخاب کنید</option>
-            `);
-
-            $.each(productsById, function (key, product) {
-
-                $productSelect.append(`
-                    <option value="${product.id}">
-                        ${product.serialNumber} - ${product.title}
-                    </option>
-                `);
-
-            });
-
-            $productSelect.val(String(selectedProductId));
+            // پر کردن محصولات
+            populateProductOptions($productSelect, selectedProductId);
 
             let product = productsById[selectedProductId];
 
