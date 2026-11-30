@@ -99,7 +99,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class $modelName extends Model
 {
-    protected \$table = "$modelName";
+    protected \$table = "";
     protected \$primaryKey = 'id';
     public \$timestamps = false;
     
