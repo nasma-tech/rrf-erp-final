@@ -1,0 +1,462 @@
+/* =========================================
+   Sales Expert Performance Report
+   ERP Navy Design System
+========================================= */
+
+.sales-expert-report {
+    border: 1px solid #dfe5ed !important;
+    border-radius: 6px !important;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 4px 18px rgba(20, 43, 73, .07) !important;
+}
+
+.sales-expert-report .card-body {
+    padding: 18px;
+}
+
+.sales-expert-report .table-responsive {
+    border-radius: 9px;
+    overflow-x: auto;
+}
+
+.sales-expert-report table {
+    width: 100%;
+    margin-bottom: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    white-space: nowrap;
+    color: #35465c;
+    font-size: 12px;
+}
+
+/* Header */
+.sales-expert-report table thead th {
+    background: #142b49 !important;
+    color: #fff !important;
+    border: 0 !important;
+    border-left: 1px solid rgba(255, 255, 255, .08) !important;
+    padding: 15px 13px !important;
+    font-weight: 600;
+    vertical-align: middle;
+    text-align: center;
+}
+
+.sales-expert-report table thead th:first-child {
+    border-radius: 0 8px 0 0;
+}
+
+.sales-expert-report table thead th:last-child {
+    border-radius: 8px 0 0 0;
+}
+
+/* Body */
+.sales-expert-report table tbody td {
+    padding: 13px 12px !important;
+    vertical-align: middle;
+    border-top: 1px solid #edf0f5 !important;
+    border-left: 1px solid #f0f2f6 !important;
+    font-weight: 500;
+    transition: background .2s ease;
+}
+
+.sales-expert-report table tbody tr:nth-child(even) {
+    background: #f7f9fc;
+}
+
+.sales-expert-report table tbody tr:hover {
+    background: #edf3fa !important;
+}
+
+/* Expert Avatar */
+.sales-expert-report table tbody td:first-child {
+    width: 65px;
+}
+
+.sales-expert-report img#userImageRound {
+    width: 38px;
+    height: 38px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    outline: 2px solid #dce5ef;
+    box-shadow: 0 2px 6px rgba(20, 43, 73, .12);
+}
+
+/* Expert Name */
+.sales-expert-report table tbody td:nth-child(2) {
+    color: #142b49;
+    font-weight: 700;
+    min-width: 150px;
+}
+
+/* Contract Count */
+.sales-expert-report .showDataContract a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 7px;
+    background: #fcebed;
+    color: #c83d4c !important;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.sales-expert-report .showDataContract {
+    cursor: pointer;
+}
+
+.sales-expert-report .showDataContract:hover a {
+    background: #142b49;
+    color: #fff !important;
+}
+
+/* Financial Columns */
+.sales-expert-report table tbody td:nth-child(4),
+.sales-expert-report table tbody td:nth-child(5),
+.sales-expert-report table tbody td:nth-child(6) {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.sales-expert-report table tbody td:nth-child(4) {
+    color: #142b49;
+}
+
+.sales-expert-report table tbody td:nth-child(5) {
+    color: #16845c;
+}
+
+.sales-expert-report table tbody td:nth-child(6) {
+    color: #d64b52;
+}
+
+/* Empty State */
+.sales-expert-report table tbody td[colspan] {
+    padding: 35px 15px !important;
+    color: #8996a8;
+    font-weight: 500;
+}
+
+/* Footer */
+.sales-expert-report .card-footer {
+    min-height: 12px;
+    background: #f7f9fc;
+    border-top: 1px solid #e6ebf2 !important;
+}
+
+/* Dark Mode */
+[data-theme="dark"] .sales-expert-report,
+.dark-layout .sales-expert-report {
+    background: #192a40;
+    border-color: #30445d !important;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, .15) !important;
+}
+
+[data-theme="dark"] .sales-expert-report table,
+.dark-layout .sales-expert-report table {
+    color: #d4deeb;
+}
+
+[data-theme="dark"] .sales-expert-report table tbody tr,
+.dark-layout .sales-expert-report table tbody tr {
+    background: #192a40;
+}
+
+[data-theme="dark"] .sales-expert-report table tbody tr:nth-child(even),
+.dark-layout .sales-expert-report table tbody tr:nth-child(even) {
+    background: #1e324b;
+}
+
+[data-theme="dark"] .sales-expert-report table tbody tr:hover,
+.dark-layout .sales-expert-report table tbody tr:hover {
+    background: #293f5b !important;
+}
+
+[data-theme="dark"] .sales-expert-report table tbody td,
+.dark-layout .sales-expert-report table tbody td {
+    border-color: #30445d !important;
+}
+
+[data-theme="dark"] .sales-expert-report table tbody td:nth-child(2),
+.dark-layout .sales-expert-report table tbody td:nth-child(2) {
+    color: #e5edf7;
+}
+
+[data-theme="dark"] .sales-expert-report .showDataContract a,
+.dark-layout .sales-expert-report .showDataContract a {
+    background: rgba(214, 75, 82, .16);
+    color: #ff858b !important;
+}
+
+[data-theme="dark"] .sales-expert-report .showDataContract:hover a,
+.dark-layout .sales-expert-report .showDataContract:hover a {
+    background: #d64b52;
+    color: #fff !important;
+}
+
+[data-theme="dark"] .sales-expert-report .card-footer,
+.dark-layout .sales-expert-report .card-footer {
+    background: #17263a;
+    border-color: #30445d !important;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .sales-expert-report .card-body {
+        padding: 10px;
+    }
+
+    .sales-expert-report table thead th,
+    .sales-expert-report table tbody td {
+        padding: 11px 9px !important;
+        font-size: 11px;
+    }
+}
+
+
+/* =====================================
+   Contract Report Table
+   ERP Navy Design System
+
+   result detail
+===================================== */
+
+.contract-report-card {
+    border: 1px solid #dce3ec !important;
+    border-radius: 12px !important;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 4px 16px rgba(20, 43, 73, 0.06);
+}
+
+.contract-report-card .card-content,
+.contract-report-card .card-body {
+    background: transparent;
+}
+
+.contract-report-card .card-body {
+    padding: 18px;
+}
+
+.contract-report-card .table-responsive {
+    border-radius: 9px;
+    overflow-x: auto;
+}
+
+.contract-report-card table {
+    width: 100%;
+    margin-bottom: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    white-space: nowrap;
+    text-align: center;
+    color: #34445a;
+    font-size: 12px;
+}
+
+/* Table Header */
+.contract-report-card table thead th {
+    background: #142b49 !important;
+    color: #fff !important;
+    border: 0 !important;
+    border-left: 1px solid rgba(255, 255, 255, .08) !important;
+    padding: 14px 12px !important;
+    font-weight: 600;
+    vertical-align: middle;
+    text-align: center;
+}
+
+.contract-report-card table thead th:first-child {
+    border-radius: 0 8px 0 0;
+}
+
+.contract-report-card table thead th:last-child {
+    border-radius: 8px 0 0 0;
+}
+
+/* Table Body */
+.contract-report-card table tbody td {
+    padding: 12px 10px !important;
+    vertical-align: middle;
+    border-top: 1px solid #edf0f5 !important;
+    border-left: 1px solid #f0f2f6;
+    transition: background .2s ease;
+    font-weight: 500;
+}
+
+.contract-report-card table tbody tr:nth-child(even) {
+    background: #f7f9fc;
+}
+
+.contract-report-card table tbody tr:nth-child(odd) {
+    background: #fff;
+}
+
+.contract-report-card table tbody tr:hover {
+    background: #edf3fa !important;
+}
+
+/* First Column */
+.contract-report-card table tbody td:first-child {
+    color: #8391a5;
+    font-weight: 700;
+}
+
+/* Financial Columns */
+.contract-report-card table tbody td:nth-child(8),
+.contract-report-card table tbody td:nth-child(9),
+.contract-report-card table tbody td:nth-child(10) {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.contract-report-card table tbody td:nth-child(8) {
+    color: #142b49;
+}
+
+.contract-report-card table tbody td:nth-child(9) {
+    color: #16845c;
+}
+
+.contract-report-card table tbody td:nth-child(10) {
+    color: #d64b52;
+}
+
+/* Table Footer */
+.contract-report-card table tfoot th {
+    background: #eaf0f7 !important;
+    color: #142b49 !important;
+    border-top: 2px solid #142b49 !important;
+    border-bottom: 0 !important;
+    padding: 14px 10px !important;
+    font-weight: 800;
+    text-align: center;
+    vertical-align: middle;
+    font-variant-numeric: tabular-nums;
+}
+
+.contract-report-card table tfoot th:first-child {
+    border-radius: 0 0 8px 0;
+}
+
+.contract-report-card table tfoot th:last-child {
+    border-radius: 0 0 0 8px;
+}
+
+.contract-report-card table tfoot th:nth-child(2) {
+    color: #142b49 !important;
+}
+
+.contract-report-card table tfoot th:nth-child(3) {
+    color: #16845c !important;
+}
+
+.contract-report-card table tfoot th:nth-child(4) {
+    color: #d64b52 !important;
+}
+
+/* Card Footer */
+.contract-report-card .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 12px 18px;
+    background: #f7f9fc;
+    border-top: 1px solid #e6ebf2 !important;
+}
+
+.contract-report-card .card-footer small {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #65758b !important;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.contract-report-card .card-footer small::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #d64b52;
+    flex-shrink: 0;
+}
+
+/* Dark Mode */
+[data-theme="dark"] .contract-report-card,
+.dark-layout .contract-report-card {
+    background: #192a40;
+    border-color: #30445d !important;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, .12);
+}
+
+[data-theme="dark"] .contract-report-card table,
+.dark-layout .contract-report-card table {
+    color: #d4deeb;
+}
+
+[data-theme="dark"] .contract-report-card table tbody tr:nth-child(odd),
+.dark-layout .contract-report-card table tbody tr:nth-child(odd) {
+    background: #192a40;
+}
+
+[data-theme="dark"] .contract-report-card table tbody tr:nth-child(even),
+.dark-layout .contract-report-card table tbody tr:nth-child(even) {
+    background: #1e324b;
+}
+
+[data-theme="dark"] .contract-report-card table tbody tr:hover,
+.dark-layout .contract-report-card table tbody tr:hover {
+    background: #293f5b !important;
+}
+
+[data-theme="dark"] .contract-report-card table tbody td,
+.dark-layout .contract-report-card table tbody td {
+    border-color: #30445d !important;
+}
+
+[data-theme="dark"] .contract-report-card table tfoot th,
+.dark-layout .contract-report-card table tfoot th {
+    background: #263b55 !important;
+    color: #e5edf7 !important;
+    border-top-color: #d64b52 !important;
+}
+
+[data-theme="dark"] .contract-report-card .card-footer,
+.dark-layout .contract-report-card .card-footer {
+    background: #17263a;
+    border-color: #30445d !important;
+}
+
+[data-theme="dark"] .contract-report-card .card-footer small,
+.dark-layout .contract-report-card .card-footer small {
+    color: #aabbd0 !important;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .contract-report-card .card-body {
+        padding: 10px;
+    }
+
+    .contract-report-card table thead th,
+    .contract-report-card table tbody td,
+    .contract-report-card table tfoot th {
+        padding: 10px 9px !important;
+        font-size: 11px;
+    }
+
+    .contract-report-card .card-footer {
+        padding: 10px 12px;
+    }
+}
+
+
+
