@@ -1,0 +1,206 @@
+/* ==========================================
+   ERP REPORT - INVOICE DETAIL CARD
+   Unified Navy Design System
+========================================== */
+
+.invoice-detail-card {
+    --invoice-navy: #142b49;
+    --invoice-navy-light: #203b5c;
+    --invoice-border: #e4eaf1;
+    --invoice-muted: #8290a3;
+
+    background: #fff;
+    border: 1px solid var(--invoice-border) !important;
+    border-radius: 11px !important;
+    overflow: hidden;
+    margin: 10px 0 18px !important;
+    box-shadow: 0 3px 14px rgba(20, 43, 73, .055) !important;
+    transition: box-shadow .2s ease;
+}
+
+.invoice-detail-card:hover {
+    box-shadow: 0 5px 18px rgba(20, 43, 73, .09) !important;
+}
+
+.invoice-detail-card .card-content,
+.invoice-detail-card .card-body {
+    background: transparent;
+}
+
+.invoice-detail-card .card-body {
+    padding: 14px;
+}
+
+.invoice-detail-card .table-responsive {
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.invoice-detail-card table {
+    width: 100%;
+    margin: 0;
+    border: 0 !important;
+    border-collapse: separate !important;
+    border-spacing: 0;
+    text-align: center;
+    font-size: 12px;
+    color: #43536a;
+}
+
+/* ---------- Information Header ---------- */
+
+.invoice-detail-card table thead tr:nth-child(1) th,
+.invoice-detail-card table thead tr:nth-child(2) th {
+    background: var(--invoice-navy) !important;
+    color: #fff !important;
+    border: 1px solid rgba(255, 255, 255, .075) !important;
+    padding: 13px 15px !important;
+    text-align: right;
+    vertical-align: middle;
+    font-weight: 500;
+    line-height: 1.9;
+}
+
+.invoice-detail-card table thead tr:first-child th:first-child {
+    border-top-right-radius: 7px;
+}
+
+.invoice-detail-card table thead tr:first-child th:last-child {
+    border-top-left-radius: 7px;
+}
+
+/* Information Values */
+
+.invoice-detail-card table thead th code {
+    display: inline-block;
+    direction: rtl;
+    background: rgba(255, 255, 255, .11);
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 5px;
+    padding: 2px 8px;
+    margin-right: 4px;
+    color: #fff !important;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: normal;
+}
+
+/* ---------- Product Table Header ---------- */
+
+.invoice-detail-card table thead tr:last-child th {
+    background: #eaf0f7 !important;
+    color: var(--invoice-navy) !important;
+    border: 1px solid #dfe6ef !important;
+    border-top: 3px solid #cbd7e5 !important;
+    padding: 12px 10px !important;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* ---------- Product Rows ---------- */
+
+.invoice-detail-card table tbody tr {
+    background: #fff;
+    transition: background .18s ease;
+}
+
+.invoice-detail-card table tbody tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+.invoice-detail-card table tbody td {
+    padding: 12px 12px !important;
+    border: 0 !important;
+    border-bottom: 1px solid #edf1f5 !important;
+    vertical-align: middle;
+    line-height: 1.8;
+}
+
+.invoice-detail-card table tbody td:first-child {
+    text-align: right;
+    color: #354b65;
+    font-weight: 600;
+    padding-right: 16px !important;
+}
+
+.invoice-detail-card table tbody td:last-child {
+    color: var(--invoice-navy);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.invoice-detail-card table tbody tr:hover {
+    background: #edf3fa !important;
+}
+
+/* Last Row */
+.invoice-detail-card table tbody tr:last-child td {
+    border-bottom: 0 !important;
+}
+
+/* ---------- Dark Mode ---------- */
+
+[data-theme="dark"] .invoice-detail-card,
+.dark-layout .invoice-detail-card {
+    background: #192a40;
+    border-color: #30445d !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, .15) !important;
+}
+
+[data-theme="dark"] .invoice-detail-card table tbody tr,
+.dark-layout .invoice-detail-card table tbody tr {
+    background: #192a40;
+}
+
+[data-theme="dark"] .invoice-detail-card table tbody tr:nth-child(even),
+.dark-layout .invoice-detail-card table tbody tr:nth-child(even) {
+    background: #1e324b;
+}
+
+[data-theme="dark"] .invoice-detail-card table tbody tr:hover,
+.dark-layout .invoice-detail-card table tbody tr:hover {
+    background: #293f59 !important;
+}
+
+[data-theme="dark"] .invoice-detail-card table tbody td,
+.dark-layout .invoice-detail-card table tbody td {
+    color: #d5dfeb;
+    border-bottom-color: #30445d !important;
+}
+
+[data-theme="dark"] .invoice-detail-card table tbody td:first-child,
+.dark-layout .invoice-detail-card table tbody td:first-child {
+    color: #dce7f4;
+}
+
+[data-theme="dark"] .invoice-detail-card table tbody td:last-child,
+.dark-layout .invoice-detail-card table tbody td:last-child {
+    color: #9fc5f1;
+}
+
+[data-theme="dark"] .invoice-detail-card table thead tr:last-child th,
+.dark-layout .invoice-detail-card table thead tr:last-child th {
+    background: #263c57 !important;
+    color: #e2ebf6 !important;
+    border-color: #344b67 !important;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 768px) {
+    .invoice-detail-card .card-body {
+        padding: 9px;
+    }
+
+    .invoice-detail-card table {
+        min-width: 540px;
+        font-size: 11px;
+    }
+
+    .invoice-detail-card table thead th,
+    .invoice-detail-card table tbody td {
+        padding: 10px 8px !important;
+    }
+}
+
