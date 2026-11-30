@@ -16,7 +16,7 @@ class SaleContractsModel extends Model
     protected $table = 'SaleContracts';
     protected $primaryKey = 'id';
     public $timestamps = false;
-    
+
     use SoftDeletes;
 
     protected $fillable = [
@@ -29,22 +29,22 @@ class SaleContractsModel extends Model
 
     public function proformaInvoice(): HasOne
     {
-        return $this->hasOne(ProformaInvoiceModel::class,'id','proforma_invoice_id');
+        return $this->hasOne(ProformaInvoiceModel::class, 'id', 'proforma_invoice_id');
     }
 
     public function expert(): HasOne
     {
-        return $this->hasOne(UserModel::class,'id','user_id');
+        return $this->hasOne(UserModel::class, 'id', 'user_id');
     }
 
     public function addendum(): HasMany
     {
-        return $this->hasMany(AddendumSaleContractsModel::class,'sale_contract_id','id')->orderByDesc('id');
+        return $this->hasMany(AddendumSaleContractsModel::class, 'sale_contract_id', 'id')->orderByDesc('id');
     }
 
     public function cancelContract(): HasOne
     {
-        return $this->hasOne(CancelledSaleContractsModel::class,'sale_contract_id','id');
+        return $this->hasOne(CancelledSaleContractsModel::class, 'sale_contract_id', 'id');
     }
 
 }
