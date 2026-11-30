@@ -717,12 +717,12 @@
                 {$finalPrice = $paymentData['invoice_sum_total'] - $paymentData['approvedPayment']}
 
                 {if $finalPrice < 0}
-                    <span class="text-danger">
+                    <span class="text-success">
             {number_format(abs($finalPrice))}
             <small>ریال | بستانکار</small>
             </span>
                 {elseif $finalPrice > 0}
-                    <span class="text-success">
+                    <span class="text-danger">
             {number_format($finalPrice)}
             <small>ریال | بدهکار</small>
                     </span>
