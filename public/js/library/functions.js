@@ -1806,7 +1806,7 @@ $.fn.multipleFile = function () {
     });
 }
 
-const filterMonthWithName = (fromMonthId, toMonthId) => {
+const filterMonthWithName = ({fromMonthId, toMonthId}) => {
     let month = {
         1: 'فروردین',
         2: 'اردیبهشت',
@@ -1827,7 +1827,7 @@ const filterMonthWithName = (fromMonthId, toMonthId) => {
     })
     $("#" + fromMonthId).on('change', function () {
         let monthSelect = $(this).find(':selected').val();
-        $("#" + toMonthId).html('')
+        $("#" + toMonthId).empty()
         for (let a = monthSelect; a <= 12; a++) {
             $("#" + toMonthId).append(`<option value="${a}">${month[a]}</option>`)
         }
