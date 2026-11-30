@@ -212,7 +212,7 @@ $router->mount('/ProductGrad', function () use ($router) {
     ]);
 });
 $router->mount('/brands', function () use ($router) {
-    dynamicRoute($router, App\Controllers\brands\brands::class,[
+    dynamicRoute($router, App\Controllers\brands\brands::class, [
         [
             'method' => 'GET',
             'path' => '/getBrandData/(\d+)',
@@ -824,33 +824,34 @@ $router->mount('/PackagingConversion', function () use ($router) {
             'action' => 'inventoryInquiryForm'
         ],
     ]);
-$router->mount('/TotalSalesReport', function () use ($router) {
-    dynamicRoute($router, \App\Controllers\TotalSalesReport\TotalSalesReport::class);
-});
-$router->mount('/TotalSalesReport', function () use ($router) {
-    dynamicRoute($router, App\Controllers\TotalSalesReport\TotalSalesReport::class,[
-        [
-            'method' => 'POST',
-            'path' => '/getReport',
-            'action' => 'getReport'
-        ]
-    ]);
-});
-$router->mount('/samplesReport', function () use ($router) {
-    dynamicRoute($router, App\Controllers\samplesReport\samplesReport::class,[
-        [
-            'method' => 'POST',
-            'path' => '/getReport',
-            'action' => 'getReport'
-        ]
-    ]);
-});
-$router->mount('/MarketersCommissionReport', function () use ($router) {
-    dynamicRoute($router, App\Controllers\MarketersCommissionReport\MarketersCommissionReport::class,[
-        [
-            'method' => 'POST',
-            'path' => '/getReport',
-            'action' => 'getReport'
-        ]
-    ]);
+    $router->mount('/TotalSalesReport', function () use ($router) {
+        dynamicRoute($router, \App\Controllers\TotalSalesReport\TotalSalesReport::class);
+    });
+    $router->mount('/TotalSalesReport', function () use ($router) {
+        dynamicRoute($router, App\Controllers\TotalSalesReport\TotalSalesReport::class, [
+            [
+                'method' => 'POST',
+                'path' => '/getReport',
+                'action' => 'getReport'
+            ]
+        ]);
+    });
+    $router->mount('/samplesReport', function () use ($router) {
+        dynamicRoute($router, App\Controllers\samplesReport\samplesReport::class, [
+            [
+                'method' => 'POST',
+                'path' => '/getReport',
+                'action' => 'getReport'
+            ]
+        ]);
+    });
+    $router->mount('/MarketersCommissionReport', function () use ($router) {
+        dynamicRoute($router, App\Controllers\MarketersCommissionReport\MarketersCommissionReport::class, [
+            [
+                'method' => 'POST',
+                'path' => '/getReport',
+                'action' => 'getReport'
+            ]
+        ]);
+    });
 });
