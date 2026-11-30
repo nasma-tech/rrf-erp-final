@@ -177,7 +177,6 @@ $router->mount('/IssuingPlace', function () use ($router) {
         ]
     ]);
 });
-
 $router->mount('/UserContactTypes', function () use ($router) {
     dynamicRoute($router, App\Controllers\UserContactTypes\UserContactTypes::class);
 });
@@ -221,11 +220,9 @@ $router->mount('/brands', function () use ($router) {
         ]
     ]);
 });
-
 $router->mount('/ProductQualities', function () use ($router) {
     dynamicRoute($router, App\Controllers\ProductQualities\ProductQualities::class);
 });
-
 $router->mount('/ProductsPriceList', function () use ($router) {
     dynamicRoute($router, App\Controllers\ProductsPriceList\ProductsPriceList::class);
 });
@@ -694,7 +691,6 @@ $router->mount('/SaleContracts', function () use ($router) {
 $router->mount('/AddendumSaleContracts', function () use ($router) {
     dynamicRoute($router, App\Controllers\AddendumSaleContracts\AddendumSaleContracts::class);
 });
-
 //$router->get('/mpdfTest', function () {
 //
 //
@@ -813,11 +809,6 @@ $router->mount('/CargoExit', function () use ($router) {
 $router->mount('/TotalSalesReport', function () use ($router) {
     dynamicRoute($router, \App\Controllers\TotalSalesReport\TotalSalesReport::class);
 });
-$router->get('/valad', function () {
-    $instance = new WarehouseInventory();
-
-    echo json_encode($instance->inventoryInquiry(13), JSON_UNESCAPED_UNICODE);
-});
 $router->mount('/TotalSalesReport', function () use ($router) {
     dynamicRoute($router, App\Controllers\TotalSalesReport\TotalSalesReport::class,[
         [
@@ -829,6 +820,15 @@ $router->mount('/TotalSalesReport', function () use ($router) {
 });
 $router->mount('/samplesReport', function () use ($router) {
     dynamicRoute($router, App\Controllers\samplesReport\samplesReport::class,[
+        [
+            'method' => 'POST',
+            'path' => '/getReport',
+            'action' => 'getReport'
+        ]
+    ]);
+});
+$router->mount('/MarketersCommissionReport', function () use ($router) {
+    dynamicRoute($router, App\Controllers\MarketersCommissionReport\MarketersCommissionReport::class,[
         [
             'method' => 'POST',
             'path' => '/getReport',

@@ -4,9 +4,12 @@ namespace App\Models\PriceSuggestionModel;
 
 use App\Models\ContactProjectsFollowUpModel\ContactProjectsFollowUpModel;
 use App\Models\CustomerContactInformationModel\CustomerContactInformationModel;
+use App\Models\marketersModel\marketersModel;
 use App\Models\PriceSuggestionProductModel\PriceSuggestionProductModel;
 use App\Models\ProformaInvoiceModel\ProformaInvoiceModel;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -56,6 +59,16 @@ class PriceSuggestionModel extends Model
     public function proformaInvoice(): HasOne
     {
         return $this->hasOne(ProformaInvoiceModel::class,'price_suggestion_id','id');
+    }
+
+    public function marketer(): BelongsTo
+    {
+        return $this->belongsTo(marketersModel::class, 'marketer_id', 'id');
+    }
+
+    public function createSuggestionDate(): Attribute
+    {
+        return Attribute::make(get:fn()=>jdate("Y/m/d",strtotime($this->created_at)));
     }
 
 }

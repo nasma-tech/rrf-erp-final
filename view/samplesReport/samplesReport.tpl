@@ -80,7 +80,12 @@
                             </div>
                         </div>
                         <div class="card-footer border-top d-flex justify-content-end">
-                            <button class="btn btn-sm btn-primary btn-icon">
+                            <a href="/TotalSalesReport/main" class="btn btn-sm btn-secondary"
+                               style="margin-left: 3px">
+                                <i class="bx bx-redo"></i>
+                                گزارش مجدد
+                            </a>
+                            <button class="btn btn-sm btn-primary">
                                 <i class="bx bx-search-alt"></i>
                                 جستجو
                             </button>
