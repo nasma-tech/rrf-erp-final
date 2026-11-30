@@ -19,6 +19,7 @@ use App\Models\SaleContractsModel\SaleContractsModel;
 use App\Models\SalesTeamModel\SalesTeamModel;
 use App\Models\StateModel\StateModel;
 use App\Models\UserModel\UserModel;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
@@ -91,32 +92,32 @@ class ProformaInvoiceModel extends Model
 
     public function invoiceProduct(): HasMany
     {
-        return $this->hasMany(ProformaInvoiceProductsModel::class,'proforma_invoice_id','id');
+        return $this->hasMany(ProformaInvoiceProductsModel::class, 'proforma_invoice_id', 'id');
     }
 
     public function invoiceDetail(): HasOne
     {
-        return $this->hasOne(ProformaInvoiceDetailsModel::class,'proforma_invoice_id','id');
+        return $this->hasOne(ProformaInvoiceDetailsModel::class, 'proforma_invoice_id', 'id');
     }
 
     public function invoiceLog(): HasMany
     {
-        return $this->hasMany(ProformaInvoiceLogModel::class,'proforma_invoice_id','id')->orderByDesc('id');
+        return $this->hasMany(ProformaInvoiceLogModel::class, 'proforma_invoice_id', 'id')->orderByDesc('id');
     }
 
     public function contract(): HasOne
     {
-        return $this->hasOne(SaleContractsModel::class,'proforma_invoice_id','id');
+        return $this->hasOne(SaleContractsModel::class, 'proforma_invoice_id', 'id');
     }
 
     public function paymentAllocation(): HasMany
     {
-        return $this->hasMany(PaymentAllocationModel::class,'invoice_id','id');
+        return $this->hasMany(PaymentAllocationModel::class, 'invoice_id', 'id');
     }
 
     public function marketer(): HasOne
     {
-        return $this->hasOne(marketersModel::class,'id','marketer_id')->orderByDesc('id');
+        return $this->hasOne(marketersModel::class, 'id', 'marketer_id')->orderByDesc('id');
     }
 
 
@@ -127,11 +128,16 @@ class ProformaInvoiceModel extends Model
 
     public function exitProductData(): HasMany
     {
-        return $this->hasMany(ProductExitPartsModel::class,'proforma_invoice_id','id');
+        return $this->hasMany(ProductExitPartsModel::class, 'proforma_invoice_id', 'id');
     }
 
     public function settings(): HasOne
     {
-        return $this->hasOne(ProformaInvoiceSettingsModel::class ,'brand_id' , 'brand_id');
+        return $this->hasOne(ProformaInvoiceSettingsModel::class, 'brand_id', 'brand_id');
+    }
+
+    public function createInvoiceDate(): Attribute
+    {
+        return Attribute::make(get: fn() => jdate("Y/m/d", strtotime($this->created_at)));
     }
 }
