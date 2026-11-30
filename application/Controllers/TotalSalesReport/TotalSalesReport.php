@@ -12,6 +12,7 @@ class TotalSalesReport extends ControllerScheme
 {
     const string singleName = 'گزارش فروش';
     const string pluralName = 'گزارش فروش';
+    private array $extraData = [];
     protected string $defaultModel = SaleContractsModel::class;
 
     public function main(): void
@@ -32,11 +33,15 @@ class TotalSalesReport extends ControllerScheme
             'vendors/js/tables/datatable/buttons.colVis.min',
             'js/TotalSalesReport/TotalSalesReport'
         ],
-            ['vendors/css/tables/datatable/datatables.min'],
             [
+                'vendors/css/tables/datatable/datatables.min',
+                'css/TotalSalesReport/TotalSalesReport'
+            ],
+            array_merge([
                 'saleTeam' => SalesTeamModel::query()->get(),
                 'year' => YearModel::query()->orderByDesc('id')->get()
-            ])->display('TotalSalesReport/TotalSalesReport.tpl');
+            ],$this->extraData)
+            )->display('TotalSalesReport/TotalSalesReport.tpl');
     }
 
     public function getReportMethod($data): \Illuminate\Database\Eloquent\Collection
@@ -117,19 +122,12 @@ class TotalSalesReport extends ControllerScheme
     public function getReport(): void
     {
         $data = $this->requestArray();
-        view->ui([
-            'js/TotalSalesReport/TotalSalesReport'
-        ], [
-            'css/TotalSalesReport/TotalSalesReport'
-        ], [
-            'saleTeam' => SalesTeamModel::query()->get(),
-            'year' => YearModel::query()->orderByDesc('id')->get(),
-            'yearSelect' => $data['year'],
-            'firstMonth' => $data['firstMonth'],
-            'secondMonth' => $data['secondMonth'],
-            'saleTeamSelect' => $data['saleTeam'],
-            'allMonth' => dateTimeHelper->makeMonth(),
-            'reportData' => $this->makeResultReport($data)
-        ])->display('TotalSalesReport/TotalSalesReport.tpl');
+        $this->extraData['yearSelect'] = $data['year'];
+        $this->extraData['firstMonth'] = $data['firstMonth'];
+        $this->extraData['secondMonth'] = $data['secondMonth'];
+        $this->extraData['saleTeamSelect'] = $data['saleTeam'];
+        $this->extraData['allMonth'] = dateTimeHelper->makeMonth();
+        $this->extraData['reportData'] = $this->makeResultReport($data);
+        $this->main();
     }
 }

@@ -1,0 +1,314 @@
+/* ================================
+   ERP Report Table
+================================ */
+
+.erp-report-card {
+    border: 1px solid #e5eaf1;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    margin-top: 8px;
+}
+
+.erp-report-card .card-body {
+    padding: 18px;
+}
+
+/* Header */
+
+.erp-report-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+    padding: 12px 15px;
+    background: linear-gradient(135deg, #142B49, #1d3d63);
+    border-radius: 9px;
+    color: #fff;
+}
+
+.erp-report-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.erp-report-title i {
+    font-size: 21px;
+    color: #ff7777;
+}
+
+.erp-report-count {
+    font-size: 11px;
+    background: rgba(255, 255, 255, .13);
+    padding: 6px 12px;
+    border-radius: 20px;
+    color: #fff;
+}
+
+/* Table */
+
+.erp-report-table {
+    margin-bottom: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 12px;
+    color: #34445a;
+}
+
+.erp-report-table thead th {
+    background: #edf2f8;
+    color: #243c59;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 14px 10px;
+    border-top: 1px solid #e1e8f0;
+    border-bottom: 2px solid #d5deea;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.erp-report-table thead th:first-child {
+    border-radius: 0 8px 0 0;
+}
+
+.erp-report-table thead th:last-child {
+    border-radius: 8px 0 0 0;
+}
+
+.erp-report-table tbody td {
+    padding: 13px 10px;
+    vertical-align: middle;
+    border-bottom: 1px solid #edf0f5;
+    color: #45566d;
+    white-space: nowrap;
+}
+
+.erp-report-table tbody tr {
+    transition: background .2s ease;
+}
+
+.erp-report-table tbody tr:hover {
+    background: #f1f5fa !important;
+}
+
+/* Marketer */
+
+.erp-marketer-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    color: #1d3c60;
+}
+
+.erp-marketer-name i {
+    font-size: 17px;
+    color: #647f9f;
+}
+
+/* Document */
+
+.erp-document-number {
+    display: inline-block;
+    background: #edf3fa;
+    color: #254c75;
+    border: 1px solid #dce6f1;
+    border-radius: 5px;
+    padding: 5px 10px;
+    font-weight: 700;
+    direction: ltr;
+}
+
+/* Date */
+
+.erp-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #687b91;
+}
+
+.erp-date i {
+    color: #8297b0;
+    font-size: 15px;
+}
+
+/* Prices */
+
+.erp-price {
+    font-weight: 700;
+    color: #183c62 !important;
+    font-variant-numeric: tabular-nums;
+}
+
+.erp-discount {
+    font-weight: 600;
+    color: #c65a5a !important;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Footer */
+
+.erp-report-table tfoot th {
+    background: #142B49;
+    color: #fff;
+    padding: 15px 10px;
+    font-size: 13px;
+    border: none;
+    white-space: nowrap;
+}
+
+.erp-report-table tfoot th:first-child {
+    border-radius: 0 0 8px 0;
+}
+
+.erp-report-table tfoot th:last-child {
+    border-radius: 0 0 0 8px;
+    color: #ffb1b1;
+}
+
+.erp-report-table tfoot th:nth-last-child(2) {
+    color: #fff;
+    font-size: 14px;
+}
+
+.erp-report-table tfoot th:first-child i {
+    color: #ff7777;
+    margin-left: 5px;
+}
+
+/* Empty State */
+
+.erp-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 35px 10px;
+    color: #8190a3;
+}
+
+.erp-empty-state i {
+    font-size: 35px;
+    color: #a9b8c9;
+}
+
+.erp-empty-state span {
+    font-size: 12px;
+}
+
+/* Dark Mode */
+
+.dark-layout .erp-report-card {
+    background: #17283d;
+    border-color: #293d55;
+}
+
+.dark-layout .erp-report-table {
+    color: #d5dfeb;
+}
+
+.dark-layout .erp-report-table thead th {
+    background: #203650;
+    color: #e4edf7;
+    border-color: #344b65;
+}
+
+.dark-layout .erp-report-table tbody td {
+    color: #d0dbe8;
+    border-color: #2b3e54;
+}
+
+.dark-layout .erp-report-table tbody tr:hover {
+    background: #203650 !important;
+}
+
+.dark-layout .erp-marketer-name {
+    color: #dce8f5;
+}
+
+.dark-layout .erp-document-number {
+    background: #263d58;
+    color: #c6dcf5;
+    border-color: #38516e;
+}
+
+.dark-layout .erp-date {
+    color: #aebed0;
+}
+
+.dark-layout .erp-report-table tfoot th {
+    background: #10243b;
+}
+
+.dark-layout .erp-empty-state {
+    color: #aebed0;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .erp-report-card .card-body {
+        padding: 10px;
+    }
+
+    .erp-report-header {
+        padding: 10px;
+    }
+
+    .erp-report-table thead th,
+    .erp-report-table tbody td {
+        padding: 10px 8px;
+        font-size: 11px;
+    }
+}
+
+/* ================================
+ERP Report Footer
+================================ */
+
+.erp-report-card .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 11px 18px;
+    background: #f7f9fc;
+    border-top: 1px solid #e8edf3 !important;
+    border-radius: 0 0 12px 12px;
+}
+
+.erp-report-card .card-footer small {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #78899e;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.erp-report-card .card-footer small::before {
+    content: "\ebc5";
+    font-family: "boxicons";
+    font-size: 15px;
+    color: #547697;
+}
+
+/* Dark Mode */
+
+.dark-layout .erp-report-card .card-footer {
+    background: #14263b;
+    border-top-color: #293d55 !important;
+}
+
+.dark-layout .erp-report-card .card-footer small {
+    color: #a9bacd;
+}
+
+.dark-layout .erp-report-card .card-footer small::before {
+    color: #91abc8;
+}
+
