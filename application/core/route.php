@@ -827,3 +827,12 @@ $router->mount('/TotalSalesReport', function () use ($router) {
         ]
     ]);
 });
+$router->mount('/samplesReport', function () use ($router) {
+    dynamicRoute($router, App\Controllers\samplesReport\samplesReport::class,[
+        [
+            'method' => 'POST',
+            'path' => '/getReport',
+            'action' => 'getReport'
+        ]
+    ]);
+});
