@@ -72,7 +72,7 @@
             </div>
             <div class="col-md-12">
                 <div class="container">
-                    <div class="card shadow sales-expert-report" style="margin-top: 3px">
+                    <div class="card shadow contract-report-card sales-expert-report" style="margin-top: 3px">
                         <div class="card-content">
                             <div class="card-body">
                                 <div class="table-responsive">
@@ -121,7 +121,10 @@
                             </div>
                         </div>
                         <div class="card-footer border-top">
-
+                            <small class="text-danger font-size-small">
+                                <i class="bx bx-sort-alt-2"></i>
+                                گزارش نمونه ها در این گزارش اعمال نشده است
+                            </small>
                         </div>
                     </div>
                 </div>
