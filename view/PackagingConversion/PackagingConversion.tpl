@@ -28,6 +28,7 @@
                                     <th class="border">مقدار مقصد</th>
                                     <th class="border">کاربر</th>
                                     <th class="border">تاریخ - ساعت</th>
+                                    <th class="border">عملیات</th>
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -60,6 +61,13 @@
                                         </td>
                                         <td class="border" dir="ltr">
                                             {jdate("Y/m/d H:i" , strtotime($item->conversion_datetime))}
+                                        </td>
+                                        <td class="border">
+                                            <button type="button"
+                                                    class="btn btn-icon rounded-circle btn-warning showDescription"
+                                                    data-value="{$item->description}">
+                                                <i class="bx bx-show"></i>
+                                            </button>
                                         </td>
                                     </tr>
                                 {/foreach}

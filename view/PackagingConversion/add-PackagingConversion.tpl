@@ -235,11 +235,13 @@
                                                     <div class="input-group">
 
                                                         <input type="text"
-                                                               name="source_amount"
                                                                id="source_amount"
                                                                class="form-control"
                                                                disabled
                                                                required>
+                                                        <input type="hidden"
+                                                               name="source_amount"
+                                                               id="actual_source_amount">
 
                                                         <div class="input-group-append">
 
@@ -304,40 +306,40 @@
                                             <div class="row text-center">
 
                                                 <div class="col-md-4">
-
-                                                    <small>نرخ تبدیل نهایی</small>
-
-                                                    <h5 class="mb-0"
-                                                        id="convertRatio">
-                                                        0
-                                                    </h5>
-
+                                                    <small>نسبت تبدیل</small>
+                                                    <h5 class="mb-0" id="convertRatio">0</h5>
                                                 </div>
 
                                                 <div class="col-md-4">
+                                                    <small>مقدار واقعی تبدیل</small>
+                                                    <h5 class="mb-0" id="actualSourceAmount">0</h5>
+                                                </div>
 
+                                                <div class="col-md-4">
                                                     <small>معادل واحد اصلی</small>
-
-                                                    <h5 class="mb-0"
-                                                        id="baseAmount">
-                                                        0
-                                                    </h5>
-
+                                                    <h5 class="mb-0" id="baseAmount">0</h5>
                                                 </div>
 
-                                                <div class="col-md-4">
+                                                <div class="col-md-6 mt-2">
+                                                    <small>مقدار تبدیل نشده</small>
+                                                    <h5 class="mb-0 text-warning" id="unconvertedAmount">0</h5>
+                                                </div>
 
+                                                <div class="col-md-6 mt-2">
                                                     <small>موجودی آزاد پس از تبدیل</small>
-
-                                                    <h5 class="mb-0"
-                                                        id="remainingAmount">
-                                                        0
-                                                    </h5>
-
+                                                    <h5 class="mb-0 text-success" id="remainingAmount">0</h5>
                                                 </div>
 
                                             </div>
 
+                                        </div>
+
+                                        <div class="alert alert-warning d-none"
+                                             id="conversionWarning">
+                                        </div>
+
+                                        <div class="alert alert-danger d-none"
+                                             id="conversionError">
                                         </div>
 
                                         <div class="alert alert-danger d-none"
@@ -346,14 +348,14 @@
 
                                         {* Description *}
 
-                                        <div class="form-group">
+                                        <div class="form-group mt-1">
 
-                                            <label>توضیحات تبدیل</label>
+                                            <label>توضیحات</label>
 
                                             <textarea name="description"
+                                                      id="description"
                                                       class="form-control"
-                                                      rows="3"
-                                                      placeholder="علت تبدیل بسته‌بندی..."></textarea>
+                                                      rows="6"></textarea>
 
                                         </div>
 

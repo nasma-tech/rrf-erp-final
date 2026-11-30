@@ -36,7 +36,7 @@ class PackagingConversion extends ControllerScheme
             'vendors/js/tables/datatable/pdfmake.min',
             'vendors/js/tables/datatable/vfs_fonts',
             'vendors/js/tables/datatable/buttons.colVis.min',
-            //'js/PackagingConversion/PackagingConversion'
+            'js/PackagingConversion/PackagingConversion'
         ],
             ['vendors/css/tables/datatable/datatables.min'],
             [
@@ -540,8 +540,6 @@ class PackagingConversion extends ControllerScheme
 
         $data = $this->requestArray();
 
-        header('Content-Type: application/json; charset=utf-8');
-
         $needle = [
             'warehouse_id',
             'product_id',
@@ -550,105 +548,45 @@ class PackagingConversion extends ControllerScheme
             'source_amount'
         ];
 
+        if (!validator->validateRequestsData($needle)) {
+            $this->failedCallBack("/PackagingConversion/addIndex", 'اطلاعات فرم کامل نیست.');
+            return;
+        }
+
         try {
 
-            if (!validator->validateRequestsData($needle)) {
-                throw new InvalidArgumentException(
-                    'اطلاعات فرم کامل نیست.'
-                );
-            }
+            $sourceAmount = numberNormalizer->removePriceSeparator($data['source_amount']);
 
-            $sourceAmount = numberNormalizer->removePriceSeparator(
-                $data['source_amount']
-            );
-
-            $sourceAmount = filter_var(
-                $sourceAmount,
-                FILTER_VALIDATE_INT,
-                [
-                    'options' => [
-                        'min_range' => 1
-                    ]
-                ]
-            );
-
-            if ($sourceAmount === false) {
-                throw new InvalidArgumentException(
-                    'مقدار تبدیل باید عدد صحیح بزرگ‌تر از صفر باشد.'
-                );
-            }
-
-            $warehouseId = filter_var(
-                $data['warehouse_id'],
-                FILTER_VALIDATE_INT,
-                ['options' => ['min_range' => 1]]
-            );
-
-            $productId = filter_var(
-                $data['product_id'],
-                FILTER_VALIDATE_INT,
-                ['options' => ['min_range' => 1]]
-            );
-
-            if ($warehouseId === false || $productId === false) {
-                throw new InvalidArgumentException(
-                    'انبار یا محصول انتخاب‌شده معتبر نیست.'
-                );
+            if (filter_var($sourceAmount, FILTER_VALIDATE_INT) === false || $sourceAmount <= 0) {
+                throw new InvalidArgumentException('مقدار تبدیل باید عدد صحیح بزرگ‌تر از صفر باشد.');
             }
 
             $add = $this->addConversion(
-                $warehouseId,
-                $productId,
-
-                $this->normalizeChildId(
-                    $data['source_product_child_id']
-                ),
-
-                $this->normalizeChildId(
-                    $data['target_product_child_id']
-                ),
-
+                $data['warehouse_id'],
+                $data['product_id'],
+                $this->normalizeChildId($data['source_product_child_id']),
+                $this->normalizeChildId($data['target_product_child_id']),
                 $sourceAmount,
-
-                $this->normalizeChildId(
-                    $data['proforma_invoice_id'] ?? null
-                ),
-
+                $this->normalizeChildId($data['proforma_invoice_id'] ?? null),
                 trim($data['description'] ?? '')
             );
 
-            $output = [
-                'status' => 'success',
-                'message' => 'تبدیل بسته‌بندی با موفقیت انجام شد.',
-                'data' => [
-                    'id' => $add->id,
-                    'entry_package_id' => $add->entry_package_id,
-                    'exit_package_id' => $add->exit_package_id
-                ],
-                'redirect' => '/PackagingConversion/main'
-            ];
+            if ($add) {
+                $this->successCallBack("/PackagingConversion/main", 'تبدیل بسته‌بندی با موفقیت انجام شد.');
+                return;
+            }
+
+            $this->failedCallBack("/PackagingConversion/addIndex");
 
         } catch (InvalidArgumentException $exception) {
 
-            http_response_code(422);
-
-            $output = [
-                'status' => 'error',
-                'message' => $exception->getMessage()
-            ];
+            $this->failedCallBack("/PackagingConversion/addIndex", $exception->getMessage());
 
         } catch (\Throwable $exception) {
 
             error_log((string)$exception);
 
-            http_response_code(500);
-
-            $output = [
-                'status' => 'error',
-                'message' => 'خطایی در فرایند ثبت تبدیل بسته‌بندی رخ داده است.'
-            ];
+            $this->failedCallBack("/PackagingConversion/addIndex", 'خطایی در فرایند ثبت تبدیل بسته‌بندی رخ داده است.');
         }
-
-        echo json_encode($output, JSON_UNESCAPED_UNICODE);
     }
 }
