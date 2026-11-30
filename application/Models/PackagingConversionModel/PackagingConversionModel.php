@@ -46,16 +46,6 @@ class PackagingConversionModel extends Model
         'updated_at',
         'deleted_at'
     ];
-
-    protected $casts = [
-        'source_amount' => 'decimal:6',
-        'target_amount' => 'decimal:6',
-        'source_convert_ratio' => 'decimal:8',
-        'target_convert_ratio' => 'decimal:8',
-        'convert_ratio' => 'decimal:12',
-        'conversion_datetime' => 'datetime'
-    ];
-
     public function warehouse(): BelongsTo
     {
         return $this->belongsTo(

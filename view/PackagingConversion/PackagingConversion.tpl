@@ -22,10 +22,47 @@
                                 <thead class="thead-dark">
                                 <tr>
                                     <th class="border">#</th>
+                                    <th class="border">انبار</th>
+                                    <th class="border">محصول</th>
+                                    <th class="border">مقدار مبدا</th>
+                                    <th class="border">مقدار مقصد</th>
+                                    <th class="border">کاربر</th>
+                                    <th class="border">تاریخ - ساعت</th>
                                 </tr>
                                 </thead>
                                 <tbody>
-
+                                {foreach $getData as $item}
+                                    <tr>
+                                        <td class="border">{counter}</td>
+                                        <td class="border">{$item->warehouse->ware_house_name}</td>
+                                        <td class="border" dir="ltr">{$item->product->serial_number}
+                                            - {$item->product->label}</td>
+                                        <td class="border">
+                                            <div class="input-group">
+                                                <input class="form-control" readonly type="text"
+                                                       value="{$numberNormalizer->floatNumberFormat($item->source_amount)}">
+                                                <div class="input-group-append">
+                                                    <span class="input-group-text">{$item->sourceUnit()->label}</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="border">
+                                            <div class="input-group">
+                                                <input class="form-control" readonly type="text"
+                                                       value="{$numberNormalizer->floatNumberFormat($item->target_amount)}">
+                                                <div class="input-group-append">
+                                                    <span class="input-group-text">{$item->targetUnit()->label}</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="border">
+                                            {$userHelper->getUserFullName($item->user_id)}
+                                        </td>
+                                        <td class="border" dir="ltr">
+                                            {jdate("Y/m/d H:i" , strtotime($item->conversion_datetime))}
+                                        </td>
+                                    </tr>
+                                {/foreach}
                                 </tbody>
                             </table>
                         </div>
