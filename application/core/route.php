@@ -804,8 +804,20 @@ $router->mount('/CargoExit', function () use ($router) {
         ]
     ]);
 });
+$router->mount('/TotalSalesReport', function () use ($router) {
+    dynamicRoute($router, \App\Controllers\TotalSalesReport\TotalSalesReport::class);
+});
 $router->get('/valad', function () {
     $instance = new WarehouseInventory();
 
     echo json_encode($instance->inventoryInquiry(13), JSON_UNESCAPED_UNICODE);
+});
+$router->mount('/TotalSalesReport', function () use ($router) {
+    dynamicRoute($router, App\Controllers\TotalSalesReport\TotalSalesReport::class,[
+        [
+            'method' => 'POST',
+            'path' => '/getReport',
+            'action' => 'getReport'
+        ]
+    ]);
 });
