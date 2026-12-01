@@ -5,7 +5,9 @@ namespace App\Models\ProductExitPartsModel;
 use App\Models\AddressAnnouncementModel\AddressAnnouncementModel;
 use App\Models\ProductExitPartItemsModel\ProductExitPartItemsModel;
 use App\Models\ProductPartModel\ProductPartModel;
+use App\Models\ProformaInvoiceModel\ProformaInvoiceModel;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -25,6 +27,11 @@ class ProductExitPartsModel extends Model
         'updated_at',
         'deleted_at'
     ];
+
+    public function proformaInvoice(): BelongsTo
+    {
+        return $this->belongsTo(ProformaInvoiceModel::class,'proforma_invoice_id');
+    }
 
     public function productParts(): HasOne
     {
