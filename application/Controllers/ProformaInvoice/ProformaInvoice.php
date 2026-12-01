@@ -3,6 +3,7 @@
 namespace App\Controllers\ProformaInvoice;
 
 use App\Controllers\ExitWarehouse\ExitWarehouse;
+use App\Controllers\PackagingConversion\PackagingConversion;
 use App\Controllers\ProductPart\ProductPart;
 use App\Controllers\scheme\ControllerScheme;
 use App\Controllers\WarehouseInventory\WarehouseInventory;
@@ -14,6 +15,7 @@ use App\Models\CityModel\CityModel;
 use App\Models\CompaniesModel\CompaniesModel;
 use App\Models\CountryModel\CountryModel;
 use App\Models\marketersModel\marketersModel;
+use App\Models\PackagingConversionModel\PackagingConversionModel;
 use App\Models\PaymentAllocationModel\PaymentAllocationModel;
 use App\Models\PriceSuggestionModel\PriceSuggestionModel;
 use App\Models\ProductChildModel\ProductChildModel;
@@ -1123,6 +1125,17 @@ class ProformaInvoice extends ControllerScheme
                             "showAddPartButton" => false,
                             "getAllocationData" => $this->getAllocationData($getData->id),
                             "productPart" => $getData->productPart ?? [],
+                            'packagingConversions' => PackagingConversionModel::query()
+                                ->with([
+                                    'warehouse',
+                                    'product',
+                                    'measurementUnit',
+                                    'sourceProductChild' => fn($query) => $query->withTrashed(),
+                                    'targetProductChild' => fn($query) => $query->withTrashed()
+                                ])
+                                ->where('proforma_invoice_id', $getData->id)
+                                ->orderByDesc('id')
+                                ->get(),
                             "warehouses" => WarehousesModel::query()->whereJsonContains('warehouse_brand_ids', $getData->brand_id)->get(),
                             "ProductExitParts" => ProductExitPartsModel::query()->where('proforma_invoice_id', $invoiceId)->get(),
                             "AddressAnnouncementData" => AddressAnnouncementModel::query()->get(),
@@ -1408,11 +1421,14 @@ class ProformaInvoice extends ControllerScheme
                 if ($getInquiry) {
                     $output[$productId] = [
                         'productData' => $getInquiry['productData'],
+                        'selected_inventory' => $getInquiry['selected_inventory'],
+                        'other_packaging_inventory' => $getInquiry['other_packaging_inventory'],
                         'summary' => $getInquiry['summary']
                     ];
                 }
             }
         }
+
         return $output ?? [];
     }
 
@@ -1473,7 +1489,7 @@ class ProformaInvoice extends ControllerScheme
                 $warehouseData = $getInventoryInquiryByInvoice[$key] ?? [];
 
                 if ($warehouseData) {
-                    $remaining = $warehouseData['summary']['total_remaining'];
+                    $remaining = $warehouseData['summary']['base_total_remaining'];
                     $remainingWarehouse = $remaining - $item;
 
                     if ($remainingWarehouse < 0) {
@@ -1571,7 +1587,7 @@ class ProformaInvoice extends ControllerScheme
                 'logo_path' => "Storage/brands/{$brandData->logo_address}",
 
                 'customer' => [
-                    'name' => (($companyData) ? $companyData->company_name : $contactData->contactFullName()),
+                    'name' => (($companyData) ? $companyData->company_name : $contactData->contactFullName),
                     'national_code' => (($companyData) ? $companyData->national_ID : $contactData->national_code),
                     'phone' => $contactPhone->first()->phone_number ?? '',
                     'postal_code' => (($companyData) ? $companyData->postal_code : $contactData->postal_code),
@@ -1672,6 +1688,88 @@ class ProformaInvoice extends ControllerScheme
                     'invoice_number as invoiceNumber'
                 ])->get()->toArray()
         );
+    }
+
+    public function quickPackagingConversionForm(): void
+    {
+        csrf->csrfValidate();
+
+        $data = $this->requestArray();
+        $output = $this->defaultOutput();
+
+        $needle = [
+            'invoice_id',
+            'invoice_product_id',
+            'warehouse_id',
+            'source_amount'
+        ];
+
+        try {
+
+            if (!validator->validateRequestsData($needle)) {
+                throw new \InvalidArgumentException('اطلاعات تبدیل کامل نیست.');
+            }
+
+            $getInvoice = ProformaInvoiceModel::query()->find($data['invoice_id']);
+
+            if (!$getInvoice) {
+                throw new \InvalidArgumentException('پیش‌فاکتور موردنظر یافت نشد.');
+            }
+
+            $invoiceProduct = $getInvoice->invoiceProduct()
+                ->where('id', $data['invoice_product_id'])
+                ->first();
+
+            if (!$invoiceProduct) {
+                throw new \InvalidArgumentException('محصول موردنظر در پیش‌فاکتور یافت نشد.');
+            }
+
+            $sourceProductChildId = filter_var(
+                $data['source_product_child_id'] ?? null,
+                FILTER_VALIDATE_INT,
+                ['options' => ['min_range' => 0]]
+            );
+
+            $sourceAmount = filter_var(
+                numberNormalizer->removePriceSeparator($data['source_amount']),
+                FILTER_VALIDATE_INT,
+                ['options' => ['min_range' => 1]]
+            );
+
+            if ($sourceProductChildId === false || $sourceAmount === false) {
+                throw new \InvalidArgumentException('بسته‌بندی مبدأ یا مقدار تبدیل معتبر نیست.');
+            }
+
+            $add = new PackagingConversion()->addConversion(
+                $data['warehouse_id'],
+                $invoiceProduct->product_id,
+                $sourceProductChildId ?: null,
+                $invoiceProduct->product_child_id ?: null,
+                $sourceAmount,
+                $getInvoice->id,
+                'تبدیل بسته‌بندی از طریق تخصیص محصولات پیش‌فاکتور'
+            );
+
+            $output = $this->successOutput(data: [
+                'id' => $add->id,
+                'source_amount' => $add->source_amount,
+                'target_amount' => $add->target_amount
+            ]);
+
+        } catch (\InvalidArgumentException $exception) {
+
+            $output['status'] = 'error';
+            $output['message'] = $exception->getMessage();
+
+        } catch (\Throwable $exception) {
+
+            error_log((string)$exception);
+
+            $output['status'] = 'error';
+            $output['message'] = 'خطایی در فرایند تبدیل بسته‌بندی رخ داده است.';
+        }
+
+        echo json_encode($output, JSON_UNESCAPED_UNICODE);
     }
 
 }
