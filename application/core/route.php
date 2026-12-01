@@ -465,7 +465,12 @@ $router->mount('/PriceSuggestion', function () use ($router) {
             'method' => 'POST',
             'path' => "/removeProductRow",
             'action' => 'removeProductRow'
-        ]
+        ],
+        [
+            'method' => 'GET',
+            'path' => '/ExportSuggestion(/\d+)',
+            'action' => 'ExportSuggestion'
+        ],
     ]);
 });
 $router->mount('/ChargesDeductions', function () use ($router) {
@@ -824,9 +829,6 @@ $router->mount('/PackagingConversion', function () use ($router) {
             'action' => 'inventoryInquiryForm'
         ],
     ]);
-    $router->mount('/TotalSalesReport', function () use ($router) {
-        dynamicRoute($router, \App\Controllers\TotalSalesReport\TotalSalesReport::class);
-    });
     $router->mount('/TotalSalesReport', function () use ($router) {
         dynamicRoute($router, App\Controllers\TotalSalesReport\TotalSalesReport::class, [
             [

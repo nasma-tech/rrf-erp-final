@@ -2,7 +2,12 @@
 
 namespace App\Models\PriceSuggestionProductModel;
 
+use App\Models\MeasurementUnitModel\MeasurementUnitModel;
+use App\Models\ProductChildModel\ProductChildModel;
+use App\Models\ProductModel\ProductModel;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class PriceSuggestionProductModel extends Model
@@ -31,4 +36,22 @@ class PriceSuggestionProductModel extends Model
         'deleted_at'
     ];
 
+    public function product(): BelongsTo
+    {
+        return $this->belongsTo(ProductModel::class, 'product_id');
+    }
+
+    public function productChild(): HasOne
+    {
+        return $this->hasOne(ProductChildModel::class, 'id', 'product_child_id');
+    }
+
+    public function unit(): ?MeasurementUnitModel
+    {
+        if ($this->product_child_id) {
+            return $this->productChild?->measurementUnit;
+        }
+
+        return $this->product?->measurementUnit;
+    }
 }
