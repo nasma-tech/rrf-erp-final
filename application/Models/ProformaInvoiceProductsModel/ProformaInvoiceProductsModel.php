@@ -6,7 +6,9 @@ use App\Models\MeasurementUnitModel\MeasurementUnitModel;
 use App\Models\ProductChildModel\ProductChildModel;
 use App\Models\ProductModel\ProductModel;
 use App\Models\ProductPartItemModel\ProductPartItemModel;
+use App\Models\ProformaInvoiceModel\ProformaInvoiceModel;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -60,5 +62,10 @@ class ProformaInvoiceProductsModel extends Model
         }
 
         return $this->product?->measurementUnit;
+    }
+
+    public function proformaInvoice(): BelongsTo
+    {
+        return $this->belongsTo(ProformaInvoiceModel::class,'proforma_invoice_id');
     }
 }
