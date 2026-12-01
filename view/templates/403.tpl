@@ -22,7 +22,11 @@
             </h1>
 
             <p class="error-description" id="serverErrorDescription">
-                {$errorText|default: 'نامشخص'}
+                {if gettype($errorText) == 'array'}
+                    {var_print($errorText)}
+                {else}
+                    {$errorText|default: 'نامشخص'}
+                {/if}
             </p>
 
             <div class="error-actions" id="serverErrorActions">

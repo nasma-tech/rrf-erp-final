@@ -654,6 +654,11 @@ $router->mount('/WarehouseInventory', function () use ($router) {
             'method' => 'POST',
             'path' => "/checkProductAvailabilityForm",
             'action' => 'checkProductAvailabilityForm'
+        ],
+        [
+            'method' => 'POST',
+            'path' => "/main",
+            'action' => 'getReportForm'
         ]
     ]);
 });
@@ -806,6 +811,19 @@ $router->mount('/CargoExit', function () use ($router) {
         ]
     ]);
 });
+$router->mount('/PackagingConversion', function () use ($router) {
+    dynamicRoute($router, App\Controllers\PackagingConversion\PackagingConversion::class, [
+        [
+            'method' => 'GET',
+            'path' => '/addIndex',
+            'action' => 'addIndex'
+        ],
+        [
+            'method' => 'POST',
+            'path' => '/inventoryInquiryForm',
+            'action' => 'inventoryInquiryForm'
+        ],
+    ]);
 $router->mount('/TotalSalesReport', function () use ($router) {
     dynamicRoute($router, \App\Controllers\TotalSalesReport\TotalSalesReport::class);
 });
@@ -835,4 +853,7 @@ $router->mount('/MarketersCommissionReport', function () use ($router) {
             'action' => 'getReport'
         ]
     ]);
+});
+$router->mount('/Officialinvoices', function () use ($router) {
+    dynamicRoute($router, App\Controllers\Officialinvoices\Officialinvoices::class);
 });
