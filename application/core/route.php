@@ -468,6 +468,11 @@ $router->mount('/PriceSuggestion', function () use ($router) {
             'method' => 'POST',
             'path' => "/removeProductRow",
             'action' => 'removeProductRow'
+        ],
+        [
+            'method' => 'GET',
+            'path' => "/GetChargesDeductionsList/(\d+)",
+            'action' => 'GetChargesDeductionsList'
         ]
     ]);
 });
