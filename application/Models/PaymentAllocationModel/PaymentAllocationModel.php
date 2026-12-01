@@ -4,8 +4,11 @@ namespace App\Models\PaymentAllocationModel;
 
 use App\Models\PaymentManagementModel\PaymentManagementModel;
 use App\Models\ProformaInvoiceDetailsModel\ProformaInvoiceDetailsModel;
+use App\Models\ProformaInvoiceModel\ProformaInvoiceModel;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class PaymentAllocationModel extends Model
@@ -38,6 +41,17 @@ class PaymentAllocationModel extends Model
     {
         return $this->belongsTo(PaymentManagementModel::class, 'payment_management_id');
     }
+
+    public function proformaInvoice(): HasOne
+    {
+        return $this->hasOne(ProformaInvoiceModel::class,'id','invoice_id');
+    }
+
+    public function allocationDate(): Attribute
+    {
+        return Attribute::make(get:fn()=>jdate("Y/m/d",strtotime($this->created_at)));
+    }
+
 
 
 }
