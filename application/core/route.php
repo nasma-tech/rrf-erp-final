@@ -862,3 +862,6 @@ $router->mount('/PackagingConversion', function () use ($router) {
         ]);
     });
 });
+$router->mount('/Officialinvoices', function () use ($router) {
+    dynamicRoute($router, App\Controllers\Officialinvoices\Officialinvoices::class);
+});
