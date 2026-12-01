@@ -839,3 +839,6 @@ $router->mount('/MarketersCommissionReport', function () use ($router) {
 $router->mount('/Officialinvoices', function () use ($router) {
     dynamicRoute($router, App\Controllers\Officialinvoices\Officialinvoices::class);
 });
+$router->mount('/ChequeManagement', function () use ($router) {
+    dynamicRoute($router, App\Controllers\ChequeManagement\ChequeManagement::class);
+});
