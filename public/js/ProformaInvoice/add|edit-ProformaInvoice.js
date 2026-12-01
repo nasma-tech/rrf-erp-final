@@ -62,6 +62,8 @@ $(function () {
 
         $("#productsSummary").empty();
 
+        $("#productsFooter").empty();
+
         $.each(data.productsSummary, function (productKey, productData) {
 
             $("#productsSummary").append(`
@@ -90,6 +92,59 @@ $(function () {
             `);
 
         });
+
+        const appendProductFooterRow = (title, amount, className = '') => {
+
+            let $row = $('<tr>').addClass(className);
+
+            $('<td>', {
+                class: 'border text-right font-weight-bold',
+                colspan: 6
+            }).text(title).appendTo($row);
+
+            $('<td>', {
+                class: 'border text-center font-weight-bold',
+                colspan: 2
+            }).text(`${amount || '0'} ریال`).appendTo($row);
+
+            $("#productsFooter").append($row);
+
+        };
+
+        appendProductFooterRow(
+            'مجموع قیمت محصولات',
+            $("#sumAllProductRow").text()
+        );
+
+        appendProductFooterRow(
+            'مجموع تخفیفات',
+            $("#sumAllDiscountRow").text(),
+            'productsFooterDiscount'
+        );
+
+        appendProductFooterRow(
+            'مبلغ خالص محصولات پس از تخفیف',
+            $("#netSumAllProductRow").text()
+        );
+
+        $("#mainChargesDeductions .chargesDeductionCheckBox:checked").each(function () {
+
+            let identifier = $(this).data('identifier');
+
+            let title = $(this).closest('tr').find('td').first().text().trim();
+
+            appendProductFooterRow(
+                title,
+                $(`#${identifier}_tr`).text()
+            );
+
+        });
+
+        appendProductFooterRow(
+            'مبلغ نهایی پیش فاکتور',
+            $("#finalSum").text(),
+            'productsFooterFinal'
+        );
 
         $('#paymentTermsSummary').joditEditor({
             value: data.paymentTermsSummary
