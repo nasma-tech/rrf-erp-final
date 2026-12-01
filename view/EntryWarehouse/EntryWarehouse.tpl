@@ -56,10 +56,25 @@
                                         <td class="border">{$data->userData->full_name}</td>
                                         </td>
                                         <td class="border">
-                                            <a class="btn btn-sm btn-primary"
-                                               href="/EntryWarehouse/viewIndex/{$data['id']}"><i
-                                                        class="bx bx-show"></i></a>
+
+                                            <div class="dropup">
+                                                        <span class="bx bx-dots-vertical-rounded font-medium-3 dropdown-toggle nav-hide-arrow cursor-pointer"
+                                                              data-toggle="dropdown" aria-haspopup="true"
+                                                              aria-expanded="false" role="menu">
+                                                            </span>
+                                                <div class="dropdown-menu" x-placement="bottom-start"
+                                                     style="position: absolute; transform: translate3d(53px, 20px, 0px); top: 0px; left: 0px; will-change: transform;">
+                                                    <a class="dropdown-item"
+                                                       href="/ProformaInvoice/editIndex/{$data.id}"><i
+                                                                class="bx bx-edit-alt mr-1"></i>ویرایش</a>
+
+                                                    <a class="dropdown-item"
+                                                       href="/EntryWarehouse/viewIndex/{$data['id']}"><i
+                                                                class="bx bx-show"></i>مشاهده جزییات</a>
+                                                </div>
+                                            </div>
                                         </td>
+
                                     </tr>
                                 {/foreach}
                                 </tbody>
