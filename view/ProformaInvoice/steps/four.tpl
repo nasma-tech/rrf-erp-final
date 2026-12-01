@@ -59,7 +59,7 @@
         font-size: 12px;
     }
 
-    #step_4 table thead.thead-dark th {
+    #step_4 table thead.thead-dark th , #step_4 table tfoot td {
         background: var(--preview-primary);
         color: #fff;
         border-color: rgba(255,255,255,.1) !important;
@@ -67,6 +67,7 @@
         font-weight: 600;
         padding: 11px 10px;
     }
+
 
     #step_4 table tbody td {
         padding: 11px 12px;
@@ -243,6 +244,9 @@
                                     </tr>
                                 </thead>
                                 <tbody id="productsSummary"></tbody>
+                                <tfoot id="productsFooter">
+
+                                </tfoot>
                             </table>
                             <hr>
                             <table class="table table-hover table-striped text-center">
