@@ -134,23 +134,6 @@ class EntryWarehouse extends ControllerScheme
 
         foreach ($data['product_data'] as $key => $value) {
 
-//            $productData = productModel::query()->find($value["product_id"]);
-
-//            if (!$productData) {
-//                $this->failedCallBack("main");
-//                return;
-//            }
-//
-//            $detailData = [
-//                "entry_package_id" => $add->id,
-//                "product_id" => $value["product_id"],
-//                "amount" => numberNormalizer->removePriceSeparator($value["amount"]),
-//                "unit_id" => $productData->measurement_unit_id,
-//                "user_id" => userObject()->userId,
-//            ];
-//
-//            $addDetail = entrywarehouseModel::query()->create($detailData);
-
             $productData = ProductModel::query()
                 ->with('productChildren')
                 ->find($value["product_id"]);
@@ -332,5 +315,22 @@ class EntryWarehouse extends ControllerScheme
         echo json_encode($output, JSON_UNESCAPED_UNICODE);
     }
 
+    public function FindAllProduct()
+    {
+        $data = entryWarehouseModel::query()->groupBy('product_id')->with(['productData'])->get();
+        echo json_encode($data, JSON_UNESCAPED_UNICODE);
+    }
 
+    public function getPackageByProduct($id)
+    {
+        $productData = EntryWarehouseModel::query()
+            ->where('product_id', $id)
+            ->pluck('entry_package_id');
+
+        $packageData = EntryWarehousePackageModel::query()
+            ->whereIn('id', $productData)
+            ->with(['warehouseData','userData'])
+            ->get();
+        echo json_encode($packageData, JSON_UNESCAPED_UNICODE);
+    }
 }
