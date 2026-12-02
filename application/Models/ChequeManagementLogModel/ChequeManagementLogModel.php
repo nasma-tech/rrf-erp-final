@@ -15,6 +15,7 @@ class ChequeManagementLogModel extends Model
 
     protected $fillable = [
         'cheque_management_id',
+        'method_type',
         'json_data',
         'user_id',
         'updated_at',

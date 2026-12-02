@@ -79,11 +79,12 @@ class ChequeManagement extends ControllerScheme
         ], [
             'statusData' => $checkStatus,
             'optionsStatus' => $statusView,
-            'bankAccount' => BankAccountModel::query()->where('bank_status', 1)->get()
+            'bankAccount' => BankAccountModel::query()->where('bank_status', 1)->get(),
+            'destinationBank'=>ChequeManagementDestinationBankModel::query()->where('cheque_management_id',$id)->first()
         ])->display('ChequeManagement/view-ChequeManagement.tpl');
     }
 
-    private function makeLog(int $chequeId, array $data, string $methodType): bool
+    private function makeLog(int $chequeId, array $data, string $methodType): void
     {
         $makeData = [
             'cheque_management_id' => $chequeId,
@@ -91,64 +92,63 @@ class ChequeManagement extends ControllerScheme
             'json_data' => json_encode($data, JSON_UNESCAPED_UNICODE),
             'user_id' => userObject()->userId,
         ];
-        if (ChequeManagementLogModel::query()->create($makeData))
-            return true;
-        else
-            return false;
+        ChequeManagementLogModel::query()->create($makeData);
     }
 
     public function updateCheque($id): void
     {
         csrf->csrfValidate();
-        $data = $this->requestArray();
-        $update = ChequeManagementModel::query()->find($id);
-        if ($update) {
-            $makeData = [
-                'cheque_number' => $data['cheque_number'],
-                'cheque_amount' => numberNormalizer->removePriceSeparator($data['cheque_amount']),
-                'cheque_deposit_date' => dateTimeHelper->convertDateToTimestamp($data['depositDate']),
-                'cheque_owner_name' => $data['owner_name'],
-                'sayad_id' => $data['sayad_id']
-            ];
-            if ($this->makeLog($id, $update->toArray(), __FUNCTION__)) {
-                $update = $update->update($makeData);
-                if ($update)
-                    $this->successCallBack("$this->successCallBackAddress$id", 'اطلاعات چک با موفقیت بروزرسانی شد');
-            } else
-                $this->failedCallBack("$this->failedCallBackAddress$id", 'بروزرسانی اطلاعات چک با خطا مواجه شد');
-        } else {
-            $this->failedCallBack("$this->notFoundCallBackAddress", 'چک یافت نشد');
+        try {
+            $methodName = __FUNCTION__;
+            ChequeManagementModel::query()->getConnection()->transaction(function () use ($id, $methodName) {
+                $data = $this->requestArray();
+                $update = ChequeManagementModel::query()->find($id);
+                $makeData = [
+                    'cheque_number' => $data['cheque_number'],
+                    'cheque_amount' => numberNormalizer->removePriceSeparator($data['cheque_amount']),
+                    'cheque_deposit_date' => dateTimeHelper->convertDateToTimestamp($data['depositDate']),
+                    'cheque_owner_name' => $data['owner_name'],
+                    'sayad_id' => $data['sayad_id']
+                ];
+                $this->makeLog($id, $update->toArray(), $methodName);
+                $update->update($makeData);
+            });
+            $this->successCallBack("$this->successCallBackAddress$id", 'اطلاعات چک با موفقیت بروزرسانی شد');
+        } catch (\Exception $exception) {
+            $this->failedCallBack("$this->failedCallBackAddress$id", 'بروزرسانی اطلاعات چک با خطا مواجه شد');
         }
     }
 
     public function updateChequeStatus($id): void
     {
         csrf->csrfValidate();
-        $data = $this->requestArray();
-        $makeData = [
-            'cheque_management_id' => $id,
-            'cheque_status' => $data['cheque_status'],
-            'status_date' => dateTimeHelper->convertDateToTimestamp($data['status_date']),
-            'bank_reference' => $data['bank_reference'],
-            'return_reason' => $data['return_reason'] ?? null,
-            'user_id' => userObject()->userId,
-        ];
-        if ($this->makeLog($id, $makeData, __FUNCTION__)) {
-            $insertStatus = ChequeManagementStatusModel::query()->create($makeData);
-            if ($insertStatus) {
-                $this->successCallBack("$this->successCallBackAddress$id", "وضعیت با موفقیت تغییر کرد");
-            } else
-                $this->failedCallBack("$this->failedCallBackAddress$id", 'خطا در تغییر وضعیت');
-        } else
-            $this->failedCallBack("$this->failedCallBackAddress$id", 'خطا در dwadwaتغییر وضعیت');
-
+        try {
+            $data = $this->requestArray();
+            $methodName = __FUNCTION__;
+            $makeData = [
+                'cheque_management_id' => $id,
+                'cheque_status' => $data['cheque_status'],
+                'status_date' => dateTimeHelper->convertDateToTimestamp($data['status_date']),
+                'bank_reference' => $data['bank_reference'],
+                'return_reason' => $data['return_reason'] ?? null,
+                'user_id' => userObject()->userId,
+            ];
+            ChequeManagementStatusModel::query()->getConnection()->transaction(function () use ($id, $makeData, $methodName) {
+                $this->makeLog($id, $makeData, $methodName);
+                ChequeManagementStatusModel::query()->create($makeData);
+            });
+            $this->successCallBack("$this->successCallBackAddress$id", "وضعیت با موفقیت تغییر کرد");
+        } catch (\Exception $exception) {
+            $this->failedCallBack("$this->failedCallBackAddress$id", 'خطا در تغییر وضعیت');
+        }
     }
 
     public function destinationBank($id): void
     {
         csrf->csrfValidate();
         try {
-            DB::transaction(function () use ($id) {
+            $methodName = __FUNCTION__;
+            ChequeManagementDestinationBankModel::query()->getConnection()->transaction(function () use ($id, $methodName) {
                 $data = $this->requestArray();
                 $makeData = [
                     'cheque_management_id' => $id,
@@ -157,7 +157,7 @@ class ChequeManagement extends ControllerScheme
                     'destination_deposit_reference' => $data['destination_deposit_reference'],
                     'user_id' => userObject()->userId,
                 ];
-                $this->makeLog($id, $makeData, __FUNCTION__);
+                $this->makeLog($id, $makeData, $methodName);
                 ChequeManagementDestinationBankModel::query()->create($makeData);
             });
             $this->successCallBack("$this->successCallBackAddress$id", "ثبت اطلاعات با موفقیت انجام شد");
