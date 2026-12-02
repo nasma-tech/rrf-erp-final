@@ -212,7 +212,7 @@ $router->mount('/ProductGrad', function () use ($router) {
     ]);
 });
 $router->mount('/brands', function () use ($router) {
-    dynamicRoute($router, App\Controllers\brands\brands::class,[
+    dynamicRoute($router, App\Controllers\brands\brands::class, [
         [
             'method' => 'GET',
             'path' => '/getBrandData/(\d+)',
@@ -810,7 +810,7 @@ $router->mount('/TotalSalesReport', function () use ($router) {
     dynamicRoute($router, \App\Controllers\TotalSalesReport\TotalSalesReport::class);
 });
 $router->mount('/TotalSalesReport', function () use ($router) {
-    dynamicRoute($router, App\Controllers\TotalSalesReport\TotalSalesReport::class,[
+    dynamicRoute($router, App\Controllers\TotalSalesReport\TotalSalesReport::class, [
         [
             'method' => 'POST',
             'path' => '/getReport',
@@ -819,7 +819,7 @@ $router->mount('/TotalSalesReport', function () use ($router) {
     ]);
 });
 $router->mount('/samplesReport', function () use ($router) {
-    dynamicRoute($router, App\Controllers\samplesReport\samplesReport::class,[
+    dynamicRoute($router, App\Controllers\samplesReport\samplesReport::class, [
         [
             'method' => 'POST',
             'path' => '/getReport',
@@ -828,7 +828,7 @@ $router->mount('/samplesReport', function () use ($router) {
     ]);
 });
 $router->mount('/MarketersCommissionReport', function () use ($router) {
-    dynamicRoute($router, App\Controllers\MarketersCommissionReport\MarketersCommissionReport::class,[
+    dynamicRoute($router, App\Controllers\MarketersCommissionReport\MarketersCommissionReport::class, [
         [
             'method' => 'POST',
             'path' => '/getReport',
@@ -840,5 +840,21 @@ $router->mount('/Officialinvoices', function () use ($router) {
     dynamicRoute($router, App\Controllers\Officialinvoices\Officialinvoices::class);
 });
 $router->mount('/ChequeManagement', function () use ($router) {
-    dynamicRoute($router, App\Controllers\ChequeManagement\ChequeManagement::class);
+    dynamicRoute($router, App\Controllers\ChequeManagement\ChequeManagement::class, [
+        [
+            'method' => 'POST',
+            'path' => '/updateCheque/(\d+)',
+            'action' => 'updateCheque'
+        ],
+        [
+            'method' => 'POST',
+            'path' => '/updateChequeStatus/(\d+)',
+            'action' => 'updateChequeStatus'
+        ],
+        [
+            'method' => 'POST',
+            'path' => '/destinationBank/(\d+)',
+            'action' => 'destinationBank'
+        ]
+    ]);
 });
