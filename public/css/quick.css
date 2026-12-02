@@ -2485,3 +2485,317 @@ LEGEND {
 }
 
 /* heading buttons */
+
+/*New Design*/
+
+/* =====================================================
+   ERP SIDEBAR — PREMIUM SMOOTH DESIGN
+   Clean / Modern / Elegant / RTL
+===================================================== */
+
+:root {
+    --sb-bg: #101f35;
+    --sb-bg-2: #142944;
+    --sb-text: #a9b8cb;
+    --sb-white: #ffffff;
+    --sb-muted: #788da7;
+    --sb-red: #e65360;
+    --sb-hover: rgba(255,255,255,.065);
+    --sb-active: rgba(230,83,96,.13);
+}
+
+/* Main sidebar */
+.main-menu.menu-light {
+    background: linear-gradient(160deg, #142943 0%, #101f35 55%, #0c192b 100%) !important;
+    border: none !important;
+    box-shadow: 8px 0 35px rgba(8,20,38,.16) !important;
+    overflow: hidden;
+    direction: rtl;
+}
+
+/* Header */
+.main-menu .navbar-header {
+    height: 100px !important;
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 20px !important;
+    margin: 0 !important;
+    background: rgba(255,255,255,.018);
+    border-bottom: 1px solid rgba(255,255,255,.055);
+    position: relative;
+}
+
+.main-menu .navbar-header:after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right: 35%;
+    width: 30%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--sb-red), transparent);
+    opacity: .8;
+}
+
+.main-menu .navbar-header img {
+    width: auto;
+    height: auto !important;
+    max-width: 185px;
+    max-height: 65px;
+    object-fit: contain;
+}
+
+/* Scroll */
+.main-menu .main-menu-content {
+    height: calc(100% - 100px) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: 18px 12px 25px !important;
+}
+
+.main-menu .main-menu-content::-webkit-scrollbar {
+    width: 4px;
+}
+
+.main-menu .main-menu-content::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,.17);
+    border-radius: 20px;
+}
+
+.main-menu .main-menu-content::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* Reset template backgrounds */
+.main-menu .navigation,
+.main-menu .navigation > li,
+.main-menu .navigation .menu-content {
+    background: transparent !important;
+}
+
+.main-menu .navigation {
+    padding: 0 !important;
+    margin: 0 !important;
+    list-style: none !important;
+}
+
+.main-menu .navigation > li {
+    margin: 5px 0 !important;
+    padding: 0 !important;
+    position: relative;
+}
+
+/* Main menu links */
+.main-menu .navigation > li > a {
+    min-height: 50px;
+    display: flex !important;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px !important;
+    margin: 0 !important;
+    border-radius: 12px;
+    color: var(--sb-text) !important;
+    font-size: 13px;
+    font-weight: 500;
+    transition: background .25s ease, color .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+
+/* Main icons */
+.main-menu .navigation > li > a > i {
+    width: 35px;
+    height: 35px;
+    min-width: 35px;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    margin: 0 !important;
+    border-radius: 10px;
+    background: rgba(255,255,255,.055);
+    color: #aebed2 !important;
+    font-size: 19px !important;
+    transition: all .25s ease;
+}
+
+.main-menu .navigation > li > a > span {
+    color: inherit !important;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* Main hover */
+.main-menu .navigation > li > a:hover {
+    color: #fff !important;
+    background: rgba(255,255,255,.07) !important;
+    transform: translateX(-3px);
+}
+
+.main-menu .navigation > li > a:hover > i {
+    color: #fff !important;
+    background: rgba(255,255,255,.12);
+    transform: scale(1.05);
+}
+
+/* Active main item */
+.main-menu .navigation > li.active > a {
+    color: #fff !important;
+    background: linear-gradient(110deg, rgba(230,83,96,.19), rgba(230,83,96,.07)) !important;
+    box-shadow: inset 0 0 0 1px rgba(230,83,96,.15);
+    font-weight: 700;
+    position: relative;
+}
+
+.main-menu .navigation > li.active > a:before {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 11px;
+    bottom: 11px;
+    width: 3px;
+    border-radius: 5px 0 0 5px;
+    background: var(--sb-red);
+    box-shadow: 0 0 12px rgba(230,83,96,.4);
+}
+
+.main-menu .navigation > li.active > a > i {
+    color: #fff !important;
+    background: linear-gradient(145deg, #eb6570, #c83d4b) !important;
+    box-shadow: 0 5px 13px rgba(230,83,96,.2);
+}
+
+/* Open parent */
+.main-menu .navigation > li.has-sub.open > a,
+.main-menu .navigation > li.sidebar-group-active > a {
+    color: #fff !important;
+    background: rgba(255,255,255,.055) !important;
+}
+
+.main-menu .navigation > li.has-sub.open > a > i,
+.main-menu .navigation > li.sidebar-group-active > a > i {
+    color: #fff !important;
+    background: rgba(230,83,96,.15);
+}
+
+/* Submenu container — no borders or lines */
+.main-menu .navigation .menu-content {
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 7px 0 5px !important;
+    margin: 5px 0 9px !important;
+    background: transparent !important;
+}
+
+/* Remove ALL decorative lines */
+.main-menu .navigation .menu-content:before,
+.main-menu .navigation .menu-content:after,
+.main-menu .navigation .menu-content > li:before,
+.main-menu .navigation .menu-content > li:after,
+.main-menu .navigation .menu-content > li > a:before,
+.main-menu .navigation .menu-content > li > a:after {
+    content: none !important;
+    display: none !important;
+}
+
+/* Submenu item */
+.main-menu .navigation .menu-content > li {
+    margin: 3px 0 !important;
+    padding: 0 !important;
+    position: relative;
+    background: transparent !important;
+}
+
+.main-menu .navigation .menu-content > li > a {
+    min-height: 41px;
+    display: flex !important;
+    align-items: center;
+    padding: 8px 18px 8px 12px !important;
+    margin: 0 !important;
+    border-radius: 9px;
+    color: #91a4bc !important;
+    font-size: 12px;
+    font-weight: 400;
+    background: transparent !important;
+    transition: all .23s ease;
+}
+
+/* Small elegant dot */
+.main-menu .navigation .menu-content > li > a > i {
+    font-size: 15px !important;
+    color: #748aa5 !important;
+    margin-left: 9px !important;
+    transition: all .23s ease;
+}
+
+/* Submenu hover */
+.main-menu .navigation .menu-content > li > a:hover {
+    color: #fff !important;
+    background: rgba(255,255,255,.065) !important;
+    padding-right: 22px !important;
+}
+
+.main-menu .navigation .menu-content > li > a:hover > i {
+    color: #fff !important;
+}
+
+/* Active submenu */
+.main-menu .navigation .menu-content > li.active > a {
+    color: #fff !important;
+    font-weight: 700;
+    background: linear-gradient(100deg, rgba(230,83,96,.17), rgba(230,83,96,.055)) !important;
+    box-shadow: inset 0 0 0 1px rgba(230,83,96,.12);
+}
+
+.main-menu .navigation .menu-content > li.active > a > i {
+    color: var(--sb-red) !important;
+}
+
+/* Arrow */
+.main-menu .navigation > li.has-sub > a:after {
+    color: #8296ae !important;
+    transition: transform .25s ease, color .25s ease;
+}
+
+.main-menu .navigation > li.has-sub.open > a:after {
+    color: var(--sb-red) !important;
+}
+
+/* Smooth submenu appearance */
+.main-menu .navigation > li.has-sub > .menu-content {
+    transform-origin: top;
+}
+
+/* Nested submenu */
+.main-menu .navigation .menu-content .menu-content {
+    padding-right: 10px !important;
+}
+
+/* Remove unwanted template borders */
+.main-menu .navigation li,
+.main-menu .navigation a {
+    border: none !important;
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+    .main-menu .navbar-header {
+        height: 85px !important;
+        min-height: 85px;
+    }
+
+    .main-menu .main-menu-content {
+        height: calc(100% - 85px) !important;
+        padding: 12px 9px 20px !important;
+    }
+
+    .main-menu .navigation > li > a {
+        min-height: 47px;
+    }
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+    .main-menu .navigation a,
+    .main-menu .navigation i {
+        transition: none !important;
+    }
+}
