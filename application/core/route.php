@@ -268,6 +268,11 @@ $router->mount('/ProformaInvoice', function () use ($router) {
             'path' => '/getInvoiceList',
             'action' => 'getInvoiceList'
         ],
+        [
+            'method' => 'POST',
+            'path' => "/quickPackagingConversionForm",
+            'action' => 'quickPackagingConversionForm'
+        ]
     ]);
 });
 $router->mount('/Companies', function () use ($router) {

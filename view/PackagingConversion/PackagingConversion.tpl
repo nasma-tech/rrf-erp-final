@@ -26,6 +26,7 @@
                                     <th class="border">محصول</th>
                                     <th class="border">مقدار مبدا</th>
                                     <th class="border">مقدار مقصد</th>
+                                    <th class="border">پیش فاکتور</th>
                                     <th class="border">کاربر</th>
                                     <th class="border">تاریخ - ساعت</th>
                                     <th class="border">عملیات</th>
@@ -55,6 +56,14 @@
                                                     <span class="input-group-text">{$item->targetUnit()->label}</span>
                                                 </div>
                                             </div>
+                                        </td>
+                                        <td class="border">
+                                            {if $item.invoice}
+                                                <a target="_blank"
+                                                   href="/ProformaInvoice/process/{$item.invoice.id}">{$item.invoice.invoice_number|default:''}</a>
+                                            {else}
+                                                تبدیل مستقیم
+                                            {/if}
                                         </td>
                                         <td class="border">
                                             {$userHelper->getUserFullName($item->user_id)}

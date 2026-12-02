@@ -1078,7 +1078,7 @@
 
                                     {$contact->contact_code}
                                     |
-                                    {$contact->contactFullName()}
+                                    {$contact->contactFullName}
 
                                 </a>
 

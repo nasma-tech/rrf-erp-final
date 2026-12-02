@@ -189,6 +189,8 @@
 
                             {* Inventory report table *}
 
+                            <h5 class="mb-1">موجودی به تفکیک انبار</h5>
+
                             <div class="table-responsive">
 
                                 <table class="table table-bordered table-hover"
@@ -237,7 +239,7 @@
                                             <td>
                                                 {$item.product_label|escape}
                                             </td>
-                                            <td>
+                                            <td class="text-center">
 
                                                 {if $item.product_child_id}
                                                     <span class="badge badge-light-success">
@@ -374,7 +376,8 @@
                                             <td>{$item.warehouse_name|escape}</td>
                                             <td>{$item.serial_number|escape}</td>
                                             <td>{$item.product_label|escape}</td>
-                                            <td><span class="badge badge-light-primary">{$item.base_unit|escape}</span>
+                                            <td class="text-center"><span
+                                                        class="badge badge-light-primary">{$item.base_unit|escape}</span>
                                             </td>
                                             <td class="text-center " data-order="{$item.real_entry}">
                                                 {$numberNormalizer->floatNumberFormat($item.real_entry)}
