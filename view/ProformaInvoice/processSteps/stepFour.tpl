@@ -44,9 +44,10 @@
                                                            readonly>
                                                 {/foreach}
                                             </td>
-                                            <td class="border">{$partItem.invoiceProduct.product.serial_number} - {$partItem.invoiceProduct.product.label}</td>
-                                            <td class="border">{$partItem.amount}</td>
-                                            <td class="border">{$partItem.invoiceProduct.product.measurementUnit.label}</td>
+                                            <td class="border">{$partItem.invoiceProduct.product.serial_number}
+                                                - {$partItem.invoiceProduct.product.label}</td>
+                                            <td class="border">{$numberNormalizer->floatNumberFormat($partItem.amount)}</td>
+                                            <td class="border">{$saleProcessHelper->productUnitBadge($partItem.invoiceProduct)}</td>
                                             <td class="border">
                                                 {$numberNormalizer->floatNumberFormat($partItem.invoiceProduct.total_unit_price)}
                                             </td>
@@ -59,7 +60,7 @@
                                                         {($partItem.productExitPartItem.exit_amount|default:'')?'readonly':''}
                                                        value="{$partItem.productExitPartItem.exit_amount|default:''}"
                                                        name="exitData[{$partItem.id}][exit_amount]"
-                                                       >
+                                                >
                                             </td>
                                         </tr>
                                     {/foreach}

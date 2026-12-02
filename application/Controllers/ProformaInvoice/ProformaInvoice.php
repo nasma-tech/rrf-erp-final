@@ -30,6 +30,7 @@ use App\Models\SalesTeamModel\SalesTeamModel;
 use App\Models\StateModel\StateModel;
 use App\Models\WarehousesModel\WarehousesModel;
 use Mpdf\MpdfException;
+use Packages\Helpers\SaleProcessHelper;
 use Packages\Http\Response;
 use const Dom\VALIDATION_ERR;
 
@@ -1323,9 +1324,9 @@ class ProformaInvoice extends ControllerScheme
                         ],
                         'optionsConfig' => $optionsConfig,
                         'paymentData' => $this->getInvoicePaymentData($invoiceId),
-                        'invoicePaymentDetail' => PaymentAllocationModel::query()->where('invoice_id', $invoiceId)->get()
+                        'invoicePaymentDetail' => PaymentAllocationModel::query()->where('invoice_id', $invoiceId)->get(),
+                        'saleProcessHelper' => new SaleProcessHelper()
                     ],
-
                 )
             )->display('ProformaInvoice/process-ProformaInvoice.tpl');
         } else {
@@ -1672,7 +1673,7 @@ class ProformaInvoice extends ControllerScheme
             "country_id" => $data['country_id'],
             "state_id" => $data['state_id'],
             "city_id" => $data['city_id'],
-            "address" => $data['address'] ?? [],
+            "address" => $data[' address'] ?? [],
             "user_id" => userObject()->userId
         ];
         $add = AddressAnnouncementModel::query()->create($makeData);
