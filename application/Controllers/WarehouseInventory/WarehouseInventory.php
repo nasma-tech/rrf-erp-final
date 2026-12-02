@@ -3,16 +3,71 @@
 namespace App\Controllers\WarehouseInventory;
 
 use App\Controllers\scheme\ControllerScheme;
+use App\Models\brandsModel\brandsModel;
 use App\Models\EntryWarehouseModel\EntryWarehouseModel;
 use App\Models\ExitWarehouseModel\ExitWarehouseModel;
+use App\Models\PackagingConversionModel\PackagingConversionModel;
 use App\Models\ProductModel\ProductModel;
+use App\Models\WarehousesModel\WarehousesModel;
 use InvalidArgumentException;
 
 class WarehouseInventory extends ControllerScheme
 {
-    const string singleName = '';
-    const string pluralName = '';
+    const string singleName = 'موجودی انبار';
+    const string pluralName = 'موجودی های انبار';
     protected string|bool $defaultModel = false;
+    private array $extraData = [];
+
+    public function main()
+    {
+        $data = $this->extraData;
+
+        $warehouseId = (int)($data['warehouse_id'] ?? 0);
+        $productId = (int)($data['product_id'] ?? 0);
+        $brandId = (int)($data['brand_id'] ?? 0);
+        $inventoryStatus = $data['inventory_status'] ?? '';
+
+        $reportData = $this->getInventoryReport(
+            $warehouseId ?: null,
+            $productId ?: null,
+            $brandId ?: null,
+            $inventoryStatus
+        );
+
+        view->setPageTitle(self::pluralName);
+        view->setSingleName(self::singleName);
+        view->setPluralName(self::pluralName);
+        view->ui([
+            'vendors/js/tables/datatable/datatables.min',
+            'vendors/js/tables/datatable/dataTables.bootstrap4.min',
+            'vendors/js/tables/datatable/dataTables.buttons.min',
+            'vendors/js/tables/datatable/buttons.html5.min',
+            'vendors/js/tables/datatable/buttons.print.min',
+            'vendors/js/tables/datatable/buttons.bootstrap.min',
+            'vendors/js/tables/datatable/jszip.min',
+            'vendors/js/tables/datatable/pdfmake.min',
+            'vendors/js/tables/datatable/vfs_fonts',
+            'vendors/js/tables/datatable/buttons.colVis.min',
+            'js/WarehouseInventory/WarehouseInventory',
+        ], [
+            'vendors/css/tables/datatable/datatables.min'
+        ], [
+            'warehouseData' => WarehousesModel::all(),
+            'productData' => ProductModel::query()->orderBy('label')->get(),
+            'brandData' => brandsModel::all(),
+            'selectedWarehouseId' => $warehouseId,
+            'selectedProductId' => $productId,
+            'selectedBrandId' => $brandId,
+            'selectedInventoryStatus' => $inventoryStatus,
+            'reportData' => $reportData,
+            'inventorySummaryData' => $this->getInventorySummary($reportData),
+            'reportSummary' => [
+                'total_products' => collect($reportData)->pluck('product_id')->unique()->count(),
+                'available_items' => collect($reportData)->where('total_remaining', '>', 0)->count(),
+                'unavailable_items' => collect($reportData)->where('total_remaining', '<=', 0)->count()
+            ]
+        ])->display('WarehouseInventory/WarehouseInventory.tpl');
+    }
 
     public function inventoryInquiry(
         int        $productId,
@@ -151,6 +206,23 @@ class WarehouseInventory extends ControllerScheme
             ])
             ->get();
 
+        $getConversions = PackagingConversionModel::query()
+            ->withTrashed()
+            ->where('product_id', $productId)
+            ->where('unit_id', $getProducts->measurement_unit_id)
+            ->when(
+                !empty($warehouseIds),
+                fn($query) => $query->whereIn('warehouse_id', $warehouseIds)
+            )
+            ->get([
+                'id',
+                'entry_warehouse_id',
+                'exit_warehouse_id'
+            ]);
+
+        $conversionEntries = $getConversions->keyBy('entry_warehouse_id');
+        $conversionExits = $getConversions->keyBy('exit_warehouse_id');
+
         $calculateMovements = function ($items, string $type) use (&$inventoryBuckets) {
             foreach ($items as $item) {
 
@@ -200,12 +272,51 @@ class WarehouseInventory extends ControllerScheme
         $calculateMovements($getReserve, 'total_reserved');
         $calculateMovements($getExit, 'total_exit');
 
+        // Initialize conversion amounts
+
         foreach ($inventoryBuckets as &$bucket) {
-            $bucket['total_remaining'] = $bucket['total_entry'] - ($bucket['total_reserved'] + $bucket['total_exit']);
+            $bucket['conversion_entry'] = 0;
+            $bucket['conversion_exit'] = 0;
+        }
+
+        unset($bucket);
+
+        // Calculate conversion entries
+
+        foreach ($getEntry as $item) {
+            if ($conversionEntries->has($item->id)) {
+                $childId = $item->product_child_id ?: 0;
+                $inventoryBuckets[$childId]['conversion_entry'] += (float)$item->amount;
+            }
+        }
+
+        // Calculate conversion exits
+
+        foreach ($getExit as $item) {
+            if ($conversionExits->has($item->id)) {
+                $childId = $item->product_child_id ?: 0;
+                $inventoryBuckets[$childId]['conversion_exit'] += (float)$item->amount;
+            }
+        }
+
+        foreach ($inventoryBuckets as &$bucket) {
+
+            $bucket['real_entry'] = $bucket['total_entry'] - $bucket['conversion_entry'];
+            $bucket['real_exit'] = $bucket['total_exit'] - $bucket['conversion_exit'];
+
+            $bucket['physical_inventory'] = $bucket['total_entry'] - $bucket['total_exit'];
+            $bucket['total_remaining'] = $bucket['physical_inventory'] - $bucket['total_reserved'];
+
             $bucket['base_total_entry'] = $bucket['total_entry'] * $bucket['convert_ratio'];
             $bucket['base_total_reserved'] = $bucket['total_reserved'] * $bucket['convert_ratio'];
             $bucket['base_total_exit'] = $bucket['total_exit'] * $bucket['convert_ratio'];
             $bucket['base_total_remaining'] = $bucket['total_remaining'] * $bucket['convert_ratio'];
+
+            $bucket['base_real_entry'] = $bucket['real_entry'] * $bucket['convert_ratio'];
+            $bucket['base_real_exit'] = $bucket['real_exit'] * $bucket['convert_ratio'];
+
+            $bucket['base_conversion_entry'] = $bucket['conversion_entry'] * $bucket['convert_ratio'];
+            $bucket['base_conversion_exit'] = $bucket['conversion_exit'] * $bucket['convert_ratio'];
         }
 
         unset($bucket);
@@ -226,13 +337,17 @@ class WarehouseInventory extends ControllerScheme
             'base_total_reserved' => 0,
             'base_total_exit' => 0,
             'base_total_remaining' => 0,
+
+            'base_real_entry' => 0,
+            'base_real_exit' => 0,
+            'base_conversion_entry' => 0,
+            'base_conversion_exit' => 0,
         ];
 
         foreach ($inventoryBuckets as $bucket) {
-            $summary['base_total_entry'] += $bucket['base_total_entry'];
-            $summary['base_total_reserved'] += $bucket['base_total_reserved'];
-            $summary['base_total_exit'] += $bucket['base_total_exit'];
-            $summary['base_total_remaining'] += $bucket['base_total_remaining'];
+            foreach ($summary as $key => $value) {
+                $summary[$key] += $bucket[$key];
+            }
         }
 
         $entryPackages = $getEntry
@@ -431,6 +546,153 @@ class WarehouseInventory extends ControllerScheme
         return $result;
     }
 
+    public function getInventoryReport(
+        int|null $warehouseId = null,
+        int|null $productId = null,
+        int|null $brandId = null,
+        string   $inventoryStatus = ''
+    ): array
+    {
+        $warehouses = WarehousesModel::query()
+            ->when($warehouseId, fn($query) => $query->where('id', $warehouseId))
+            ->get();
+
+        $products = ProductModel::query()
+            ->when($productId, fn($query) => $query->where('id', $productId))
+            ->when($brandId, fn($query) => $query->where('brand_id', $brandId))
+            ->orderBy('label')
+            ->get();
+
+        $output = [];
+
+        foreach ($warehouses as $warehouse) {
+
+            foreach ($products as $product) {
+
+                $inventory = $this->inventoryInquiry(
+                    $product->id,
+                    [$warehouse->id]
+                );
+
+                if (!$inventory) {
+                    continue;
+                }
+
+                $packagingInventory = [
+                    $inventory['selected_inventory'],
+                    ...$inventory['other_packaging_inventory']
+                ];
+
+                foreach ($packagingInventory as $item) {
+
+                    if (!$item['total_entry'] && !$item['total_exit'] && !$item['total_reserved']) {
+                        continue;
+                    }
+
+                    if ($inventoryStatus === 'available' && $item['total_remaining'] <= 0) {
+                        continue;
+                    }
+
+                    if ($inventoryStatus === 'unavailable' && $item['total_remaining'] > 0) {
+                        continue;
+                    }
+
+                    if ($inventoryStatus === 'reserved' && $item['total_reserved'] <= 0) {
+                        continue;
+                    }
+
+                    if ($inventoryStatus === 'negative' && $item['total_remaining'] >= 0) {
+                        continue;
+                    }
+
+                    $output[] = [
+                        'warehouse_id' => $warehouse->id,
+                        'warehouse_name' => $warehouse->ware_house_name,
+                        'product_id' => $product->id,
+                        'product_label' => $product->label,
+                        'serial_number' => $product->serial_number,
+                        'product_child_id' => $item['product_child_id'],
+                        'packaging_label' => $item['label'],
+                        'convert_ratio' => $item['convert_ratio'],
+                        'real_entry' => $item['real_entry'],
+                        'conversion_entry' => $item['conversion_entry'],
+                        'total_entry' => $item['total_entry'],
+                        'real_exit' => $item['real_exit'],
+                        'conversion_exit' => $item['conversion_exit'],
+                        'total_exit' => $item['total_exit'],
+                        'physical_inventory' => $item['physical_inventory'],
+                        'total_reserved' => $item['total_reserved'],
+                        'total_remaining' => $item['total_remaining'],
+                        'base_real_entry' => $item['base_real_entry'],
+                        'base_real_exit' => $item['base_real_exit'],
+                        'base_conversion_entry' => $item['base_conversion_entry'],
+                        'base_conversion_exit' => $item['base_conversion_exit'],
+                        'base_total_remaining' => $item['base_total_remaining'],
+                        'base_unit' => $inventory['selected_inventory']['label']
+                    ];
+                }
+            }
+        }
+
+        return $output;
+    }
+
+    public function getReportForm(): void
+    {
+        csrf->csrfValidate();
+
+        $this->extraData = $this->requestArray();
+
+        $this->main();
+    }
+
+    private function getInventorySummary(array $reportData): array
+    {
+        $output = [];
+
+        $fields = [
+            'real_entry',
+            'conversion_entry',
+            'total_entry',
+            'real_exit',
+            'conversion_exit',
+            'total_exit',
+            'physical_inventory',
+            'total_reserved',
+            'total_remaining'
+        ];
+
+        foreach ($reportData as $item) {
+
+            $key = "{$item['warehouse_id']}:{$item['product_id']}";
+
+            if (!isset($output[$key])) {
+                $output[$key] = [
+                    'warehouse_id' => $item['warehouse_id'],
+                    'warehouse_name' => $item['warehouse_name'],
+                    'product_id' => $item['product_id'],
+                    'product_label' => $item['product_label'],
+                    'serial_number' => $item['serial_number'],
+                    'base_unit' => $item['base_unit'],
+                    'real_entry' => 0,
+                    'conversion_entry' => 0,
+                    'total_entry' => 0,
+                    'real_exit' => 0,
+                    'conversion_exit' => 0,
+                    'total_exit' => 0,
+                    'physical_inventory' => 0,
+                    'total_reserved' => 0,
+                    'total_remaining' => 0
+                ];
+            }
+
+            foreach ($fields as $field) {
+                $output[$key][$field] += $item[$field] * $item['convert_ratio'];
+            }
+        }
+
+        return array_values($output);
+    }
 
     //************** ajax endpoints **************//
 
