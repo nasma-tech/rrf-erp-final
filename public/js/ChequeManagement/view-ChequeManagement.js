@@ -15,7 +15,6 @@ $(function () {
             }).val('')
         }
     })
-
     $("#bank_account_id").change(function () {
         let accountNumber = $(this).find(':selected').data('accountnumber')
         $("#destination_account").val(accountNumber)

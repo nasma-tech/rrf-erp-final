@@ -135,8 +135,8 @@
                                            placeholder="شماره سند یا پیگیری">
                                 </div>
                                 <div class="col-12 form-group" id="returnReasonWrapper"
-                                        {if $statusData.cheque_status != 'returned'}
-                                    style="display:none"
+                                        {if $statusData.cheque_status|default:'' != 'returned'}
+                                            style="display:none"
                                         {/if}>
                                     <label>علت برگشت چک</label>
                                     <textarea name="return_reason"
@@ -170,10 +170,12 @@
                                 <div class="col-md-6 form-group">
                                     <label>بانک مقصد</label>
                                     <select name="bank_account_id" id="bank_account_id"
+                                            {($destinationBank|default:'')?'disabled':''}
                                             class="form-control select2">
                                         <option selected disabled>انتخاب بانک</option>
                                         {foreach $bankAccount as $item}
                                             <option value="{$item.id}"
+                                                    {(($destinationBank.bank_account_id|default:'' == $item.id)?'selected':'')}
                                                     data-accountnumber="{$item.bank_account_number}">{$item.bankData.bank_list_name}</option>
                                         {/foreach}
                                     </select>
@@ -183,7 +185,8 @@
                                     <input type="text"
                                            id="destination_account"
                                            class="form-control"
-                                           readonly
+                                            {($destinationBank|default:'')?'disabled':''}
+                                           value="{($destinationBank.bank_account_id|default:'')?$destinationBank.bankAccount.bank_account_number:''}"
                                            placeholder="شماره حساب مقصد">
                                 </div>
                                 <div class="col-md-6 form-group">
@@ -191,6 +194,8 @@
                                     <input type="text" name="destination_deposit_date"
                                            id="destination_deposit_date"
                                            class="form-control"
+                                            {($destinationBank|default:'')?'disabled':''}
+                                           value="{($destinationBank|default:'')?jdate("Y/m/d",$destinationBank.destination_deposit_date):''}"
                                            placeholder="تاریخ واریز">
                                 </div>
                                 <div class="col-md-6 form-group">
@@ -198,13 +203,17 @@
                                     <input type="text" name="destination_deposit_reference"
                                            id="destination_deposit_reference"
                                            class="form-control"
+                                            {($destinationBank|default:'')?'disabled':''}
+                                           value="{$destinationBank.destination_deposit_reference|default:''}"
                                            placeholder="شماره فیش">
                                 </div>
                             </div>
                         </div>
-                        <div class="card-footer border-top d-flex justify-content-end">
-                            <button class="btn btn-sm btn-primary">ثبت اطلاعات بانک مقصد</button>
-                        </div>
+                        {if !$destinationBank|default:''}
+                            <div class="card-footer border-top d-flex justify-content-end">
+                                <button class="btn btn-sm btn-primary">ثبت اطلاعات بانک مقصد</button>
+                            </div>
+                        {/if}
                     </div>
                 </form>
 

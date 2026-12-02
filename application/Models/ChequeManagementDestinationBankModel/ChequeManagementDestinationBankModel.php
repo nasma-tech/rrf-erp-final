@@ -2,7 +2,9 @@
 
 namespace App\Models\ChequeManagementDestinationBankModel;
 
+use App\Models\BankAccountModel\BankAccountModel;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class ChequeManagementDestinationBankModel extends Model
@@ -22,5 +24,10 @@ class ChequeManagementDestinationBankModel extends Model
         'updated_at',
         'deleted_at',
     ];
+
+    public function bankAccount(): BelongsTo
+    {
+        return $this->belongsTo(BankAccountModel::class,'bank_account_id');
+    }
 
 }
