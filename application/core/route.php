@@ -212,7 +212,7 @@ $router->mount('/ProductGrad', function () use ($router) {
     ]);
 });
 $router->mount('/brands', function () use ($router) {
-    dynamicRoute($router, App\Controllers\brands\brands::class, [
+    dynamicRoute($router, App\Controllers\brands\brands::class,[
         [
             'method' => 'GET',
             'path' => '/getBrandData/(\d+)',
@@ -465,12 +465,7 @@ $router->mount('/PriceSuggestion', function () use ($router) {
             'method' => 'POST',
             'path' => "/removeProductRow",
             'action' => 'removeProductRow'
-        ],
-        [
-            'method' => 'GET',
-            'path' => '/ExportSuggestion(/\d+)',
-            'action' => 'ExportSuggestion'
-        ],
+        ]
     ]);
 });
 $router->mount('/ChargesDeductions', function () use ($router) {
@@ -659,11 +654,6 @@ $router->mount('/WarehouseInventory', function () use ($router) {
             'method' => 'POST',
             'path' => "/checkProductAvailabilityForm",
             'action' => 'checkProductAvailabilityForm'
-        ],
-        [
-            'method' => 'POST',
-            'path' => "/main",
-            'action' => 'getReportForm'
         ]
     ]);
 });
@@ -861,5 +851,21 @@ $router->mount('/Officialinvoices', function () use ($router) {
     dynamicRoute($router, App\Controllers\Officialinvoices\Officialinvoices::class);
 });
 $router->mount('/ChequeManagement', function () use ($router) {
-    dynamicRoute($router, App\Controllers\ChequeManagement\ChequeManagement::class);
+    dynamicRoute($router, App\Controllers\ChequeManagement\ChequeManagement::class, [
+        [
+            'method' => 'POST',
+            'path' => '/updateCheque/(\d+)',
+            'action' => 'updateCheque'
+        ],
+        [
+            'method' => 'POST',
+            'path' => '/updateChequeStatus/(\d+)',
+            'action' => 'updateChequeStatus'
+        ],
+        [
+            'method' => 'POST',
+            'path' => '/destinationBank/(\d+)',
+            'action' => 'destinationBank'
+        ]
+    ]);
 });

@@ -2,6 +2,7 @@
 
 namespace App\Models\ChequeManagementModel;
 
+use App\Models\ChequeManagementStatusModel\ChequeManagementStatusModel;
 use App\Models\PaymentManagementModel\PaymentManagementModel;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
@@ -20,6 +21,7 @@ class ChequeManagementModel extends Model
         'cheque_deposit_date',
         'cheque_number',
         'cheque_amount',
+        'cheque_owner_name',
         'sayad_id',
         'cheque_owner_name',
         'cheque_document',
@@ -35,6 +37,11 @@ class ChequeManagementModel extends Model
         return $this->hasOne(PaymentManagementModel::class,'cheque_management_id','id');
     }
 
+    public function chequeStatus(): hasOne
+    {
+        return $this->hasOne(ChequeManagementStatusModel::class,'cheque_management_id','id');
+    }
+
     public function createdDate(): Attribute
     {
         return Attribute::make(get: fn() => jdate("Y/m/d", strtotime($this->created_at)));
@@ -44,5 +51,6 @@ class ChequeManagementModel extends Model
     {
         return Attribute::make(get: fn() => jdate("Y/m/d", $this->cheque_deposit_date));
     }
+
 
 }

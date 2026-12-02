@@ -101,7 +101,7 @@ class $modelName extends Model
 {
     protected \$table = "";
     protected \$primaryKey = 'id';
-    public \$timestamps = false;
+    public \$timestamps = true;
     
     use SoftDeletes;
 
