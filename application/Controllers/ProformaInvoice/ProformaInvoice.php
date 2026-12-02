@@ -1446,13 +1446,20 @@ class ProformaInvoice extends ControllerScheme
         ];
 
         if (validator->validateRequestsData($needle)) {
-            if ($this->addProductPart($invoiceId, $data['allocation_warehouse_id'], $data['allocation_data'])) {
-                $this->successCallBack("/ProformaInvoice/process/{$invoiceId}", 'پارت با موفقیت ثبت شد');
+            try {
+                if ($this->addProductPart($invoiceId, $data['allocation_warehouse_id'], $data['allocation_data'])) {
+                    $this->successCallBack("/ProformaInvoice/process/{$invoiceId}", 'پارت با موفقیت ثبت شد');
+                    return;
+                }
+            } catch (\InvalidArgumentException $exception) {
+                $this->failedCallBack("/ProformaInvoice/process/{$invoiceId}", $exception->getMessage());
+                return;
+            } catch (\Throwable $exception) {
+                error_log((string)$exception);
             }
-            $this->failedCallBack("/ProformaInvoice/process/{$invoiceId}", 'خطا در ثبت پارت، تخصیص محصولات بررسی شود');
-        } else {
-            $this->failedCallBack("/ProformaInvoice/process/{$invoiceId}", 'خطا در ثبت پارت، تخصیص محصولات بررسی شود');
         }
+
+        $this->failedCallBack("/ProformaInvoice/process/{$invoiceId}", 'خطا در ثبت پارت، تخصیص محصولات بررسی شود');
     }
 
     /**
@@ -1462,77 +1469,199 @@ class ProformaInvoice extends ControllerScheme
     {
         $productPart = new ProductPart();
         $exitWarehouse = new ExitWarehouse();
-        $invoice = $this->defaultModel::query()->find($invoiceId);
-        $getAllocationData = $this->getAllocationData($invoiceId);
-        $getInventoryInquiryByInvoice = $this->inventoryInquiryByInvoice($invoiceId, $warehouseId);
 
-        $totalAllocation = [];
+        return (new ProformaInvoiceModel())->getConnection()->transaction(function () use (
+            $invoiceId,
+            $warehouseId,
+            $allocationData,
+            $productPart,
+            $exitWarehouse
+        ) {
+            $invoice = $this->defaultModel::query()
+                ->lockForUpdate()
+                ->find($invoiceId);
 
-        foreach ($allocationData as $key => $item) {
-            if (isset($item['amount']) && $item['amount'] && $item['amount'] > 0) {
-                $allocation = $getAllocationData[$key] ?? [];
-                $remaining = $allocation['remaining_amount'] - $item['amount'];
-                $getItem = ProformaInvoiceProductsModel::query()->find($key);
+            if (!$invoice) {
+                throw new \InvalidArgumentException('پیش‌فاکتور موردنظر یافت نشد');
+            }
 
-                if ($remaining < 0 || !$getItem) {
-                    throw new \Exception('allocation validation failed');
+            $invoiceProducts = $invoice->invoiceProduct()
+                ->lockForUpdate()
+                ->get()
+                ->keyBy('id');
+
+            ProductModel::query()
+                ->whereIn('id', $invoiceProducts->pluck('product_id')->unique()->all())
+                ->orderBy('id')
+                ->lockForUpdate()
+                ->get();
+
+            if (!WarehousesModel::query()->find($warehouseId)) {
+                throw new \InvalidArgumentException('انبار موردنظر یافت نشد');
+            }
+
+            $getAllocationData = $this->getAllocationData($invoiceId);
+            $getInventoryInquiryByInvoice = $this->inventoryInquiryByInvoice($invoiceId, $warehouseId);
+
+            $totalAllocation = [];
+            $validatedAllocation = [];
+
+            // Validate invoice products and allocation amounts
+
+            foreach ($allocationData as $key => $item) {
+                if (!is_array($item)) {
+                    throw new \InvalidArgumentException('اطلاعات تخصیص معتبر نیست');
                 }
 
-                isset($totalAllocation[$getItem->product_id])
-                    ? $totalAllocation[$getItem->product_id] += $item['amount']
-                    : $totalAllocation[$getItem->product_id] = $item['amount'];
+                if (!array_key_exists('amount', $item)) {
+                    continue;
+                }
+
+                if (!is_scalar($item['amount'])) {
+                    throw new \InvalidArgumentException('مقدار تخصیص معتبر نیست');
+                }
+
+                $amount = numberNormalizer->removePriceSeparator((string)$item['amount']);
+
+                if (!is_numeric($amount) || !is_finite((float)$amount) || $amount <= 0) {
+                    throw new \InvalidArgumentException('مقدار تخصیص باید بزرگ‌تر از صفر باشد');
+                }
+
+                $getItem = $invoiceProducts->get($key);
+
+                if (!$getItem) {
+                    throw new \InvalidArgumentException('محصول موردنظر متعلق به این پیش‌فاکتور نیست');
+                }
+
+                $productId = $getItem->product_id;
+                $productChildId = (int)($getItem->product_child_id ?? 0);
+
+                $requestProductChildId = filter_var(
+                    $item['product_child_id'] ?? null,
+                    FILTER_VALIDATE_INT,
+                    ['options' => ['min_range' => 0]]
+                );
+
+                if ($requestProductChildId === false || $requestProductChildId !== $productChildId) {
+                    throw new \InvalidArgumentException('بسته‌بندی تخصیص با بسته‌بندی پیش‌فاکتور مطابقت ندارد');
+                }
+
+                $allocation = $getAllocationData[$key] ?? null;
+
+                if (!$allocation || !isset($allocation['remaining_amount'])) {
+                    throw new \InvalidArgumentException('اطلاعات تخصیص محصول یافت نشد');
+                }
+
+                if (round($allocation['remaining_amount'] - $amount, 8) < 0) {
+                    throw new \InvalidArgumentException(
+                        'مقدار تخصیص محصول ' . $getItem->product->label . ' بیشتر از مانده قرارداد است'
+                    );
+                }
+
+                $totalAllocation[$productId][$productChildId] =
+                    ($totalAllocation[$productId][$productChildId] ?? 0) + $amount;
+
+                $validatedAllocation[$key] = [
+                    'product_id' => $productId,
+                    'product_child_id' => $productChildId ?: null,
+                    'amount' => $amount
+                ];
             }
-        }
 
-        if ($totalAllocation) {
-            foreach ($totalAllocation as $key => $item) {
-                $warehouseData = $getInventoryInquiryByInvoice[$key] ?? [];
+            if (!$validatedAllocation) {
+                return false;
+            }
 
-                if ($warehouseData) {
-                    $remaining = $warehouseData['summary']['base_total_remaining'];
-                    $remainingWarehouse = $remaining - $item;
+            // Validate warehouse inventory by product and packaging
+
+            foreach ($totalAllocation as $productId => $packagingData) {
+                $warehouseData = $getInventoryInquiryByInvoice[$productId] ?? [];
+
+                if (!$warehouseData) {
+                    throw new \InvalidArgumentException('اطلاعات موجودی محصول یافت نشد');
+                }
+
+                if (!isset($warehouseData['selected_inventory'], $warehouseData['other_packaging_inventory'])) {
+                    throw new \InvalidArgumentException('اطلاعات موجودی بسته‌بندی محصول ناقص است');
+                }
+
+                $packagingInventory = [
+                    $warehouseData['selected_inventory'],
+                    ...$warehouseData['other_packaging_inventory']
+                ];
+
+                $inventoryData = [];
+
+                foreach ($packagingInventory as $inventoryItem) {
+                    $childId = (int)($inventoryItem['product_child_id'] ?? 0);
+                    $inventoryData[$childId] = $inventoryItem;
+                }
+
+                foreach ($packagingData as $productChildId => $amount) {
+                    $inventoryItem = $inventoryData[$productChildId] ?? null;
+
+                    if (!$inventoryItem) {
+                        throw new \InvalidArgumentException('موجودی بسته‌بندی موردنظر یافت نشد');
+                    }
+
+                    $remaining = $inventoryItem['total_remaining'];
+                    $remainingWarehouse = round($remaining - $amount, 8);
 
                     if ($remainingWarehouse < 0) {
-                        throw new \Exception('allocation validation failed');
+                        throw new \InvalidArgumentException(
+                            'موجودی آزاد محصول ' .
+                            $warehouseData['productData']['label'] .
+                            ' با بسته‌بندی ' .
+                            $inventoryItem['label'] .
+                            ' کافی نیست'
+                        );
                     }
                 }
             }
+
+            // Add product part
 
             $addPart = $productPart->addProductPart($invoiceId, $warehouseId);
 
-
             if (!$addPart) {
-                return false;
+                throw new \Exception('failed to add product part');
             }
 
-            $addExit = $exitWarehouse->addExitPackage($warehouseId, "تخصیص پیش فاکتور $invoice->invoice_number", $addPart->id);
+            // Add warehouse exit package
+
+            $addExit = $exitWarehouse->addExitPackage(
+                $warehouseId,
+                "تخصیص پیش فاکتور $invoice->invoice_number",
+                $addPart->id
+            );
 
             if (!$addExit) {
-                return false;
+                throw new \Exception('failed to add exit package');
             }
 
-            foreach ($allocationData as $proformaInvoiceProductId => $allocationDatum) {
-                $getProductItem = ProformaInvoiceProductsModel::query()->find($proformaInvoiceProductId);
-                if ($getProductItem) {
-                    if (
-                        !$productPart->addProductPartItem(
-                            $addPart->id,
-                            $proformaInvoiceProductId,
-                            $allocationDatum['amount']
-                        ) || !$exitWarehouse->addExitProduct(
-                            $addExit->id,
-                            $getProductItem->product_id,
-                            $allocationDatum['amount'],
-                        )) {
-                        throw new \Exception('failed to add product part item');
-                    }
+            // Add product part items and reserve warehouse inventory
+
+            foreach ($validatedAllocation as $proformaInvoiceProductId => $allocationDatum) {
+                if (
+                    !$productPart->addProductPartItem(
+                        $addPart->id,
+                        $proformaInvoiceProductId,
+                        $allocationDatum['amount']
+                    ) || !$exitWarehouse->addExitProduct(
+                        $addExit->id,
+                        $allocationDatum['product_id'],
+                        $allocationDatum['amount'],
+                        $allocationDatum['product_child_id'],
+                        null,
+                        false
+                    )
+                ) {
+                    throw new \Exception('failed to add product part item');
                 }
             }
-        } else {
-            return false;
-        }
 
-        return true;
+            return true;
+        });
     }
 
     public function AddressAnnouncement($id): void
