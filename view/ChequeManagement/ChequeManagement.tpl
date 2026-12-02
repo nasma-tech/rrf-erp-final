@@ -22,14 +22,16 @@
                     <div class="card-content">
                         <div class="card-body">
                             <div class="table-responsive">
-                                <table class="table table-hover table-striped text-center" id="table"
+                                <table class="table table-hover table-striped tableDataShow text-center" id="table"
                                        style="background-color: #fff;border-radius: 5px;">
                                     <thead class="thead-dark">
                                     <tr>
                                         <th class="border">شماره چک صیادی</th>
+                                        <th class="border">صاحب حساب</th>
                                         <th class="border">تاریخ ثبت چک</th>
                                         <th class="border">تاریخ سررسید</th>
                                         <th class="border">مبلغ (ریال)</th>
+                                        <th class="border">آخرین وضعیت</th>
                                         <th class="border">عملیات</th>
                                     </tr>
                                     </thead>
@@ -37,9 +39,23 @@
                                     {foreach $list as $item}
                                         <tr>
                                             <td class="border">{$item.cheque_number}</td>
+                                            <td class="border">{$item.cheque_owner_name}</td>
                                             <td class="border">{$item.createdDate}</td>
                                             <td class="border">{$item.depositDate}</td>
                                             <td class="border">{number_format($item.cheque_amount)}</td>
+                                            <td class="border">
+                                                {if $item.chequeStatus}
+                                                    {if $item.chequeStatus.cheque_status == 'collected'}
+                                                        <span class="badge badge-success w-100">وصول شده</span>
+                                                    {elseif $item.chequeStatus.cheque_status == 'returned'}
+                                                        <span class="badge badge-danger w-100">برگشت خورده</span>
+                                                    {else}
+                                                        <span class="badge badge-warning w-100">در انتظار وصول</span>
+                                                    {/if}
+                                                {else}
+                                                    <span class="badge badge-warning w-100">در انتظار وصول</span>
+                                                {/if}
+                                            </td>
                                             <td class="border">
                                                 <div class="dropup">
                                                     <span class="bx bx-dots-vertical-rounded font-medium-3 dropdown-toggle nav-hide-arrow cursor-pointer"
@@ -48,7 +64,8 @@
                                                     </span>
                                                     <div class="dropdown-menu" x-placement="bottom-start"
                                                          style="position: absolute; will-change: transform; top: 0px; left: 0px; transform: translate3d(22px, 20px, 0px);">
-                                                        <a class="dropdown-item" target="_blank" href="/ChequeManagement/viewIndex/{$item.id}"><i
+                                                        <a class="dropdown-item" target="_blank"
+                                                           href="/ChequeManagement/viewIndex/{$item.id}"><i
                                                                     class="bx bx-git-branch mr-1"></i>عملیات</a>
                                                     </div>
                                                 </div>
