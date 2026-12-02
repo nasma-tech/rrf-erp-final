@@ -866,5 +866,21 @@ $router->mount('/Officialinvoices', function () use ($router) {
     dynamicRoute($router, App\Controllers\Officialinvoices\Officialinvoices::class);
 });
 $router->mount('/ChequeManagement', function () use ($router) {
-    dynamicRoute($router, App\Controllers\ChequeManagement\ChequeManagement::class);
+    dynamicRoute($router, App\Controllers\ChequeManagement\ChequeManagement::class, [
+        [
+            'method' => 'POST',
+            'path' => '/updateCheque/(\d+)',
+            'action' => 'updateCheque'
+        ],
+        [
+            'method' => 'POST',
+            'path' => '/updateChequeStatus/(\d+)',
+            'action' => 'updateChequeStatus'
+        ],
+        [
+            'method' => 'POST',
+            'path' => '/destinationBank/(\d+)',
+            'action' => 'destinationBank'
+        ]
+    ]);
 });
