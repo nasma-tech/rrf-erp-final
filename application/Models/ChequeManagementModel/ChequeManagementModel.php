@@ -20,6 +20,7 @@ class ChequeManagementModel extends Model
         'cheque_deposit_date',
         'cheque_number',
         'cheque_amount',
+        'cheque_owner_name',
         'sayad_id',
         'cheque_owner_name',
         'cheque_document',
