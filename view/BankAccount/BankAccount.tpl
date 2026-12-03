@@ -33,19 +33,18 @@
                                 <tbody>
                                 {foreach $list as $item}
                                     {$bankListData = $bankList::query()->find($item->bank_list_id)}
-                                    <tr class="{($item->bank_status)?'bg-rgba-success':'bg-rgba-danger'}">
+                                    <tr>
                                         {if $item->bank_list_id > 0}
                                             <td class="border">{$item->id}</td>
                                             <td class="border">
                                                 <img src="{APP_URL}/Storage/bankLogo/{$bankListData->bank_list_logo}"
-                                                     alt="" width="50" height="50">
+                                                     alt="" width="20" height="20">
                                             </td>
                                             <td class="border">{$bankListData->bank_list_name}</td>
                                         {else}
                                             <td class="border">{$item->id}</td>
                                             <td class="border">
-                                                <img src="{APP_URL}/Storage/DefaultImages/notImage.png" alt=""
-                                                     width="50" height="50">
+                                                <img src="{APP_URL}/Storage/DefaultImages/notImage.png" alt="">
                                             </td>
                                             <td class="border">-</td>
                                         {/if}
@@ -53,12 +52,23 @@
                                         <td class="border">{$item->bank_account_number}</td>
                                         <td class="border">
                                             {if $item->bank_status}
-                                                <div class="badge badge-success">فعال</div>
+                                                <div class="badge badge-success w-100">فعال</div>
                                             {else}
-                                                <div class="badge badge-danger">غیرفعال</div>
+                                                <div class="badge badge-danger w-100">غیرفعال</div>
                                             {/if}
                                         </td>
-                                        <td class="border text-center">{$buttonHelper->actionButtons($item->id)}</td>
+                                        <td class="border text-center">
+                                            <div class="dropup">
+                                                    <span class="bx bx-dots-vertical-rounded font-medium-3 dropdown-toggle nav-hide-arrow cursor-pointer" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" role="menu">
+                                                    </span>
+                                                <div class="dropdown-menu" x-placement="bottom-start" style="position: absolute; will-change: transform; top: 0px; left: 0px; transform: translate3d(22px, 20px, 0px);">
+                                                    <a class="dropdown-item" target="_blank" href="/BankAccount/editIndex/{$item.id}">
+                                                        <i class="bx bx-edit mr-1"></i>
+                                                        ویرایش
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </td>
                                     </tr>
                                 {/foreach}
                                 </tbody>
