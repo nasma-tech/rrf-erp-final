@@ -15,9 +15,9 @@ class ChequeManagement extends ControllerScheme
     const string singleName = 'مدیریت چک';
     const string pluralName = 'مدیریت چک ها';
     protected string $defaultModel = ChequeManagementModel::class;
+    protected array $extraData = [];
     protected string $successCallBackAddress = "/ChequeManagement/viewIndex/";
     protected string $failedCallBackAddress = "/ChequeManagement/viewIndex/";
-    protected string $notFoundCallBackAddress = "/ChequeManagement/main";
 
 
     public function main(): void
@@ -39,9 +39,19 @@ class ChequeManagement extends ControllerScheme
             //'js/ChequeManagement/ChequeManagement'
         ],
             ['vendors/css/tables/datatable/datatables.min'],
-            [
+            array_merge([
                 'list' => ChequeManagementModel::query()->get()
-            ])->display('ChequeManagement/ChequeManagement.tpl');
+            ], $this->extraData)
+        )->display('ChequeManagement/ChequeManagement.tpl');
+    }
+
+    public function overdueList(): void
+    {
+        $this->extraData['overdueList'] = ChequeManagementModel::query()
+            ->whereNotIn('id', function ($query) {
+                $query->select('cheque_management_id')->from('ChequeManagementStatus');
+            })->where('cheque_deposit_date', '<', strtotime('today'))->orderByDesc('id')->get();
+        $this->main();
     }
 
 
@@ -80,7 +90,7 @@ class ChequeManagement extends ControllerScheme
             'statusData' => $checkStatus,
             'optionsStatus' => $statusView,
             'bankAccount' => BankAccountModel::query()->where('bank_status', 1)->get(),
-            'destinationBank'=>ChequeManagementDestinationBankModel::query()->where('cheque_management_id',$id)->first()
+            'destinationBank' => ChequeManagementDestinationBankModel::query()->where('cheque_management_id', $id)->first()
         ])->display('ChequeManagement/view-ChequeManagement.tpl');
     }
 

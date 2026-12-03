@@ -3,6 +3,7 @@
 namespace App\Controllers\dashboard;
 
 use App\Controllers\CartableDefinition\CartableDefinition;
+use App\Models\ChequeManagementModel\ChequeManagementModel;
 use App\Models\ContactProjectsFollowUpModel\ContactProjectsFollowUpModel;
 use App\Models\CustomerContactInformationModel\CustomerContactInformationModel;
 use App\Models\PriceSuggestionModel\PriceSuggestionModel;
@@ -25,7 +26,6 @@ class dashboard
      */
     public function main(): void
     {
-
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
@@ -35,7 +35,7 @@ class dashboard
                 'followUpCount' => ContactProjectsFollowUpModel::query()->whereDate('created_at', '>=', date("Y/m/d", dateTimeHelper->getFirstDayOfMonth(jdate("m"), jdate("Y"))))->count(),
                 'proposalCount' => PriceSuggestionModel::query()->whereDate('created_at', '>=', date("Y/m/d", dateTimeHelper->getFirstDayOfMonth(jdate("m"), jdate("Y"))))->count(),
                 'proformaCount' => ProformaInvoiceModel::query()->whereDate('created_at', '>=', date("Y/m/d", dateTimeHelper->getFirstDayOfMonth(jdate("m"), jdate("Y"))))->count(),
-                'contractCount' => SaleContractsModel::query()->whereDate('created_at', '>=',date("Y/m/d", dateTimeHelper->getFirstDayOfMonth(jdate("m"), jdate("Y"))))->count(),
+                'contractCount' => SaleContractsModel::query()->whereDate('created_at', '>=', date("Y/m/d", dateTimeHelper->getFirstDayOfMonth(jdate("m"), jdate("Y"))))->count(),
             ],
             'today' => [
                 'proposalCount' => PriceSuggestionModel::query()->whereDate('created_at', '>=', date("Y/m/d", strtotime('today')))->count(),
@@ -59,19 +59,35 @@ class dashboard
                         ->whereDate('SaleContracts.created_at', '>=', date("Y/m/d", dateTimeHelper->getFirstDayOfMonth(jdate("m"), jdate("Y"))))
                         ->sum('ProformaInvoiceDetails.invoice_sum_total')) . ' ریال'
             ],
-            'alarms'=>[
-                'invoiceValidityCount'=>ProformaInvoiceModel::query()->whereDate('day_validity_timestamp', '=', strtotime('+1 day'))->count(),
-                'contactFollowUpCount'=>CustomerContactInformationModel::query()
+            'alarms' => [
+                'invoiceValidityCount' => ProformaInvoiceModel::query()->whereDate('day_validity_timestamp', '=', strtotime('+1 day'))->count(),
+                'contactFollowUpCount' => CustomerContactInformationModel::query()
                     ->whereHas('projectData')
                     ->whereDoesntHave('projectData.followUpData', function ($query) {
                         $query->whereDate('created_at', '>=', date("Y/m/d", strtotime('today')));
                     })->count(),
-                'priceSuggestionUndecidedCount'=>ContactProjectsFollowUpModel::query()
+                'priceSuggestionUndecidedCount' => ContactProjectsFollowUpModel::query()
                     ->where('FollowUp_action_id', 8)
                     ->whereDoesntHave('followUpActionData')->count(),
-                'overdueFollowUpsCount'=>ContactProjectsFollowUpModel::query()
+                'overdueFollowUpsCount' => ContactProjectsFollowUpModel::query()
                     ->where('next_followUp_date', '<', strtotime('today'))
                     ->whereDoesntHave('followUpActionData')->count(),
+            ],
+            'cheque' => [
+                'overdueCount' => ChequeManagementModel::query()
+                    ->whereNotIn('id', function ($query) {
+                        $query->select('cheque_management_id')->from('ChequeManagementStatus');
+                    })
+                    ->where('cheque_deposit_date', '<', strtotime('today'))->count(),
+                'overdueSumAmount'=>ChequeManagementModel::query()
+                    ->whereNotIn('id', function ($query) {
+                        $query->select('cheque_management_id')->from('ChequeManagementStatus');
+                    })->where('cheque_deposit_date', '<', strtotime('today'))->sum('cheque_amount'),
+                'overdueData' => ChequeManagementModel::query()
+                    ->whereNotIn('id', function ($query) {
+                        $query->select('cheque_management_id')->from('ChequeManagementStatus');
+                    })
+                    ->where('cheque_deposit_date', '<', strtotime('today'))->limit(3)->orderByDesc('id')->get(),
             ]
         ];
         $tabData = [
@@ -151,6 +167,7 @@ class dashboard
                 'iranMap/cssMap/mapStyle',
                 'vendors/css/tables/datatable/datatables.min',
                 'vendors/css/charts/apexcharts4.min',
+                'css/dashboard/dashboard',
             ],
             [
                 'user' => UserModel::query()->find(userObject()->userId),
