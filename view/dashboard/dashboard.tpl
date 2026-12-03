@@ -629,7 +629,7 @@
                                         <span class="erp-overdue-separator"></span>
                                         <span class="erp-overdue-delay">
                                             <i class="bx bx-time-five"></i>
-                                                ۱۲ روز تأخیر
+                                                {floor((strtotime('today') - $item.cheque_deposit_date) / 86400)} روز تأخیر
                                         </span>
                                     </div>
                                 </div>
