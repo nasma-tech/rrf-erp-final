@@ -881,6 +881,11 @@ $router->mount('/ChequeManagement', function () use ($router) {
             'method' => 'POST',
             'path' => '/destinationBank/(\d+)',
             'action' => 'destinationBank'
+        ],
+        [
+            'method' => 'GET',
+            'path' => '/overdueList',
+            'action' => 'overdueList'
         ]
     ]);
 });
