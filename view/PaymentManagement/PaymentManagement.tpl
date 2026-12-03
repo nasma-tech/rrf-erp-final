@@ -89,10 +89,17 @@
                                             {/if}
                                         </td>
                                         <td class="border">
-                                            <div class="btn-group" role="group" aria-label="Basic example">
-                                                <button type="button" class="btn btn-sm btn-icon btn-primary">
-                                                    <i class="bx bx-history"></i>
-                                                </button>
+                                            <div class="dropup">
+                                                    <span class="bx bx-dots-vertical-rounded font-medium-3 dropdown-toggle nav-hide-arrow cursor-pointer"
+                                                          data-toggle="dropdown" aria-haspopup="true"
+                                                          aria-expanded="false" role="menu">
+                                                    </span>
+                                                <div class="dropdown-menu" x-placement="bottom-start"
+                                                     style="position: absolute; will-change: transform; top: 0px; left: 0px; transform: translate3d(22px, 20px, 0px);">
+                                                    <a class="dropdown-item" target="_blank"
+                                                       href="/PaymentManagement/viewIndex/{$item.id}"><i
+                                                                class="bx bx-git-branch mr-1"></i>عملیات</a>
+                                                </div>
                                             </div>
                                         </td>
                                         </tr>
