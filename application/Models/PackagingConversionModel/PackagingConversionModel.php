@@ -46,6 +46,7 @@ class PackagingConversionModel extends Model
         'updated_at',
         'deleted_at'
     ];
+
     public function warehouse(): BelongsTo
     {
         return $this->belongsTo(
@@ -142,5 +143,10 @@ class PackagingConversionModel extends Model
         }
 
         return $this->measurementUnit;
+    }
+
+    public function invoice(): BelongsTo
+    {
+        return $this->belongsTo(ProformaInvoiceModel::class, 'proforma_invoice_id');
     }
 }
