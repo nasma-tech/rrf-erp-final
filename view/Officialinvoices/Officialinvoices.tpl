@@ -22,7 +22,7 @@
                     <div class="card-content">
                         <div class="card-body">
                             <div class="table-responsive">
-                                <table class="table table-hover table-striped text-center" id="table"
+                                <table class="table table-hover table-striped text-center tableDataShow" id="table"
                                        style="background-color: #fff;border-radius: 5px;">
                                     <thead class="thead-dark">
                                     <tr>
@@ -63,10 +63,10 @@
                                             <td class="border">-</td>
                                             <td class="border">-</td>
                                             <td class="border">{$item.productPartItem.invoiceProduct.product.productFullLabel}</td>
-                                            <td class="border">{number_format($item.exit_amount)}</td>
-                                            <td class="border">{number_format($item.productPartItem.invoiceProduct.total_unit_price)}</td>
-                                            <td class="border">{number_format($item.productPartItem.invoiceProduct.discount_amount)}</td>
-                                            <td class="border">{number_format($item.productPartItem.invoiceProduct.total_product_price)}</td>
+                                            <td class="border">{number_format($item.exit_amount|default:0)}</td>
+                                            <td class="border">{number_format($item.productPartItem.invoiceProduct.total_unit_price|default:0)}</td>
+                                            <td class="border">{number_format($item.productPartItem.invoiceProduct.discount_amount|default:0)}</td>
+                                            <td class="border">{number_format($item.productPartItem.invoiceProduct.total_product_price|default:0)}</td>
                                             <td class="border">
                                                 {foreach $decodeTax as $detail}
                                                     {if $detail['charges_deduction_id'] == 1}
