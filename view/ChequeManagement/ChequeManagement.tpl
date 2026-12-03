@@ -36,42 +36,81 @@
                                     </tr>
                                     </thead>
                                     <tbody>
-                                    {foreach $list as $item}
-                                        <tr>
-                                            <td class="border">{$item.cheque_number}</td>
-                                            <td class="border">{$item.cheque_owner_name}</td>
-                                            <td class="border">{$item.createdDate}</td>
-                                            <td class="border">{$item.depositDate}</td>
-                                            <td class="border">{number_format($item.cheque_amount)}</td>
-                                            <td class="border">
-                                                {if $item.chequeStatus}
-                                                    {if $item.chequeStatus.cheque_status == 'collected'}
-                                                        <span class="badge badge-success w-100">وصول شده</span>
-                                                    {elseif $item.chequeStatus.cheque_status == 'returned'}
-                                                        <span class="badge badge-danger w-100">برگشت خورده</span>
+                                    {if $overdueList|default:''}
+                                        {foreach $overdueList as $item}
+                                            <tr>
+                                                <td class="border">{$item.cheque_number}</td>
+                                                <td class="border">{$item.cheque_owner_name}</td>
+                                                <td class="border">{$item.createdDate}</td>
+                                                <td class="border">{$item.depositDate}</td>
+                                                <td class="border">{$item.cheque_amount|default:0|number_format}</td>
+                                                <td class="border">
+                                                    {if $item.chequeStatus}
+                                                        {if $item.chequeStatus.cheque_status == 'collected'}
+                                                            <span class="badge badge-success w-100">وصول شده</span>
+                                                        {elseif $item.chequeStatus.cheque_status == 'returned'}
+                                                            <span class="badge badge-danger w-100">برگشت خورده</span>
+                                                        {else}
+                                                            <span class="badge badge-warning w-100">در انتظار وصول</span>
+                                                        {/if}
                                                     {else}
                                                         <span class="badge badge-warning w-100">در انتظار وصول</span>
                                                     {/if}
-                                                {else}
-                                                    <span class="badge badge-warning w-100">در انتظار وصول</span>
-                                                {/if}
-                                            </td>
-                                            <td class="border">
-                                                <div class="dropup">
+                                                </td>
+                                                <td class="border">
+                                                    <div class="dropup">
                                                     <span class="bx bx-dots-vertical-rounded font-medium-3 dropdown-toggle nav-hide-arrow cursor-pointer"
                                                           data-toggle="dropdown" aria-haspopup="true"
                                                           aria-expanded="false" role="menu">
                                                     </span>
-                                                    <div class="dropdown-menu" x-placement="bottom-start"
-                                                         style="position: absolute; will-change: transform; top: 0px; left: 0px; transform: translate3d(22px, 20px, 0px);">
-                                                        <a class="dropdown-item" target="_blank"
-                                                           href="/ChequeManagement/viewIndex/{$item.id}"><i
-                                                                    class="bx bx-git-branch mr-1"></i>عملیات</a>
+                                                        <div class="dropdown-menu" x-placement="bottom-start"
+                                                             style="position: absolute; will-change: transform; top: 0px; left: 0px; transform: translate3d(22px, 20px, 0px);">
+                                                            <a class="dropdown-item" target="_blank"
+                                                               href="/ChequeManagement/viewIndex/{$item.id}"><i
+                                                                        class="bx bx-git-branch mr-1"></i>عملیات</a>
+                                                        </div>
                                                     </div>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                    {/foreach}
+                                                </td>
+                                            </tr>
+                                        {/foreach}
+                                        {else}
+                                        {foreach $list as $item}
+                                            <tr>
+                                                <td class="border">{$item.cheque_number}</td>
+                                                <td class="border">{$item.cheque_owner_name}</td>
+                                                <td class="border">{$item.createdDate}</td>
+                                                <td class="border">{$item.depositDate}</td>
+                                                <td class="border">{$item.cheque_amount|default:0|number_format}</td>
+                                                <td class="border">
+                                                    {if $item.chequeStatus}
+                                                        {if $item.chequeStatus.cheque_status == 'collected'}
+                                                            <span class="badge badge-success w-100">وصول شده</span>
+                                                        {elseif $item.chequeStatus.cheque_status == 'returned'}
+                                                            <span class="badge badge-danger w-100">برگشت خورده</span>
+                                                        {else}
+                                                            <span class="badge badge-warning w-100">در انتظار وصول</span>
+                                                        {/if}
+                                                    {else}
+                                                        <span class="badge badge-warning w-100">در انتظار وصول</span>
+                                                    {/if}
+                                                </td>
+                                                <td class="border">
+                                                    <div class="dropup">
+                                                    <span class="bx bx-dots-vertical-rounded font-medium-3 dropdown-toggle nav-hide-arrow cursor-pointer"
+                                                          data-toggle="dropdown" aria-haspopup="true"
+                                                          aria-expanded="false" role="menu">
+                                                    </span>
+                                                        <div class="dropdown-menu" x-placement="bottom-start"
+                                                             style="position: absolute; will-change: transform; top: 0px; left: 0px; transform: translate3d(22px, 20px, 0px);">
+                                                            <a class="dropdown-item" target="_blank"
+                                                               href="/ChequeManagement/viewIndex/{$item.id}"><i
+                                                                        class="bx bx-git-branch mr-1"></i>عملیات</a>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        {/foreach}
+                                    {/if}
                                     </tbody>
                                 </table>
                             </div>
