@@ -134,6 +134,7 @@
                                                 </tr>
                                                 </thead>
                                                 <tbody id="mainProduct">
+
                                                 {foreach $getDataProduct|default:[] as $key=>$item}
                                                     <tr>
                                                         <td class="border">
@@ -292,12 +293,19 @@
                         <div class="card-content">
                             <div class="card-body">
                                 <div class="row">
-                                    <div class="col-md-12">
+                                    <div class="col-md-6">
                                         <div class="divider divider-left">
                                             <div class="divider-text font-small-2">توضیحات</div>
                                         </div>
                                         <textarea class="form-control" rows="8" style="resize: none" id="description"
                                                   name="description">{$getData.description|default:null}</textarea>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="divider divider-left">
+                                            <div class="divider-text font-small-2">شرایط پیشنهاد قیمت</div>
+                                        </div>
+                                        <textarea class="form-control" rows="8" style="resize: none" id="priceSuggestionConditions"
+                                                  name="priceSuggestionConditions">{$getData.priceSuggestionConditions|default:null}</textarea>
                                     </div>
                                 </div>
                             </div>
@@ -308,35 +316,75 @@
                     <div class="card shadow no-cardLoader" style="margin-top: 3px">
                         <div class="card-content">
                             <div class="card-body">
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <div class="divider divider-left">
-                                            <div class="divider-text font-small-2">مجموع</div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-12">
-                                        <div class="table-responsive">
-                                            <table class="table table-hover table-striped">
+                                <div class="table-responsive">
+                                    <table class="table">
+                                        <thead class="thead-dark">
+                                        <tr>
+                                            <th class="border text-center" colspan="2">
+                                                مجموع
+                                            </th>
+                                        </tr>
+                                        </thead>
+                                        <tbody>
+                                        <tr>
+                                            <td>جمع</td>
+                                            <td class="text-right">
+                                                <span id="sumAllProductRow" dir="rtl">0</span><span> ریال</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>تخفیف</td>
+                                            <td class="text-right">
+                                                <span id="sumAllDiscountRow" dir="rtl">0</span><span> ریال</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>جمع خالص</td>
+                                            <td class="text-right">
+                                                <span id="netSumAllProductRow" dir="rtl">0</span><span> ریال</span>
+                                            </td>
+                                        </tr>
+                                        </tbody>
+                                        <tbody id="mainChargesDeductionsSumTr">
+                                        {assign var="decodeChargesDeductions" value=json_decode($getData.charges_deductions|default:'[]', true)}
+                                        {assign var="decodeChargesDeductionsCalculate" value=json_decode($getData.invoice_sum_tax_details|default:'[]', true)}
+                                        {if $decodeChargesDeductions|@count > 0}
+                                            {foreach $invoiceSettings as $item}
+                                                {assign var="calculate" value=0}
+                                                {if $decodeChargesDeductionsCalculate|@count > 0}
+                                                    {foreach $decodeChargesDeductionsCalculate as $calculateItem}
+                                                        {if $calculateItem.charges_deduction_id == $item.charges_deduction_id}
+                                                            {assign var="calculate" value=$calculateItem.calculate}
+                                                            {break}
+                                                        {/if}
+                                                    {/foreach}
+                                                {/if}
                                                 <tr>
-                                                    <td>جمع کل</td>
+                                                    <td>{$item.title|default:''}</td>
                                                     <td class="text-right">
-                                                        <span id="sumAllProductRow" dir="rtl">0</span><span> ریال</span>
+                                                             <span id="{$item.identifier|default:''}_tr" dir="rtl">
+                                                                 {$calculate|number_format:0:'.':','}
+                                                             </span>
+                                                        <span> ریال</span>
                                                     </td>
                                                 </tr>
-                                                <tr>
-                                                    <td>جمع تخفیف</td>
-                                                    <td class="text-right">
-                                                        <span id="sumAllDiscountRow"
-                                                              dir="rtl">0</span><span> ریال</span>
-                                                    </td>
-                                                </tr>
-                                            </table>
-                                        </div>
-                                    </div>
+                                            {/foreach}
+                                        {/if}
+                                        </tbody>
+                                        <tfoot>
+                                        <tr class="border-top">
+                                            <td>جمع کل</td>
+                                            <td class="text-right">
+                                                <span id="finalSum" dir="rtl">0</span><span> ریال</span>
+                                            </td>
+                                        </tr>
+                                        </tfoot>
+                                    </table>
                                 </div>
                             </div>
                         </div>
                     </div>
+
                     <div class="card shadow no-cardLoader" style="margin-top: 3px">
                         <div class="card-content">
                             <div class="card-body">
@@ -369,9 +417,63 @@
                             </div>
                         </div>
                     </div>
+
+                    <div class="card border" style="margin-top: 3px">
+                        <div class="card-content">
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover table-striped text-center">
+                                        <thead class="thead-dark">
+                                        <tr>
+                                            <th class="border text-center" colspan="2">
+                                                اعمال محاسبات
+                                            </th>
+                                        </tr>
+                                        </thead>
+                                        <tbody id="ChargesDeductionsList">
+                                        {assign var="decodeChargesDeductions" value=json_decode($getData.charges_deductions|default:'[]', true)}
+                                        {foreach $invoiceSettings|default:[] as $item}
+                                            {assign var="isChecked" value=false}
+                                            {foreach $decodeChargesDeductions as $selectedItem}
+                                                {if $selectedItem.charges_deduction_id == $item.charges_deduction_id}
+                                                    {assign var="isChecked" value=true}
+                                                    {break}
+                                                {/if}
+                                            {/foreach}
+                                            <tr>
+                                                <td class="border">{$item.title}</td>
+                                                <td class="border">
+                                                    <div class="custom-control custom-switch custom-switch-success">
+                                                        <input type="checkbox"
+                                                               name="chargesDeductionCheckBox[{$item.identifier}]"
+                                                               value="{$item.identifier}"
+                                                               class="custom-control-input chargesDeductionCheckBox"
+                                                               data-merge="{$item.netSumMerge}"
+                                                               data-coefficient="{$item.coefficient}"
+                                                               data-identifier="{$item.identifier}"
+                                                               {if $isChecked}checked{/if}
+                                                               id="chargesDeduction_{$item.charges_deduction_id}">
+
+                                                        <label class="custom-control-label"
+                                                               for="chargesDeduction_{$item.charges_deduction_id}">
+                                                            <span class="switch-icon-left"><i
+                                                                        class="bx bx-check"></i></span>
+                                                            <span class="switch-icon-right"><i
+                                                                        class="bx bx-x"></i></span>
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        {/foreach}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 <div class="col-md-12">
-                    <div class="card shadow" style="margin-top: 3px">
+                    <div class="card shadow no-cardLoader" style="margin-top: 3px">
                         <div class="card-content">
                             <div class="card-body d-flex flex-sm-row flex-column justify-content-end">
                                 {if $getData|default:null}

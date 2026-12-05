@@ -37,8 +37,11 @@ class PriceSuggestionModel extends Model
         'state_id',
         'city_id',
         'marketer_id',
+        'charges_deductions',
         'description',
         'priceSuggestionConditions',
+        'invoice_sum_tax_details',
+        'PriceSuggestion',
         'day_validity',
         'day_validity_timestamp',
         'user_id',
@@ -48,22 +51,22 @@ class PriceSuggestionModel extends Model
 
     public function contactData(): HasOne
     {
-        return $this->hasOne(CustomerContactInformationModel::class, 'id', 'contact_id');
+        return $this->hasOne(CustomerContactInformationModel::class,'id','contact_id');
     }
 
     public function priceSuggestionProducts(): HasMany
     {
-        return $this->hasMany(PriceSuggestionProductModel::class, 'price_suggestion_id', 'id');
+        return $this->hasMany(PriceSuggestionProductModel::class,'price_suggestion_id','id');
     }
 
     public function followUpData(): HasOne
     {
-        return $this->hasOne(ContactProjectsFollowUpModel::class, 'id', 'contact_project_followup_id');
+        return $this->hasOne(ContactProjectsFollowUpModel::class,'id','contact_project_followup_id');
     }
 
     public function proformaInvoice(): HasOne
     {
-        return $this->hasOne(ProformaInvoiceModel::class, 'price_suggestion_id', 'id');
+        return $this->hasOne(ProformaInvoiceModel::class,'price_suggestion_id','id');
     }
 
     public function marketer(): BelongsTo
