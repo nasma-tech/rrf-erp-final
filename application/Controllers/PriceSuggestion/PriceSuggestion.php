@@ -30,6 +30,7 @@ class PriceSuggestion extends ControllerScheme
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
+        view->setModel($this->defaultModel::all());
         view->ui([
             'vendors/js/tables/datatable/datatables.min',
             'vendors/js/tables/datatable/dataTables.bootstrap4.min',
@@ -70,7 +71,6 @@ class PriceSuggestion extends ControllerScheme
                 'states' => StateModel::query()->where('country_id', 102)->get(),
                 'saleTeams' => SalesTeamModel::query()->get(),
                 'marketers' => marketersModel::query()->get(),
-
             ]
         )->display('PriceSuggestion/add|edit-PriceSuggestion.tpl');
     }
@@ -125,6 +125,67 @@ class PriceSuggestion extends ControllerScheme
         $today = date('Y-m-d 00:00:00');
         $count = PriceSuggestionModel::query()->where('created_at', '>=', $today)->count();
         return 'PS-' . jdate("Ymd") . $count . '-' . $id;
+    }
+
+    public function addPriceSuggestion($projectId, $followUpId): void
+    {
+        csrf->csrfValidate();
+        $data = $this->requestArray();
+        $this->checkRequired([
+            'productList' => 'محصولات انتخاب نشده است',
+        ], $data);
+        $contactProjectData = ContactProjectsModel::query()
+            ->with([
+                'contactData'
+            ])->find($projectId);
+        $makeData = [
+            'contact_id' => $contactProjectData->contactData->id,
+            'contact_project_id' => $projectId,
+            'contact_project_followup_id' => $followUpId,
+            'brand_id' => $data['brand_id'] ?? null,
+            'sale_team_id' => $data['sale_team_id'] ?? null,
+            'country_id' => $data['country_id'],
+            'state_id' => $data['state_id'],
+            'city_id' => $data['city_id'],
+            'marketer_id' => $data['marketer_id'] ?? null,
+            'description' => $data['description'],
+            'day_validity' => $data['day_validity'],
+            'day_validity_timestamp' => time() + $data['day_validity'] * 86400,
+            'user_id' => userObject()->userId
+        ];
+        $addPriceSuggestion = PriceSuggestionModel::query()->create($makeData);
+        if ($addPriceSuggestion) {
+            $addPriceSuggestion->update([
+                'price_suggestion_number' => $this->makePriceSuggestionNumber($addPriceSuggestion->id)
+            ]);
+            foreach ($data['productList'] as $item) {
+                $unitDiscount = 0;
+                if ($item['discount_type'] == 'percentage') {
+                    $unitDiscount = (numberNormalizer->removePriceSeparator($item['discount_unit_amount']) * numberNormalizer->removePriceSeparator($item['product_unit_price']) / 100);
+                } else if ($item['discount_type'] == 'cash') {
+                    $unitDiscount = numberNormalizer->removePriceSeparator($item['discount_unit_amount']);
+                }
+                $makeProduct = [
+                    'price_suggestion_id' => $addPriceSuggestion->id,
+                    'product_id' => $item['product_id'],
+                    'product_child_id' => $item['product_child_id'] ?: null,
+                    'unit_id' => $item['unit_id'],
+                    'amount' => numberNormalizer->removePriceSeparator($item['product_amount']),
+                    'unit_price' => numberNormalizer->removePriceSeparator($item['product_unit_price']),
+                    'discount_type' => (($item['discount_type']) ?: 'noDiscount'),
+                    'discount_unit_amount' => numberNormalizer->removePriceSeparator($item['discount_unit_amount']),
+                    'discount_unit_amount_cash' => $unitDiscount,
+                    'discount_amount' => numberNormalizer->removePriceSeparator($item['discount_amount']),
+                    'total_unit_price' => numberNormalizer->removePriceSeparator($item['unit_price_after_discount']),
+                    'total_product_price' => numberNormalizer->removePriceSeparator($item['product_amount']) * (numberNormalizer->removePriceSeparator($item['unit_price_after_discount'])),
+                ];
+                PriceSuggestionProductModel::query()->create($makeProduct);
+            }
+            $this->successCallBack("/ContactProjects/ContactProjectDetail/{$projectId}", 'پیشنهاد قیمت با موفقیت ثبت شد');
+        } else {
+            $this->failedCallBack("/PriceSuggestion/createPriceSuggestion/{$projectId}/{$followUpId}", 'خطا در ثبت پیشنهاد قیمت');
+        }
+
     }
 
 
@@ -412,6 +473,97 @@ class PriceSuggestion extends ControllerScheme
             echo 'deleteSuccess';
         } else {
             echo 'DeleteFailed';
+        }
+    }
+
+    public function ExportSuggestion(int $suggestId): void
+    {
+        $getSuggestion = $this->defaultModel::query()->find($suggestId);
+
+        if ($getSuggestion) {
+            $contactData = $getSuggestion->contactData;
+            $brandData = $getSuggestion->brand;
+
+            $contactPhone = $contactData->contactPhones;
+            $invoiceDetail = $getSuggestion->invoiceDetail;
+            $settings = $getSuggestion->settings;
+
+            $data = [
+                'title' => 'پیشنهاد قیمت',
+                'number' => $getSuggestion->price_suggestion_number,
+                'date' => jdate("Y/m/d", strtotime($getSuggestion->created_at)),
+                'logo_path' => "Storage/brands/{$brandData->logo_address}",
+
+                'customer' => [
+                    'name' => $contactData->contactFullName,
+                    'national_code' => $contactData->national_code,
+                    'phone' => $contactPhone->first()->phone_number ?? '',
+                    'postal_code' => $contactData->postal_code,
+                    'address' => $contactData->address,
+                ],
+                'seller' => [
+                    'name' => $brandData->company_name,
+                    'national_code' => $brandData->national_id,
+                    'phone' => $brandData->phone_number,
+                    'postal_code' => $brandData->postal_code,
+                    'address' => $brandData->address,
+                ],
+
+                'items' => $getSuggestion->priceSuggestionProducts->map(static function ($item) {
+                    return [
+                        'description' => $item->product->label,
+                        'quantity' => $item->amount,
+                        'unit' => $item->unit()->label,
+                        'unit_price' => $item->total_unit_price,
+                        'total' => $item->total_product_price,
+                    ];
+                })->all(),
+
+                'conditions' => [],
+                'bottom_invoice_text' => $getSuggestion->description,
+
+                'applicant_name' => '',
+                'signature_path' => "",
+            ];
+
+            $quotation = new \Packages\Quotation\QuotationGenerator($data, 'suggestion_template');
+
+            $template = $quotation->render();
+
+            $instance = new \Packages\Services\Pdf\MpdfService();
+
+            $mpdf = $instance->makePdfObject([
+                'debug' => true,
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'setAutoTopMargin' => 'stretch',
+                'setAutoBottomMargin' => 'stretch',
+                'pagenumPrefix' => ' صفحه ',
+                'nbpgPrefix' => ' از ',
+                'margin_left' => 0,
+                'margin_right' => 0,
+                'margin_top' => 0,
+                'margin_bottom' => 30
+            ]);
+
+            $mpdf->SetDirectionality('rtl');
+
+            $stylesheet = file_get_contents(
+                'packages/Quotation/templates/suggestion_template/suggestion_template.css'
+            );
+
+            $mpdf->AddPage();
+
+            $mpdf->WriteHTML($stylesheet, 1);
+            $mpdf->WriteHTML($template);
+
+            $mpdf->SetProtection(
+                ['print'],
+                '',
+                'OWrVap6Uet2sgQ'
+            );
+
+            $mpdf->Output('quotation.pdf', 'I');
         }
     }
 

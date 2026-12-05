@@ -40,6 +40,10 @@ $(function () {
                 <i class="bx bx-sort-alt-2"></i>
                 ترتیب گزارش بر اساس تاریخ قرارداد میباشد
                 </small>
+                <small class="text-danger font-size-small">
+                <i class="bx bx-sort-alt-2"></i>
+                گزارش نمونه ها در این گزارش اعمال نشده است
+                </small>
             </div>
         </div>
       `

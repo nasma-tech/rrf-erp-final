@@ -2,11 +2,18 @@
 
 namespace App\Models\PriceSuggestionModel;
 
+use App\Models\brandsModel\brandsModel;
+use App\Models\CityModel\CityModel;
 use App\Models\ContactProjectsFollowUpModel\ContactProjectsFollowUpModel;
 use App\Models\CustomerContactInformationModel\CustomerContactInformationModel;
+use App\Models\marketersModel\marketersModel;
 use App\Models\PriceSuggestionProductModel\PriceSuggestionProductModel;
 use App\Models\ProformaInvoiceModel\ProformaInvoiceModel;
+use App\Models\StateModel\StateModel;
+use App\Models\UserModel\UserModel;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -16,7 +23,7 @@ class PriceSuggestionModel extends Model
     protected $table = 'PriceSuggestion';
     protected $primaryKey = 'id';
     public $timestamps = false;
-    
+
     use SoftDeletes;
 
     protected $fillable = [
@@ -62,4 +69,33 @@ class PriceSuggestionModel extends Model
         return $this->hasOne(ProformaInvoiceModel::class,'price_suggestion_id','id');
     }
 
+    public function marketer(): BelongsTo
+    {
+        return $this->belongsTo(marketersModel::class, 'marketer_id', 'id');
+    }
+
+    public function createSuggestionDate(): Attribute
+    {
+        return Attribute::make(get: fn() => jdate("Y/m/d", strtotime($this->created_at)));
+    }
+
+    public function state(): BelongsTo
+    {
+        return $this->belongsTo(StateModel::class, 'state_id');
+    }
+
+    public function city(): BelongsTo
+    {
+        return $this->belongsTo(CityModel::class, 'city_id');
+    }
+
+    public function brand(): BelongsTo
+    {
+        return $this->belongsTo(brandsModel::class, 'brand_id');
+    }
+
+    public function expert(): BelongsTo
+    {
+        return $this->belongsTo(UserModel::class, 'user_id');
+    }
 }

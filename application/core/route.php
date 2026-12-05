@@ -177,7 +177,6 @@ $router->mount('/IssuingPlace', function () use ($router) {
         ]
     ]);
 });
-
 $router->mount('/UserContactTypes', function () use ($router) {
     dynamicRoute($router, App\Controllers\UserContactTypes\UserContactTypes::class);
 });
@@ -221,11 +220,9 @@ $router->mount('/brands', function () use ($router) {
         ]
     ]);
 });
-
 $router->mount('/ProductQualities', function () use ($router) {
     dynamicRoute($router, App\Controllers\ProductQualities\ProductQualities::class);
 });
-
 $router->mount('/ProductsPriceList', function () use ($router) {
     dynamicRoute($router, App\Controllers\ProductsPriceList\ProductsPriceList::class);
 });
@@ -271,6 +268,11 @@ $router->mount('/ProformaInvoice', function () use ($router) {
             'path' => '/getInvoiceList',
             'action' => 'getInvoiceList'
         ],
+        [
+            'method' => 'POST',
+            'path' => "/quickPackagingConversionForm",
+            'action' => 'quickPackagingConversionForm'
+        ]
     ]);
 });
 $router->mount('/Companies', function () use ($router) {
@@ -707,7 +709,6 @@ $router->mount('/SaleContracts', function () use ($router) {
 $router->mount('/AddendumSaleContracts', function () use ($router) {
     dynamicRoute($router, App\Controllers\AddendumSaleContracts\AddendumSaleContracts::class);
 });
-
 //$router->get('/mpdfTest', function () {
 //
 //
@@ -823,23 +824,75 @@ $router->mount('/CargoExit', function () use ($router) {
         ]
     ]);
 });
-$router->mount('/TotalSalesReport', function () use ($router) {
-    dynamicRoute($router, \App\Controllers\TotalSalesReport\TotalSalesReport::class);
-});
-$router->get('/valad', function () {
-    $instance = new WarehouseInventory();
-
-    echo json_encode($instance->inventoryInquiry(13), JSON_UNESCAPED_UNICODE);
-});
-$router->mount('/TotalSalesReport', function () use ($router) {
-    dynamicRoute($router, App\Controllers\TotalSalesReport\TotalSalesReport::class,[
+$router->mount('/PackagingConversion', function () use ($router) {
+    dynamicRoute($router, App\Controllers\PackagingConversion\PackagingConversion::class, [
+        [
+            'method' => 'GET',
+            'path' => '/addIndex',
+            'action' => 'addIndex'
+        ],
         [
             'method' => 'POST',
-            'path' => '/getReport',
-            'action' => 'getReport'
-        ]
+            'path' => '/inventoryInquiryForm',
+            'action' => 'inventoryInquiryForm'
+        ],
     ]);
+    $router->mount('/TotalSalesReport', function () use ($router) {
+        dynamicRoute($router, App\Controllers\TotalSalesReport\TotalSalesReport::class, [
+            [
+                'method' => 'POST',
+                'path' => '/getReport',
+                'action' => 'getReport'
+            ]
+        ]);
+    });
+    $router->mount('/samplesReport', function () use ($router) {
+        dynamicRoute($router, App\Controllers\samplesReport\samplesReport::class, [
+            [
+                'method' => 'POST',
+                'path' => '/getReport',
+                'action' => 'getReport'
+            ]
+        ]);
+    });
+    $router->mount('/MarketersCommissionReport', function () use ($router) {
+        dynamicRoute($router, App\Controllers\MarketersCommissionReport\MarketersCommissionReport::class, [
+            [
+                'method' => 'POST',
+                'path' => '/getReport',
+                'action' => 'getReport'
+            ]
+        ]);
+    });
 });
 $router->mount('/PriceSuggestionSetting', function () use ($router) {
     dynamicRoute($router, App\Controllers\PriceSuggestionSetting\PriceSuggestionSetting::class);
+});
+
+$router->mount('/Officialinvoices', function () use ($router) {
+    dynamicRoute($router, App\Controllers\Officialinvoices\Officialinvoices::class);
+});
+$router->mount('/ChequeManagement', function () use ($router) {
+    dynamicRoute($router, App\Controllers\ChequeManagement\ChequeManagement::class, [
+        [
+            'method' => 'POST',
+            'path' => '/updateCheque/(\d+)',
+            'action' => 'updateCheque'
+        ],
+        [
+            'method' => 'POST',
+            'path' => '/updateChequeStatus/(\d+)',
+            'action' => 'updateChequeStatus'
+        ],
+        [
+            'method' => 'POST',
+            'path' => '/destinationBank/(\d+)',
+            'action' => 'destinationBank'
+        ],
+        [
+            'method' => 'GET',
+            'path' => '/overdueList',
+            'action' => 'overdueList'
+        ]
+    ]);
 });

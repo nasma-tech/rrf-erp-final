@@ -1,0 +1,692 @@
+
+/* =========================================================
+   CHEQUE MANAGEMENT - PREMIUM UI
+   Bootstrap 4 / RTL
+   ========================================================= */
+
+:root {
+    --cheque-navy: #142b49;
+    --cheque-navy-dark: #0d1e34;
+    --cheque-blue: #244b75;
+    --cheque-red: #d94b55;
+    --cheque-text: #26364a;
+    --cheque-muted: #8290a3;
+    --cheque-border: #e8edf3;
+    --cheque-bg: #f3f6fa;
+    --cheque-radius: 15px;
+}
+
+.app-content .content-wrapper {
+    direction: rtl;
+}
+
+/* Page background */
+.app-content .content-wrapper .row {
+    row-gap: 18px;
+}
+
+/* -------------------------
+   Page Header
+------------------------- */
+
+.cheque-page-header {
+    position: relative;
+    overflow: hidden;
+    border: 0 !important;
+    border-radius: 18px !important;
+    background: linear-gradient(115deg, #10243d 0%, #183b60 65%, #244e78 100%) !important;
+    box-shadow: 0 10px 28px rgba(20, 43, 73, .16) !important;
+    margin-bottom: 5px;
+}
+
+.cheque-page-header::before {
+    content: "";
+    position: absolute;
+    left: -45px;
+    top: -95px;
+    width: 240px;
+    height: 240px;
+    border: 35px solid rgba(255,255,255,.045);
+    border-radius: 50%;
+}
+
+.cheque-page-header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--cheque-red);
+}
+
+.cheque-page-header .card-body {
+    position: relative;
+    z-index: 1;
+    padding: 25px 28px !important;
+}
+
+.cheque-page-title {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.cheque-title-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    color: #fff;
+    font-size: 27px;
+    background: rgba(255,255,255,.13);
+    border: 1px solid rgba(255,255,255,.16);
+}
+
+.cheque-page-title h4 {
+    color: #fff !important;
+    font-size: 19px;
+    font-weight: 800;
+    margin: 0 0 7px;
+}
+
+.cheque-page-title span {
+    display: block;
+    color: rgba(255,255,255,.68);
+    font-size: 12px;
+}
+
+/* Header buttons */
+.cheque-page-header .btn {
+    border-radius: 9px !important;
+    padding: 9px 16px !important;
+    font-weight: 600;
+}
+
+/* -------------------------
+   Main Cards
+------------------------- */
+
+.cheque-card,
+.cheque-summary-card {
+    border: 1px solid var(--cheque-border) !important;
+    border-radius: var(--cheque-radius) !important;
+    overflow: hidden;
+    background: #fff !important;
+    box-shadow: 0 5px 20px rgba(31, 52, 77, .055) !important;
+    margin-bottom: 20px;
+    transition: box-shadow .25s ease, transform .25s ease;
+}
+
+.cheque-card:hover {
+    box-shadow: 0 9px 26px rgba(31, 52, 77, .085) !important;
+}
+
+.cheque-card .card-header {
+    min-height: 59px;
+    padding: 15px 20px !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff !important;
+    border-bottom: 1px solid #edf1f5 !important;
+}
+
+.cheque-section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--cheque-navy);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.cheque-section-title > i {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    background: #edf3fa;
+    color: var(--cheque-blue);
+    font-size: 18px;
+}
+
+.cheque-step {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 29px;
+    border-radius: 8px;
+    background: #f1f4f8;
+    color: #718198;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.cheque-card .card-body {
+    padding: 22px !important;
+}
+
+.cheque-card .card-footer {
+    padding: 13px 20px !important;
+    background: #fafbfd !important;
+    border-top: 1px solid #edf1f5 !important;
+}
+
+/* -------------------------
+   Form Fields
+------------------------- */
+
+.cheque-card .form-group {
+    margin-bottom: 20px;
+}
+
+.cheque-card label {
+    display: block;
+    margin-bottom: 8px;
+    color: #53647a;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.cheque-card .form-control {
+    min-height: 43px;
+    border: 1px solid #e1e7ef !important;
+    border-radius: 9px !important;
+    background-color: #fbfcfe !important;
+    color: var(--cheque-text) !important;
+    font-size: 13px;
+    padding: 10px 13px;
+    box-shadow: none !important;
+    transition: all .2s ease;
+}
+
+.cheque-card .form-control:focus {
+    border-color: #6b8eb6 !important;
+    background: #fff !important;
+    box-shadow: 0 0 0 3px rgba(36, 75, 117, .09) !important;
+}
+
+.cheque-card .form-control[readonly] {
+    background: #f0f3f7 !important;
+    color: #69798d !important;
+    cursor: default;
+}
+
+.cheque-card textarea.form-control {
+    min-height: 115px;
+    line-height: 1.9;
+}
+
+.cheque-input-icon {
+    position: relative;
+}
+
+.cheque-input-icon > i {
+    position: absolute;
+    z-index: 2;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #8293a8;
+    font-size: 17px;
+}
+
+.cheque-input-icon .form-control {
+    padding-right: 40px !important;
+}
+
+/* -------------------------
+   Buttons
+------------------------- */
+
+.cheque-card .card-footer .btn {
+    min-height: 38px;
+    border-radius: 8px !important;
+    padding: 8px 17px !important;
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--cheque-navy) !important;
+    border-color: var(--cheque-navy) !important;
+    box-shadow: 0 4px 10px rgba(20,43,73,.13);
+    transition: all .2s ease;
+}
+
+.cheque-card .card-footer .btn:hover {
+    background: var(--cheque-blue) !important;
+    border-color: var(--cheque-blue) !important;
+    transform: translateY(-1px);
+}
+
+/* -------------------------
+   Cheque Status Options
+------------------------- */
+
+.cheque-status-options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px;
+    margin-bottom: 22px;
+}
+
+.cheque-status-option {
+    position: relative;
+    display: block;
+    margin: 0;
+    cursor: pointer;
+}
+
+.cheque-status-option > input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.cheque-status-box {
+    min-height: 112px;
+    padding: 17px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    text-align: center;
+    border: 1px solid #e7ebf1;
+    border-radius: 12px;
+    background: #fbfcfe;
+    transition: all .22s ease;
+}
+
+.cheque-status-box > i {
+    font-size: 25px;
+}
+
+.cheque-status-box strong {
+    color: #3b4b60;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.cheque-status-box small {
+    color: #8995a5;
+    font-size: 10px;
+}
+
+.cheque-status-box.pending > i {
+    color: #d49a32;
+}
+
+.cheque-status-box.collected > i {
+    color: #25a477;
+}
+
+.cheque-status-box.returned > i {
+    color: #d94b55;
+}
+
+.cheque-status-option:hover .cheque-status-box {
+    transform: translateY(-2px);
+}
+
+.cheque-status-option > input:checked + .cheque-status-box {
+    border-width: 1.5px;
+    box-shadow: 0 5px 15px rgba(20,43,73,.08);
+}
+
+.cheque-status-option > input:checked + .cheque-status-box.pending {
+    background: #fffaf0;
+    border-color: #e4b34e;
+}
+
+.cheque-status-option > input:checked + .cheque-status-box.collected {
+    background: #f1fbf7;
+    border-color: #55b993;
+}
+
+.cheque-status-option > input:checked + .cheque-status-box.returned {
+    background: #fff5f5;
+    border-color: #df747b;
+}
+
+/* -------------------------
+   Allocated Proformas
+------------------------- */
+
+.cheque-allocation-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: #edf3fa;
+    color: var(--cheque-navy);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.cheque-allocation-info {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 14px;
+    margin-bottom: 17px;
+    border: 1px solid #e3ebf5;
+    border-radius: 9px;
+    background: #f5f8fc;
+    color: #61758e;
+    font-size: 11px;
+}
+
+.cheque-allocation-info i {
+    color: #4774a5;
+    font-size: 17px;
+}
+
+.cheque-allocation-table {
+    margin-bottom: 0 !important;
+    border-collapse: separate !important;
+    border-spacing: 0;
+    min-width: 750px;
+}
+
+.cheque-allocation-table thead th {
+    padding: 13px 10px !important;
+    background: #f1f4f8 !important;
+    border: 0 !important;
+    border-bottom: 1px solid #e4eaf1 !important;
+    color: #52647a;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.cheque-allocation-table thead th:first-child {
+    border-radius: 0 9px 0 0;
+}
+
+.cheque-allocation-table thead th:last-child {
+    border-radius: 9px 0 0 0;
+}
+
+.cheque-allocation-table tbody td {
+    padding: 14px 10px !important;
+    border: 0 !important;
+    border-bottom: 1px solid #edf1f5 !important;
+    color: #53647a;
+    font-size: 11px;
+    vertical-align: middle !important;
+}
+
+.cheque-allocation-table tbody tr {
+    transition: background .2s ease;
+}
+
+.cheque-allocation-table tbody tr:hover {
+    background: #f7f9fc;
+}
+
+.cheque-allocation-table tbody tr:last-child td {
+    border-bottom: 0 !important;
+}
+
+.cheque-allocation-table .badge {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* Allocation summary */
+.cheque-allocation-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.cheque-allocation-summary > div {
+    padding: 15px;
+    border: 1px solid #e9eef4;
+    border-radius: 11px;
+    background: #fafbfd;
+}
+
+.cheque-allocation-summary span {
+    display: block;
+    margin-bottom: 9px;
+    color: #8793a3;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.cheque-allocation-summary strong {
+    display: block;
+    color: var(--cheque-navy);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+/* -------------------------
+   Sidebar Summary
+------------------------- */
+
+.cheque-summary-card {
+    position: sticky;
+    top: 15px;
+    border: 0 !important;
+    background: #fff !important;
+}
+
+.cheque-summary-card .card-body {
+    padding: 21px !important;
+}
+
+.cheque-summary-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 18px;
+    color: var(--cheque-navy);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.cheque-summary-title i {
+    font-size: 20px;
+    color: #416d9e;
+}
+
+.cheque-amount-box {
+    position: relative;
+    overflow: hidden;
+    padding: 20px 17px;
+    margin-bottom: 18px;
+    border-radius: 13px;
+    background: linear-gradient(125deg, #142b49, #244c74);
+    color: #fff;
+}
+
+.cheque-amount-box::after {
+    content: "";
+    position: absolute;
+    left: -25px;
+    bottom: -55px;
+    width: 125px;
+    height: 125px;
+    border: 20px solid rgba(255,255,255,.06);
+    border-radius: 50%;
+}
+
+.cheque-amount-box span,
+.cheque-amount-box strong,
+.cheque-amount-box small {
+    position: relative;
+    z-index: 1;
+    display: block;
+}
+
+.cheque-amount-box span {
+    margin-bottom: 12px;
+    color: rgba(255,255,255,.72);
+    font-size: 11px;
+}
+
+.cheque-amount-box strong {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -.5px;
+}
+
+.cheque-amount-box small {
+    margin-top: 5px;
+    color: rgba(255,255,255,.65);
+    font-size: 10px;
+}
+
+.cheque-summary-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 13px 0;
+    border-bottom: 1px dashed #e8edf2;
+}
+
+.cheque-summary-item:last-child {
+    border-bottom: 0;
+}
+
+.cheque-summary-item span {
+    color: #8491a2;
+    font-size: 11px;
+}
+
+.cheque-summary-item strong {
+    color: #34475e;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.cheque-summary-divider {
+    height: 1px;
+    margin: 9px 0;
+    background: #edf1f5;
+}
+
+/* -------------------------
+   Financial Controls
+------------------------- */
+
+.cheque-control-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid #f0f2f5;
+}
+
+.cheque-control-item:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.cheque-control-item > i {
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    background: #edf3fa;
+    color: #416b98;
+    font-size: 18px;
+}
+
+.cheque-control-item strong {
+    display: block;
+    margin: 1px 0 5px;
+    color: #40536a;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.cheque-control-item small {
+    display: block;
+    color: #8995a5;
+    font-size: 10px;
+    line-height: 1.9;
+}
+
+/* -------------------------
+   Description
+------------------------- */
+
+.cheque-card textarea[name="description"] {
+    min-height: 130px;
+    padding: 13px 15px !important;
+    border-radius: 10px !important;
+    background: #fbfcfe !important;
+    line-height: 2;
+}
+
+/* -------------------------
+   Responsive
+------------------------- */
+
+@media (max-width: 991.98px) {
+    .cheque-summary-card {
+        position: static;
+    }
+
+    .cheque-page-header .card-body {
+        padding: 20px !important;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .cheque-page-title {
+        margin-bottom: 17px;
+    }
+
+    .cheque-page-title h4 {
+        font-size: 16px;
+    }
+
+    .cheque-title-icon {
+        width: 46px;
+        height: 46px;
+        font-size: 23px;
+    }
+
+    .cheque-card .card-body {
+        padding: 16px !important;
+    }
+
+    .cheque-status-options {
+        grid-template-columns: 1fr;
+    }
+
+    .cheque-status-box {
+        min-height: 85px;
+    }
+
+    .cheque-allocation-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .cheque-allocation-summary > div {
+        padding: 12px 14px;
+    }
+
+    .cheque-page-header .d-flex {
+        align-items: flex-start !important;
+    }
+}

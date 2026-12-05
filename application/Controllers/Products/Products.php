@@ -402,8 +402,8 @@ class Products extends ControllerScheme
                 return [
                     'id' => $product->id,
                     'title' => $product->label,
-                    'unit_title' => $product->measurementUnit?->label,
                     'serial_number' => $product->serial_number,
+                    'unit_title' => $product->measurementUnit?->label,
                     'children' => $product->productChildren->map(function ($child) {
                         return [
                             'id' => $child->id,
