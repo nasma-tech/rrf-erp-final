@@ -4,9 +4,12 @@ namespace App\Models\PaymentManagementModel;
 
 use App\Models\BankAccountModel\BankAccountModel;
 use App\Models\ChequeManagementModel\ChequeManagementModel;
+use App\Models\PaymentAllocationModel\PaymentAllocationModel;
 use App\Models\PaymentMethodModel\PaymentMethodModel;
 use App\Models\UserModel\UserModel;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -75,6 +78,16 @@ class PaymentManagementModel extends Model
                 'user_id' => userObject()->userId
             ])->orderByDesc('id');
         }
+    }
+
+    public function paymentAllocation(): HasMany
+    {
+        return $this->hasMany(PaymentAllocationModel::class,'payment_management_id','id');
+    }
+
+    public function paymentdateDeposit(): Attribute
+    {
+        return Attribute::make(get:fn()=>jdate("Y/m/d",$this->date_deposit));
     }
 
 

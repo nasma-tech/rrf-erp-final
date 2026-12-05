@@ -26,6 +26,7 @@ class PriceSuggestion extends ControllerScheme
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
+        view->setModel($this->defaultModel::all());
         view->ui([
             'vendors/js/tables/datatable/datatables.min',
             'vendors/js/tables/datatable/dataTables.bootstrap4.min',
@@ -271,6 +272,97 @@ class PriceSuggestion extends ControllerScheme
             echo 'deleteSuccess';
         } else {
             echo 'DeleteFailed';
+        }
+    }
+
+    public function ExportSuggestion(int $suggestId): void
+    {
+        $getSuggestion = $this->defaultModel::query()->find($suggestId);
+
+        if ($getSuggestion) {
+            $contactData = $getSuggestion->contactData;
+            $brandData = $getSuggestion->brand;
+
+            $contactPhone = $contactData->contactPhones;
+            $invoiceDetail = $getSuggestion->invoiceDetail;
+            $settings = $getSuggestion->settings;
+
+            $data = [
+                'title' => 'پیشنهاد قیمت',
+                'number' => $getSuggestion->price_suggestion_number,
+                'date' => jdate("Y/m/d", strtotime($getSuggestion->created_at)),
+                'logo_path' => "Storage/brands/{$brandData->logo_address}",
+
+                'customer' => [
+                    'name' => $contactData->contactFullName,
+                    'national_code' => $contactData->national_code,
+                    'phone' => $contactPhone->first()->phone_number ?? '',
+                    'postal_code' => $contactData->postal_code,
+                    'address' => $contactData->address,
+                ],
+                'seller' => [
+                    'name' => $brandData->company_name,
+                    'national_code' => $brandData->national_id,
+                    'phone' => $brandData->phone_number,
+                    'postal_code' => $brandData->postal_code,
+                    'address' => $brandData->address,
+                ],
+
+                'items' => $getSuggestion->priceSuggestionProducts->map(static function ($item) {
+                    return [
+                        'description' => $item->product->label,
+                        'quantity' => $item->amount,
+                        'unit' => $item->unit()->label,
+                        'unit_price' => $item->total_unit_price,
+                        'total' => $item->total_product_price,
+                    ];
+                })->all(),
+
+                'conditions' => [],
+                'bottom_invoice_text' => $getSuggestion->description,
+
+                'applicant_name' => '',
+                'signature_path' => "",
+            ];
+
+            $quotation = new \Packages\Quotation\QuotationGenerator($data, 'suggestion_template');
+
+            $template = $quotation->render();
+
+            $instance = new \Packages\Services\Pdf\MpdfService();
+
+            $mpdf = $instance->makePdfObject([
+                'debug' => true,
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'setAutoTopMargin' => 'stretch',
+                'setAutoBottomMargin' => 'stretch',
+                'pagenumPrefix' => ' صفحه ',
+                'nbpgPrefix' => ' از ',
+                'margin_left' => 0,
+                'margin_right' => 0,
+                'margin_top' => 0,
+                'margin_bottom' => 30
+            ]);
+
+            $mpdf->SetDirectionality('rtl');
+
+            $stylesheet = file_get_contents(
+                'packages/Quotation/templates/suggestion_template/suggestion_template.css'
+            );
+
+            $mpdf->AddPage();
+
+            $mpdf->WriteHTML($stylesheet, 1);
+            $mpdf->WriteHTML($template);
+
+            $mpdf->SetProtection(
+                ['print'],
+                '',
+                'OWrVap6Uet2sgQ'
+            );
+
+            $mpdf->Output('quotation.pdf', 'I');
         }
     }
 }

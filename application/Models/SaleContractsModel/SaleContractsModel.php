@@ -6,7 +6,9 @@ use App\Models\AddendumSaleContractsModel\AddendumSaleContractsModel;
 use App\Models\CancelledSaleContractsModel\CancelledSaleContractsModel;
 use App\Models\ProformaInvoiceModel\ProformaInvoiceModel;
 use App\Models\UserModel\UserModel;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -27,9 +29,9 @@ class SaleContractsModel extends Model
         'deleted_at'
     ];
 
-    public function proformaInvoice(): HasOne
+    public function proformaInvoice(): BelongsTo
     {
-        return $this->hasOne(ProformaInvoiceModel::class, 'id', 'proforma_invoice_id');
+        return $this->belongsTo(ProformaInvoiceModel::class, 'proforma_invoice_id');
     }
 
     public function expert(): HasOne
@@ -45,6 +47,11 @@ class SaleContractsModel extends Model
     public function cancelContract(): HasOne
     {
         return $this->hasOne(CancelledSaleContractsModel::class, 'sale_contract_id', 'id');
+    }
+
+    public function createContractDate(): Attribute
+    {
+        return Attribute::make(get:fn()=>jdate("Y/m/d",strtotime($this->created_at)));
     }
 
 }

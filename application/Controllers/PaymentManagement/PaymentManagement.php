@@ -30,7 +30,6 @@ class PaymentManagement extends ControllerScheme
 
     public function main(): void
     {
-        $_ENV['APP_DEBUG'] = 1;
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
@@ -80,6 +79,21 @@ class PaymentManagement extends ControllerScheme
         ], [], [
             //var
         ])->display('PaymentManagement/edit-PaymentManagement.tpl');
+    }
+
+    public function viewIndex($id): void
+    {
+        $_ENV['APP_DEBUG'] = 1;
+        view->setPageTitle(self::pluralName);
+        view->setSingleName(self::singleName);
+        view->setPluralName(self::pluralName);
+        //name this model
+        view->setModel(PaymentManagementModel::query()->find($id));
+        view->ui([
+            //'js/PaymentManagement/edit-PaymentManagement'
+        ], [], [
+            //var
+        ])->display('PaymentManagement/view-PaymentManagement.tpl');
     }
 
 //    public function viewIndex($id)
@@ -187,7 +201,7 @@ class PaymentManagement extends ControllerScheme
                             Response::success([
                                 'paymentId' => $add->id,
                                 'amount' => $addCheque->cheque_amount
-                            ],'چک با موفقیت ثبت شد');
+                            ], 'چک با موفقیت ثبت شد');
                         } else {
                             Response::error('خطا در ثبت چک');
                         }
@@ -212,7 +226,7 @@ class PaymentManagement extends ControllerScheme
                         Response::success([
                             'paymentId' => $add->id,
                             'amount' => $add->amount_paid
-                        ],'واریزی با موفقیت ثبت شد');
+                        ], 'واریزی با موفقیت ثبت شد');
                     }
                     break;
             }

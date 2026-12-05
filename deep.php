@@ -101,7 +101,7 @@ class $modelName extends Model
 {
     protected \$table = "";
     protected \$primaryKey = 'id';
-    public \$timestamps = false;
+    public \$timestamps = true;
     
     use SoftDeletes;
 
@@ -415,6 +415,10 @@ TPL;
         echo " - make:route [name] / make route and append to end of route file\n";
         echo " - make:all [name] / make model and controller\n";
         echo " - make:service [name] / make service\n";
+        echo " - make:allView [name] / make views tpl\n";
+        echo " - make:mainView [name] / make just main views tpl\n";
+        echo " - make:addView [name] / make just add views tpl\n";
+        echo " - make:editView [name] / make just edit views tpl\n";
     }
 }
 
@@ -432,7 +436,10 @@ if (php_sapi_name() === 'cli') {
         'make:all' => 'makeAll',
         'make:route' => 'makeRoute',
         'make:service' => 'makeService',
-        'make:view' => 'makeView'
+        'make:allView' => 'makeAllView',
+        'make:mainView' => 'makeMainSample',
+        'make:addView' => 'makeAddSample',
+        'make:editView' => 'makeEditSample',
     ];
 
     if (isset($map[$command])) {
