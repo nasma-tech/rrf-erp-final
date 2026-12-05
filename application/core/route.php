@@ -212,7 +212,7 @@ $router->mount('/ProductGrad', function () use ($router) {
     ]);
 });
 $router->mount('/brands', function () use ($router) {
-    dynamicRoute($router, App\Controllers\brands\brands::class,[
+    dynamicRoute($router, App\Controllers\brands\brands::class, [
         [
             'method' => 'GET',
             'path' => '/getBrandData/(\d+)',
@@ -473,6 +473,11 @@ $router->mount('/PriceSuggestion', function () use ($router) {
         ],
         [
             'method' => 'GET',
+            'path' => '/ExportSuggestion(/\d+)',
+            'action' => 'ExportSuggestion'
+        ],
+        [
+            'method' => 'GET',
             'path' => "/GetChargesDeductionsList/(\d+)",
             'action' => 'GetChargesDeductionsList'
         ]
@@ -672,6 +677,11 @@ $router->mount('/WarehouseInventory', function () use ($router) {
             'method' => 'POST',
             'path' => "/checkProductAvailabilityForm",
             'action' => 'checkProductAvailabilityForm'
+        ],
+        [
+            'method' => 'POST',
+            'path' => "/main",
+            'action' => 'getReportForm'
         ]
     ]);
 });
