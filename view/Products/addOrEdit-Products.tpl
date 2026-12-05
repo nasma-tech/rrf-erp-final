@@ -147,9 +147,9 @@
                                 <label for="customer_price">قیمت مصرف کننده</label>
                                 <div class="input-group">
                                     <input class="form-control" type="text" name="customer_price"
-                                           disabled
                                            value="{((isset($getData.customer_price)) ? number_format($getData.customer_priceault) : '')}"
                                            id="customer_price"
+                                           readonly
                                            required>
                                     <div class="input-group-append">
                                         <span class="input-group-text">ریال</span>
