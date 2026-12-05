@@ -647,12 +647,20 @@ $router->mount('/EntryWarehouse', function () use ($router) {
             'method' => 'POST',
             'path' => '/EntryWarehouseEdit/(\d+)',
             'action' => 'EntryWarehouseEdit'
+        ],[
+            'method' => 'GET',
+            'path' => '/getPackageByProduct/(\d+)',
+            'action' => 'getPackageByProduct'
         ],
         [
             'method' => 'POST',
             'path' => '/EntryWarehouseDelete/(\d+)',
             'action' => 'EntryWarehouseDelete'
-        ]
+        ],[
+            'method' => 'POST',
+            'path' => "/FindAllProduct",
+            'action' => 'FindAllProduct'
+        ],
     ]);
 });
 $router->mount('/ExitWarehouse', function () use ($router) {
