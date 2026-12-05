@@ -1534,7 +1534,7 @@ class ProformaInvoice extends ControllerScheme
             "country_id" => $data['country_id'],
             "state_id" => $data['state_id'],
             "city_id" => $data['city_id'],
-            "address" => $data[' address'] ?? [],
+            "address" => $data['address'] ?? "",
             "user_id" => userObject()->userId
         ];
         $add = AddressAnnouncementModel::query()->create($makeData);

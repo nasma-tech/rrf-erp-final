@@ -56,6 +56,7 @@
                                                        value="{$partItem.id}"
                                                        name="exitData[{$partItem.id}][part_item_id]">
                                                 <input class="form-control outBandAmount outBandAmount_{$item.id}"
+                                                       required
                                                        data-part="{$item.id}"
                                                         {($partItem.productExitPartItem.exit_amount|default:'')?'readonly':''}
                                                        value="{$partItem.productExitPartItem.exit_amount|default:''}"
