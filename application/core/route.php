@@ -212,7 +212,7 @@ $router->mount('/ProductGrad', function () use ($router) {
     ]);
 });
 $router->mount('/brands', function () use ($router) {
-    dynamicRoute($router, App\Controllers\brands\brands::class,[
+    dynamicRoute($router, App\Controllers\brands\brands::class, [
         [
             'method' => 'GET',
             'path' => '/getBrandData/(\d+)',
@@ -470,6 +470,16 @@ $router->mount('/PriceSuggestion', function () use ($router) {
             'method' => 'POST',
             'path' => "/removeProductRow",
             'action' => 'removeProductRow'
+        ],
+        [
+            'method' => 'GET',
+            'path' => '/ExportSuggestion(/\d+)',
+            'action' => 'ExportSuggestion'
+        ],
+        [
+            'method' => 'GET',
+            'path' => "/GetChargesDeductionsList/(\d+)",
+            'action' => 'GetChargesDeductionsList'
         ]
     ]);
 });
@@ -642,12 +652,20 @@ $router->mount('/EntryWarehouse', function () use ($router) {
             'method' => 'POST',
             'path' => '/EntryWarehouseEdit/(\d+)',
             'action' => 'EntryWarehouseEdit'
+        ],[
+            'method' => 'GET',
+            'path' => '/getPackageByProduct/(\d+)',
+            'action' => 'getPackageByProduct'
         ],
         [
             'method' => 'POST',
             'path' => '/EntryWarehouseDelete/(\d+)',
             'action' => 'EntryWarehouseDelete'
-        ]
+        ],[
+            'method' => 'POST',
+            'path' => "/FindAllProduct",
+            'action' => 'FindAllProduct'
+        ],
     ]);
 });
 $router->mount('/ExitWarehouse', function () use ($router) {
@@ -659,6 +677,11 @@ $router->mount('/WarehouseInventory', function () use ($router) {
             'method' => 'POST',
             'path' => "/checkProductAvailabilityForm",
             'action' => 'checkProductAvailabilityForm'
+        ],
+        [
+            'method' => 'POST',
+            'path' => "/main",
+            'action' => 'getReportForm'
         ]
     ]);
 });
@@ -852,6 +875,10 @@ $router->mount('/PackagingConversion', function () use ($router) {
         ]);
     });
 });
+$router->mount('/PriceSuggestionSetting', function () use ($router) {
+    dynamicRoute($router, App\Controllers\PriceSuggestionSetting\PriceSuggestionSetting::class);
+});
+
 $router->mount('/Officialinvoices', function () use ($router) {
     dynamicRoute($router, App\Controllers\Officialinvoices\Officialinvoices::class);
 });

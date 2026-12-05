@@ -2,6 +2,7 @@
 
 namespace App\Models\EntryWarehousePackageModel;
 
+use App\Models\ProductModel\ProductModel;
 use App\Models\WarehousesModel\WarehousesModel;
 use App\Models\UserModel\UserModel;
 use Illuminate\Database\Eloquent\Model;

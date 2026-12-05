@@ -257,7 +257,7 @@ const dataTable = (
     paging = true,
     info = true,
     showButton = true,
-    order = [[0, 'desc']]
+    order = [[0, 'asc']]
 ) => {
 
     let buttonsData = (showButton ? [{

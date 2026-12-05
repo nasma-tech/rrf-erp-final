@@ -5,6 +5,7 @@ namespace App\Controllers\ProformaInvoiceSettings;
 use App\Controllers\scheme\ControllerScheme;
 use App\Models\brandsModel\brandsModel;
 use App\Models\ChargesDeductionsModel\ChargesDeductionsModel;
+use App\Models\ProformaInvoiceSettings_logModel\ProformaInvoiceSettings_logModel;
 use App\Models\ProformaInvoiceSettingsModel\ProformaInvoiceSettingsModel;
 
 class ProformaInvoiceSettings extends ControllerScheme
@@ -59,33 +60,15 @@ class ProformaInvoiceSettings extends ControllerScheme
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
         //name this model
-        view->setModel();
+        view->setModel(ProformaInvoiceSettingsModel::query()->findOrFail($id));
         view->ui([
-            //'js/ProformaInvoiceSettings/edit-ProformaInvoiceSettings'
+            'vendors/js/Sortable/Sortable.min',
+            'js/ProformaInvoiceSettings/add|edit-ProformaInvoiceSettings'
         ], [], [
             //var
-        ])->display('ProformaInvoiceSettings/edit-ProformaInvoiceSettings.tpl');
-    }
-
-    public function add(): void
-    {
-        csrf->csrfValidate();
-        $data = $this->requestArray();
-        $chargesDeductions = [];
-        foreach ($data['chargesDeductions'] as $key => $item) {
-            $chargesDeductions[] = [
-                'charges_deduction_id' => $key,
-                'netSumMerge' => isset($item['netSumMerge']),
-            ];
-        }
-        $make = [
-            'brand_id' => $data['brand_id'],
-            'charges_deductions_order' => json_encode($chargesDeductions, JSON_UNESCAPED_UNICODE),
-            'top_invoice_text'=>$data['top_invoice_text'],
-            'bottom_invoice_text'=>$data['bottom_invoice_text'],
-            'payment_terms'=>$data['payment_terms'],
-        ];
-        ProformaInvoiceSettingsModel::query()->create($make);
+            'brands' => brandsModel::query()->get(),
+            'chargesDeductions' => ChargesDeductionsModel::query()->get()
+        ])->display('ProformaInvoiceSettings/add|edit-ProformaInvoiceSettings.tpl');
     }
 
     public function getChargesDeductionsSetting(): void
@@ -129,12 +112,112 @@ class ProformaInvoiceSettings extends ControllerScheme
                 ];
             }
             $result['settings'] = [
-                'bottom_invoice_text'=>$get->bottom_invoice_text,
-                'payment_terms'=>$get->payment_terms,
+                'bottom_invoice_text' => $get->bottom_invoice_text,
+                'payment_terms' => $get->payment_terms,
             ];
             echo json_encode($result, JSON_UNESCAPED_UNICODE);
         } else {
             echo 'notFound';
         }
     }
+
+
+    public function add(): void
+    {
+        csrf->csrfValidate();
+
+        $data = $this->requestArray();
+
+        $chargesDeductions = [];
+
+        foreach ($data['chargesDeductions'] as $key => $item) {
+            $chargesDeductions[] = [
+                'charges_deduction_id' => $key,
+                'netSumMerge' => isset($item['netSumMerge']),
+            ];
+        }
+
+        $make = [
+            'brand_id' => $data['brand_id'],
+            'charges_deductions_order' => json_encode($chargesDeductions, JSON_UNESCAPED_UNICODE),
+            'top_invoice_text' => $data['top_invoice_text'],
+            'bottom_invoice_text' => $data['bottom_invoice_text'],
+            'payment_terms' => $data['payment_terms'],
+            'custom_brand_name' => $data['custom_brand_name'],
+            'user_id' => userObject()->userId,
+        ];
+
+        $add = ProformaInvoiceSettingsModel::query()->updateOrCreate(
+            ['brand_id' => $data['brand_id']],
+            $make
+        );
+
+        if ($add && !empty($_FILES['custom_brand_logo']['name'])) {
+            $add->update([
+                'custom_brand_logo' => fileHelper->fileUpload(
+                    "proformaInvoiceSettings",
+                    "custom_brand_logo",
+                    $add->id
+                )
+            ]);
+        }
+
+        $this->successCallBack('/ProformaInvoiceSettings/main');
+    }
+
+    public function edit($id): void
+    {
+        csrf->csrfValidate();
+
+        $model = ProformaInvoiceSettingsModel::query()->findOrFail($id);
+
+        // Save current data before editing
+        $logData = $model->getAttributes();
+
+        unset($logData['id']);
+
+        $logData['ProformaInvoiceSettings_id'] = $model->id;
+
+        ProformaInvoiceSettings_logModel::query()->create($logData);
+
+        // Get request data
+        $data = $this->requestArray();
+
+        $chargesDeductions = [];
+
+        foreach ($data['chargesDeductions'] ?? [] as $key => $item) {
+            $chargesDeductions[] = [
+                'charges_deduction_id' => $key,
+                'netSumMerge' => isset($item['netSumMerge']),
+            ];
+        }
+
+        $update = [
+            'brand_id' => $data['brand_id'],
+            'charges_deductions_order' => json_encode(
+                $chargesDeductions,
+                JSON_UNESCAPED_UNICODE
+            ),
+            'top_invoice_text' => $data['top_invoice_text'],
+            'bottom_invoice_text' => $data['bottom_invoice_text'],
+            'payment_terms' => $data['payment_terms'],
+            'custom_brand_name' => $data['custom_brand_name'],
+            'user_id' => userObject()->userId,
+        ];
+
+        $model->update($update);
+
+        // Update logo if a new file is uploaded
+        if (!empty($_FILES['custom_brand_logo']['name'])) {
+            $model->update([
+                'custom_brand_logo' => fileHelper->fileUpload(
+                    "proformaInvoiceSettings",
+                    "custom_brand_logo",
+                    $model->id
+                )
+            ]);
+        }
+        $this->successCallBack('/ProformaInvoiceSettings/main');
+    }
+
 }
