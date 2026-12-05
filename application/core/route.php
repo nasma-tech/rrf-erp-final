@@ -75,6 +75,11 @@ $router->mount('/dashboard', function () use ($router) {
 $router->mount('/users', function () use ($router) {
     dynamicRoute($router, users::class, [
         [
+            'method' => 'GET',
+            'path' => '/getUsersForm',
+            'action' => 'getUsersForm'
+        ],
+        [
             'method' => 'POST',
             'path' => '/getUsersForm',
             'action' => 'getUsersForm'
@@ -428,6 +433,11 @@ $router->mount('/ContactAcquisitionSources', function () use ($router) {
 });
 $router->mount('/WorkGroups', function () use ($router) {
     dynamicRoute($router, WorkGroups::class, [
+        [
+            'method' => 'GET',
+            'path' => '/getWorkGroupsIndex',
+            'action' => 'getWorkGroupsIndex'
+        ],
         [
             'method' => 'POST',
             'path' => '/getWorkGroupsIndex',
