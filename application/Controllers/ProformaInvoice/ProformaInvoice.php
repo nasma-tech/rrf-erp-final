@@ -62,6 +62,7 @@ class ProformaInvoice extends ControllerScheme
             ['vendors/css/tables/datatable/datatables.min'],
             [
                 'list' => ProformaInvoiceModel::query()
+                    ->orderByDesc('id')
                     ->withCount('paymentAllocation')
                     ->get()
             ])->display('ProformaInvoice/ProformaInvoice.tpl');
