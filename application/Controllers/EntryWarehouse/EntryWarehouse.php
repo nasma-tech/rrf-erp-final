@@ -89,7 +89,7 @@ class EntryWarehouse extends ControllerScheme
             $data["title"],
             $data["warehouse_id"],
             $data['wareHousePartDescription'],
-            date("Y-m-d H:i:s", $data['entryDateTime']),
+            date("Y-m-d H:i:s", dateTimeHelper->convertDateToTimestamp($data['entryDateTime'])),
             ($data['driver_plaques'] ?? []),
             ($data['files'] ?? []),
         );
