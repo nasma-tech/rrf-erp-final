@@ -183,7 +183,6 @@ class ProformaInvoiceSettings extends ControllerScheme
 
         // Get request data
         $data = $this->requestArray();
-
         $chargesDeductions = [];
 
         foreach ($data['chargesDeductions'] ?? [] as $key => $item) {
@@ -192,6 +191,7 @@ class ProformaInvoiceSettings extends ControllerScheme
                 'netSumMerge' => isset($item['netSumMerge']),
             ];
         }
+
 
         $update = [
             'brand_id' => $data['brand_id'],
@@ -205,7 +205,6 @@ class ProformaInvoiceSettings extends ControllerScheme
             'custom_brand_name' => $data['custom_brand_name'],
             'user_id' => userObject()->userId,
         ];
-
         $model->update($update);
 
         // Update logo if a new file is uploaded
