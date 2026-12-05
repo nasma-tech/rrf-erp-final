@@ -3,8 +3,12 @@
 namespace App\Controllers\ProductExitParts;
 
 use App\Controllers\scheme\ControllerScheme;
+use App\Models\PartExitDebtModel\PartExitDebtModel;
+use App\Models\PaymentAllocationModel\PaymentAllocationModel;
+use App\Models\PaymentAllocationPartModel\PaymentAllocationPartModel;
 use App\Models\ProductExitPartItemsModel\ProductExitPartItemsModel;
 use App\Models\ProductExitPartsModel\ProductExitPartsModel;
+use Illuminate\Support\Facades\DB;
 
 class ProductExitParts extends ControllerScheme
 {
@@ -67,60 +71,153 @@ class ProductExitParts extends ControllerScheme
     {
         csrf->csrfValidate();
         $data = $this->requestArray();
-        $makeExitPart = [
-            'proforma_invoice_id' => $data['proforma_invoice_id'],
-            'product_part_id' => $data['part_id'],
-            'user_id' => userObject()->userId,
-        ];
-        $addExitPart = ProductExitPartsModel::query()->create($makeExitPart);
-        if ($addExitPart) {
-            $get = json_decode($addExitPart->productParts->proformaInvoice->invoiceDetail->charges_deductions, true);
-            if (isset($data['exitData'])) {
-                foreach ($data['exitData'] as $item) {
-                    $exit_amount = numberNormalizer->removePriceSeparator($item['exit_amount']);
-                    $sum_unit_price = $item['total_unit_price'] * $exit_amount;
-                    $sumTaxTotal = 0;
-                    $exit_part_total_sum = 0;
-                    $sumTax = [];
-                    foreach ($get as $row) {
-                        if ($row['netSumMerge']) {
-                            $sumTax[] = [
-                                'title' => $row['title'],
-                                'charges_deduction_id' => $row['charges_deduction_id'],
-                                'coefficient' => round($row['coefficient'] - 1, 2),
-                                'netSumMerge' => $row['netSumMerge'],
-                                'identifier' => $row['identifier'],
-                                'sum' => $sum_unit_price * ($row['coefficient'] - 1)
-                            ];
-                            $sumTaxTotal += $sum_unit_price * ($row['coefficient'] - 1);
-                            $exit_part_total_sum += $sum_unit_price * ($row['coefficient'] - 1);
-                        } else {
-                            $sumTax[] = [
-                                'title' => $row['title'],
-                                'charges_deduction_id' => $row['charges_deduction_id'],
-                                'coefficient' => round($row['coefficient'] - 1, 2),
-                                'netSumMerge' => $row['netSumMerge'],
-                                'identifier' => $row['identifier'],
-                                'sum' => ($sumTaxTotal + $sum_unit_price) * ($row['coefficient'] - 1)
-                            ];
-                            $exit_part_total_sum += ($sumTaxTotal + $sum_unit_price) * ($row['coefficient'] - 1);
+        try {
+            ProductExitPartsModel::query()->getConnection()->transaction(function () use ($data) {
+                $makeExitPart = [
+                    'proforma_invoice_id' => $data['proforma_invoice_id'],
+                    'product_part_id' => $data['part_id'],
+                    'user_id' => userObject()->userId,
+                ];
+                $addExitPart = ProductExitPartsModel::query()->create($makeExitPart);
+                $get = json_decode($addExitPart->productParts->proformaInvoice->invoiceDetail->charges_deductions, true);
+                if (isset($data['exitData'])) {
+                    $total_sum_part = 0;
+                    foreach ($data['exitData'] as $item) {
+                        $exit_amount = numberNormalizer->removePriceSeparator($item['exit_amount']);
+                        $sum_unit_price = $item['total_unit_price'] * $exit_amount;
+                        $sumTaxTotal = 0;
+                        $exit_part_total_sum = 0;
+                        $sumTax = [];
+                        foreach ($get as $row) {
+                            if ($row['netSumMerge']) {
+                                $sumTax[] = [
+                                    'title' => $row['title'],
+                                    'charges_deduction_id' => $row['charges_deduction_id'],
+                                    'coefficient' => round($row['coefficient'] - 1, 2),
+                                    'netSumMerge' => $row['netSumMerge'],
+                                    'identifier' => $row['identifier'],
+                                    'sum' => round($sum_unit_price * ($row['coefficient'] - 1))
+                                ];
+                                $sumTaxTotal += round($sum_unit_price * ($row['coefficient'] - 1));
+                                $exit_part_total_sum += round($sum_unit_price * ($row['coefficient'] - 1));
+                            } else {
+                                $sumTax[] = [
+                                    'title' => $row['title'],
+                                    'charges_deduction_id' => $row['charges_deduction_id'],
+                                    'coefficient' => round($row['coefficient'] - 1, 2),
+                                    'netSumMerge' => $row['netSumMerge'],
+                                    'identifier' => $row['identifier'],
+                                    'sum' => round(($sumTaxTotal + $sum_unit_price) * ($row['coefficient'] - 1))
+                                ];
+                                $exit_part_total_sum += round(($sumTaxTotal + $sum_unit_price) * ($row['coefficient'] - 1));
+                            }
                         }
+                        $makeExitPartItems = [
+                            'product_exit_part_id' => $addExitPart->id,
+                            'product_exit_part_item_id' => $item['part_item_id'],
+                            'exit_amount' => $exit_amount,
+                            'unit_price' => $item['total_unit_price'],
+                            'sum_unit_price' => $sum_unit_price,
+                            'invoice_sum_tax_details' => json_encode($sumTax, JSON_UNESCAPED_UNICODE),
+                            'exit_part_total_sum' => round($exit_part_total_sum + $sum_unit_price),
+                        ];
+                        $total_sum_part += round($exit_part_total_sum + $sum_unit_price);
+                        ProductExitPartItemsModel::query()->create($makeExitPartItems);
                     }
-                    $makeExitPartItems = [
-                        'product_exit_part_id' => $addExitPart->id,
-                        'product_exit_part_item_id' => $item['part_item_id'],
-                        'exit_amount' => $exit_amount,
-                        'unit_price' => $item['total_unit_price'],
-                        'sum_unit_price' => $sum_unit_price,
-                        'invoice_sum_tax_details' => json_encode($sumTax, JSON_UNESCAPED_UNICODE),
-                        'exit_part_total_sum' => $exit_part_total_sum + $sum_unit_price,
-                    ];
-                    ProductExitPartItemsModel::query()->create($makeExitPartItems);
+                    $addExitPart->update(['total_sum_part' => $total_sum_part]);
+                    $this->dynamicAllocationPaymentToPart($addExitPart->id);
                 }
-                $this->successCallBack("/ProformaInvoice/process/{$data['proforma_invoice_id']}", "ثبت خروج پارت با موفقیت انجام شد");
-            }
-        } else {
+            });
+            $this->successCallBack("/ProformaInvoice/process/{$data['proforma_invoice_id']}",  $this->dynamicAllocationPaymentToPart($addExitPart->id)['message']);
+        } catch (\Exception $exception) {
             $this->failedCallBack("/ProformaInvoice/process/{$data['proforma_invoice_id']}", "خطا در ثبت پارت خروج");
         }
     }
+
+
+    private function dynamicAllocationPaymentToPart($productExitPartId): array
+    {
+        $partExit = ProductExitPartsModel::query()
+            ->lockForUpdate()
+            ->findOrFail($productExitPartId);
+        $invoiceId = $partExit->proforma_invoice_id;
+        $totalDebt = $partExit->total_sum_part;
+        $allocatedToPart = PaymentAllocationPartModel::query()
+            ->where('product_exit_part_id', $productExitPartId)
+            ->sum('amount');
+        $remainingDebt = max(0, $totalDebt - $allocatedToPart);
+        if ($remainingDebt <= 0) {
+            return [
+                'success' => true,
+                'message' => 'این پارت قبلاً به طور کامل تسویه شده است',
+                'total_debt' => $totalDebt,
+                'allocated_amount' => 0,
+                'remaining_debt' => 0,
+                'is_settled' => true
+            ];
+        }
+        $paymentAllocations = PaymentAllocationModel::query()
+            ->where('invoice_id', $invoiceId)
+            ->where('status', 1)
+            ->orderBy('payment_amount', 'asc')
+            ->orderBy('id', 'asc')
+            ->lockForUpdate()
+            ->get();
+        $totalAllocatedNow = 0;
+        $allocationDetails = [];
+        foreach ($paymentAllocations as $paymentAllocation) {
+            if ($remainingDebt <= 0) {
+                break;
+            }
+            $alreadyAllocated = PaymentAllocationPartModel::query()
+                ->where('payment_allocation_id', $paymentAllocation->id)
+                ->sum('amount');
+            $totalPaymentAllocation = $paymentAllocation->payment_amount;
+            $remainingAllocation = max(0,$totalPaymentAllocation - $alreadyAllocated);
+            if ($remainingAllocation <= 0) {
+                continue;
+            }
+            $allocationAmount = min(
+                $remainingAllocation,
+                $remainingDebt
+            );
+            $newAllocation = PaymentAllocationPartModel::query()->create([
+                'payment_allocation_id' => $paymentAllocation->id,
+                'product_exit_part_id' => $productExitPartId,
+                'debt_id' => null,
+                'amount' => $allocationAmount,
+                'user_id' => userObject()->userId
+            ]);
+            $remainingDebt -= $allocationAmount;
+            $totalAllocatedNow += $allocationAmount;
+            $allocationDetails[] = [
+                'payment_allocation_id' => $paymentAllocation->id,
+                'payment_allocation_amount' => $totalPaymentAllocation,
+                'previously_allocated' => $alreadyAllocated,
+                'allocated_now' => $allocationAmount,
+                'remaining_allocation' => $remainingAllocation - $allocationAmount,
+                'payment_allocation_part_id' => $newAllocation->id
+            ];
+        }
+        if ($remainingDebt > 0) {
+            $makeDebt = [
+                'product_exit_part_id' => $partExit->id,
+                'debt_amount' => $remainingDebt,
+                'user_id' => userObject()->userId,
+            ];
+            PartExitDebtModel::query()->create($makeDebt);
+        }
+        return [
+            'success' => true,
+            'message' => ($remainingDebt <= 0 ? 'پارت خروج با موفقیت تسویه شد' : 'تخصیص انجام شد؛ اما مانده بدهی پارت هنوز تسویه نشده است'),
+            'total_debt' => $totalDebt,
+            'previous_allocated' => $allocatedToPart,
+            'allocated_amount' => $totalAllocatedNow,
+            'total_allocated' => $allocatedToPart + $totalAllocatedNow,
+            'remaining_debt' => max(0, $remainingDebt),
+            'is_settled' => $remainingDebt <= 0,
+            'allocation_details' => $allocationDetails
+        ];
+    }
+
 }
