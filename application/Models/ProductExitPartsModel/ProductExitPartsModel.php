@@ -3,6 +3,8 @@
 namespace App\Models\ProductExitPartsModel;
 
 use App\Models\AddressAnnouncementModel\AddressAnnouncementModel;
+use App\Models\PartExitDebtModel\PartExitDebtModel;
+use App\Models\PaymentAllocationPartModel\PaymentAllocationPartModel;
 use App\Models\ProductExitPartItemsModel\ProductExitPartItemsModel;
 use App\Models\ProductPartModel\ProductPartModel;
 use App\Models\ProformaInvoiceModel\ProformaInvoiceModel;
@@ -23,6 +25,7 @@ class ProductExitPartsModel extends Model
     protected $fillable = [
         'proforma_invoice_id',
         'product_part_id',
+        'total_sum_part',
         'user_id',
         'updated_at',
         'deleted_at'
@@ -46,6 +49,16 @@ class ProductExitPartsModel extends Model
     public function productExitPartItems(): HasMany
     {
         return $this->hasMany(ProductExitPartItemsModel::class,'product_exit_part_id','id');
+    }
+
+    public function paymentPartAllocation(): HasMany
+    {
+        return $this->hasMany(PaymentAllocationPartModel::class,'product_exit_part_id','id');
+    }
+
+    public function partDebt(): HasOne
+    {
+        return $this->hasOne(PartExitDebtModel::class,'product_exit_part_id','id');
     }
 
 }

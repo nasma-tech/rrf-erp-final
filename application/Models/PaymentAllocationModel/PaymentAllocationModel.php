@@ -2,12 +2,14 @@
 
 namespace App\Models\PaymentAllocationModel;
 
+use App\Models\PaymentAllocationPartModel\PaymentAllocationPartModel;
 use App\Models\PaymentManagementModel\PaymentManagementModel;
 use App\Models\ProformaInvoiceDetailsModel\ProformaInvoiceDetailsModel;
 use App\Models\ProformaInvoiceModel\ProformaInvoiceModel;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -50,6 +52,11 @@ class PaymentAllocationModel extends Model
     public function allocationDate(): Attribute
     {
         return Attribute::make(get:fn()=>jdate("Y/m/d",strtotime($this->created_at)));
+    }
+
+    public function paymentPartAllocation(): HasMany
+    {
+        return $this->hasMany(PaymentAllocationPartModel::class,'payment_allocation_id','id');
     }
 
 

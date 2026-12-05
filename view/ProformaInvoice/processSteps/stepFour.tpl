@@ -1,13 +1,28 @@
-<div class="row">
+<div class="row product-exit-wrapper">
     {foreach $productPart as $item}
         <div class="col-md-12">
-            <form action="/ProductExitParts/add" method="post">
+            <form id="formExitPart_{$item.id}" action="/ProductExitParts/add" method="post">
                 <input type="hidden" name="part_id" value="{$item.id}">
                 <input type="hidden" name="proforma_invoice_id" value="{$item.proforma_invoice_id}">
+                <input type="hidden" name="approvedPaymentPart" id="approvedPaymentPart"
+                       value="{$paymentData['approvedPayment']}">
                 {$csrf->csrfTokenInput()}
                 <div class="card shadow border" style="margin-top: 6px">
                     <div class="card-content">
                         <div class="card-body">
+                            {if $item.productExitPart.partDebt.debt_amount|default:''}
+                                <div class="part-debt-info">
+                                    <i class="bx bx-error-circle"></i>
+                                    مانده بدهی:
+                                    <code>{$item.productExitPart.partDebt.debt_amount|number_format|default:0}</code>
+                                    ریال
+                                </div>
+                            {elseif $item.productExitPart|default:''}
+                                <div class="part-settled-info">
+                                    <i class="bx bx-check-circle"></i>
+                                    پارت تسویه شده است
+                                </div>
+                            {/if}
                             <div class="table-responsive">
                                 {assign var="decodeChargesDeductions" value=json_decode($item.proformaInvoice.invoiceDetail.charges_deductions,true)}
                                 <table class="table table-striped table-hover text-center">
@@ -99,14 +114,20 @@
                         </div>
                     </div>
                     <div class="card-footer d-flex justify-content-between border-top">
-                        <small class="text-danger" style="font-size: 10px">توجه : در محاسبات بالا اعشار ها حذف شده
+                        <small class="text-danger" style="font-size: 10px">توجه : در محاسبات بالا اعداد رند شده اند
                             است</small>
                         {if !$item.productExitPart}
-                            <button class="btn btn-sm btn-light-primary">ثبت خروج</button>
+                            <button class="btn btn-sm btn-light-primary exitPartSubmit" data-part="{$item.id}">ثبت
+                                خروج
+                            </button>
                         {else}
-                            <div class="badge badge-light-success" style="font-size: 10px">
-                                در مورخ <code>{jdate("Y/m/d | H:i" ,strtotime($item.productExitPart.created_at))}</code>
-                                اعلام خروج توسط <code>{$item.expert.full_name}</code> انجام شده است .
+                            <div class="exit-registered">
+                                <i class="bx bx-check-circle"></i>
+                                در مورخ
+                                <code>{jdate("Y/m/d | H:i" ,strtotime($item.productExitPart.created_at))}</code>
+                                توسط
+                                <code>{$item.expert.full_name}</code>
+                                ثبت شده است.
                             </div>
                         {/if}
                     </div>
