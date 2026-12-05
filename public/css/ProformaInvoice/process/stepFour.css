@@ -1,0 +1,766 @@
+.part-financial-summary {
+    background: #fff;
+    border: 1px solid #e6ebf2;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-top: 15px;
+    box-shadow: 0 4px 16px rgba(20, 43, 73, .05);
+}
+
+.part-financial-summary-header {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 13px 16px;
+    background: linear-gradient(120deg, #142b49, #203e62);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    position: relative;
+}
+
+.part-financial-summary-header::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 0;
+    height: 100%;
+    width: 3px;
+    background: #d94b55;
+}
+
+.part-financial-summary-header i {
+    font-size: 19px;
+    color: #dce7f5;
+}
+
+.part-financial-summary-body {
+    padding: 8px 15px;
+}
+
+.part-financial-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 2px;
+    border-bottom: 1px dashed #e8edf3;
+    transition: background .2s ease;
+}
+
+.part-financial-row:last-child {
+    border-bottom: 0;
+}
+
+.part-financial-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #59677a;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.part-financial-icon {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.part-financial-icon.received {
+    color: #198754;
+    background: #e9f7ef;
+}
+
+.part-financial-icon.total {
+    color: #315d8c;
+    background: #edf3fa;
+}
+
+.part-financial-icon.balance {
+    color: #d94b55;
+    background: #fff0f0;
+}
+
+.part-financial-value {
+    color: #263b55;
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+    direction: ltr;
+    text-align: left;
+}
+
+.part-financial-value small {
+    color: #8a96a7;
+    font-size: 10px;
+    font-weight: 500;
+    margin-right: 3px;
+}
+
+.part-financial-row.part-financial-balance {
+    margin: 8px -5px 5px;
+    padding: 13px 10px;
+    background: #fff6f6;
+    border: 1px solid #f7dddd;
+    border-radius: 9px;
+}
+
+.part-financial-balance .part-financial-label {
+    color: #a63d46;
+}
+
+.part-financial-balance .balance-value {
+    color: #d64550;
+    font-size: 15px;
+}
+
+@media (max-width: 480px) {
+    .part-financial-row {
+        align-items: flex-start;
+    }
+
+    .part-financial-label {
+        font-size: 11px;
+    }
+
+    .part-financial-value {
+        font-size: 12px;
+    }
+}
+
+
+.erp-debt-popup {
+    border-radius: 16px !important;
+    padding: 20px !important;
+    box-sizing: border-box !important;
+}
+
+.erp-debt-content {
+    width: 100% !important;
+    margin: 12px auto !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+}
+
+.erp-debt-popup .swal2-title {
+    font-size: 19px !important;
+    color: #142b49 !important;
+}
+
+.erp-debt-popup .swal2-icon {
+    margin: 10px auto 15px !important;
+}
+
+.erp-debt-popup .swal2-actions {
+    gap: 8px;
+}
+
+.erp-debt-popup .swal2-confirm,
+.erp-debt-popup .swal2-deny {
+    border-radius: 8px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    padding: 10px 25px !important;
+}
+
+/* Financial summary */
+
+.erp-debt-content .part-financial-summary {
+    width: 100%;
+    box-sizing: border-box;
+    border-radius: 11px;
+    overflow: hidden;
+}
+
+.erp-debt-content .part-financial-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.erp-debt-content .part-financial-label {
+    min-width: 0;
+    flex: 1;
+    font-size: 12px;
+}
+
+.erp-debt-content .part-financial-value {
+    flex-shrink: 0;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+/* Mobile */
+
+@media screen and (max-width: 576px) {
+
+    .erp-debt-popup {
+        width: calc(100vw - 20px) !important;
+        max-width: 420px !important;
+        padding: 16px 10px !important;
+        border-radius: 13px !important;
+    }
+
+    .erp-debt-popup .swal2-title {
+        font-size: 16px !important;
+    }
+
+    .erp-debt-content {
+        margin: 8px auto !important;
+    }
+
+    .erp-debt-content .part-financial-summary-header {
+        padding: 12px 10px;
+        font-size: 12px;
+    }
+
+    .erp-debt-content .part-financial-summary-body {
+        padding: 7px 9px;
+    }
+
+    .erp-debt-content .part-financial-row {
+        padding: 12px 0;
+        gap: 5px;
+    }
+
+    .erp-debt-content .part-financial-label {
+        font-size: 10px;
+        gap: 6px;
+    }
+
+    .erp-debt-content .part-financial-icon {
+        width: 29px;
+        height: 29px;
+        min-width: 29px;
+        font-size: 15px;
+    }
+
+    .erp-debt-content .part-financial-value {
+        font-size: 11px;
+    }
+
+    .erp-debt-content .part-financial-value small {
+        font-size: 9px;
+    }
+
+    .erp-debt-content .part-financial-balance .balance-value {
+        font-size: 12px;
+    }
+
+    .erp-debt-popup .swal2-actions {
+        width: 100%;
+        flex-direction: column-reverse;
+        margin-top: 12px;
+    }
+
+    .erp-debt-popup .swal2-confirm,
+    .erp-debt-popup .swal2-deny {
+        width: 100%;
+        margin: 0 !important;
+    }
+}
+
+
+/* =========================================
+   Product Exit Parts - ERP Component
+   Navy / White / Red
+========================================= */
+
+.product-exit-wrapper {
+    --pex-navy: #142b49;
+    --pex-navy-light: #1d3b60;
+    --pex-red: #d94b55;
+    --pex-border: #e5eaf0;
+    --pex-muted: #78879a;
+    --pex-bg: #f7f9fc;
+    --pex-success: #21966b;
+}
+
+/* Main Card */
+.product-exit-wrapper .card {
+    border: 1px solid var(--pex-border) !important;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 3px 14px rgba(20, 43, 73, .055) !important;
+    transition: box-shadow .25s ease, transform .25s ease;
+}
+
+.product-exit-wrapper .card:hover {
+    box-shadow: 0 7px 22px rgba(20, 43, 73, .10) !important;
+}
+
+.product-exit-wrapper .card-content {
+    background: #fff;
+}
+
+.product-exit-wrapper .card-body {
+    padding: 18px;
+}
+
+/* Debt Information */
+.product-exit-wrapper .part-debt-info {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 13px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    background: #fff5f4;
+    border: 1px solid #f7d8d6;
+    color: #b94343;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.product-exit-wrapper .part-debt-info code {
+    color: #b8323d;
+    font-weight: 800;
+    font-size: 13px;
+}
+
+.product-exit-wrapper .part-settled-info {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 13px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    background: #eaf8f1;
+    border: 1px solid #ccebdc;
+    color: #16835c;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Table */
+.product-exit-wrapper .table-responsive {
+    border: 1px solid var(--pex-border);
+    border-radius: 9px;
+    overflow: auto;
+}
+
+.product-exit-wrapper table {
+    margin-bottom: 0;
+    min-width: 700px;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.product-exit-wrapper table th,
+.product-exit-wrapper table td {
+    vertical-align: middle !important;
+    padding: 11px 12px !important;
+    border-color: var(--pex-border) !important;
+    font-size: 12px;
+}
+
+.product-exit-wrapper table thead th {
+    background: #f1f4f8;
+    color: var(--pex-navy);
+    font-weight: 700;
+    border-bottom: 1px solid #dce3ec !important;
+}
+
+.product-exit-wrapper table thead tr:first-child th {
+    background: var(--pex-navy);
+    color: #fff;
+    font-size: 13px;
+    padding: 13px !important;
+    border-color: var(--pex-navy) !important;
+}
+
+.product-exit-wrapper table thead tr:nth-child(2) th {
+    background: #f1f4f8;
+    color: var(--pex-navy);
+}
+
+.product-exit-wrapper table tbody tr {
+    transition: background .2s ease;
+}
+
+.product-exit-wrapper table tbody tr:hover {
+    background: #f4f7fb;
+}
+
+.product-exit-wrapper table tbody td {
+    color: #394b60;
+    font-weight: 500;
+}
+
+.product-exit-wrapper table tbody td:first-child {
+    font-weight: 700;
+    color: var(--pex-navy);
+}
+
+/* Amount Input */
+.product-exit-wrapper .outBandAmount {
+    min-width: 115px;
+    height: 36px;
+    text-align: center;
+    border: 1px solid #d9e1eb;
+    border-radius: 7px;
+    background: #fff;
+    color: var(--pex-navy);
+    font-size: 13px;
+    font-weight: 700;
+    transition: all .2s ease;
+}
+
+.product-exit-wrapper .outBandAmount:focus {
+    border-color: #5279a5;
+    box-shadow: 0 0 0 3px rgba(42, 91, 145, .10);
+    outline: none;
+}
+
+.product-exit-wrapper .outBandAmount[readonly] {
+    background: #f0f3f7;
+    color: #7d8a99;
+    cursor: not-allowed;
+}
+
+/* Footer Summary */
+.product-exit-wrapper table tfoot th {
+    background: #f5f7fa;
+    color: var(--pex-navy);
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.product-exit-wrapper table tfoot tr:last-child th {
+    background: var(--pex-navy);
+    color: #fff;
+    font-size: 13px;
+    padding: 13px !important;
+}
+
+.product-exit-wrapper table tfoot tr:last-child th:nth-child(2) {
+    color: #fff;
+    font-weight: 800;
+}
+
+/* Card Footer */
+.product-exit-wrapper .card-footer {
+    background: #fafbfd;
+    padding: 13px 18px;
+    border-top: 1px solid var(--pex-border) !important;
+    gap: 12px;
+    align-items: center;
+}
+
+.product-exit-wrapper .card-footer small {
+    color: #bd5555;
+    font-size: 10px !important;
+}
+
+/* Submit Button */
+.product-exit-wrapper .exitPartSubmit {
+    min-width: 115px;
+    padding: 9px 18px;
+    border: none;
+    border-radius: 7px;
+    background: var(--pex-navy);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: 0 3px 8px rgba(20, 43, 73, .15);
+    transition: all .25s ease;
+}
+
+.product-exit-wrapper .exitPartSubmit:hover {
+    background: var(--pex-navy-light);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 13px rgba(20, 43, 73, .2);
+}
+
+.product-exit-wrapper .exitPartSubmit:active {
+    transform: translateY(0);
+}
+
+/* Registered Exit Status */
+.product-exit-wrapper .exit-registered {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 12px;
+    border-radius: 7px;
+    background: #eaf7f0;
+    border: 1px solid #ccebd9;
+    color: #16835c;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.product-exit-wrapper .exit-registered code {
+    color: #176f50;
+    font-weight: 700;
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+    .product-exit-wrapper .card-body {
+        padding: 10px;
+    }
+
+    .product-exit-wrapper .card-footer {
+        flex-direction: column;
+        align-items: stretch !important;
+    }
+
+    .product-exit-wrapper .exitPartSubmit {
+        width: 100%;
+    }
+
+    .product-exit-wrapper .exit-registered {
+        line-height: 2;
+    }
+}
+
+
+/* =========================================
+   PRODUCT EXIT - RESPONSIVE DESIGN
+========================================= */
+
+/* Tablet */
+@media (max-width: 991px) {
+
+    .product-exit-wrapper .card-body {
+        padding: 14px;
+    }
+
+    .product-exit-wrapper table {
+        min-width: 650px;
+    }
+
+    .product-exit-wrapper table th,
+    .product-exit-wrapper table td {
+        padding: 10px 8px !important;
+    }
+
+    .product-exit-wrapper .outBandAmount {
+        width: 105px;
+    }
+
+}
+
+/* Small tablet */
+@media (max-width: 767px) {
+
+    .product-exit-wrapper > div {
+        padding-left: 7px;
+        padding-right: 7px;
+    }
+
+    .product-exit-wrapper .card {
+        border-radius: 10px !important;
+    }
+
+    .product-exit-wrapper .card-body {
+        padding: 11px;
+    }
+
+    .product-exit-wrapper .table-responsive {
+        border: none;
+        overflow: visible;
+    }
+
+    .product-exit-wrapper table {
+        min-width: 0;
+        width: 100%;
+    }
+
+    /* Part heading */
+    .product-exit-wrapper table thead tr:first-child th {
+        padding: 13px !important;
+        border-radius: 8px 8px 0 0;
+    }
+
+    /* Hide column headings */
+    .product-exit-wrapper table thead tr:nth-child(2) {
+        display: none;
+    }
+
+    /* Product rows become cards */
+    .product-exit-wrapper table tbody {
+        display: block;
+        padding: 7px 0;
+    }
+
+    .product-exit-wrapper table tbody tr {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0;
+        margin-bottom: 10px;
+        padding: 7px;
+        border: 1px solid #e6ebf2;
+        border-radius: 9px;
+        background: #fff;
+        box-shadow: 0 2px 7px rgba(20, 43, 73, .035);
+    }
+
+    .product-exit-wrapper table tbody tr td {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        min-width: 0;
+        padding: 9px 8px !important;
+        border: none !important;
+        background: transparent !important;
+        text-align: right;
+        font-size: 11px;
+        overflow-wrap: anywhere;
+    }
+
+    /* Product name */
+    .product-exit-wrapper table tbody tr td:first-child {
+        grid-column: 1 / -1;
+        padding: 10px 9px !important;
+        margin-bottom: 5px;
+        border-bottom: 1px solid #edf0f5 !important;
+        color: #142b49;
+        font-size: 12px;
+        font-weight: 800;
+    }
+
+    /* Field labels */
+    .product-exit-wrapper table tbody tr td:nth-child(2)::before {
+        content: "مقدار اولیه";
+    }
+
+    .product-exit-wrapper table tbody tr td:nth-child(3)::before {
+        content: "واحد";
+    }
+
+    .product-exit-wrapper table tbody tr td:nth-child(4)::before {
+        content: "قیمت واحد";
+    }
+
+    .product-exit-wrapper table tbody tr td:nth-child(5)::before {
+        content: "مقدار خروج";
+    }
+
+    .product-exit-wrapper table tbody tr td:not(:first-child)::before {
+        display: block;
+        margin-bottom: 7px;
+        color: #8a96a5;
+        font-size: 10px;
+        font-weight: 600;
+    }
+
+    /* Exit input */
+    .product-exit-wrapper .outBandAmount {
+        width: 100%;
+        max-width: 100%;
+        height: 38px;
+        font-size: 12px;
+    }
+
+    /* Financial footer */
+    .product-exit-wrapper table tfoot {
+        display: block;
+        margin-top: 10px;
+        border: 1px solid #e5eaf0;
+        border-radius: 9px;
+        overflow: hidden;
+    }
+
+    .product-exit-wrapper table tfoot tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 40px;
+        align-items: center;
+    }
+
+    .product-exit-wrapper table tfoot th {
+        display: block;
+        min-width: 0;
+        padding: 10px 7px !important;
+        font-size: 10px;
+        overflow-wrap: anywhere;
+    }
+
+    .product-exit-wrapper table tfoot tr:last-child th {
+        padding: 13px 7px !important;
+        font-size: 11px;
+    }
+
+    .product-exit-wrapper table tfoot tr:last-child th:nth-child(2) {
+        font-size: 13px;
+    }
+
+    /* Footer */
+    .product-exit-wrapper .card-footer {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch !important;
+        padding: 12px !important;
+        gap: 12px;
+    }
+
+    .product-exit-wrapper .card-footer small {
+        line-height: 1.8;
+    }
+
+    .product-exit-wrapper .exitPartSubmit {
+        width: 100%;
+        min-height: 42px;
+    }
+
+    .product-exit-wrapper .exit-registered {
+        justify-content: center;
+        line-height: 2;
+    }
+
+    .product-exit-wrapper .part-debt-info,
+    .product-exit-wrapper .part-settled-info {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+}
+
+/* Extra small mobile */
+@media (max-width: 380px) {
+
+    .product-exit-wrapper .card-body {
+        padding: 8px;
+    }
+
+    .product-exit-wrapper table tbody tr {
+        padding: 5px;
+    }
+
+    .product-exit-wrapper table tbody tr td {
+        padding: 8px 5px !important;
+        font-size: 10px;
+    }
+
+    .product-exit-wrapper table tbody tr td:first-child {
+        font-size: 11px;
+    }
+
+    .product-exit-wrapper table tfoot tr {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 30px;
+    }
+
+    .product-exit-wrapper table tfoot th {
+        padding: 8px 4px !important;
+        font-size: 9px;
+    }
+
+    .product-exit-wrapper .outBandAmount {
+        font-size: 11px;
+        padding: 4px;
+    }
+
+}
+

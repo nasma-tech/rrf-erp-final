@@ -69,7 +69,6 @@ class ProformaInvoice extends ControllerScheme
 
     public function createProformaInvoice($priceSuggestionId): void
     {
-        $_ENV['APP_DEBUG'] = 1;
         $getPriceSuggestionData = PriceSuggestionModel::query()->find($priceSuggestionId);
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
@@ -987,6 +986,7 @@ class ProformaInvoice extends ControllerScheme
 
     public function process(int $invoiceId): void
     {
+        $_ENV['APP_DEBUG'] = 1;
         $getData = ProformaInvoiceModel::query()
             ->with([
                 'invoiceDetail',
@@ -1310,7 +1310,10 @@ class ProformaInvoice extends ControllerScheme
                         })
                     ), //steps
                 ),
-                ['vendors/css/tables/datatable/datatables.min'],
+                [
+                    'vendors/css/tables/datatable/datatables.min',
+                    'css/ProformaInvoice/process/stepFour'
+                ],
                 array_merge(
                     [
                         "stepsConfig" => $stepsConfig,
