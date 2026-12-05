@@ -104,7 +104,7 @@ class Products extends ControllerScheme
         $data = $this->requestArray();
 
         $needle = [
-            "parent_id",
+//            "parent_id",
             "parent_unit_ratio",
             "label",
             "serial_number",
@@ -116,8 +116,8 @@ class Products extends ControllerScheme
             "cost_price",
             "sale_price",
             "customer_price",
-            "description",
-            "complete_description",
+//            "description",
+//            "complete_description",
         ];
 
         if (validator->validateRequestsData($needle)) {
