@@ -1,5 +1,6 @@
 $(function () {
-
+    $("#priceSuggestionConditions").joditEditor()
+    $("#description").joditEditor()
     $("#country_id").change(function () {
         let countryId = $(this).val();
 
@@ -40,85 +41,61 @@ $(function () {
         });
     });
 
-    const countProductRow = () => {
-
-        let count = 1;
-
-        $("#mainProduct tr").each(function () {
-            $(this).find('td').eq(0).text(count);
-            count++;
-        });
-
-    };
-
-    const sumAllRow = () => {
-
-        let result = {
-            sumRow: 0,
-            sumDiscount: 0,
-        };
-
-        $("#mainProduct tr").each(function () {
-
-            let sumRow = parseFloat(
-                $(this).find('td').eq(5).find('.productSumRow').val().replaceAll(',', '')
-            );
-
-            let discountAmount = parseFloat(
-                $(this).find('td').eq(5).find('.discountAmount').val().replaceAll(',', '')
-            );
-
-            if (!isNaN(sumRow)) {
-                result.sumRow += sumRow;
-            }
-
-            if (!isNaN(discountAmount)) {
-                result.sumDiscount += discountAmount;
-            }
-
-        });
-
-        $("#sumAllProductRow").text(result.sumRow.toLocaleString());
-        $("#sumAllDiscountRow").text(result.sumDiscount.toLocaleString());
-
-        return result;
-    };
-
-    // --------------------------------------------------
-    // Products
-    // --------------------------------------------------
+    /*
+    |--------------------------------------------------------------------------
+    | Products cache
+    |--------------------------------------------------------------------------
+    */
 
     let productsById = {};
     let productsLoaded = false;
     let productsLoading = false;
+    let productsLoadingBrandId = null;
     let productsLoadCallbacks = [];
 
-    const loadProducts = (callback = null) => {
+    const resetProductsCache = () => {
+        productsById = {};
+        productsLoaded = false;
+        productsLoading = false;
+        productsLoadingBrandId = null;
+        productsLoadCallbacks = [];
+    };
 
-        if (productsLoaded) {
-            callback?.(true);
+    const ensureProductsLoaded = (callback = null) => {
+        let brandId = $("#brand_id").val() ?? 0;
+
+        if (!brandId) {
+            if (callback) {
+                callback([]);
+            }
+
             return;
         }
+
+        if (productsLoaded && String(productsLoadingBrandId) === String(brandId)) {
+            if (callback) {
+                callback(Object.values(productsById));
+            }
+
+            return;
+        }
+
+        if (productsLoading && String(productsLoadingBrandId) === String(brandId)) {
+            if (callback) {
+                productsLoadCallbacks.push(callback);
+            }
+
+            return;
+        }
+
+        resetProductsCache();
+
+        productsLoading = true;
+        productsLoadingBrandId = brandId;
 
         if (callback) {
             productsLoadCallbacks.push(callback);
         }
-
-        if (productsLoading) {
-            return;
-        }
-
-        let brandId = $("#brand_id").val();
-
-        if (!brandId) {
-
-            productsLoadCallbacks.forEach(callback => callback(false));
-            productsLoadCallbacks = [];
-
-            return;
-        }
-
-        productsLoading = true;
 
         $("#Products").getOptionsValue({
             urlAddress: "/Products/getProductDataFilterByBrand",
@@ -126,187 +103,467 @@ $(function () {
                 brandId
             },
             callback: result => {
-
                 productsById = {};
 
-                $.each(result, function (key, item) {
-                    productsById[item.id] = item;
+                $.each(result || [], function (key, item) {
+                    productsById[String(item.id)] = item;
                 });
 
                 productsLoaded = true;
                 productsLoading = false;
 
-                productsLoadCallbacks.forEach(callback => callback(true));
+                let callbacks = [...productsLoadCallbacks];
+
                 productsLoadCallbacks = [];
 
+                $.each(callbacks, function (key, callback) {
+                    callback(result || []);
+                });
             }
         });
-
     };
 
-    // --------------------------------------------------
-    // Packaging
-    // --------------------------------------------------
+    const getProductById = productId => {
+        return productsById[String(productId)] || null;
+    };
+
+    const getSelectedProduct = $row => {
+        let productId = $row.find('.product_id').val();
+
+        return getProductById(productId);
+    };
+
+    const normalizePrice = value => {
+        if (value === null || value === undefined || value === '') {
+            return 0;
+        }
+
+        return Number(String(value).replaceAll(',', '')) || 0;
+    };
+
+    const formatPrice = value => {
+        return Number(value || 0).toLocaleString();
+    };
+
+    /*
+    |--------------------------------------------------------------------------
+    | Product packaging
+    |--------------------------------------------------------------------------
+    */
 
     const fillProductChildren = ($row, product, selectedChildId = null) => {
-
         let $childSelect = $row.find('.product_child_id');
 
-        $childSelect.empty().append(`
-        <option value="">
-            واحد اصلی - ${product.unitName || ''}
-        </option>
-    `);
+        $childSelect.empty();
 
-        $.each(product.children || [], function (key, child) {
-
-            $childSelect.append(`
-            <option value="${child.id}"
-                    data-price="${child.unitPrice}"
-                    data-unit="${child.unitName || ''}">
-                ${child.label} - ${child.unitName || ''}
+        $childSelect.append(`
+            <option value="">
+                واحد اصلی - ${product.unitName || ''}
             </option>
         `);
 
+        $.each(product.children || [], function (key, child) {
+            $childSelect.append(`
+                <option
+                    value="${child.id}"
+                    data-price="${child.unitPrice}"
+                    data-unit="${child.unitName || ''}">
+                    ${child.label} - ${child.unitName || ''}
+                </option>
+            `);
         });
 
         $childSelect.prop('disabled', false);
 
-        $childSelect.val(selectedChildId ? String(selectedChildId) : '');
+        $childSelect.val(
+            selectedChildId !== null && selectedChildId !== undefined && selectedChildId !== ''
+                ? String(selectedChildId)
+                : ''
+        );
 
+        $row.find('.product_unit_id').val(product.unitId || '');
     };
 
-    const setSelectedUnit = ($row, unitData, updatePrice = true) => {
+    const getSelectedPackagingPrice = ($row, product) => {
+        let childId = $row.find('.product_child_id').val();
 
-        if (!unitData) {
-            return;
+        if (!childId) {
+            return normalizePrice(product.unitPrice);
         }
 
-        // همیشه شناسه واحد اصلی محصول
-        $row.find('.product_unit_id').val(unitData.unitId);
+        let $selectedChild = $row.find('.product_child_id option:selected');
 
-        if (updatePrice) {
+        return normalizePrice($selectedChild.data('price'));
+    };
 
-            let unitPrice = parseFloat(unitData.unitPrice) || 0;
+    const resetRowDiscount = $row => {
+        $row.find('.discountType').val('');
+        $row.find('.discountUnitAmount').val('');
+        $row.find('.discountAmount').val('');
 
-            $row.find('.product_unit_price')
-                .attr('readonly', false)
-                .val(unitPrice.toLocaleString())
-                .priceInput();
+        $row.find('.removeDiscountButton').hide();
+        $row.find('.discountButton').show();
+    };
 
-            $row.find('.unitPriceAfterDiscount')
-                .val(unitPrice.toLocaleString());
+    const updateRowPrice = ($row, price) => {
+        let formattedPrice = formatPrice(price);
 
-            // به‌روزرسانی مجموع با قیمت جدید
-            let productAmount = parseFloat(
-                $row.find('.product_amount').val().replaceAll(',', '')
-            ) || 0;
+        $row.find('.product_unit_price')
+            .prop('readonly', false)
+            .val(formattedPrice)
+            .priceInput();
 
-            $row.find('.productSumRow')
-                .val((productAmount * unitPrice).toLocaleString())
-                .priceInput();
+        $row.find('.unitPriceAfterDiscount')
+            .val(formattedPrice);
 
+        $row.find('.discountAmount').val('');
+        $row.find('.discountUnitAmount').val('');
+        $row.find('.discountType').val('');
+
+        let amount = normalizePrice($row.find('.product_amount').val());
+
+        $row.find('.productSumRow').val(
+            formatPrice(amount * price)
+        );
+
+        $row.find('.productSumRowWithOutDiscount').val(
+            formatPrice(amount * price)
+        );
+
+        sumAllRow();
+    };
+
+    const calculateProductRow = ($row, calculateSummary = true) => {
+        const productAmount = normalizePrice(
+            $row.find('.product_amount').val()
+        );
+
+        const productUnitPrice = normalizePrice(
+            $row.find('.product_unit_price').val()
+        );
+
+        const discountType = $row.find('.discountType').val();
+
+        const discountAmount = normalizePrice(
+            $row.find('.discountUnitAmount').val()
+        );
+
+        let discountPerUnit = 0;
+
+        if (discountType === 'percentage') {
+
+            discountPerUnit = productUnitPrice * discountAmount / 100;
+
+        } else if (discountType === 'cash') {
+
+            discountPerUnit = discountAmount;
+
+        }
+
+        discountPerUnit = Math.max(
+            0,
+            Math.min(productUnitPrice, discountPerUnit)
+        );
+
+        const unitPriceAfterDiscount = productUnitPrice - discountPerUnit;
+
+        const totalDiscount = discountPerUnit * productAmount;
+
+        const totalPrice = productUnitPrice * productAmount;
+
+        const totalPriceAfterDiscount = unitPriceAfterDiscount * productAmount;
+
+        $row.find('.unitPriceAfterDiscount').val(
+            formatPrice(unitPriceAfterDiscount)
+        );
+
+        $row.find('.discountAmount').val(
+            ['percentage', 'cash'].includes(discountType)
+                ? formatPrice(totalDiscount)
+                : ''
+        );
+
+        $row.find('.productSumRow').val(
+            formatPrice(totalPriceAfterDiscount)
+        );
+
+        $row.find('.productSumRowWithOutDiscount').val(
+            formatPrice(totalPrice)
+        );
+
+        if (calculateSummary) {
             sumAllRow();
         }
 
     };
 
-    const resetRowDiscount = ($row) => {
+    /*
+    |--------------------------------------------------------------------------
+    | Existing rows initialization
+    |--------------------------------------------------------------------------
+    */
 
-        $row.find('.discountType').val('');
-        $row.find('.discountAmount').val('');
-        $row.find('.discountUnitAmount').val('');
+    const initializeExistingRows = () => {
+        ensureProductsLoaded(() => {
+            $("#mainProduct tr").each(function () {
+                const $row = $(this);
+                const product = getSelectedProduct($row);
+                const $productSelect = $row.find('.product_id');
+                const $childSelect = $row.find('.product_child_id');
+                if (product) {
+                    const selectedChildId =
+                        $productSelect.attr('data-selected-child') ||
+                        $childSelect.val() ||
+                        '';
 
-        $row.find('.discountButton').show();
-        $row.find('.removeDiscountButton').hide();
+                    fillProductChildren(
+                        $row,
+                        product,
+                        selectedChildId
+                    );
+
+                    $row.find('.product_unit_id').val(
+                        product.unitId || ''
+                    );
+                    if ($productSelect.hasClass('select2-hidden-accessible')) {
+                        $productSelect.trigger('change.select2');
+                    }
+                    if ($childSelect.hasClass('select2-hidden-accessible')) {
+                        $childSelect.trigger('change.select2');
+                    }
+                }
+                // Calculate row without changing saved price or discount
+            });
+
+            // Calculate summary after initializing all rows
+            sumAllRow();
+
+        });
 
     };
 
-    const resetRowPrice = ($row) => {
+    /*
+    |--------------------------------------------------------------------------
+    | Row numbering
+    |--------------------------------------------------------------------------
+    */
 
-        $row.find('.product_amount').val('').attr('readonly', true);
-        $row.find('.product_unit_price').val('').attr('readonly', true);
+    const countProductRow = () => {
+        let count = 1;
 
-        $row.find('.product_unit_id').val('');
-
-        $row.find('td').eq(4).find('span').text('-');
-
-        $row.find('.productSumRow').val('0');
-        $row.find('.unitPriceAfterDiscount').val('');
-
-        resetRowDiscount($row);
-
-        sumAllRow();
+        $("#mainProduct tr").each(function () {
+            $(this).find('td').eq(0).text(count);
+            count++;
+        });
     };
 
-    // --------------------------------------------------
-    // Product row
-    // --------------------------------------------------
+    /*
+    |--------------------------------------------------------------------------
+    | Calculate all rows
+    |--------------------------------------------------------------------------
+    */
 
-    const makeProductRow = (rowCounter) => {
+    const sumAllRow = () => {
 
+        let result = {
+            sumRow: 0,
+            sumDiscount: 0,
+            netSumAllProduct: 0,
+            finalSum: 0
+        };
+
+        $("#mainProduct tr").each(function () {
+
+            let $row = $(this);
+
+            let sumRow =
+                normalizePrice($row.find('.product_amount').val()) *
+                normalizePrice($row.find('.product_unit_price').val());
+
+            let discountAmount = normalizePrice(
+                $row.find('.discountAmount').val()
+            );
+
+            result.sumRow += sumRow;
+            result.sumDiscount += discountAmount;
+
+
+        });
+
+        result.netSumAllProduct = result.sumRow - result.sumDiscount;
+
+        let finalSum = result.netSumAllProduct;
+
+        $(".chargesDeductionCheckBox").each(function () {
+
+            let $checkbox = $(this);
+
+            let coefficient = Number($checkbox.data('coefficient')) || 1;
+            let merge = String($checkbox.attr('data-merge')) === 'true';
+            let identifier = $checkbox.data('identifier');
+
+            let percentageAmount = 0;
+
+            if (this.checked) {
+
+                let baseAmount = merge
+                    ? result.netSumAllProduct
+                    : finalSum;
+
+                percentageAmount = baseAmount * (coefficient - 1);
+
+                finalSum += percentageAmount;
+
+            }
+
+            $(`#${identifier}_tr`).text(
+                Math.round(percentageAmount).toLocaleString()
+            );
+
+        });
+
+        result.finalSum = finalSum;
+
+        $("#sumAllProductRow").text(
+            result.sumRow.toLocaleString()
+        );
+
+        $("#sumAllDiscountRow").text(
+            result.sumDiscount.toLocaleString()
+        );
+
+        $("#netSumAllProductRow").text(
+            result.netSumAllProduct.toLocaleString()
+        );
+
+        $("#finalSum").text(
+            Math.round(result.finalSum).toLocaleString()
+        );
+
+        return result;
+    };
+
+    $("#mainChargesDeductions").on('change', '.chargesDeductionCheckBox', function () {
+        let sumSummary = sumAllRow();
+        let finalSum = sumSummary.netSumAllProduct;
+
+        $(".chargesDeductionCheckBox").each(function () {
+            let coefficient = Number($(this).data('coefficient'));
+            let coefficientPercent = coefficient - 1;
+            let merge = $(this).data('merge');
+            let identifier = $(this).data('identifier');
+
+            if (this.checked) {
+                let baseAmount = merge ? sumSummary.netSumAllProduct : finalSum;
+                let percentageAmount = baseAmount * coefficientPercent;
+
+                $(`#${identifier}_tr`).text(
+                    Math.round(percentageAmount).toLocaleString()
+                );
+
+                finalSum += percentageAmount;
+            } else {
+                $(`#${identifier}_tr`).text(0);
+            }
+        });
+
+        $("#finalSum").text(Math.round(finalSum).toLocaleString());
+    });
+
+    /*
+    |--------------------------------------------------------------------------
+    | Product row template
+    |--------------------------------------------------------------------------
+    */
+
+    const makeProductRow = rowCounter => {
         return `
             <tr>
                 <td class="border"></td>
 
                 <td class="border">
-                    <select class="form-control product_id"
-                            id="product_id_${rowCounter}"
-                            name="productList[${rowCounter}][product_id]">
+                    <select
+                        class="form-control product_id"
+                        id="product_id_${rowCounter}"
+                        name="productList[${rowCounter}][product_id]"
+                    >
+                        <option value="" selected disabled>انتخاب کنید</option>
                     </select>
-                    <input type="hidden" class="product_item_id" name="productList[${rowCounter}][productId]" value="">
                 </td>
 
                 <td class="border">
-                    <select class="form-control product_child_id"
-                            name="productList[${rowCounter}][product_child_id]"
-                            disabled>
+                    <select
+                        class="form-control product_child_id"
+                        name="productList[${rowCounter}][product_child_id]"
+                        disabled
+                    >
                         <option value="">واحد اصلی</option>
                     </select>
 
-                    <input type="hidden"
-                           class="product_unit_id"
-                           name="productList[${rowCounter}][unit_id]">
+                    <input
+                        type="hidden"
+                        class="product_unit_id"
+                        name="productList[${rowCounter}][unit_id]"
+                        value=""
+                    >
                 </td>
 
                 <td class="border">
-                    <input class="form-control product_amount"
-                           readonly
-                           required
-                           name="productList[${rowCounter}][product_amount]"/>
+                    <input
+                        class="form-control product_amount"
+                        readonly
+                        required
+                        name="productList[${rowCounter}][product_amount]"
+                    />
                 </td>
 
                 <td class="border">
-                    <input class="form-control product_unit_price"
-                           readonly
-                           required
-                           name="productList[${rowCounter}][product_unit_price]"/>
+                    <input
+                        class="form-control product_unit_price"
+                        readonly
+                        required
+                        name="productList[${rowCounter}][product_unit_price]"
+                    />
                 </td>
 
                 <td class="border">
                     <div class="input-group">
-                        <input class="form-control text-center productSumRow"
-                               value="0"
-                               readonly>
+                        <input
+                            class="form-control text-center productSumRowWithOutDiscount"
+                            type="hidden"
+                            value="0"
+                            readonly
+                        >
+
+                        <input
+                            class="form-control text-center productSumRow"
+                            value="0"
+                            readonly
+                        >
 
                         <div class="input-group-append">
                             <span class="input-group-text font-small-2">ریال</span>
                         </div>
                     </div>
 
-                    <input class="form-control discountType"
-                           type="hidden"
-                           readonly
-                           name="productList[${rowCounter}][discount_type]">
+                    <input
+                        class="form-control discountType"
+                        type="hidden"
+                        readonly
+                        name="productList[${rowCounter}][discount_type]"
+                    >
 
                     <div class="input-group" style="margin-top: 3px">
                         <div class="input-group-append">
                             <span class="input-group-text font-small-2">واحد تخفیف</span>
                         </div>
 
-                        <input class="form-control discountUnitAmount text-center"
-                               readonly
-                               name="productList[${rowCounter}][discount_unit_amount]">
+                        <input
+                            class="form-control discountUnitAmount text-center"
+                            readonly
+                            placeholder="واحد تخفیف"
+                            name="productList[${rowCounter}][discount_unit_amount]"
+                        >
                     </div>
 
                     <div class="input-group" style="margin-top: 3px">
@@ -314,9 +571,12 @@ $(function () {
                             <span class="input-group-text font-small-2">مجموع تخفیف</span>
                         </div>
 
-                        <input class="form-control discountAmount text-center"
-                               readonly
-                               name="productList[${rowCounter}][discount_amount]">
+                        <input
+                            class="form-control discountAmount text-center"
+                            readonly
+                            placeholder="مجموع تخفیف"
+                            name="productList[${rowCounter}][discount_amount]"
+                        >
 
                         <div class="input-group-append">
                             <span class="input-group-text font-small-2">ریال</span>
@@ -330,9 +590,12 @@ $(function () {
                             </span>
                         </div>
 
-                        <input class="form-control text-center unitPriceAfterDiscount"
-                               readonly
-                               name="productList[${rowCounter}][unit_price_after_discount]">
+                        <input
+                            class="form-control text-center unitPriceAfterDiscount"
+                            readonly
+                            placeholder="قیمت واحد پس از تخفیف"
+                            name="productList[${rowCounter}][unit_price_after_discount]"
+                        >
 
                         <div class="input-group-append">
                             <span class="input-group-text font-small-2">ریال</span>
@@ -342,118 +605,215 @@ $(function () {
 
                 <td class="border">
                     <div class="dropup">
-                        <span class="bx bx-dots-vertical-rounded font-medium-3 dropdown-toggle nav-hide-arrow cursor-pointer"
-                              data-toggle="dropdown"
-                              aria-haspopup="true"
-                              aria-expanded="false"
-                              role="menu">
-                        </span>
+                        <span
+                            class="bx bx-dots-vertical-rounded font-medium-3 dropdown-toggle nav-hide-arrow cursor-pointer"
+                            data-toggle="dropdown"
+                            aria-haspopup="true"
+                            aria-expanded="false"
+                            role="menu"
+                        ></span>
 
                         <div class="dropdown-menu" x-placement="bottom-start">
-
-                            <a class="dropdown-item text-danger removeProductRowButton"
-                               style="cursor: pointer">
+                            <a
+                                class="dropdown-item text-danger removeProductRowButton"
+                                style="cursor: pointer"
+                            >
                                 <i class="bx bx-trash-alt text-danger mr-1"></i>
                                 حذف ردیف
                             </a>
 
-                            <a class="dropdown-item text-primary discountButton"
-                               data-type="percentage"
-                               style="cursor: pointer;">
+                            <a
+                                class="dropdown-item text-primary discountButton"
+                                data-type="percentage"
+                                style="cursor: pointer;"
+                            >
                                 <i class="bx bxs-discount text-primary mr-1"></i>
                                 تخفیف درصدی
                             </a>
 
-                            <a class="dropdown-item text-secondary discountButton"
-                               data-type="cash"
-                               style="cursor: pointer;">
+                            <a
+                                class="dropdown-item text-secondary discountButton"
+                                data-type="cash"
+                                style="cursor: pointer;"
+                            >
                                 <i class="bx bx-money text-secondary mr-1"></i>
                                 تخفیف ریالی
                             </a>
 
-                            <a class="dropdown-item text-danger removeDiscountButton"
-                               style="cursor: pointer;display: none">
+                            <a
+                                class="dropdown-item text-danger removeDiscountButton"
+                                style="cursor: pointer;display: none"
+                            >
                                 <i class="bx bx-x text-danger mr-1"></i>
                                 حذف تخفیف
                             </a>
-
                         </div>
                     </div>
                 </td>
             </tr>
         `;
-
     };
-
-    // --------------------------------------------------
-    // Add product row
-    // --------------------------------------------------
 
     let mainProductCount = $("#mainProduct tr").length + 1;
 
-    $("#addProductButton").on('click', function () {
+    /*
+    |--------------------------------------------------------------------------
+    | Charges and deductions switch
+    |--------------------------------------------------------------------------
+    */
 
-        let brand = $("#brand_id").val();
+    const makeSwitchBox = ({
+                               id,
+                               netSumMerge = false,
+                               coefficient,
+                               identifier
+                           }) => {
+        return `
+            <div class="custom-control custom-switch custom-switch-success">
+                <input
+                    type="checkbox"
+                    name="chargesDeductionCheckBox[${identifier}]"
+                    value="${identifier}"
+                    class="custom-control-input chargesDeductionCheckBox"
+                    data-merge="${netSumMerge}"
+                    data-coefficient="${coefficient}"
+                    data-identifier="${identifier}"
+                    checked
+                    id="chargesDeduction_${id}"
+                >
 
-        if (brand) {
+                <label class="custom-control-label" for="chargesDeduction_${id}">
+                    <span class="switch-icon-left">
+                        <i class="bx bx-check"></i>
+                    </span>
 
-            $("#mainProduct").append(makeProductRow(mainProductCount));
+                    <span class="switch-icon-right">
+                        <i class="bx bx-x"></i>
+                    </span>
+                </label>
+            </div>
+        `;
+    };
 
-            let $row = $("#mainProduct tr").last();
+    /*
+    |--------------------------------------------------------------------------
+    | Brand change
+    |--------------------------------------------------------------------------
+    */
 
-            $row.find('.product_id').select2({
-                width: '100%'
-            });
+    $("#brand_id").change(function () {
+        let brandId = $(this).val();
 
-            $row.find('.product_child_id').select2({
-                width: '100%'
-            });
+        $("#mainProduct, #mainChargesDeductions").empty();
+        $("#mainChargesDeductionsSumTr").empty();
 
-            loadProducts(success => {
+        mainProductCount = 1;
 
-                if (!success) {
-                    return;
-                }
+        resetProductsCache();
+        sumAllRow();
 
-                let $select = $row.find('.product_id');
+        $.ajax({
+            url: '/ProformaInvoiceSettings/getProformaInvoiceSettings',
+            data: {
+                brandId
+            },
+            dataType: 'json',
+            success: result => {
 
-                $select.empty().append(`
-                    <option value="">انتخاب کنید</option>
-                `);
+                $.each(result.chargesDeduction, function (key, item) {
+                    $("#mainChargesDeductions").append(`
+                        <tr>
+                            <td class="border">${item.title}</td>
 
-                $.each(productsById, function (key, product) {
-
-                    $select.append(`
-                        <option value="${product.id}">
-                            ${product.serialNumber} - ${product.title}
-                        </option>
+                            <td class="border">
+                                ${makeSwitchBox({
+                        id: item.id,
+                        coefficient: item.coefficient,
+                        netSumMerge: item.netSumMerge,
+                        identifier: item.identifier
+                    })}
+                            </td>
+                        </tr>
                     `);
 
+                    $("#mainChargesDeductionsSumTr").append(`
+                        <tr>
+                            <td>${item.title}</td>
+
+                            <td class="text-right">
+                                <span id="${item.identifier}_tr" dir="rtl">0</span>
+                                <span> ریال</span>
+                            </td>
+                        </tr>
+                    `);
                 });
 
-                $select.trigger('change.select2');
+                $('#payment_terms').joditEditor({
+                    value: result.settings.payment_terms
+                });
 
+                $('#bottom_invoice_text').joditEditor({
+                    value: result.settings.bottom_invoice_text
+                });
+
+                sumAllRow();
+            }
+        });
+    });
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Add product
+    |--------------------------------------------------------------------------
+    */
+
+    $("#addProductButton").on('click', function () {
+        let brand = $("#brand_id").val();
+
+        if (!brand) {
+            customAlert('warning', 'برند را انتخاب کنید');
+            return;
+        }
+
+        let rowCounter = mainProductCount;
+
+        ensureProductsLoaded(result => {
+            let $row = $(makeProductRow(rowCounter));
+
+            $("#mainProduct").append($row);
+
+            let $productSelect = $row.find('.product_id');
+
+            $.each(result, function (key, item) {
+                $productSelect.append(`
+                    <option value="${item.id}">
+                        ${item.serialNumber} - ${item.title}
+                    </option>
+                `);
+            });
+
+            $productSelect.select2({
+                width: '100%'
             });
 
             countProductRow();
+
             mainProductCount++;
-
-        } else {
-
-            customAlert('warning', 'برند را انتخاب کنید');
-
-        }
-
+        });
     });
 
-    // --------------------------------------------------
-    // Remove product row
-    // --------------------------------------------------
+    /*
+    |--------------------------------------------------------------------------
+    | Remove product row
+    |--------------------------------------------------------------------------
+    */
 
     $("#mainProduct").on('click', '.removeProductRowButton', function () {
+        let $button = $(this);
+        let $row = $button.closest('tr');
 
-        if ($(this).data('id') !== undefined) {
-
+        if ($button.data('id') !== undefined) {
             swal.fire({
                 icon: 'warning',
                 title: '<h5>توجه !</h5>',
@@ -461,188 +821,130 @@ $(function () {
                 confirmButtonText: 'تایید',
                 showDenyButton: true,
                 denyButtonText: 'انصراف',
-
                 preConfirm: () => {
-
                     $.ajax({
-                        url: '/PriceSuggestion/removeProductRow',
+                        url: '/ProformaInvoice/removeProductRow',
                         type: 'POST',
                         data: {
-                            id: $(this).data('id')
+                            id: $button.data('id')
                         },
-
                         success: result => {
-
                             if (result === 'deleteSuccess') {
-
-                                $(this).closest('tr').remove();
+                                $row.remove();
 
                                 sumAllRow();
                                 countProductRow();
 
                                 customAlert('success', 'حذف با موفقیت انجام شد');
-
                             } else {
-
                                 customAlert('error', 'خطا در حذف');
-
                             }
-
                         }
                     });
-
                 }
             });
-
         } else {
-
-            $(this).closest('tr').remove();
+            $row.remove();
 
             sumAllRow();
             countProductRow();
-
         }
-
     });
 
-    // --------------------------------------------------
-    // Change product
-    // --------------------------------------------------
+    /*
+    |--------------------------------------------------------------------------
+    | Product selection
+    |--------------------------------------------------------------------------
+    */
 
     $("#mainProduct").on('change', '.product_id', function () {
-
         let $row = $(this).closest('tr');
-
-        let productId = $(this).val();
-        let product = productsById[productId];
+        let product = getProductById($(this).val());
 
         if (!product) {
             return;
         }
 
-        // فعال کردن مقدار
+        fillProductChildren($row, product);
+        $(".product_child_id").select2({
+            width: '100%'
+        })
+
         $row.find('.product_amount')
-            .attr('readonly', false)
+            .prop('readonly', false)
             .priceInput();
 
-        // پاک کردن تخفیف قبلی
         resetRowDiscount($row);
 
-        // بارگذاری بسته‌بندی‌ها
-        fillProductChildren($row, product);
-
-        // انتخاب واحد اصلی
-        $row.find('.product_child_id').val('');
-
-        // تنظیم واحد و قیمت اصلی
-        setSelectedUnit($row, {
-            unitId: product.unitId,
-            unitName: product.unitName,
-            unitPrice: product.unitPrice
-        });
-
-        // ریست select2 بسته‌بندی
-        $row.find('.product_child_id').trigger('change.select2');
-
+        updateRowPrice($row, normalizePrice(product.unitPrice));
     });
 
-    // --------------------------------------------------
-    // Change packaging
-    // --------------------------------------------------
+    /*
+    |--------------------------------------------------------------------------
+    | Packaging selection
+    |--------------------------------------------------------------------------
+    */
 
     $("#mainProduct").on('change', '.product_child_id', function () {
-
         let $row = $(this).closest('tr');
-
-        let productId = $row.find('.product_id').val();
-        let product = productsById[productId];
+        let product = getSelectedProduct($row);
 
         if (!product) {
             return;
         }
 
-        let childId = $(this).val();
+        let selectedPrice = getSelectedPackagingPrice($row, product);
 
-        // تغییر به واحد اصلی
-        if (!childId) {
+        // unit_id همیشه واحد اصلی محصول است.
+        $row.find('.product_unit_id').val(product.unitId || '');
 
-            resetRowDiscount($row);
-
-            setSelectedUnit($row, {
-                unitId: product.unitId,
-                unitName: product.unitName,
-                unitPrice: product.unitPrice
-            });
-
-            return;
-        }
-
-        let child = (product.children || []).find(item =>
-            String(item.id) === String(childId)
-        );
-
-        if (!child) {
-            return;
-        }
-
+        // با تغییر بسته‌بندی، تخفیف قبلی معتبر نیست.
         resetRowDiscount($row);
 
-        setSelectedUnit($row, {
-            // شناسه واحد اصلی محصول، نه واحد بسته‌بندی
-            unitId: product.unitId,
-            unitName: child.unitName,
-            unitPrice: child.unitPrice
-        });
-
+        updateRowPrice($row, selectedPrice);
     });
 
-    // --------------------------------------------------
-    // Calculate product row
-    // --------------------------------------------------
+    /*
+    |--------------------------------------------------------------------------
+    | Amount and price calculation
+    |--------------------------------------------------------------------------
+    */
 
-    $("#mainProduct").on('input', '.product_amount, .product_unit_price', function () {
+    $("#mainProduct").on(
+        'input',
+        '.product_amount, .product_unit_price',
+        function () {
 
-        let $row = $(this).closest('tr');
+            calculateProductRow(
+                $(this).closest('tr')
+            );
 
-        let productAmount = parseFloat(
-            $row.find('.product_amount').val().replaceAll(',', '')
-        ) || 0;
+        }
+    );
 
-        let productUnitPrice = parseFloat(
-            $row.find('.product_unit_price').val().replaceAll(',', '')
-        ) || 0;
-
-        let totalPrice = productAmount * productUnitPrice;
-
-        $row.find('td').eq(5).find('.productSumRow')
-            .val(totalPrice.toLocaleString())
-            .priceInput();
-
-        sumAllRow();
-
-    });
-
-    // --------------------------------------------------
-    // Add discount
-    // --------------------------------------------------
+    /*
+    |--------------------------------------------------------------------------
+    | Discount
+    |--------------------------------------------------------------------------
+    */
 
     $("#mainProduct").on('click', '.discountButton', function () {
+        let $button = $(this);
+        let $row = $button.closest('tr');
+        let $dropdownMenu = $button.closest('.dropdown-menu');
 
-        let $row = $(this).closest('tr');
+        let discountType = $button.data('type');
+        let textDiscountType = $button.text().trim();
 
-        let discountType = $(this).data('type');
-        let textDiscountType = $(this).text().trim();
-
-        let unitPrice = parseFloat(
-            $row.find('td').eq(4).find('input').val().replaceAll(',', '')
+        let unitPrice = normalizePrice(
+            $row.find('.product_unit_price').val()
         );
 
-        let productAmount = parseFloat(
-            $row.find('td').eq(3).find('input').val()
+        let productAmount = normalizePrice(
+            $row.find('.product_amount').val()
         );
 
         if (!unitPrice) {
-
             swal.fire({
                 icon: 'warning',
                 title: '<h6>توجه !</h6>',
@@ -650,220 +952,257 @@ $(function () {
                 confirmButtonText: 'متوجه شدم'
             });
 
-        } else {
-
-            swal.fire({
-                title: `<h6>${textDiscountType}</h6><hr>`,
-
-                html: `
-                    <div class="input-group">
-                        <input class="form-control" id="discountAmount">
-
-                        <div class="input-group-append">
-                            <span class="input-group-text">
-                                ${((discountType == 'percentage') ? '%' : 'ریال')}
-                            </span>
-                        </div>
-                    </div>
-                `,
-
-                confirmButtonText: 'ثبت',
-
-                preConfirm: () => {
-
-                    let discountAmount = parseFloat(
-                        $("#discountAmount").val().replaceAll(',', '')
-                    );
-
-                    if (!isNaN(discountAmount)) {
-
-                        if (discountType == 'percentage') {
-
-                            $("#discountAmount").numberInputAndDecimal();
-
-                            $row.find('td').eq(5).find('.discountType').val(discountType);
-
-                            $row.find('td').eq(5).find('.discountAmount')
-                                .val((productAmount * (unitPrice * discountAmount) / 100).toLocaleString());
-
-                            $row.find('td').eq(5).find('.unitPriceAfterDiscount')
-                                .val((unitPrice - (unitPrice * discountAmount) / 100).toLocaleString());
-
-                        }
-
-                        if (discountType == 'cash') {
-
-                            $("#discountAmount").priceInput();
-
-                            $row.find('td').eq(5).find('.discountType').val(discountType);
-
-                            $row.find('td').eq(5).find('.discountAmount')
-                                .val((productAmount * discountAmount).toLocaleString());
-
-                            $row.find('td').eq(5).find('.unitPriceAfterDiscount')
-                                .val((unitPrice - discountAmount).toLocaleString());
-
-                        }
-
-                        $(this).closest('.dropdown-menu').find('.discountButton').hide();
-
-                        $(this).closest('.dropdown-menu').find('.removeDiscountButton').show();
-
-                        $row.find('td').eq(5).find('.discountUnitAmount')
-                            .val(discountAmount.toLocaleString());
-
-                    } else {
-
-                        swalValidate('لطفا مقدار تخفیف را وارد کنید');
-
-                    }
-
-                    let unitPriceAfterDiscount = parseFloat(
-                        $row.find('td').eq(5).find('.unitPriceAfterDiscount').val().replaceAll(',', '')
-                    );
-
-                    $row.find('td').eq(5).find('.productSumRow')
-                        .val((unitPriceAfterDiscount * productAmount).toLocaleString());
-
-                    sumAllRow();
-
-                }
-
-            });
-
-            if (discountType == 'percentage') {
-                $("#discountAmount").numberInputAndDecimal();
-            }
-
-            if (discountType == 'cash') {
-                $("#discountAmount").priceInput();
-            }
-
-        }
-
-    });
-
-    // --------------------------------------------------
-    // Remove discount
-    // --------------------------------------------------
-
-    $("#mainProduct").on('click', '.removeDiscountButton', function () {
-
-        let $row = $(this).closest('tr');
-
-        let productAmount = parseFloat(
-            $row.find('td').eq(3).find('input').val()
-        );
-
-        let unitPrice = parseFloat(
-            $row.find('td').eq(4).find('input').val().replaceAll(',', '')
-        );
-
-        $row.find('td').eq(5).find('.discountType').val('');
-        $row.find('td').eq(5).find('.discountAmount').val('');
-        $row.find('td').eq(5).find('.discountUnitAmount').val('');
-
-        $row.find('td').eq(5).find('.unitPriceAfterDiscount')
-            .val(unitPrice.toLocaleString());
-
-        $row.find('td').eq(5).find('.productSumRow')
-            .val((unitPrice * productAmount).toLocaleString());
-
-        sumAllRow();
-
-        $(this).closest('.dropdown-menu').find('.discountButton').show();
-        $(this).closest('.dropdown-menu').find('.removeDiscountButton').hide();
-
-    });
-
-    // --------------------------------------------------
-    // Change brand
-    // --------------------------------------------------
-
-    $("#brand_id").change(function () {
-
-        $("#mainProduct").empty();
-
-        mainProductCount = $("#mainProduct tr").length;
-
-        productsById = {};
-        productsLoaded = false;
-        productsLoading = false;
-        productsLoadCallbacks = [];
-
-        sumAllRow();
-
-    });
-
-    // --------------------------------------------------
-    // Edit: load existing products and packaging
-    // --------------------------------------------------
-
-    loadProducts(success => {
-
-        if (!success) {
             return;
         }
 
-        $("#mainProduct tr").each(function () {
+        swal.fire({
+            title: `<h6>${textDiscountType}</h6><hr>`,
+            html: `
+                <div class="input-group">
+                    <input class="form-control" id="discountAmount">
 
-            let $row = $(this);
+                    <div class="input-group-append">
+                        <span class="input-group-text">
+                            ${discountType == 'percentage' ? '%' : 'ریال'}
+                        </span>
+                    </div>
+                </div>
+            `,
+            confirmButtonText: 'ثبت',
 
-            let $productSelect = $row.find('.product_id');
+            preConfirm: () => {
+                let discountAmount = normalizePrice($("#discountAmount").val());
 
-            let selectedProductId = $productSelect.val();
+                if (isNaN(discountAmount) || $("#discountAmount").val() === '') {
+                    swalValidate('لطفا مقدار تخفیف را وارد کنید');
+                    return false;
+                }
 
-            let selectedChildId = $productSelect.data('selected-child');
+                if (discountType == 'percentage') {
+                    if (discountAmount < 0 || discountAmount > 100) {
+                        swalValidate('درصد تخفیف باید بین صفر تا صد باشد');
+                        return false;
+                    }
 
-            // پر کردن محصولات
-            $productSelect.empty().append(`
-                <option value="">انتخاب کنید</option>
-            `);
+                    $row.find('.discountType').val(discountType);
 
-            $.each(productsById, function (key, product) {
+                    $row.find('.discountAmount').val(
+                        formatPrice(
+                            productAmount * (unitPrice * discountAmount) / 100
+                        )
+                    );
 
-                $productSelect.append(`
-                    <option value="${product.id}">
-                        ${product.serialNumber} - ${product.title}
-                    </option>
-                `);
+                    $row.find('.unitPriceAfterDiscount').val(
+                        formatPrice(
+                            unitPrice - (unitPrice * discountAmount) / 100
+                        )
+                    );
+                }
 
-            });
+                if (discountType == 'cash') {
+                    if (discountAmount < 0 || discountAmount > unitPrice) {
+                        swalValidate('مقدار تخفیف نمی‌تواند از قیمت واحد بیشتر باشد');
+                        return false;
+                    }
 
-            $productSelect.val(String(selectedProductId));
+                    $row.find('.discountType').val(discountType);
 
-            let product = productsById[selectedProductId];
+                    $row.find('.discountAmount').val(
+                        formatPrice(productAmount * discountAmount)
+                    );
 
-            if (!product) {
-                return;
+                    $row.find('.unitPriceAfterDiscount').val(
+                        formatPrice(unitPrice - discountAmount)
+                    );
+                }
+
+                $dropdownMenu.find('.discountButton').hide();
+                $dropdownMenu.find('.removeDiscountButton').show();
+
+                $row.find('.discountUnitAmount').val(
+                    formatPrice(discountAmount)
+                );
+
+                let unitPriceAfterDiscount = normalizePrice(
+                    $row.find('.unitPriceAfterDiscount').val()
+                );
+
+                $row.find('.productSumRow').val(
+                    formatPrice(unitPriceAfterDiscount * productAmount)
+                );
+
+                sumAllRow();
             }
+        });
 
-            // بازیابی بسته‌بندی قبلی
-            fillProductChildren($row, product, selectedChildId);
+        if (discountType == 'percentage') {
+            $("#discountAmount").numberInputAndDecimal();
+        }
 
-            // نمایش واحد قبلی بدون تغییر قیمت و تخفیف ذخیره‌شده
-            let selectedChild = (product.children || []).find(item =>
-                String(item.id) === String(selectedChildId)
-            );
+        if (discountType == 'cash') {
+            $("#discountAmount").priceInput();
+        }
+    });
 
-            setSelectedUnit($row, {
-                unitId: product.unitId,
-                unitName: selectedChild ? selectedChild.unitName : product.unitName
-            }, false);
+    /*
+    |--------------------------------------------------------------------------
+    | Remove discount
+    |--------------------------------------------------------------------------
+    */
 
-            // حفظ مقدار و قیمت موجود در فرم
-            $productSelect.select2({
-                width: '100%'
-            });
+    $("#mainProduct").on('click', '.removeDiscountButton', function () {
+        let $button = $(this);
+        let $row = $button.closest('tr');
 
-            $row.find('.product_child_id').select2({
-                width: '100%'
-            });
+        let productAmount = normalizePrice(
+            $row.find('.product_amount').val()
+        );
 
+        let unitPrice = normalizePrice(
+            $row.find('.product_unit_price').val()
+        );
+
+        $row.find('.discountType').val('');
+        $row.find('.discountAmount').val('');
+        $row.find('.discountUnitAmount').val('');
+
+        $row.find('.unitPriceAfterDiscount').val(
+            formatPrice(unitPrice)
+        );
+
+        $row.find('.productSumRow').val(
+            formatPrice(unitPrice * productAmount)
+        );
+
+        sumAllRow();
+
+        $button.closest('.dropdown-menu').find('.discountButton').show();
+        $button.closest('.dropdown-menu').find('.removeDiscountButton').hide();
+    });
+
+    /*
+    |--------------------------------------------------------------------------
+    | Marketer
+    |--------------------------------------------------------------------------
+    */
+
+    $("#marketer_id").on('change', function () {
+        let percent = $(this).find(':selected').data('percent');
+
+        $("#marketer_percent").text(percent);
+    });
+
+    /*
+    |--------------------------------------------------------------------------
+    | Initial setup
+    |--------------------------------------------------------------------------
+    */
+
+    countProductRow();
+
+    if ($("#mainProduct tr").length && $("#brand_id").val()) {
+        initializeExistingRows();
+    } else {
+        sumAllRow();
+    }
+    $("#brand_id").on('change', function () {
+
+        let brandId = $(this).val();
+
+        $("#ChargesDeductionsList").empty();
+        $("#mainChargesDeductionsSumTr").empty();
+
+        $("#finalSum").text('0');
+
+        $.ajax({
+            url: `/PriceSuggestion/GetChargesDeductionsList/${brandId}`,
+            method: 'GET',
+            dataType: 'json',
+
+            success: result => {
+
+                if (result == "searchFailed") {
+
+                    swal.fire({
+                        icon: 'warning',
+                        title: 'تنظیمات پیشنهاد قیمت پیدا نشد',
+                        confirmButtonText: 'بستن'
+                    });
+
+                    return;
+                }
+
+                let html = '';
+                let summaryHtml = '';
+
+                $.each(result, function (index, item) {
+
+                    let identifier = `Charge_${index + 1}`;
+                    let switchId = `chargesDeduction_${index + 1}`;
+
+                    html += `
+        <tr>
+            <td class="align-middle">
+                ${item.title}
+            </td>
+
+            <td class="align-middle">
+                <div class="custom-control custom-switch custom-switch-success">
+                    <input
+                        type="checkbox"
+                        name="chargesDeductionCheckBox[${item.identifier}]"
+                        value="${item.identifier}"
+                        class="custom-control-input chargesDeductionCheckBox"
+                        data-merge="false"
+                        data-coefficient="${item.coefficient}"
+                        data-identifier="${item.identifier}"
+                        checked
+                        id="${item.identifier}"
+                    >
+
+                    <label class="custom-control-label" for="${item.identifier}">
+                        <span class="switch-icon-left">
+                            <i class="bx bx-check"></i>
+                        </span>
+
+                        <span class="switch-icon-right">
+                            <i class="bx bx-x"></i>
+                        </span>
+                    </label>
+                </div>
+            </td>
+        </tr>
+    `;
+
+                    summaryHtml += `
+        <tr>
+            <td>${item.title}</td>
+            <td class="text-right">
+                <span id="${identifier}_tr" dir="rtl">0</span>
+                <span> ریال</span>
+            </td>
+        </tr>
+    `;
+                });
+
+                $("#ChargesDeductionsList").html(html);
+                $("#mainChargesDeductionsSumTr").html(summaryHtml);
+
+                sumAllRow();
+            }
         });
 
     });
 
-    sumAllRow();
+    $("#ChargesDeductionsList").on(
+        'change',
+        '.chargesDeductionCheckBox',
+        function () {
+            sumAllRow();
+        }
+    );
+
+
+
 
 });
