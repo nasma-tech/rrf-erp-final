@@ -225,10 +225,9 @@ class PriceSuggestion extends ControllerScheme
                 $item['product_unit_price']
             );
 
-            $discountAmount = numberNormalizer->removePriceSeparator(
+            $discountAmount = (int)numberNormalizer->removePriceSeparator(
                 $item['discount_amount'] ?? 0
             );
-
             $invoice_sum += $amount * $unitPrice;
             $invoice_sum_discount += $discountAmount;
         }
