@@ -30,3 +30,16 @@ $(function () {
 
 
 })
+$(function () {
+    $("#custom_brand_logo_file").on('click', function () {
+        let id = $(this).data('id');
+        let file = $(this).data('text');
+        let src = "/Storage/proformaInvoiceSettings/" + id + "/" + file;
+
+        Swal.fire({
+            html: `<embed src="${src}" style="width: 100%;height: 80vh">`,
+            width: '80%',
+            confirmButtonText: "بستن"
+        });
+    });
+})

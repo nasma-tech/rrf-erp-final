@@ -470,6 +470,11 @@ $router->mount('/PriceSuggestion', function () use ($router) {
             'method' => 'POST',
             'path' => "/removeProductRow",
             'action' => 'removeProductRow'
+        ],
+        [
+            'method' => 'GET',
+            'path' => "/GetChargesDeductionsList/(\d+)",
+            'action' => 'GetChargesDeductionsList'
         ]
     ]);
 });
@@ -852,6 +857,10 @@ $router->mount('/PackagingConversion', function () use ($router) {
         ]);
     });
 });
+$router->mount('/PriceSuggestionSetting', function () use ($router) {
+    dynamicRoute($router, App\Controllers\PriceSuggestionSetting\PriceSuggestionSetting::class);
+});
+
 $router->mount('/Officialinvoices', function () use ($router) {
     dynamicRoute($router, App\Controllers\Officialinvoices\Officialinvoices::class);
 });
