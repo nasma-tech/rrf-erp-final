@@ -1137,8 +1137,6 @@ $(function () {
 
                 $.each(result, function (index, item) {
 
-                    let identifier = `Charge_${index + 1}`;
-                    let switchId = `chargesDeduction_${index + 1}`;
 
                     html += `
         <tr>
@@ -1178,7 +1176,7 @@ $(function () {
         <tr>
             <td>${item.title}</td>
             <td class="text-right">
-                <span id="${identifier}_tr" dir="rtl">0</span>
+                <span id="${item.identifier}_tr" dir="rtl">0</span>
                 <span> ریال</span>
             </td>
         </tr>

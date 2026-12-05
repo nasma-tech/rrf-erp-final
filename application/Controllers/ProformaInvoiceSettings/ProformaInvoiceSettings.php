@@ -9,6 +9,7 @@ use App\Models\ProformaInvoiceSettings_logModel\ProformaInvoiceSettings_logModel
 use App\Models\ProformaInvoiceSettingsModel\ProformaInvoiceSettingsModel;
 
 class ProformaInvoiceSettings extends ControllerScheme
+
 {
     const string singleName = 'تنظمات پیشفاکتور';
     const string pluralName = 'تنظیمات پیشفاکتورها';
