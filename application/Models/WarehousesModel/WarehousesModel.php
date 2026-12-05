@@ -23,6 +23,7 @@ class WarehousesModel extends Model
         "post_code",
         "warehouse_phone_number",
         "warehouse_full_address",
+        "warehouse_brand_ids",
         "person_type",
         "owners_data",
         "team_data",
