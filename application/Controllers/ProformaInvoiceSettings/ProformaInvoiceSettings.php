@@ -9,6 +9,7 @@ use App\Models\ProformaInvoiceSettings_logModel\ProformaInvoiceSettings_logModel
 use App\Models\ProformaInvoiceSettingsModel\ProformaInvoiceSettingsModel;
 
 class ProformaInvoiceSettings extends ControllerScheme
+
 {
     const string singleName = 'تنظمات پیشفاکتور';
     const string pluralName = 'تنظیمات پیشفاکتورها';
@@ -171,16 +172,13 @@ class ProformaInvoiceSettings extends ControllerScheme
 
         $model = ProformaInvoiceSettingsModel::query()->findOrFail($id);
 
-        // Save current data before editing
         $logData = $model->getAttributes();
-
         unset($logData['id']);
 
         $logData['ProformaInvoiceSettings_id'] = $model->id;
 
         ProformaInvoiceSettings_logModel::query()->create($logData);
 
-        // Get request data
         $data = $this->requestArray();
 
         $chargesDeductions = [];
@@ -204,10 +202,17 @@ class ProformaInvoiceSettings extends ControllerScheme
             'custom_brand_name' => $data['custom_brand_name'],
             'user_id' => userObject()->userId,
         ];
+        $brandExists = ProformaInvoiceSettingsModel::query()
+            ->where('brand_id', $data['brand_id'])
+            ->where('id', '!=', $model->id)
+            ->exists();
 
+        if ($brandExists) {
+            $this->failedCallBack('/ProformaInvoiceSettings/main','برای این برند قبلاً تنظیمات ثبت شده است');
+            return;
+        }
         $model->update($update);
 
-        // Update logo if a new file is uploaded
         if (!empty($_FILES['custom_brand_logo']['name'])) {
             $model->update([
                 'custom_brand_logo' => fileHelper->fileUpload(
@@ -217,6 +222,7 @@ class ProformaInvoiceSettings extends ControllerScheme
                 )
             ]);
         }
+
         $this->successCallBack('/ProformaInvoiceSettings/main');
     }
 

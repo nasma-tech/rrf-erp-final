@@ -1109,88 +1109,106 @@ $(function () {
 
         let brandId = $(this).val();
 
-        $("#ChargesDeductionsList").empty();
-        $("#mainChargesDeductionsSumTr").empty();
-
         $("#finalSum").text('0');
 
-        $.ajax({
-            url: `/PriceSuggestion/GetChargesDeductionsList/${brandId}`,
-            method: 'GET',
-            dataType: 'json',
+        const loadChargesDeductions = (brandId, isEdit = false) => {
+            $("#ChargesDeductionsList").empty();
+            $("#mainChargesDeductionsSumTr").empty();
+            $("#finalSum").text('0');
 
-            success: result => {
+            if (!brandId) return;
 
-                if (result == "searchFailed") {
+            $.ajax({
+                url: `/PriceSuggestion/GetChargesDeductionsList/${brandId}`,
+                method: 'GET',
+                dataType: 'json',
 
-                    swal.fire({
-                        icon: 'warning',
-                        title: 'تنظیمات پیشنهاد قیمت پیدا نشد',
-                        confirmButtonText: 'بستن'
+                success: result => {
+                    if (result == "searchFailed") {
+                        swal.fire({
+                            icon: 'warning',
+                            title: 'تنظیمات پیشنهاد قیمت پیدا نشد',
+                            confirmButtonText: 'بستن'
+                        });
+
+                        return;
+                    }
+
+                    let html = '';
+                    let summaryHtml = '';
+
+                    $.each(result, function (index, item) {
+
+                        let isChecked = isEdit
+                            ? selectedChargesDeductions.includes(String(item.charges_deduction_id))
+                            : true;
+
+                        html += `
+                    <tr>
+                        <td class="align-middle">
+                            ${item.title}
+                        </td>
+
+                        <td class="align-middle">
+                            <div class="custom-control custom-switch custom-switch-success">
+                                <input
+                                    type="checkbox"
+                                    name="chargesDeductionCheckBox[${item.identifier}]"
+                                    value="${item.identifier}"
+                                    class="custom-control-input chargesDeductionCheckBox"
+                                    data-merge="${item.netSumMerge}"
+                                    data-coefficient="${item.coefficient}"
+                                    data-identifier="${item.identifier}"
+                                    ${isChecked ? 'checked' : ''}
+                                    id="chargesDeduction_${item.charges_deduction_id}"
+                                >
+
+                                <label
+                                    class="custom-control-label"
+                                    for="chargesDeduction_${item.charges_deduction_id}"
+                                >
+                                    <span class="switch-icon-left">
+                                        <i class="bx bx-check"></i>
+                                    </span>
+
+                                    <span class="switch-icon-right">
+                                        <i class="bx bx-x"></i>
+                                    </span>
+                                </label>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+
+                        summaryHtml += `
+                    <tr>
+                        <td>${item.title}</td>
+                        <td class="text-right">
+                            <span id="${item.identifier}_tr" dir="rtl">0</span>
+                            <span> ریال</span>
+                        </td>
+                    </tr>
+                `;
                     });
 
-                    return;
+                    $("#ChargesDeductionsList").html(html);
+                    $("#mainChargesDeductionsSumTr").html(summaryHtml);
+
+                    sumAllRow();
                 }
+            });
+        };
 
-                let html = '';
-                let summaryHtml = '';
-
-                $.each(result, function (index, item) {
-
-                    let identifier = `Charge_${index + 1}`;
-                    let switchId = `chargesDeduction_${index + 1}`;
-
-                    html += `
-        <tr>
-            <td class="align-middle">
-                ${item.title}
-            </td>
-
-            <td class="align-middle">
-                <div class="custom-control custom-switch custom-switch-success">
-                    <input
-                        type="checkbox"
-                        name="chargesDeductionCheckBox[${item.identifier}]"
-                        value="${item.identifier}"
-                        class="custom-control-input chargesDeductionCheckBox"
-                        data-merge="false"
-                        data-coefficient="${item.coefficient}"
-                        data-identifier="${item.identifier}"
-                        checked
-                        id="${item.identifier}"
-                    >
-
-                    <label class="custom-control-label" for="${item.identifier}">
-                        <span class="switch-icon-left">
-                            <i class="bx bx-check"></i>
-                        </span>
-
-                        <span class="switch-icon-right">
-                            <i class="bx bx-x"></i>
-                        </span>
-                    </label>
-                </div>
-            </td>
-        </tr>
-    `;
-
-                    summaryHtml += `
-        <tr>
-            <td>${item.title}</td>
-            <td class="text-right">
-                <span id="${identifier}_tr" dir="rtl">0</span>
-                <span> ریال</span>
-            </td>
-        </tr>
-    `;
-                });
-
-                $("#ChargesDeductionsList").html(html);
-                $("#mainChargesDeductionsSumTr").html(summaryHtml);
-
-                sumAllRow();
-            }
+        $("#brand_id").on('change', function () {
+            loadChargesDeductions($(this).val());
         });
+
+        if ($("#brand_id").val()) {
+            loadChargesDeductions(
+                $("#brand_id").val(),
+                Boolean(selectedChargesDeductions.length)
+            );
+        }
 
     });
 
