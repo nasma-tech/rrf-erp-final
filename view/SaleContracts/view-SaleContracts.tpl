@@ -359,7 +359,7 @@
                                                     <thead>
                                                     <tr>
                                                         <th class="border">ردیف</th>
-                                                        <th class="border">محصول</th>
+                                                        <th class="border">نام محصول</th>
                                                         <th class="border">مقدار</th>
                                                         <th class="border">واحد</th>
                                                         <th class="border">قیمت واحد (ریال)</th>
@@ -368,13 +368,12 @@
                                                     </tr>
                                                     </thead>
                                                     <tbody>
-                                                    {foreach $getData.proformaInvoice.invoiceProduct as  $key=>$item}
+                                                    {foreach $getData.proformaInvoice.invoiceProduct as $key=>$item}
                                                         <tr>
                                                             <td class="border">{$key+1}</td>
-                                                            <td class="border">{$item.product.label}
-                                                                - {$item.product.serial_number}</td>
+                                                            <td class="border">{$saleProcessHelper->productSerialNumberBadge($item)}</td>
                                                             <td class="border">{$numberNormalizer->floatNumberFormat($item.amount)}</td>
-                                                            <td class="border">{$item.product.measurementUnit.label}</td>
+                                                            <td class="border">{$saleProcessHelper->productUnitBadge($item)}</td>
                                                             <td class="border">{$numberNormalizer->floatNumberFormat($item.unit_price)}</td>
                                                             <td class="border">{$numberNormalizer->floatNumberFormat($item.discount_amount)}</td>
                                                             <td class="border">{$numberNormalizer->floatNumberFormat($item.sum_unit_price)}</td>

@@ -6,6 +6,7 @@ use App\Controllers\scheme\ControllerScheme;
 use App\Models\SaleContractsModel\SaleContractsModel;
 use App\Models\SaleContractsStatusModel\SaleContractsStatusModel;
 use Packages\Http\Response;
+use Packages\Helpers\SaleProcessHelper;
 
 class SaleContracts extends ControllerScheme
 {
@@ -65,7 +66,7 @@ class SaleContracts extends ControllerScheme
                 'css/SaleContracts/SaleContracts'
             ],
             [
-
+                "saleProcessHelper" => new SaleProcessHelper()
             ])->display('SaleContracts/view-SaleContracts.tpl');
     }
 

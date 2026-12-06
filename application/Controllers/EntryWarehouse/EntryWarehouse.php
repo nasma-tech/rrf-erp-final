@@ -89,7 +89,7 @@ class EntryWarehouse extends ControllerScheme
             $data["title"],
             $data["warehouse_id"],
             $data['wareHousePartDescription'],
-            date("Y-m-d H:i:s", $data['entryDateTime']),
+            date("Y-m-d H:i:s", dateTimeHelper->convertDateToTimestamp($data['entryDateTime'])),
             ($data['driver_plaques'] ?? []),
             ($data['files'] ?? []),
         );
@@ -116,7 +116,7 @@ class EntryWarehouse extends ControllerScheme
         string     $entryDateTime,
         array|null $driverPlaques = null,
         array|null $fileData = null
-    )
+    ): \Illuminate\Database\Eloquent\Model|EntryWarehousePackageModel
     {
         $data = [
             "title" => trim($title),
@@ -170,7 +170,7 @@ class EntryWarehouse extends ControllerScheme
         int      $productId,
         int      $amount,
         int|null $productChildId = null,
-    )
+    ): \Illuminate\Database\Eloquent\Model|EntryWarehouseModel
     {
         $productData = ProductModel::query()
             ->with('productChildren')
@@ -337,5 +337,22 @@ class EntryWarehouse extends ControllerScheme
         echo json_encode($output, JSON_UNESCAPED_UNICODE);
     }
 
+    public function FindAllProduct(): void
+    {
+        $data = entryWarehouseModel::query()->groupBy('product_id')->with(['productData'])->get();
+        echo json_encode($data, JSON_UNESCAPED_UNICODE);
+    }
 
+    public function getPackageByProduct($id): void
+    {
+        $productData = EntryWarehouseModel::query()
+            ->where('product_id', $id)
+            ->pluck('entry_package_id');
+
+        $packageData = EntryWarehousePackageModel::query()
+            ->whereIn('id', $productData)
+            ->with(['warehouseData', 'userData'])
+            ->get();
+        echo json_encode($packageData, JSON_UNESCAPED_UNICODE);
+    }
 }

@@ -2,6 +2,8 @@
 
 namespace App\Models\ProformaInvoiceSettingsModel;
 
+use App\Models\brandsModel\brandsModel;
+use App\Models\UserModel\UserModel;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -32,4 +34,13 @@ class ProformaInvoiceSettingsModel extends Model
         'deleted_at'
     ];
 
+    public function brandData()
+    {
+        return $this->hasOne(brandsModel::class, 'id', 'brand_id');
+    }
+
+    public function userData()
+    {
+        return $this->hasOne(userModel::class, 'id', 'user_id');
+    }
 }

@@ -1,185 +1,85 @@
 $(function () {
-    const editBody = (id, amount, enterDate, unitTitle) => {
-        return `
-            <div class="card">
-                <div class="card-body">
-                    <form id="mainForm">
-                        <div class="row">
-                            <div class="col-md-6">
-                                <label for="amount">مقدار ورود</label>
-                                <div class="input-group">
-                                    <input class="form-control" type="text" required name="amount" id="amount" value="${amount}">
-                                    <div class="input-group-append">
-                                        <span class="input-group-text">${unitTitle}</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <label for="enterDate">تاریخ ورود به انبار</label>
-                                <input class="form-control" type="text" required name="enterDate" id="enterDate" value="${enterDate}" readonly>
-                            </div>
-                            <div class="col-md-12 mt-1">
-                                <label for="description">توضیحات</label>
-                                <textarea class="form-control" name="description" id="description" rows="5"></textarea>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        `
-    }
+    dataTable('#mainTable')
+    const $modal = $('#groupDetailModal');
+    const $content = $('#groupDetailContent');
 
-    const deleteBody = (id) => {
-        return `<div class="card">
-            <div class="card-body">
-                <form id="mainForm">
-                    <div class="row">
-                        <div class="col-md-12">
-                            <label for="description">توضیحات</label>
-                            <textarea class="form-control" name="description" id="description" rows="5"></textarea>
-                        </div>
-                    </div>
-                </form>
-            </div>
-        </div>`
-    }
+    const escapeHtml = value => {
+        return String(value ?? '-').replace(/[&<>"']/g, char => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#039;'
+        })[char]);
+    };
 
-    $(".editRow").on('click', function () {
-        let id = $(this).data('id')
-        let amount = $(this).data('amount')
-        let enteDate = $(this).data('enter_date')
-        let unitTitle = $(this).data('unit_title')
-        let productId = $(this).data('product_id')
+    const parseData = value => {
+        if (!value) return [];
 
-        swal.fire({
-            title: `ویرایش ورود به انبار ${productId}`,
-            width: '40vw',
-            html: editBody(id, amount, enteDate, unitTitle),
-            showDenyButton: true,
-            denyButtonText: 'انصراف',
-            confirmButtonText: 'تایید',
-            preConfirm: () => {
-                if (validateFormInputs("#mainForm", false)) {
-                    let formData = new FormData($("#mainForm")[0])
-                    formData.append('csrfToken', csrfToken())
+        try {
+            return typeof value === 'string' ? JSON.parse(value) : value;
+        } catch {
+            return [];
+        }
+    };
 
-                    swal.fire({
-                        title: 'در انتظار تایید نهایی ',
-                        icon: 'warning',
-                        text: 'از انتخاب خود اطمینان دارید؟',
-                        showDenyButton: true,
-                        reverseButtons: true,
-                        denyButtonText: 'انصراف',
-                        confirmButtonText: 'تایید',
-                        preConfirm: () => {
-                            $.ajax({
-                                url: `/DirectEntryWarehouse/edit/${id}`,
-                                method: "POST",
-                                data: formData,
-                                processData: false,
-                                contentType: false,
-                                cache: false,
-                                success: result => {
-                                    handeOfAjaxJsonResponse(result)
-                                }
-                            })
-                        }
-                    })
-                } else {
-                    swalValidate('موارد مشخص شده را پر کنید')
-                }
-            }
-        })
+    const showEmpty = title => {
+        Swal.fire({
+            icon: 'warning',
+            title: title,
+            confirmButtonText: 'بستن',
+            customClass: {
+                confirmButton: 'btn btn-primary'
+            },
+            buttonsStyling: false
+        });
+    };
 
-        jalaliDateNew("#enterDate")
+    const showPlates = data => {
 
-        priceFormatWithDecimals("#amount")
-    })
+        data = parseData(data);
 
-    $(".deleteRow").on('click', function () {
-        let id = $(this).data('id')
-        let productId = $(this).data('product_id')
+        if (!data.length) {
+            showEmpty('پلاکی ثبت نشده');
+            return;
+        }
 
-        swal.fire({
-            title: `حذف ورود به انبار ${productId}`,
-            width: '35vw',
-            html: deleteBody(id),
-            showDenyButton: true,
-            denyButtonText: 'انصراف',
-            confirmButtonText: 'تایید',
-            preConfirm: () => {
-                let formData = new FormData($("#mainForm")[0])
-                formData.append('csrfToken', csrfToken())
-
-                swal.fire({
-                    title: 'در انتظار تایید نهایی ',
-                    icon: 'warning',
-                    text: 'از انتخاب خود اطمینان دارید؟',
-                    showDenyButton: true,
-                    reverseButtons: true,
-                    denyButtonText: 'انصراف',
-                    confirmButtonText: 'تایید',
-                    preConfirm: () => {
-                        $.ajax({
-                            url: `/DirectEntryWarehouse/delete/${id}`,
-                            method: "POST",
-                            data: formData,
-                            processData: false,
-                            contentType: false,
-                            cache: false,
-                            success: result => {
-                                handeOfAjaxJsonResponse(result)
-                            }
-                        })
-                    }
-                })
-            }
-        })
-        console.log(id)
-    })
-
-    $(".plates").on('click',function (){
-        let data = $(this).data('text');
-
-        data = typeof data === 'string' ? JSON.parse(data) : data;
         data = Array.isArray(data) ? data[0] : data;
 
         Swal.fire({
             title: '<i class="bx bx-car"></i> اطلاعات پلاک خودرو',
             html: `
-        <div class="iran-plate-container" dir="ltr">
+                <div class="iran-plate-container" dir="ltr">
+                    <div class="iran-plate">
 
-            <div class="iran-plate">
+                        <div class="plate-country">
+                            <div class="iran-flag"></div>
+                            <strong>I.R.</strong>
+                            <strong>IRAN</strong>
+                        </div>
 
-                <div class="plate-country">
-                    <div class="iran-flag"></div>
-                    <strong>I.R.</strong>
-                    <strong>IRAN</strong>
+                        <div class="plate-numbers">
+                            <div class="plate-section">${escapeHtml(data.first)}</div>
+                            <div class="plate-section plate-letter">${escapeHtml(data.two)}</div>
+                            <div class="plate-section">${escapeHtml(data.three)}</div>
+                        </div>
+
+                        <div class="plate-code">
+                            <strong>${escapeHtml(data.four)}</strong>
+                            <span>ایران</span>
+                            <div class="iran-emblem">☀</div>
+                        </div>
+
+                    </div>
+
+                    <div class="plate-details" dir="rtl">
+                        <div class="plate-detail">
+                            <span>نوع خودرو</span>
+                            <strong>${escapeHtml(data.car_type)}</strong>
+                        </div>
+                    </div>
                 </div>
-
-                <div class="plate-numbers">
-                    <div class="plate-section">${data.first}</div>
-                    <div class="plate-section plate-letter">${data.two}</div>
-                    <div class="plate-section">${data.three}</div>
-                </div>
-
-                <div class="plate-code">
-                    <strong>${data.four}</strong>
-                    <span>ایران</span>
-                    <div class="iran-emblem">☀</div>
-                </div>
-
-            </div>
-
-            <div class="plate-details" dir="rtl">
-                <div class="plate-detail">
-                    <span>نوع خودرو</span>
-                    <strong>${data.car_type}</strong>
-                </div>
-            </div>
-
-        </div>
-    `,
+            `,
             confirmButtonText: 'تایید',
             customClass: {
                 popup: 'iran-plate-swal',
@@ -187,15 +87,20 @@ $(function () {
             },
             buttonsStyling: false
         });
-    })
-    $(".file").on('click', function () {
-        let data = $(this).data('text');
-        let id = $(this).data('id');
+    };
 
-        data = typeof data === 'string' ? JSON.parse(data) : data;
+    const showFiles = (data, id) => {
 
-        let content = data.map((item, index) => {
-            let src = `/Storage/EntryWarehouse/${id}/${item.file}`;
+        data = parseData(data);
+
+        if (!data.length) {
+            showEmpty('مستندی ثبت نشده');
+            return;
+        }
+
+        let content = data.map(item => {
+
+            let src = `/Storage/EntryWarehouse/${id}/${encodeURIComponent(item.file)}`;
             let ext = item.file?.split('.').pop().toLowerCase();
 
             let filePreview = '';
@@ -203,46 +108,303 @@ $(function () {
             if (item.file) {
                 if (['jpg', 'jpeg', 'png', 'gif', 'webp'].includes(ext)) {
                     filePreview = `
-                <img src="${src}" class="img-fluid rounded"
-                     style="max-height: 400px;">
-            `;
+                        <img src="${src}" class="img-fluid rounded"
+                             style="max-height:400px; object-fit:contain;">
+                    `;
                 } else {
                     filePreview = `
-                <embed src="${src}" type="application/pdf"
-                       width="100%" height="400px">
-            `;
+                        <embed src="${src}" type="application/pdf"
+                               width="100%" height="400px">
+                    `;
                 }
             }
 
             return `
-        <div class="border rounded p-2 mb-3 text-center">
-            <h6 class="mb-3">${item.name}</h6>
+                <div class="border rounded p-3 mb-3 text-center">
+                    <h6 class="mb-3">${escapeHtml(item.name)}</h6>
+                    ${filePreview}
+                    <p class="mt-3 mb-0">${escapeHtml(item.description)}</p>
+                </div>
+            `;
 
-            ${filePreview}
-
-            <p class="mt-3 mb-0">${item.description}</p>
-        </div>
-    `;
         }).join('');
 
         Swal.fire({
-            title: 'فایل‌ها',
+            title: '<i class="bx bx-file"></i> مستندات ورود به انبار',
             html: content,
             showCloseButton: true,
             showConfirmButton: false,
             width: '80%'
         });
-    });
+    };
 
-    $(".description").on('click', function () {
-        let data = $(this).data('text');
+    const showDescription = data => {
+
+        if (!data || !String(data).trim()) {
+            showEmpty('توضیحی ثبت نشده');
+            return;
+        }
 
         Swal.fire({
-            title: 'توضیحات',
-            html: data,
-            confirmButtonText: 'تایید'
+            title: '<i class="bx bx-note"></i> توضیحات',
+            html: `<div class="text-right p-2" dir="rtl">${data}</div>`,
+            confirmButtonText: 'تایید',
+            width: '600px'
+        });
+    };
+
+    // رویدادهای عملیاتی به صورت Delegation
+    $(document).on('click', '.plates', function () {
+        showPlates($(this).attr('data-text'));
+    });
+
+    $(document).on('click', '.file', function () {
+        showFiles(
+            $(this).attr('data-text'),
+            $(this).attr('data-id')
+        );
+    });
+
+    $(document).on('click', '.description', function () {
+        showDescription($(this).attr('data-text'));
+    });
+
+    // جستجوی محصول
+    $('.searchByProduct').on('click', function () {
+
+        $modal.modal('show');
+
+        $content.html(`
+            <div class="text-center py-5">
+                <i class="bx bx-loader-alt bx-spin font-large-2"></i>
+                <p class="mt-2">در حال دریافت محصولات...</p>
+            </div>
+        `);
+
+        $.ajax({
+            url: '/EntryWarehouse/FindAllProduct',
+            method: 'POST',
+            dataType: 'JSON',
+
+            success: result => {
+
+                if (!result || !result.length) {
+                    $content.html(`
+                        <div class="alert alert-warning">
+                            محصولی یافت نشد
+                        </div>
+                    `);
+                    return;
+                }
+
+                let options = `<option selected disabled value="">یک محصول انتخاب کنید</option>`;
+
+                result.forEach(item => {
+                    options += `
+                        <option value="${escapeHtml(item.id)}">
+                            ${escapeHtml(item.product_data?.label)} |
+                            ${escapeHtml(item.product_data?.serial_number)}
+                        </option>
+                    `;
+                });
+
+                $content.html(`
+                    <div class="group-search-box">
+                        <div class="row align-items-end">
+
+                            <div class="col-md-5">
+                                <label class="group-product-label">
+                                    <i class="bx bx-package mr-1"></i>
+                                    انتخاب محصول
+                                </label>
+
+                                <select id="productSelector" class="form-control">
+                                    ${options}
+                                </select>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div id="packageSelectorContainer">
+                        <div class="text-center text-muted py-5">
+                            <i class="bx bx-search font-large-2"></i>
+                            <p class="mt-2">برای مشاهده سوابق، محصول موردنظر را انتخاب کنید.</p>
+                        </div>
+                    </div>
+                `);
+
+                $('#productSelector').select2({
+                    width: '100%',
+                    placeholder: 'یک محصول انتخاب کنید',
+                    dropdownParent: $modal
+                });
+            },
+
+            error: () => {
+                $content.html(`
+                    <div class="alert alert-danger">
+                        خطا در دریافت محصولات
+                    </div>
+                `);
+            }
         });
     });
-    dataTable("#mainTable")
-    dataTable("#mainTable2")
-})
+
+    // دریافت سوابق محصول
+    $content.on('change', '#productSelector', function () {
+
+        const productId = $(this).val();
+        const $container = $('#packageSelectorContainer');
+
+        $container.html(`
+            <div class="text-center py-5">
+                <i class="bx bx-loader-alt bx-spin font-large-2"></i>
+                <p class="mt-2">در حال دریافت سوابق ورود...</p>
+            </div>
+        `);
+
+        $.ajax({
+            url: '/EntryWarehouse/getPackageByProduct/' + productId,
+            method: 'GET',
+            dataType: 'JSON',
+
+            success: result => {
+
+                if (!result || !result.length) {
+                    $container.html(`
+                        <div class="alert alert-warning">
+                            <i class="bx bx-info-circle mr-1"></i>
+                            سابقه ورودی برای این محصول یافت نشد.
+                        </div>
+                    `);
+                    return;
+                }
+
+                let rows = '';
+
+                result.forEach((item, index) => {
+
+                    let entryDate = '-';
+
+                    if (item.entry_datetime) {
+                        const date = item.entry_datetime;
+
+                        // پشتیبانی از تاریخ شمسی ذخیره‌شده به صورت رشته
+                        if (Number(date.substring(0, 4)) < 1700) {
+                            entryDate = date.substring(0, 10).replace(/-/g, '/');
+                        } else {
+                            entryDate = new Date(date).toLocaleDateString('fa-IR');
+                        }
+                    }
+
+                    rows += `
+                        <tr>
+                            <td class="text-center">${index + 1}</td>
+
+                            <td>${escapeHtml(item.title)}</td>
+
+                            <td>${escapeHtml(item.warehouse_data?.ware_house_name)}</td>
+
+                            <td>${escapeHtml(entryDate)}</td>
+
+                            <td>${escapeHtml(item.user_data?.full_name)}</td>
+
+                            <td class="text-center">
+                                <div class="dropup">
+
+                                    <span class="bx bx-dots-vertical-rounded  group-action-button"
+                                          data-toggle="dropdown"
+                                          aria-haspopup="true"
+                                          aria-expanded="false">
+                                    </span>
+
+                                    <div class="dropdown-menu dropdown-menu-right">
+
+                                        <a class="dropdown-item"
+                                           href="/EntryWarehouse/viewIndex/${item.id}">
+                                            <i class="bx bx-show mr-1"></i>
+                                            مشاهده جزئیات
+                                        </a>
+
+                                        <a class="dropdown-item plates"
+                                           href="javascript:void(0)"
+                                           data-text="${escapeHtml(item.driver_plaques ?? '[]')}">
+                                            <i class="bx bx-car mr-1"></i>
+                                            مشاهده پلاک
+                                        </a>
+
+                                        <a class="dropdown-item file"
+                                           href="javascript:void(0)"
+                                           data-id="${item.id}"
+                                           data-text="${escapeHtml(item.documents ?? '[]')}">
+                                            <i class="bx bx-file mr-1"></i>
+                                            مستندات
+                                        </a>
+
+                                        <a class="dropdown-item description"
+                                           href="javascript:void(0)"
+                                           data-text="${escapeHtml(item.description ?? '')}">
+                                            <i class="bx bx-note mr-1"></i>
+                                            توضیحات
+                                        </a>
+
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                });
+
+                $container.html(`
+                    <div class="group-table-box">
+
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="group-result-title mb-0">
+                                <i class="bx bx-list-ul mr-1"></i>
+                                سوابق ورود محصول
+                            </h5>
+
+                            <span class="badge badge-primary">
+                                ${result.length} سابقه
+                            </span>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped" id="packageTable">
+                                <thead class="thead-dark">
+                                    <tr>
+                                        <th class="text-center border">#</th>
+                                        <th class="border">عنوان</th>
+                                        <th class="border">انبار</th>
+                                        <th class="border">تاریخ ورود</th>
+                                        <th class="border">کاربر</th>
+                                        <th class="text-center border">عملیات</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    ${rows}
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </div>
+                `);
+                dataTable('#packageTable')
+                if ($.fn.DataTable.isDataTable('#groupDetailTable')) {
+                    $('#groupDetailTable').DataTable().destroy();
+                }
+            },
+
+            error: () => {
+                $container.html(`
+                    <div class="alert alert-danger">
+                        خطا در دریافت سوابق ورود محصول
+                    </div>
+                `);
+            }
+        });
+    });
+
+});

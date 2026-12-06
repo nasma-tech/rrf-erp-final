@@ -66,7 +66,7 @@
                                     <label for="allocationSelectInvoiceProduct_{$item.id}"></label>
                                 </div>
                             </td>
-                            <td class="border">{$item.product.serial_number|escape} - {$item.product.label|escape}</td>
+                            <td class="border">{$saleProcessHelper->productSerialNumberBadge($item)}</td>
                             <td class="border">
                                 {if $productChildId}
                                     <span class="badge badge-light-success">{$unitName|escape}</span>
@@ -97,7 +97,7 @@
                                 <input type="hidden"
                                        name="allocation_data[{$item.id}][product_child_id]"
                                        value="{$productChildId}">
-                                
+
                                 <input class="form-control text-center allocationEnteredAmountInput"
                                        type="text"
                                        name="allocation_data[{$item.id}][amount]"
@@ -214,7 +214,6 @@
                                         <thead class="thead-dark">
                                         <tr>
                                             <th class="border">#</th>
-                                            <th class="border">کد محصول</th>
                                             <th class="border">نام محصول</th>
                                             <th class="border">بسته‌بندی</th>
                                             <th class="border">ضریب بسته‌بندی</th>
@@ -227,9 +226,7 @@
                                             {$invoiceProduct = $productPartItem.invoiceProduct}
                                             <tr>
                                                 <td class="border">{$numberNormalizer->floatNumberFormat($productPartItem@index + 1)}</td>
-                                                <td class="border"
-                                                    dir="ltr">{$invoiceProduct.product.serial_number|escape}</td>
-                                                <td class="border">{$invoiceProduct.product.label|escape}</td>
+                                                <td class="border">{$saleProcessHelper->productSerialNumberBadge($invoiceProduct)}</td>
                                                 <td class="border">
                                                     {if $invoiceProduct.product_child_id}
                                                         <span class="badge badge-light-success">{$invoiceProduct.productChild.label|default:'بسته‌بندی نامشخص'|escape}</span>

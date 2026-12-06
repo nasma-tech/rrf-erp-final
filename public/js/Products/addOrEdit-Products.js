@@ -203,6 +203,25 @@ $(function () {
         return Number.isFinite(number) ? number : 0;
     };
 
+    const updateChildSerialNumber = ($row) => {
+        const serialNumber = String($('#serial_number').val() ?? '').trim();
+        const ratio = normalizeNumber($row.find('[data-child-field="convert_ratio"]').val());
+        const ratioText = ratio.toLocaleString('en-US', {
+            useGrouping: false,
+            maximumFractionDigits: 8
+        });
+
+        $row.find('[data-child-field="serial_number"]').val(
+            serialNumber && ratio > 0 ? `${serialNumber},${ratioText}PCS` : ''
+        );
+    };
+
+    const updateAllChildSerialNumbers = () => {
+        $container.find('.product-child-item').each(function () {
+            updateChildSerialNumber($(this));
+        });
+    };
+
     const formatPrice = (value) => {
 
         return new Intl.NumberFormat('en-US', {
@@ -318,6 +337,7 @@ $(function () {
         });
         updateChildNames();
         updateChildPrices($row);
+        updateChildSerialNumber($row);
     };
 
     $addButton.on('click', function () {
@@ -350,7 +370,9 @@ $(function () {
 
             this.setCustomValidity('');
 
-            updateChildPrices($input.closest('.product-child-item'));
+            const $row = $input.closest('.product-child-item');
+            updateChildPrices($row);
+            updateChildSerialNumber($row);
         }
     );
 
@@ -359,11 +381,14 @@ $(function () {
         updateAllChildPrices
     );
 
+    $('#serial_number').on('input change', updateAllChildSerialNumbers);
+
     $('#measurement_unit_id').on('change', function () {
         updateParentUnitLabels();
     });
 
     $form.on('submit', function (event) {
+        updateAllChildSerialNumbers();
 
         let isValid = true;
 
@@ -415,29 +440,22 @@ $(function () {
     updateParentUnitLabels();
     initializeProductChildren();
     updateChildNames();
+    updateAllChildSerialNumbers();
 
 });
 
 $(function () {
     $("#brand_id").on('change', function () {
-        let id = $(this).val();
+        let $selectOption = $(this).find('option:selected')
 
-        $.ajax({
-            url: `/brands/getBrandData/${id}`,
-            method: "GET",
-            dataType: "json",
-            success: result => {
-                let percent = parseFloat(result.customerPricePercent) || 0;
+        let percent = parseFloat($selectOption.data('customer-price-percent')) || 0;
 
-                $("#customer_price").attr('data-percent', percent);
-                $("#BrandPercent").text(percent);
+        $("#customer_price").attr('data-percent', percent);
+        $("#BrandPercent").text(percent);
 
-                $("#sale_price").prop('disabled', false);
-                $("#cost_price").prop('disabled', false);
+        $("#sale_price").prop('disabled', false).trigger('input');
+        $("#cost_price").prop('disabled', false);
 
-                $("#sale_price").trigger('input');
-            }
-        });
     });
 
     $("#sale_price").on('input', function () {

@@ -75,6 +75,11 @@ $router->mount('/dashboard', function () use ($router) {
 $router->mount('/users', function () use ($router) {
     dynamicRoute($router, users::class, [
         [
+            'method' => 'GET',
+            'path' => '/getUsersForm',
+            'action' => 'getUsersForm'
+        ],
+        [
             'method' => 'POST',
             'path' => '/getUsersForm',
             'action' => 'getUsersForm'
@@ -212,7 +217,7 @@ $router->mount('/ProductGrad', function () use ($router) {
     ]);
 });
 $router->mount('/brands', function () use ($router) {
-    dynamicRoute($router, App\Controllers\brands\brands::class,[
+    dynamicRoute($router, App\Controllers\brands\brands::class, [
         [
             'method' => 'GET',
             'path' => '/getBrandData/(\d+)',
@@ -429,6 +434,11 @@ $router->mount('/ContactAcquisitionSources', function () use ($router) {
 $router->mount('/WorkGroups', function () use ($router) {
     dynamicRoute($router, WorkGroups::class, [
         [
+            'method' => 'GET',
+            'path' => '/getWorkGroupsIndex',
+            'action' => 'getWorkGroupsIndex'
+        ],
+        [
             'method' => 'POST',
             'path' => '/getWorkGroupsIndex',
             'action' => 'getWorkGroupsIndex'
@@ -470,6 +480,16 @@ $router->mount('/PriceSuggestion', function () use ($router) {
             'method' => 'POST',
             'path' => "/removeProductRow",
             'action' => 'removeProductRow'
+        ],
+        [
+            'method' => 'GET',
+            'path' => '/ExportSuggestion(/\d+)',
+            'action' => 'ExportSuggestion'
+        ],
+        [
+            'method' => 'GET',
+            'path' => "/GetChargesDeductionsList/(\d+)",
+            'action' => 'GetChargesDeductionsList'
         ]
     ]);
 });
@@ -642,12 +662,20 @@ $router->mount('/EntryWarehouse', function () use ($router) {
             'method' => 'POST',
             'path' => '/EntryWarehouseEdit/(\d+)',
             'action' => 'EntryWarehouseEdit'
+        ], [
+            'method' => 'GET',
+            'path' => '/getPackageByProduct/(\d+)',
+            'action' => 'getPackageByProduct'
         ],
         [
             'method' => 'POST',
             'path' => '/EntryWarehouseDelete/(\d+)',
             'action' => 'EntryWarehouseDelete'
-        ]
+        ], [
+            'method' => 'POST',
+            'path' => "/FindAllProduct",
+            'action' => 'FindAllProduct'
+        ],
     ]);
 });
 $router->mount('/ExitWarehouse', function () use ($router) {
@@ -659,6 +687,11 @@ $router->mount('/WarehouseInventory', function () use ($router) {
             'method' => 'POST',
             'path' => "/checkProductAvailabilityForm",
             'action' => 'checkProductAvailabilityForm'
+        ],
+        [
+            'method' => 'POST',
+            'path' => "/main",
+            'action' => 'getReportForm'
         ]
     ]);
 });
@@ -701,91 +734,6 @@ $router->mount('/SaleContracts', function () use ($router) {
 $router->mount('/AddendumSaleContracts', function () use ($router) {
     dynamicRoute($router, App\Controllers\AddendumSaleContracts\AddendumSaleContracts::class);
 });
-//$router->get('/mpdfTest', function () {
-//
-//
-//    $data = [
-//        'number' => 'Q-1405-001',
-//        'date' => '1405/09/03',
-//        'logo_path' => 'Storage/brands/83deb7fba0898198edf9287c40f568ab.svg',
-//
-//        'customer' => [
-//            'name' => 'شرکت نمونه',
-//            'national_code' => '1234567890',
-//            'phone' => '02112345678',
-//            'postal_code' => '1234567890',
-//            'address' => 'تهران، خیابان نمونه',
-//        ],
-//
-//        'items' => [
-//            [
-//                'description' => 'محصول اول',
-//                'quantity' => 2,
-//                'unit' => 'عدد',
-//                'unit_price' => 15000000,
-//                'total' => 30000000,
-//            ],
-//            [
-//                'description' => 'محصول دوم',
-//                'quantity' => 3,
-//                'unit' => 'دستگاه',
-//                'unit_price' => 5000000,
-//                'total' => 15000000,
-//            ],
-//        ],
-//
-//        'total' => 45000000,
-//
-//        'conditions' => [
-//            'اعتبار پیشنهاد قیمت به مدت ۷ روز است.',
-//            'هزینه حمل و نقل به عهده خریدار است.',
-//        ],
-//
-//        'applicant_name' => 'نام متقاضی',
-//        'salesperson_name' => 'نام کارشناس فروش',
-//        'signature' => null,
-//    ];
-//
-//    $quotation = new QuotationGenerator($data, 'invoice_template');
-//
-//    $template = $quotation->render();
-//
-//    $instance = new MpdfService();
-//
-//    $mpdf = $instance->makePdfObject([
-//        'debug' => true,
-//        'mode' => 'utf-8',
-//        'format' => 'A4',
-//        'setAutoTopMargin' => 'stretch',
-//        'setAutoBottomMargin' => 'stretch',
-//        'pagenumPrefix' => ' صفحه ',
-//        'nbpgPrefix' => ' از ',
-//        'margin_left' => 0,
-//        'margin_right' => 0,
-//        'margin_top' => 0,
-//        'margin_bottom' => 30
-//    ]);
-//
-//    $mpdf->SetDirectionality('rtl');
-//
-//    $stylesheet = file_get_contents(
-//        'packages/Quotation/templates/invoice_template/invoice_template.css'
-//    );
-//
-//    $mpdf->AddPage();
-//
-//    $mpdf->WriteHTML($stylesheet, 1);
-//    $mpdf->WriteHTML($template);
-//
-//    $mpdf->SetProtection(
-//        ['print'],
-//        '',
-//        'OWrVap6Uet2sgQ'
-//    );
-//
-//    $mpdf->Output('quotation.pdf', 'I');
-//
-//});
 $router->mount('/ProductPart', function () use ($router) {
     dynamicRoute($router, App\Controllers\ProductPart\ProductPart::class, [
         [
@@ -834,33 +782,36 @@ $router->mount('/PackagingConversion', function () use ($router) {
             'action' => 'inventoryInquiryForm'
         ],
     ]);
-    $router->mount('/TotalSalesReport', function () use ($router) {
-        dynamicRoute($router, App\Controllers\TotalSalesReport\TotalSalesReport::class, [
-            [
-                'method' => 'POST',
-                'path' => '/getReport',
-                'action' => 'getReport'
-            ]
-        ]);
-    });
-    $router->mount('/samplesReport', function () use ($router) {
-        dynamicRoute($router, App\Controllers\samplesReport\samplesReport::class, [
-            [
-                'method' => 'POST',
-                'path' => '/getReport',
-                'action' => 'getReport'
-            ]
-        ]);
-    });
-    $router->mount('/MarketersCommissionReport', function () use ($router) {
-        dynamicRoute($router, App\Controllers\MarketersCommissionReport\MarketersCommissionReport::class, [
-            [
-                'method' => 'POST',
-                'path' => '/getReport',
-                'action' => 'getReport'
-            ]
-        ]);
-    });
+});
+$router->mount('/TotalSalesReport', function () use ($router) {
+    dynamicRoute($router, App\Controllers\TotalSalesReport\TotalSalesReport::class, [
+        [
+            'method' => 'POST',
+            'path' => '/getReport',
+            'action' => 'getReport'
+        ]
+    ]);
+});
+$router->mount('/samplesReport', function () use ($router) {
+    dynamicRoute($router, App\Controllers\samplesReport\samplesReport::class, [
+        [
+            'method' => 'POST',
+            'path' => '/getReport',
+            'action' => 'getReport'
+        ]
+    ]);
+});
+$router->mount('/MarketersCommissionReport', function () use ($router) {
+    dynamicRoute($router, App\Controllers\MarketersCommissionReport\MarketersCommissionReport::class, [
+        [
+            'method' => 'POST',
+            'path' => '/getReport',
+            'action' => 'getReport'
+        ]
+    ]);
+});
+$router->mount('/PriceSuggestionSetting', function () use ($router) {
+    dynamicRoute($router, App\Controllers\PriceSuggestionSetting\PriceSuggestionSetting::class);
 });
 $router->mount('/Officialinvoices', function () use ($router) {
     dynamicRoute($router, App\Controllers\Officialinvoices\Officialinvoices::class);

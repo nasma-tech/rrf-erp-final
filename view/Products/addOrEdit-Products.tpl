@@ -79,11 +79,15 @@
                                 <select class="form-control select2" name="brand_id" id="brand_id" required>
                                     <option disabled selected>لطفا یک مورد را انتخاب کنید</option>
                                     {foreach $brands as $brand}
-                                        <option value="{$brand->id}" {(($getData.brand_id|default:'' == $brand->id) ? 'selected' : '')}>{$brand->label}</option>
+                                        <option value="{$brand->id}"
+                                                data-customer-price-percent="{$brand->customerPricePercent}"
+                                                {(($getData.brand_id|default:'' == $brand->id) ? 'selected' : '')}>{$brand->label}</option>
                                     {/foreach}
                                 </select>
+
                                 <small class="text-danger">درصد افزایش قیمت</small>
-                                <small class="text-danger" id="BrandPercent">0</small>
+                                <small class="text-danger"
+                                       id="BrandPercent">{(($getData.brand_id|default:null) ? $brands->find($getData.brand_id)->customerPricePercent : '0')}</small>
                                 <small class="text-danger">%</small>
                             </div>
                             <div class="col-md-3 mt-1">
@@ -123,7 +127,7 @@
                                     <input class="form-control" type="text" name="cost_price" id="cost_price"
                                            value="{((isset($getData.cost_price)) ? number_format($getData.cost_price) : '')}"
                                            required
-                                           disabled
+                                            {((!isset($getData.cost_price)) ? 'disabled' : '')}
                                     >
                                     <div class="input-group-append">
                                         <span class="input-group-text">ریال</span>
@@ -136,7 +140,7 @@
                                     <input class="form-control" type="text" name="sale_price" id="sale_price"
                                            value="{((isset($getData.sale_price)) ? number_format($getData.sale_price) : '')}"
                                            required
-                                           disabled
+                                            {((!isset($getData.cost_price)) ? 'disabled' : '')}
                                     >
                                     <div class="input-group-append">
                                         <span class="input-group-text">ریال</span>
@@ -147,9 +151,9 @@
                                 <label for="customer_price">قیمت مصرف کننده</label>
                                 <div class="input-group">
                                     <input class="form-control" type="text" name="customer_price"
-                                           disabled
-                                           value="{((isset($getData.customer_price)) ? number_format($getData.customer_priceault) : '')}"
+                                           value="{((isset($getData.customer_price)) ? number_format($getData.customer_price) : '')}"
                                            id="customer_price"
+                                           readonly
                                            required>
                                     <div class="input-group-append">
                                         <span class="input-group-text">ریال</span>
@@ -244,22 +248,18 @@
                                                 </div>
                                             </div>
 
-                                            <div class="col-md-3 mt-1 d-flex align-items-end">
-                                                <div class="custom-control custom-checkbox mb-2">
-                                                    <input type="checkbox"
-                                                           class="custom-control-input"
-                                                           data-child-field="saleable"
-                                                           {if $child->saleable}checked{/if}>
-
-                                                    <label class="custom-control-label">
-                                                        قابل فروش
-                                                    </label>
-                                                </div>
+                                            <div class="col-md-3 mt-1">
+                                                <label>کد بسته‌بندی</label>
+                                                <input type="text" class="form-control text-center"
+                                                       data-child-field="serial_number"
+                                                       dir="ltr" readonly
+                                                       value="{$child->serial_number|default:''|escape}">
                                             </div>
+
                                         </div>
 
                                         <div class="row mt-2">
-                                            <div class="col-md-4 mt-1">
+                                            <div class="col-md-3 mt-1">
                                                 <label>بهای تمام‌شده</label>
                                                 <div class="input-group">
                                                     <input type="text"
@@ -272,7 +272,7 @@
                                                 </div>
                                             </div>
 
-                                            <div class="col-md-4 mt-1">
+                                            <div class="col-md-3 mt-1">
                                                 <label>قیمت فروش</label>
                                                 <div class="input-group">
                                                     <input type="text"
@@ -285,7 +285,7 @@
                                                 </div>
                                             </div>
 
-                                            <div class="col-md-4 mt-1">
+                                            <div class="col-md-3 mt-1">
                                                 <label>قیمت مصرف‌کننده</label>
                                                 <div class="input-group">
                                                     <input type="text"
@@ -295,6 +295,19 @@
                                                     <div class="input-group-append">
                                                         <span class="input-group-text">ریال</span>
                                                     </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3 mt-1 d-flex align-items-end">
+                                                <div class="custom-control custom-checkbox mb-2">
+                                                    <input type="checkbox"
+                                                           class="custom-control-input"
+                                                           data-child-field="saleable"
+                                                           {if $child->saleable}checked{/if}>
+
+                                                    <label class="custom-control-label">
+                                                        قابل فروش
+                                                    </label>
                                                 </div>
                                             </div>
                                         </div>
@@ -360,6 +373,54 @@
                                 </div>
                             </div>
 
+                            <div class="col-md-3 mt-1">
+                                <label>کد بسته‌بندی</label>
+                                <input type="text" class="form-control text-center"
+                                       data-child-field="serial_number"
+                                       dir="ltr" readonly
+                                       value="">
+                            </div>
+
+                        </div>
+
+                        <div class="row mt-2">
+                            <div class="col-md-3 mt-1">
+                                <label>بهای تمام‌شده</label>
+                                <div class="input-group">
+                                    <input type="text"
+                                           class="form-control child-cost-price"
+                                           data-child-field="cost_price">
+                                    <div class="input-group-append">
+                                        <span class="input-group-text">ریال</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-3 mt-1">
+                                <label>قیمت فروش</label>
+                                <div class="input-group">
+                                    <input type="text"
+                                           class="form-control child-sale-price"
+                                           data-child-field="sale_price">
+                                    <div class="input-group-append">
+                                        <span class="input-group-text">ریال</span>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="col-md-3 mt-1">
+                                <label>قیمت مصرف‌کننده</label>
+                                <div class="input-group">
+                                    <input type="text"
+                                           class="form-control child-customer-price"
+                                           data-child-field="customer_price">
+                                    <div class="input-group-append">
+                                        <span class="input-group-text">ریال</span>
+                                    </div>
+                                </div>
+                            </div>
+
                             <div class="col-md-3 mt-1 d-flex align-items-end">
                                 <div class="custom-control checkbox checkbox-primary mb-2">
                                     <input type="checkbox"
@@ -372,44 +433,7 @@
                                     </label>
                                 </div>
                             </div>
-                        </div>
 
-                        <div class="row mt-2">
-                            <div class="col-md-4 mt-1">
-                                <label>بهای تمام‌شده</label>
-                                <div class="input-group">
-                                    <input type="text"
-                                           class="form-control child-cost-price"
-                                           data-child-field="cost_price">
-                                    <div class="input-group-append">
-                                        <span class="input-group-text">ریال</span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-md-4 mt-1">
-                                <label>قیمت فروش</label>
-                                <div class="input-group">
-                                    <input type="text"
-                                           class="form-control child-sale-price"
-                                           data-child-field="sale_price">
-                                    <div class="input-group-append">
-                                        <span class="input-group-text">ریال</span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-md-4 mt-1">
-                                <label>قیمت مصرف‌کننده</label>
-                                <div class="input-group">
-                                    <input type="text"
-                                           class="form-control child-customer-price"
-                                           data-child-field="customer_price">
-                                    <div class="input-group-append">
-                                        <span class="input-group-text">ریال</span>
-                                    </div>
-                                </div>
-                            </div>
                         </div>
                     </div>
                 </template>

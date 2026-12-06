@@ -6,6 +6,7 @@
     <div class="content-overlay"></div>
     <div class="content-wrapper">
         {$flashMessageHelper->formCallBack()}
+        {$csrf->csrfTokenInput()}
         <div class="row">
             <div class="col-md-12">
                 <div class="card shadow">

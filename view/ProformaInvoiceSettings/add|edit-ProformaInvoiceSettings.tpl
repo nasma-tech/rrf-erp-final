@@ -1,25 +1,6 @@
 {include 'sections/header.tpl'}
 {include 'sections/top-bar.tpl'}
 {include 'sections/side-menu.tpl'}
-<style>
-    .drag-handle {
-        cursor: grab;
-        color: #64748b;
-    }
-
-    .drag-handle:active {
-        cursor: grabbing;
-    }
-
-    .sortable-ghost {
-        opacity: 0.3;
-        background: #dbeafe !important;
-    }
-
-    .sortable-chosen {
-        background: #f1f5f9 !important;
-    }
-</style>
 <div class="app-content content">
     <div class="content-wrapper">
         {$flashMessageHelper->formCallBack()}
@@ -50,19 +31,37 @@
                                                 <select class="form-control select2" id="" name="brand_id">
                                                     <option selected disabled>یک برند انتخاب کنید</option>
                                                     {foreach $brands as $item}
-                                                        <option value="{$item.id}">{$item.label}</option>
+                                                        <option value="{$item.id}"
+                                                                {if ($getData['brand_id']|default:"" == $item.id)}selected{/if}>{$item.label}</option>
                                                     {/foreach}
                                                 </select>
                                             </div>
                                             <div class="col-md-4">
                                                 <label>لوگو</label>
-                                                <input type="file" class="form-control" id="" name="">
-                                                <small class="text-danger">در صورتی که این قسمت آپلود شود جایگزین لوگی
+                                                <div class="input-group">
+                                                    <input type="file" class="form-control" id="custom_brand_logo"
+                                                           name="custom_brand_logo">
+                                                    {if !empty($getData['custom_brand_logo'])}
+                                                        <div class="input-group-append">
+                                                            <button class="btn btn-sm btn-primary"
+                                                                    id="custom_brand_logo_file"
+                                                                    data-text="{$getData['custom_brand_logo']}"
+                                                                    data-id="{$getData['id']}"
+                                                                    type="button"
+                                                            ><i
+                                                                        class="bx bx-show"></i></button>
+                                                        </div>
+                                                    {/if}
+                                                </div>
+                                                <small class="text-danger">در صورتی که این قسمت آپلود شود جایگزین
+                                                    لوگی
                                                     اصلی نمایش داده میشود</small>
                                             </div>
                                             <div class="col-md-4">
                                                 <label>عنوان برند</label>
-                                                <input class="form-control" id="" name="">
+                                                <input class="form-control" id="custom_brand_name"
+                                                       name="custom_brand_name"
+                                                       value="{$getData['custom_brand_name']|default:""}">
                                                 <small class="text-danger">در صورتی که این قسمت پر شود جایگزین نام برند
                                                     اصلی نمایش داده میشود</small>
                                             </div>
@@ -82,21 +81,28 @@
                                         <div class="row">
                                             <div class="col-md-12 mt-2">
                                                 <div class="divider">
-                                                    <div class="divider-text" style="font-size: 12px">متن بالای پیشفاکتور</div>
+                                                    <div class="divider-text" style="font-size: 12px">متن بالای
+                                                        پیشفاکتور
+                                                    </div>
                                                 </div>
-                                                <textarea class="form-control joditEditor" id="top_invoice_text" name="top_invoice_text"></textarea>
+                                                <textarea class="form-control joditEditor" id="top_invoice_text"
+                                                          name="top_invoice_text">{$getData['top_invoice_text']|default:""}</textarea>
                                             </div>
                                             <div class="col-md-12 mt-2">
                                                 <div class="divider">
-                                                    <div class="divider-text" style="font-size: 12px">متن پایین پیشفاکتور</div>
+                                                    <div class="divider-text" style="font-size: 12px">متن پایین
+                                                        پیشفاکتور
+                                                    </div>
                                                 </div>
-                                                <textarea class="form-control joditEditor" id="bottom_invoice_text" name="bottom_invoice_text"></textarea>
+                                                <textarea class="form-control joditEditor" id="bottom_invoice_text"
+                                                          name="bottom_invoice_text">{$getData['bottom_invoice_text']|default:""}</textarea>
                                             </div>
                                             <div class="col-md-12 mt-2">
                                                 <div class="divider">
                                                     <div class="divider-text" style="font-size: 12px">شرایط پرداخت</div>
                                                 </div>
-                                                <textarea class="form-control joditEditor" id="payment_terms" name="payment_terms"></textarea>
+                                                <textarea class="form-control joditEditor" id="payment_terms"
+                                                          name="payment_terms">{$getData['payment_terms']|default:""}</textarea>
                                             </div>
                                         </div>
                                     </div>
@@ -123,10 +129,19 @@
                                                 </thead>
                                                 <tbody id="sortableRows">
                                                 {foreach $chargesDeductions as $key=>$item}
+                                                    {$netSumMerge = null}
+
+                                                    {foreach $charges_deductions_order|default:[] as $order}
+                                                        {if $order.charges_deduction_id == $item.id}
+                                                            {$netSumMerge = $order.netSumMerge}
+                                                            {break}
+                                                        {/if}
+                                                    {/foreach}
                                                     <tr data-id="{$item.id}">
                                                         <td class="border drag-handle">
                                                             {$key+1}
                                                         </td>
+
                                                         <td class="border drag-handle">
                                                             <div class="checkbox checkbox-primary checkbox-glow">
                                                                 <input type="checkbox" value="1" checked
@@ -135,17 +150,21 @@
                                                                 <label for="chargesDeductionsActive_{$item.id}"></label>
                                                             </div>
                                                         </td>
+
                                                         <td class="border drag-handle">
                                                             <div class="checkbox checkbox-primary checkbox-glow">
-                                                                <input type="checkbox" value="0"
+                                                                <input type="checkbox" value="1"
                                                                        name="chargesDeductions[{$item.id}][netSum]"
-                                                                       id="NetSumActionActive_{$item.id}">
+                                                                       id="NetSumActionActive_{$item.id}"
+                                                                       {if $netSumMerge === true}checked{/if}>
                                                                 <label for="NetSumActionActive_{$item.id}"></label>
                                                             </div>
                                                         </td>
+
                                                         <td class="border drag-handle">
                                                             {$item.title}
                                                         </td>
+
                                                         <td class="border drag-handle">
                                                             {$item.coefficient}
                                                         </td>
@@ -153,15 +172,6 @@
                                                 {/foreach}
                                                 </tbody>
                                             </table>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="card shadow" style="margin-top: 3px">
-                                <div class="card-content">
-                                    <div class="card-body">
-                                        <div class="divider divider-left">
-                                            <div class="divider-text" style="font-size: 12px">شماره های تماس</div>
                                         </div>
                                     </div>
                                 </div>
@@ -181,11 +191,28 @@
                             </div>
                         </div>
                     </div>
-
-
                 </form>
             </div>
         </div>
     </div>
 </div>
 {include 'sections/footer.tpl'}
+<style>
+    .drag-handle {
+        cursor: grab;
+        color: #64748b;
+    }
+
+    .drag-handle:active {
+        cursor: grabbing;
+    }
+
+    .sortable-ghost {
+        opacity: 0.3;
+        background: #dbeafe !important;
+    }
+
+    .sortable-chosen {
+        background: #f1f5f9 !important;
+    }
+</style>

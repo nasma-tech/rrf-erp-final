@@ -278,6 +278,20 @@ class CustomerContactInformation extends ControllerScheme
         $addProject = ContactProjectsModel::query()->create($makeData);
         if (isset($data['projectRequest'])) {
             if ($addProject) {
+                $products = [];
+
+                foreach ($data['projectRequest'] as $item) {
+                    $key = $item['product_id'] . '_' . $item['product_child_id'];
+
+                    if (!isset($products[$key])) {
+                        $products[$key] = $item;
+                    } else {
+                        $products[$key]['request_amount'] += $item['request_amount'];
+                    }
+                }
+
+                $data['projectRequest'] = array_values($products);
+
                 foreach ($data['projectRequest'] as $item) {
 
                     $productId = (int)($item['product_id'] ?? 0);

@@ -1,6 +1,107 @@
 {include 'sections/header.tpl'}
 {include 'sections/top-bar.tpl'}
 {include 'sections/side-menu.tpl'}
+<div class="app-content content">
+    <div class="content-wrapper">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card shadow">
+                    <div class="card-header">
+                        <h4 class="card-title">
+                            {if $getData.contract|default}
+                                الحاقیه قرارداد
+                            {elseif $getData|default:null}
+                                ویرایش {$singleName}
+                            {else}
+                                صدور{$singleName}
+                            {/if}
+                            | مشتری :
+                            <code>{$priceSuggestionData.contactData.first_name|default:$getData.contact.first_name} {$priceSuggestionData.contactData.last_name|default:$getData.contact.last_name}</code>
+                        </h4>
+                        {$buttonHelper->refreshAndBackButton()}
+                    </div>
+                </div>
+            </div>
+            {if $getData.contract|default:null}
+                <div class="col-md-12">
+                    <div class="cc-invoice-contract-notice">
+
+                        <div class="cc-invoice-contract-icon">
+                            <i class="bx bx-file-blank"></i>
+                            <span class="cc-invoice-contract-check">
+            <i class="bx bx-check"></i>
+        </span>
+                        </div>
+
+                        <div class="cc-invoice-contract-content">
+
+                            <div class="cc-invoice-contract-heading">
+                                <span>این پیش‌فاکتور به قرارداد تبدیل شده است</span>
+
+                                <span class="cc-invoice-contract-badge">
+                <i class="bx bx-check-circle"></i>
+                قرارداد فعال
+            </span>
+                            </div>
+
+                            <p>
+                                از این پس، هرگونه ویرایش یا تغییر در اطلاعات این پیش‌فاکتور،
+                                به‌عنوان <strong>الحاقیه قرارداد</strong> محسوب شده و
+                                در سوابق قرارداد ثبت خواهد شد.
+                            </p>
+
+                        </div>
+
+                        <div class="cc-invoice-contract-arrow">
+                            <i class="bx bx-file-blank"></i>
+                            <i class="bx bx-left-arrow-alt"></i>
+                            <i class="bx bx-file"></i>
+                        </div>
+
+                    </div>
+                </div>
+            {/if}
+        </div>
+        {$flashMessageHelper->formCallBack()}
+        {$csrf->csrfTokenInput()}
+        <form action="{if $getData|default:null}/ProformaInvoice/edit/{$getData.id} {else}/ProformaInvoice/add{/if}"
+              method="post">
+            {$csrf->csrfTokenInput()}
+            <div class="row">
+                <div class="col-md-12">
+                    {include 'ProformaInvoice/steps/one.tpl'}
+                    {include 'ProformaInvoice/steps/two.tpl'}
+                    {include 'ProformaInvoice/steps/three.tpl'}
+                    {include 'ProformaInvoice/steps/four.tpl'}
+                </div>
+                <div class="col-md-12">
+                    <div class="card shadow pb-2" style="margin-top: 3px">
+                        <div class="card-content">
+                            <div class="card-body">
+                                <button class="btn btn-primary btn-icon float-right nextStepButton" type="button">
+                                    بعدی
+                                    <i class="bx bx-left-arrow"></i>
+                                </button>
+                                <button class="btn btn-primary btn-icon float-right submitButton"
+                                        style="display: none">
+                                    ثبت نهایی
+                                    <i class="bx bx-check"></i>
+                                </button>
+                                <button class="btn btn-primary btn-icon float-left previousStepButton"
+                                        type="button">
+                                    <i class="bx bx-right-arrow"></i>
+                                    قبلی
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+{include 'sections/footer.tpl'}
 <style>
 
     /* =========================================
@@ -149,104 +250,3 @@
     }
 
 </style>
-<div class="app-content content">
-    <div class="content-wrapper">
-        <div class="row">
-            <div class="col-md-12">
-                <div class="card shadow">
-                    <div class="card-header">
-                        <h4 class="card-title">
-                            {if $getData.contract|default}
-                                الحاقیه قرارداد
-                            {elseif $getData|default:null}
-                                ویرایش {$singleName}
-                            {else}
-                                صدور{$singleName}
-                            {/if}
-                            | مشتری :
-                            <code>{$priceSuggestionData.contactData.first_name|default:$getData.contact.first_name} {$priceSuggestionData.contactData.last_name|default:$getData.contact.last_name}</code>
-                        </h4>
-                        {$buttonHelper->refreshAndBackButton()}
-                    </div>
-                </div>
-            </div>
-            {if $getData.contract|default:null}
-                <div class="col-md-12">
-                    <div class="cc-invoice-contract-notice">
-
-                        <div class="cc-invoice-contract-icon">
-                            <i class="bx bx-file-blank"></i>
-                            <span class="cc-invoice-contract-check">
-            <i class="bx bx-check"></i>
-        </span>
-                        </div>
-
-                        <div class="cc-invoice-contract-content">
-
-                            <div class="cc-invoice-contract-heading">
-                                <span>این پیش‌فاکتور به قرارداد تبدیل شده است</span>
-
-                                <span class="cc-invoice-contract-badge">
-                <i class="bx bx-check-circle"></i>
-                قرارداد فعال
-            </span>
-                            </div>
-
-                            <p>
-                                از این پس، هرگونه ویرایش یا تغییر در اطلاعات این پیش‌فاکتور،
-                                به‌عنوان <strong>الحاقیه قرارداد</strong> محسوب شده و
-                                در سوابق قرارداد ثبت خواهد شد.
-                            </p>
-
-                        </div>
-
-                        <div class="cc-invoice-contract-arrow">
-                            <i class="bx bx-file-blank"></i>
-                            <i class="bx bx-left-arrow-alt"></i>
-                            <i class="bx bx-file"></i>
-                        </div>
-
-                    </div>
-                </div>
-            {/if}
-        </div>
-        {$flashMessageHelper->formCallBack()}
-        {$csrf->csrfTokenInput()}
-        <form action="{if $getData|default:null}/ProformaInvoice/edit/{$getData.id} {else}/ProformaInvoice/add{/if}"
-              method="post">
-            {$csrf->csrfTokenInput()}
-            <div class="row">
-                <div class="col-md-12">
-                    {include 'ProformaInvoice/steps/one.tpl'}
-                    {include 'ProformaInvoice/steps/two.tpl'}
-                    {include 'ProformaInvoice/steps/three.tpl'}
-                    {include 'ProformaInvoice/steps/four.tpl'}
-                </div>
-                <div class="col-md-12">
-                    <div class="card shadow pb-2" style="margin-top: 3px">
-                        <div class="card-content">
-                            <div class="card-body">
-                                <button class="btn btn-primary btn-icon float-right nextStepButton" type="button">
-                                    بعدی
-                                    <i class="bx bx-left-arrow"></i>
-                                </button>
-                                <button class="btn btn-primary btn-icon float-right submitButton"
-                                        style="display: none">
-                                    ثبت نهایی
-                                    <i class="bx bx-check"></i>
-                                </button>
-                                <button class="btn btn-primary btn-icon float-left previousStepButton"
-                                        type="button">
-                                    <i class="bx bx-right-arrow"></i>
-                                    قبلی
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </form>
-    </div>
-</div>
-
-{include 'sections/footer.tpl'}

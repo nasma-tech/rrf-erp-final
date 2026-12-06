@@ -1,3 +1,4 @@
+
 $(function () {
 
     const $tableBody = $("#productRequestTableBody");
@@ -39,6 +40,72 @@ $(function () {
                 width: '100%'
             });
         }
+    };
+
+    // --------------------------------------------------
+    // Selected products
+    // --------------------------------------------------
+
+    const getSelectedProducts = (excludeSelect = null) => {
+
+        const selected = new Set();
+
+        $tableBody.find('.product-select').each(function () {
+
+            if (excludeSelect && this === excludeSelect[0]) {
+                return;
+            }
+
+            const productId = $(this).val();
+
+            if (productId) {
+                selected.add(String(productId));
+            }
+        });
+
+        return selected;
+    };
+
+    // --------------------------------------------------
+    // Refresh product options
+    // --------------------------------------------------
+
+    const refreshProductOptions = () => {
+
+        $tableBody.find('.product-select').each(function () {
+
+            const $select = $(this);
+
+            const currentProductId = $select.val();
+
+            const selectedProducts = getSelectedProducts(this);
+
+            const isSelect2 = $select.hasClass('select2-hidden-accessible');
+
+            $select.find('option').each(function () {
+
+                const optionValue = String($(this).val() || '');
+
+                if (!optionValue) {
+                    return;
+                }
+
+                $(this).prop(
+                    'disabled',
+                    selectedProducts.has(optionValue)
+                );
+            });
+
+            // محصول انتخاب‌شده در همین ردیف حفظ می‌شود
+            if (currentProductId) {
+                $select.find(`option[value="${currentProductId}"]`)
+                    .prop('disabled', false);
+            }
+
+            if (isSelect2) {
+                $select.trigger('change.select2');
+            }
+        });
     };
 
     // --------------------------------------------------
@@ -228,7 +295,6 @@ $(function () {
 
     const loadProducts = (callback = null) => {
 
-        // نکته مهم: callback باید در این حالت هم true بگیرد.
         if (productsLoaded) {
             callback?.(true);
             return;
@@ -295,6 +361,8 @@ $(function () {
         selectedProductId = null
     ) => {
 
+        const selectedProducts = getSelectedProducts($select);
+
         $select.empty().append(`
             <option value="" disabled>
                 یک مورد را انتخاب کنید
@@ -303,12 +371,34 @@ $(function () {
 
         $.each(productsById, function (_, product) {
 
+            const productId = String(product.id);
+
+            // محصول انتخاب‌شده در ردیف دیگر اضافه نشود
+            if (selectedProducts.has(productId)) {
+                return;
+            }
+
             $select.append(`
                 <option value="${product.id}">
-                    ${escapeHtml(product.title)}
+                     ${escapeHtml(product.serial_number)} | ${escapeHtml(product.title)}
                 </option>
             `);
         });
+
+        // حفظ محصول انتخاب‌شده همین ردیف
+        if (selectedProductId) {
+
+            const product = productsById[selectedProductId];
+
+            if (product) {
+
+                $select.append(`
+                    <option value="${product.id}">
+                        ${escapeHtml(product.title)}
+                    </option>
+                `);
+            }
+        }
 
         $select.val(
             selectedProductId ? String(selectedProductId) : ''
@@ -347,14 +437,12 @@ $(function () {
             return;
         }
 
-        // واحد اصلی محصول
         $childSelect.append(`
             <option value="0">
                 ${escapeHtml(product.unit_title || 'واحد اصلی')}
             </option>
         `);
 
-        // بسته‌بندی‌های محصول
         $.each(product.children || [], function (_, child) {
 
             $childSelect.append(`
@@ -514,6 +602,9 @@ $(function () {
             .prop('disabled', !productId);
 
         populateProductChildren($row, productId);
+
+        // به‌روزرسانی گزینه‌های تمام ردیف‌ها
+        refreshProductOptions();
     });
 
     // --------------------------------------------------
@@ -525,6 +616,9 @@ $(function () {
         e.preventDefault();
 
         $(this).closest('tr').remove();
+
+        // آزادسازی محصول حذف‌شده در سایر ردیف‌ها
+        refreshProductOptions();
     });
 
     // --------------------------------------------------
@@ -612,6 +706,9 @@ $(function () {
                 .prop('disabled', !productId)
                 .numberInput();
         });
+
+        // اعمال فیلتر روی تمام محصولات از قبل انتخاب‌شده
+        refreshProductOptions();
     });
 
 });
