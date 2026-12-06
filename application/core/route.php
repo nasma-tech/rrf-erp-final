@@ -796,6 +796,11 @@ $router->mount('/ProductExitParts', function () use ($router) {
             'method' => 'POST',
             'path' => '/settlement',
             'action' => 'settlement'
+        ],
+        [
+            'method' => 'POST',
+            'path' => '/exitPartsException',
+            'action' => 'exitPartsException'
         ]
     ]);
 });
