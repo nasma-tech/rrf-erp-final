@@ -72,9 +72,9 @@ $(function () {
 
                     <td class="border">${productData.product}</td>
 
-                    <td class="border">${productData.packaging}</td>
-
                     <td class="border">${productData.amount}</td>
+                    
+                    <td class="border">${productData.packaging}</td>
 
                     <td class="border">${productData.unitPrice}</td>
 

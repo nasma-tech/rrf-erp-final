@@ -20,7 +20,7 @@
                     {$productChild = $item->productChild}
                     <tr>
                         <td class="border">{$item.id}</td>
-                        <td class="border">{$item.product.serial_number} - {$item.product.label}</td>
+                        <td class="border">{$saleProcessHelper->productSerialNumberBadge($item)}</td>
                         <td class="border">{$numberNormalizer->floatNumberFormat($item.amount)}</td>
                         <td class="border">{$saleProcessHelper->productUnitBadge($item)}</td>
                         <td class="border">{$numberNormalizer->floatNumberFormat($item.unit_price_edit)}</td>

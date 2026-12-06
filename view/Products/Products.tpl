@@ -18,7 +18,7 @@
                     <div class="card-content">
                         <div class="card-body">
                             <div class="table-responsive">
-                                <table class="table table-hover table-striped">
+                                <table class="table table-hover table-striped tableDataShow">
                                     <thead class="thead-dark">
                                     <tr>
                                         <th class="border">#</th>
@@ -62,6 +62,5 @@
         </div>
     </div>
 </div>
-
 
 {include 'sections/footer.tpl'}

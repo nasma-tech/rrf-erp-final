@@ -100,7 +100,7 @@ class ProductModel extends Model
 
     public function productFullLabel(): Attribute
     {
-        return Attribute::make(get:fn()=>$this->label.' - '.$this->serial_number);
+        return Attribute::make(get: fn() => $this->label . ' - ' . $this->serial_number);
     }
 
 }

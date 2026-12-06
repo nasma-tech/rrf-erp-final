@@ -17,6 +17,7 @@ class ProductChildModel extends Model
 
     protected $fillable = [
         "product_id",
+        "serial_number",
         "label",
         "unit_id",
         "convert_ratio",

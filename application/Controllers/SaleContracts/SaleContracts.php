@@ -4,6 +4,7 @@ namespace App\Controllers\SaleContracts;
 
 use App\Controllers\scheme\ControllerScheme;
 use App\Models\SaleContractsModel\SaleContractsModel;
+use Packages\Helpers\SaleProcessHelper;
 
 class SaleContracts extends ControllerScheme
 {
@@ -60,7 +61,7 @@ class SaleContracts extends ControllerScheme
         ],
             ['vendors/css/tables/datatable/datatables.min'],
             [
-
+                "saleProcessHelper" => new SaleProcessHelper()
             ])->display('SaleContracts/view-SaleContracts.tpl');
     }
 
