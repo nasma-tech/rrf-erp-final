@@ -145,6 +145,11 @@ $(function () {
         return Number(value || 0).toLocaleString();
     };
 
+    const selectedChargesDeductions = $(".chargesDeductionCheckBox:checked")
+        .map(function () {
+            return String($(this).attr('id').replace('chargesDeduction_', ''));
+        }).get();
+
     /*
     |--------------------------------------------------------------------------
     | Product packaging
@@ -1219,8 +1224,5 @@ $(function () {
             sumAllRow();
         }
     );
-
-
-
 
 });

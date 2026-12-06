@@ -566,18 +566,22 @@ class PriceSuggestion extends ControllerScheme
         }
     }
 
-    public function GetChargesDeductionsList($id)
+    public function GetChargesDeductionsList($id): void
     {
-        $data = PriceSuggestionSettingModel::query()->where('brand_id', $id)->first()->toArray();
+        $data = PriceSuggestionSettingModel::query()->where('brand_id', $id)->first();
         $charges_deductions_order = [];
-        foreach (json_decode($data['charges_deductions_order'], true) as $item) {
-            $chargesData = ChargesDeductionsModel::query()->find($item['charges_deduction_id']);
-            array_push($charges_deductions_order, [
-                'title' => $chargesData['title'],
-                'coefficient' => $chargesData['coefficient'],
-                'identifier' => $chargesData['identifier'],
-            ]);
+
+        if ($data) {
+            foreach (json_decode($data->charges_deductions_order, true) as $item) {
+                $chargesData = ChargesDeductionsModel::query()->find($item['charges_deduction_id']);
+                $charges_deductions_order[] = [
+                    'title' => $chargesData['title'],
+                    'coefficient' => $chargesData['coefficient'],
+                    'identifier' => $chargesData['identifier'],
+                ];
+            }
         }
+
         echo json_encode($charges_deductions_order);
     }
 }

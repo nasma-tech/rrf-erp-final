@@ -32,4 +32,6 @@ class UserModel extends Model
     {
         return $this->hasOne(RoleModel::class, 'id', 'role_id');
     }
+    
+    
 }
