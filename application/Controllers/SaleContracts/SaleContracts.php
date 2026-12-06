@@ -4,6 +4,9 @@ namespace App\Controllers\SaleContracts;
 
 use App\Controllers\scheme\ControllerScheme;
 use App\Models\SaleContractsModel\SaleContractsModel;
+use App\Models\SaleContractsStatusModel\SaleContractsStatusModel;
+use Packages\Http\Response;
+use Packages\Helpers\SaleProcessHelper;
 
 class SaleContracts extends ControllerScheme
 {
@@ -31,7 +34,7 @@ class SaleContracts extends ControllerScheme
         ],
             ['vendors/css/tables/datatable/datatables.min'],
             [
-                'list'=>SaleContractsModel::query()
+                'list' => SaleContractsModel::query()
                     ->withCount('addendum')
                     ->get()
             ])->display('SaleContracts/SaleContracts.tpl');
@@ -56,11 +59,14 @@ class SaleContracts extends ControllerScheme
             'vendors/js/tables/datatable/pdfmake.min',
             'vendors/js/tables/datatable/vfs_fonts',
             'vendors/js/tables/datatable/buttons.colVis.min',
-            //'js/SaleContracts/SaleContracts'
+            'js/SaleContracts/SaleContracts'
         ],
-            ['vendors/css/tables/datatable/datatables.min'],
             [
-
+                'vendors/css/tables/datatable/datatables.min',
+                'css/SaleContracts/SaleContracts'
+            ],
+            [
+                "saleProcessHelper" => new SaleProcessHelper()
             ])->display('SaleContracts/view-SaleContracts.tpl');
     }
 
@@ -77,6 +83,25 @@ class SaleContracts extends ControllerScheme
             echo 'convertSuccess';
         else
             echo 'convertFailed';
+    }
+
+    public function closeContract(): void
+    {
+        $contractId = $this->requestArray()['contractId'];
+        $type = $this->requestArray()['type'];
+        try {
+            $contract = SaleContractsModel::query()->findOrFail($contractId);
+            $makeData = [
+                'sale_contract_id' => $contract->id,
+                'status' => $type,
+                'user_id' => userObject()->userId,
+            ];
+            SaleContractsStatusModel::query()->create($makeData);
+            Response::success([], 'قرارداد با موفقیت بسته شد');
+        } catch (\Exception $exception) {
+            Response::error('خطا در بستن قرارداد');
+        }
+
     }
 
 

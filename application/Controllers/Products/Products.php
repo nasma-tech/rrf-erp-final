@@ -162,6 +162,8 @@ class Products extends ControllerScheme
 
                     ProductChildModel::query()->create([
                         "product_id" => $add->id,
+                        "serial_number" => $add->serial_number . ',' .
+                            rtrim(rtrim(number_format($convertRatio, 8, '.', ''), '0'), '.') . 'PCS',
                         "label" => trim($child['label']),
                         "unit_id" => $child['unit_id'],
                         "convert_ratio" => $convertRatio,
@@ -271,6 +273,8 @@ class Products extends ControllerScheme
 
                 $childData = [
                     "label" => trim($child['label']),
+                    "serial_number" => $add->serial_number . ',' .
+                        rtrim(rtrim(number_format($convertRatio, 8, '.', ''), '0'), '.') . 'PCS',
                     "unit_id" => $child['unit_id'],
                     "convert_ratio" => $convertRatio,
                     "cost_price" => numberNormalizer->removePriceSeparator($child['cost_price'] ?? 0),
@@ -282,7 +286,6 @@ class Products extends ControllerScheme
                 $childId = (int)($child['id'] ?? 0);
 
                 if ($childId > 0) {
-
                     $productChild = $add->productChildren()
                         ->where('id', $childId)
                         ->first();
@@ -294,9 +297,7 @@ class Products extends ControllerScheme
                     }
 
                     $productChild->update($childData);
-
                 } else {
-
                     $productChild = $add->productChildren()->create([
                         ...$childData,
                         "user_id" => userObject()->userId,
@@ -321,7 +322,6 @@ class Products extends ControllerScheme
 
         $this->successCallBack("/Products/main", "رکورد با موفقیت ویرایش شد");
     }
-
 
     //************** ajax endpoints **************//
 

@@ -848,7 +848,6 @@ class ProformaInvoice extends ControllerScheme
 
     public function process(int $invoiceId): void
     {
-        $_ENV['APP_DEBUG'] = 1;
         $getData = ProformaInvoiceModel::query()
             ->with([
                 'invoiceDetail',
@@ -1078,7 +1077,7 @@ class ProformaInvoice extends ControllerScheme
                     "target" => "blank",
                     "scriptFile" => '',
                     "show" => (function () use ($getData) {
-                        if (!$getData->contract || !$getData->contract->cancelContract) {
+                        if (!$getData->contract || !$getData->contract->contractStatus) {
                             return true;
                         }
                         return false;
@@ -1101,7 +1100,7 @@ class ProformaInvoice extends ControllerScheme
                     "icon" => "bx-check-shield primary",
                     "scriptFile" => 'js/ProformaInvoice/options/paymentAllocation',
                     "show" => (function () use ($getData) {
-                        if ($getData?->contract?->cancelContract) {
+                        if ($getData?->contract?->contractStatus) {
                             return false;
                         }
                         return true;
@@ -1116,21 +1115,7 @@ class ProformaInvoice extends ControllerScheme
                     "icon" => "bxs-file-plus info",
                     "scriptFile" => '',
                     "show" => (function () use ($getData) {
-                        if ($getData->contract && !$getData->contract->cancelContract) {
-                            return true;
-                        }
-                        return false;
-                    })()
-                ],
-                [
-                    "name" => "cancel_contract",
-                    "title" => "لغو قرارداد",
-                    "description" => "",
-                    "type" => 'button',
-                    "icon" => "bx-x-circle danger",
-                    "scriptFile" => '',
-                    "show" => (function () use ($getData) {
-                        if ($getData->contract && !$getData->contract->cancelContract) {
+                        if ($getData->contract && !$getData->contract->contractStatus) {
                             return true;
                         }
                         return false;
@@ -1145,7 +1130,7 @@ class ProformaInvoice extends ControllerScheme
                     "icon" => "bx-show primary",
                     "scriptFile" => "",
                     "show" => (function () use ($getData) {
-                        if ($getData?->contract?->cancelContract) {
+                        if ($getData->contract) {
                             return true;
                         }
                         return false;

@@ -161,7 +161,7 @@
                                                             <select class="form-control product_child_id"
                                                                     name="productList[{$key+1}][product_child_id]"
                                                                     disabled>
-                                                                <option value="">واحد اصلی</option>
+                                                                <option value="">واحد اصلی - {$item.product.measurementUnit.label}</option>
                                                             </select>
 
                                                             <input type="hidden"
