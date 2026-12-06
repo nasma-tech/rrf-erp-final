@@ -39,7 +39,7 @@
                                     </thead>
                                     <tbody>
                                     {foreach $list as $item}
-                                        <tr class="{($item.cancelContract)?'bg-rgba-danger':''}">
+                                        <tr class="{($item.contractStatus)?'bg-rgba-danger':''}">
                                             <td class="border">{counter}</td>
                                             <td class="border">
                                                 <a target="_blank"
@@ -64,8 +64,10 @@
                                                 {/if}
                                             </td>
                                             <td class="border">
-                                                {if $item.cancelContract}
-                                                    <div class="badge badge-danger w-100">لغو شده</div>
+                                                {if $item.contractStatus.status|default:'' == 'endContract'}
+                                                    <div class="badge badge-danger w-100">قرارداد بسته شده</div>
+                                                {elseif $item.contractStatus.status|default:'' == 'cancelContract'}
+                                                    <div class="badge badge-danger w-100">قرارداد لغو شده</div>
                                                 {else}
                                                     <div class="badge badge-light-success w-100">فعال</div>
                                                 {/if}
@@ -81,12 +83,13 @@
                                                         <a class="dropdown-item"
                                                            target="_blank"
                                                            href="/SaleContracts/saleContractDetail/{$item.id}"><i
-                                                                    class="bx bxs-file-plus mr-1"></i>اطلاعات قرارداد</a>
+                                                                    class="bx bxs-file-plus mr-1"></i>اطلاعات
+                                                            قرارداد</a>
                                                         <a class="dropdown-item"
                                                            target="_blank"
                                                            href="/ProformaInvoice/process/{$item.proforma_invoice_id}"><i
                                                                     class="bx bx-git-branch mr-1"></i>فرایند</a>
-                                                        {if !$item.cancelContract}
+                                                        {if !$item.contractStatus}
                                                             <a class="dropdown-item"
                                                                target="_blank"
                                                                href="/ProformaInvoice/editIndex/{$item.proforma_invoice_id}"><i
