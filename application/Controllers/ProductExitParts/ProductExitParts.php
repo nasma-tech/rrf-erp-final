@@ -3,12 +3,14 @@
 namespace App\Controllers\ProductExitParts;
 
 use App\Controllers\scheme\ControllerScheme;
+use App\Models\ExitPartsExceptionModel\ExitPartsExceptionModel;
 use App\Models\PartExitDebtModel\PartExitDebtModel;
 use App\Models\PaymentAllocationModel\PaymentAllocationModel;
 use App\Models\PaymentAllocationPartModel\PaymentAllocationPartModel;
 use App\Models\ProductExitPartItemsModel\ProductExitPartItemsModel;
 use App\Models\ProductExitPartsModel\ProductExitPartsModel;
 use Illuminate\Support\Facades\DB;
+use Packages\Http\Response;
 
 class ProductExitParts extends ControllerScheme
 {
@@ -193,7 +195,7 @@ class ProductExitParts extends ControllerScheme
             $newAllocation = PaymentAllocationPartModel::query()->create([
                 'payment_allocation_id' => $paymentAllocation->id,
                 'product_exit_part_id' => $productExitPartId,
-                'debt_id' => (($debt->id)?:null),
+                'debt_id' => (($debt->id) ?: null),
                 'amount' => $allocationAmount,
                 'user_id' => userObject()->userId
             ]);
@@ -230,6 +232,22 @@ class ProductExitParts extends ControllerScheme
             'is_settled' => $remainingDebt <= 0,
             'allocation_details' => $allocationDetails
         ];
+    }
+
+    public function exitPartsException(): void
+    {
+        $exitPartId = $this->requestArray()['exitPartId'];
+        try {
+            $exitPart = ProductExitPartsModel::query()->findOrFail($exitPartId);
+            $makeData = [
+                'product_exit_part_id' => $exitPart->id,
+                'user_id' => userObject()->userId,
+            ];
+            ExitPartsExceptionModel::query()->create($makeData);
+            Response::success([], 'خروج با بدهی انجام شد');
+        } catch (\Exception $exception) {
+            Response::error('خروج یافت نشد');
+        }
     }
 
 }
