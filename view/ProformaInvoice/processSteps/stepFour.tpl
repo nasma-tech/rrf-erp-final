@@ -1,22 +1,38 @@
 <div class="row product-exit-wrapper">
     {foreach $productPart as $item}
         <div class="col-md-12">
-            <form id="formExitPart_{$item.id}" action="/ProductExitParts/add" method="post">
+            <form id="formExitPart_{$item.id}"
+                    {if $item.productExitPart.partDebt|default:''}
+                        action="/ProductExitParts/settlement"
+                    {else}
+                        action="/ProductExitParts/add"
+                    {/if}
+                  method="post">
                 <input type="hidden" name="part_id" value="{$item.id}">
                 <input type="hidden" name="proforma_invoice_id" value="{$item.proforma_invoice_id}">
                 <input type="hidden" name="approvedPaymentPart" id="approvedPaymentPart"
                        value="{$paymentData['approvedPayment']}">
+                {if $item.productExitPart.partDebt|default:''}
+                    <input type="hidden" name="product_exit_part_id" value="{$item.productExitPart.id}">
+                {/if}
                 {$csrf->csrfTokenInput()}
                 <div class="card shadow border" style="margin-top: 6px">
                     <div class="card-content">
                         <div class="card-body">
                             {if $item.productExitPart.partDebt.debt_amount|default:''}
-                                <div class="part-debt-info">
-                                    <i class="bx bx-error-circle"></i>
-                                    مانده بدهی:
-                                    <code>{$item.productExitPart.partDebt.debt_amount|number_format|default:0}</code>
-                                    ریال
-                                </div>
+                                {assign var='calculate' value=$item.productExitPart.partDebt.debt_amount - $item.productExitPart->debtCalculate()}
+                                {if $calculate > 0}
+                                    <div class="part-debt-info">
+                                        <i class="bx bx-error-circle"></i>
+                                        مانده بدهی:
+                                        <code>{$calculate|number_format|default:0}</code>
+                                        ریال
+                                    </div>
+                                {else}
+                                    <div class="part-settled-info">
+                                        پارت تسویه شده
+                                    </div>
+                                {/if}
                             {elseif $item.productExitPart|default:''}
                                 <div class="part-settled-info">
                                     <i class="bx bx-check-circle"></i>
@@ -129,6 +145,11 @@
                                 <code>{$item.expert.full_name}</code>
                                 ثبت شده است.
                             </div>
+                        {/if}
+                        {if $item.productExitPart.partDebt|default:''}
+                            <button class="btn btn-sm btn-light-secondary settlementPartButton" data-part="{$item.id}">
+                                تسویه پارت
+                            </button>
                         {/if}
                     </div>
                 </div>
