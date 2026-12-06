@@ -124,13 +124,25 @@ $(function () {
                 },
                 buttonsStyling: true,
                 preConfirm: () => {
-                    const form = document.getElementById(`formExitPart_${partId}`);
-                    if (form) {
-                        form.requestSubmit();
-                    }
+                    $(`#formExitPart_${partId}`).submit()
                 }
             });
         }
 
+    })
+
+    $(".settlementPartButton").on('click', function (e) {
+        let partId = $(this).data('part');
+        e.preventDefault();
+        swal.fire({
+            icon: 'question',
+            title: 'از تخصیص واریز به این پارت اطمینان دارید؟',
+            confirmButtonText: 'تایید',
+            showDenyButton: true,
+            denyButtonText: 'انصراف',
+            preConfirm: () => {
+                $(`#formExitPart_${partId}`).submit()
+            }
+        })
     })
 })

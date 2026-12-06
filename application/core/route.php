@@ -791,7 +791,13 @@ $router->mount('/ProductPart', function () use ($router) {
     ]);
 });
 $router->mount('/ProductExitParts', function () use ($router) {
-    dynamicRoute($router, App\Controllers\ProductExitParts\ProductExitParts::class);
+    dynamicRoute($router, App\Controllers\ProductExitParts\ProductExitParts::class, [
+        [
+            'method' => 'POST',
+            'path' => '/settlement',
+            'action' => 'settlement'
+        ]
+    ]);
 });
 $router->mount('/CancelledSaleContracts', function () use ($router) {
     dynamicRoute($router, App\Controllers\CancelledSaleContracts\CancelledSaleContracts::class, [
