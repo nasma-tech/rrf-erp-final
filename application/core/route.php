@@ -687,6 +687,11 @@ $router->mount('/SaleContracts', function () use ($router) {
             'action' => 'convertToContract'
         ],
         [
+            'method' => 'POST',
+            'path' => '/closeContract',
+            'action' => 'closeContract'
+        ],
+        [
             'method' => 'GET',
             'path' => '/saleContractDetail/(\d+)',
             'action' => 'saleContractDetail'
@@ -805,13 +810,7 @@ $router->mount('/ProductExitParts', function () use ($router) {
     ]);
 });
 $router->mount('/CancelledSaleContracts', function () use ($router) {
-    dynamicRoute($router, App\Controllers\CancelledSaleContracts\CancelledSaleContracts::class, [
-        [
-            'method' => 'POST',
-            'path' => '/cancelContract',
-            'action' => 'cancelContract'
-        ]
-    ]);
+    dynamicRoute($router, App\Controllers\CancelledSaleContracts\CancelledSaleContracts::class);
 });
 $router->mount('/CargoExit', function () use ($router) {
     dynamicRoute($router, App\Controllers\CargoExit\CargoExit::class, [

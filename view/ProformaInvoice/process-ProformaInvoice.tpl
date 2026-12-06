@@ -962,7 +962,7 @@
                 </div>
             </div>
         </div>
-        {if $getData.contract.cancelContract|default:''}
+        {if $getData.contract.contractStatus.status|default:'' == 'cancelContract'}
             <!-- CANCELLED CONTRACT -->
             <div class="card pd-card">
                 <div class="card-body">

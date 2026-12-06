@@ -64,32 +64,5 @@ class CancelledSaleContracts extends ControllerScheme
         ])->display('CancelledSaleContracts/edit-CancelledSaleContracts.tpl');
     }
 
-    public function cancelContract(): void
-    {
-        $invoiceId = $this->requestArray()['invoiceId'];
-        $find = ProformaInvoiceModel::query()->find($invoiceId);
-        if ($find){
-            if ($find->contract){
-                $contractId = $find->contract->id;
-                $makeData = [
-                    'sale_contract_id'=>$contractId,
-                    'cancel_date_time'=>time(),
-                    'description'=>'',
-                    'user_id'=>userObject()->userId,
-                ];
-                $cancelContract = CancelledSaleContractsModel::query()->create($makeData);
-                if ($cancelContract){
-                    echo 'cancelSuccess';
-                }else{
-                    echo 'cancelFailed';
-                }
-            }else{
-                echo 'contractNotFound';
-            }
-        }else{
-            echo 'proformaInvoiceNotFound';
-        }
-
-    }
 
 }

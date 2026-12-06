@@ -5,6 +5,7 @@ namespace App\Models\SaleContractsModel;
 use App\Models\AddendumSaleContractsModel\AddendumSaleContractsModel;
 use App\Models\CancelledSaleContractsModel\CancelledSaleContractsModel;
 use App\Models\ProformaInvoiceModel\ProformaInvoiceModel;
+use App\Models\SaleContractsStatusModel\SaleContractsStatusModel;
 use App\Models\UserModel\UserModel;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
@@ -44,14 +45,14 @@ class SaleContractsModel extends Model
         return $this->hasMany(AddendumSaleContractsModel::class, 'sale_contract_id', 'id')->orderByDesc('id');
     }
 
-    public function cancelContract(): HasOne
-    {
-        return $this->hasOne(CancelledSaleContractsModel::class, 'sale_contract_id', 'id');
-    }
-
     public function createContractDate(): Attribute
     {
         return Attribute::make(get:fn()=>jdate("Y/m/d",strtotime($this->created_at)));
+    }
+
+    public function contractStatus(): HasOne
+    {
+        return $this->hasOne(SaleContractsStatusModel::class,'sale_contract_id','id');
     }
 
 }
