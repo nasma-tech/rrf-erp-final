@@ -33,32 +33,40 @@ class ProductExitPartsModel extends Model
 
     public function proformaInvoice(): BelongsTo
     {
-        return $this->belongsTo(ProformaInvoiceModel::class,'proforma_invoice_id');
+        return $this->belongsTo(ProformaInvoiceModel::class, 'proforma_invoice_id');
     }
 
     public function productParts(): HasOne
     {
-        return $this->hasOne(ProductPartModel::class,'id','product_part_id');
+        return $this->hasOne(ProductPartModel::class, 'id', 'product_part_id');
     }
 
     public function addressAnnouncement(): HasOne
     {
-        return $this->hasOne(AddressAnnouncementModel::class,'product_exit_part_id','id');
+        return $this->hasOne(AddressAnnouncementModel::class, 'product_exit_part_id', 'id');
     }
 
     public function productExitPartItems(): HasMany
     {
-        return $this->hasMany(ProductExitPartItemsModel::class,'product_exit_part_id','id');
+        return $this->hasMany(ProductExitPartItemsModel::class, 'product_exit_part_id', 'id');
     }
 
     public function paymentPartAllocation(): HasMany
     {
-        return $this->hasMany(PaymentAllocationPartModel::class,'product_exit_part_id','id');
+        return $this->hasMany(PaymentAllocationPartModel::class, 'product_exit_part_id', 'id');
     }
 
     public function partDebt(): HasOne
     {
-        return $this->hasOne(PartExitDebtModel::class,'product_exit_part_id','id');
+        return $this->hasOne(PartExitDebtModel::class, 'product_exit_part_id', 'id');
+    }
+
+    public function debtCalculate()
+    {
+        return PaymentAllocationPartModel::query()
+            ->where('product_exit_part_id', $this->id)
+            ->where('debt_id', '>', 0)
+            ->sum('amount');
     }
 
 }

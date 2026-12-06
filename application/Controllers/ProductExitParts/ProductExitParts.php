@@ -128,10 +128,18 @@ class ProductExitParts extends ControllerScheme
                     $this->dynamicAllocationPaymentToPart($addExitPart->id);
                 }
             });
-            $this->successCallBack("/ProformaInvoice/process/{$data['proforma_invoice_id']}",  $this->dynamicAllocationPaymentToPart($addExitPart->id)['message']);
+            $this->successCallBack("/ProformaInvoice/process/{$data['proforma_invoice_id']}", $this->dynamicAllocationPaymentToPart($addExitPart->id)['message']);
         } catch (\Exception $exception) {
             $this->failedCallBack("/ProformaInvoice/process/{$data['proforma_invoice_id']}", "خطا در ثبت پارت خروج");
         }
+    }
+
+    public function settlement(): void
+    {
+        $data = $this->requestArray();
+        $exitPartId = $data['product_exit_part_id'];
+        $action = $this->dynamicAllocationPaymentToPart($exitPartId);
+        $this->successCallBack("/ProformaInvoice/process/{$data['proforma_invoice_id']}", $action['message']);
     }
 
 
@@ -163,6 +171,7 @@ class ProductExitParts extends ControllerScheme
             ->orderBy('id', 'asc')
             ->lockForUpdate()
             ->get();
+        $debt = PartExitDebtModel::query()->where('product_exit_part_id', $partExit->id)->where('status', 'part')->first();
         $totalAllocatedNow = 0;
         $allocationDetails = [];
         foreach ($paymentAllocations as $paymentAllocation) {
@@ -173,7 +182,7 @@ class ProductExitParts extends ControllerScheme
                 ->where('payment_allocation_id', $paymentAllocation->id)
                 ->sum('amount');
             $totalPaymentAllocation = $paymentAllocation->payment_amount;
-            $remainingAllocation = max(0,$totalPaymentAllocation - $alreadyAllocated);
+            $remainingAllocation = max(0, $totalPaymentAllocation - $alreadyAllocated);
             if ($remainingAllocation <= 0) {
                 continue;
             }
@@ -184,7 +193,7 @@ class ProductExitParts extends ControllerScheme
             $newAllocation = PaymentAllocationPartModel::query()->create([
                 'payment_allocation_id' => $paymentAllocation->id,
                 'product_exit_part_id' => $productExitPartId,
-                'debt_id' => null,
+                'debt_id' => (($debt->id)?:null),
                 'amount' => $allocationAmount,
                 'user_id' => userObject()->userId
             ]);
@@ -199,13 +208,16 @@ class ProductExitParts extends ControllerScheme
                 'payment_allocation_part_id' => $newAllocation->id
             ];
         }
+
         if ($remainingDebt > 0) {
-            $makeDebt = [
-                'product_exit_part_id' => $partExit->id,
-                'debt_amount' => $remainingDebt,
-                'user_id' => userObject()->userId,
-            ];
-            PartExitDebtModel::query()->create($makeDebt);
+            if (!$debt) {
+                $makeDebt = [
+                    'product_exit_part_id' => $partExit->id,
+                    'debt_amount' => $remainingDebt,
+                    'user_id' => userObject()->userId,
+                ];
+                PartExitDebtModel::query()->create($makeDebt);
+            }
         }
         return [
             'success' => true,
