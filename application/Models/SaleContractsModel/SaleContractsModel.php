@@ -4,6 +4,7 @@ namespace App\Models\SaleContractsModel;
 
 use App\Models\AddendumSaleContractsModel\AddendumSaleContractsModel;
 use App\Models\CancelledSaleContractsModel\CancelledSaleContractsModel;
+use App\Models\ProductPartModel\ProductPartModel;
 use App\Models\ProformaInvoiceModel\ProformaInvoiceModel;
 use App\Models\SaleContractsStatusModel\SaleContractsStatusModel;
 use App\Models\UserModel\UserModel;
@@ -53,6 +54,15 @@ class SaleContractsModel extends Model
     public function contractStatus(): HasOne
     {
         return $this->hasOne(SaleContractsStatusModel::class,'sale_contract_id','id');
+    }
+
+    public function actionCreatedDate(): Attribute
+    {
+        return Attribute::make(get:fn()=>jdate("Y/m/d",strtotime($this->created_at)));
+    }
+    public function actionCreatedTime(): Attribute
+    {
+        return Attribute::make(get:fn()=>jdate("H:i",strtotime($this->created_at)));
     }
 
 }

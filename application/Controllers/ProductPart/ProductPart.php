@@ -5,6 +5,7 @@ namespace App\Controllers\ProductPart;
 use App\Controllers\scheme\ControllerScheme;
 use App\Models\ProductPartItemModel\ProductPartItemModel;
 use App\Models\ProductPartModel\ProductPartModel;
+use App\Models\SaleContractsModel\SaleContractsModel;
 
 class ProductPart extends ControllerScheme
 {
@@ -14,6 +15,7 @@ class ProductPart extends ControllerScheme
 
     public function main()
     {
+        $_ENV['APP_DEBUG'] = 1;
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
@@ -30,9 +32,17 @@ class ProductPart extends ControllerScheme
             'vendors/js/tables/datatable/buttons.colVis.min',
             //'js/ProductPart/ProductPart'
         ],
-            ['vendors/css/tables/datatable/datatables.min'],
             [
-                //vars
+                'vendors/css/tables/datatable/datatables.min',
+                'css/ProductPart/ProductPart'
+            ],
+            [
+                'notAllocated'=>SaleContractsModel::query()
+                    ->whereHas('proformaInvoice')
+                    ->whereDoesntHave('proformaInvoice.productPart')
+                    ->whereDoesntHave('contractStatus')
+                    ->get(),
+                'allocated' => ProductPartModel::query()->get()
             ])->display('ProductPart/ProductPart.tpl');
     }
 
@@ -74,7 +84,7 @@ class ProductPart extends ControllerScheme
                 //productPart
                 $get->delete();
                 $get->productPartItems()->delete();
-                
+
                 //exitWarehouse
                 if ($exitWarehousePackage) {
                     $exitWarehousePackage->delete();
