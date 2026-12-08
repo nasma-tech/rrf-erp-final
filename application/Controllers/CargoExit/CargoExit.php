@@ -33,7 +33,7 @@ class CargoExit extends ControllerScheme
         ],
             [
                 'vendors/css/tables/datatable/datatables.min',
-                'css/CargoExit/main-CargoExit'
+                'css/CargoExit/CargoExit'
             ],
             [
                 'waitingExitList' => AddressAnnouncementModel::query()
