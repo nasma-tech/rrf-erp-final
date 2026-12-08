@@ -264,10 +264,10 @@
                                         <th>خریدار</th>
                                         <th>برند</th>
                                         <th>کارشناس فروش</th>
+                                        <th>تاریخ اعلام خروج</th>
+                                        <th>ساعت اعلام خروج</th>
                                         <th>تاریخ اعلام آدرس</th>
                                         <th>ساعت اعلام آدرس</th>
-                                        <th>تاریخ خروج</th>
-                                        <th>ساعت خروج</th>
                                         <th>وضعیت</th>
                                         <th class="erp-col-actions">عملیات</th>
                                     </tr>
@@ -311,14 +311,14 @@
                                             <td>
                                                  <span class="erp-table-date">
                                                      <i class="bx bx-calendar"></i>
-                                                     {$item.actionCreatedDate}
+                                                     {$item.productPartExit.actionCreatedDate}
                                                  </span>
                                             </td>
 
                                             <td>
                                                 <span class="erp-table-time">
                                                     <i class="bx bx-time-five"></i>
-                                                    {$item.actionCreatedTime}
+                                                    {$item.productPartExit.actionCreatedTime}
                                                 </span>
                                             </td>
 
