@@ -9,13 +9,14 @@ use App\Models\PaymentAllocationModel\PaymentAllocationModel;
 use App\Models\PaymentAllocationPartModel\PaymentAllocationPartModel;
 use App\Models\ProductExitPartItemsModel\ProductExitPartItemsModel;
 use App\Models\ProductExitPartsModel\ProductExitPartsModel;
+use App\Models\ProductPartModel\ProductPartModel;
 use Illuminate\Support\Facades\DB;
 use Packages\Http\Response;
 
 class ProductExitParts extends ControllerScheme
 {
-    const string singleName = 'خروج پارت';
-    const string pluralName = 'خروج پارت ها';
+    const string singleName = 'اعلام خروج پارت';
+    const string pluralName = 'اعلام خروج پارت ها';
     protected string $defaultModel = ProductExitPartsModel::class;
 
     public function main(): void
@@ -34,11 +35,14 @@ class ProductExitParts extends ControllerScheme
             'vendors/js/tables/datatable/pdfmake.min',
             'vendors/js/tables/datatable/vfs_fonts',
             'vendors/js/tables/datatable/buttons.colVis.min',
-            //'js/ProductExitParts/ProductExitParts'
         ],
-            ['vendors/css/tables/datatable/datatables.min'],
             [
-                //vars
+                'vendors/css/tables/datatable/datatables.min',
+                'css/ProductExitParts/ProductExitParts'
+            ],
+            [
+                'exitNotallowedList' => ProductPartModel::query()->whereDoesntHave('productExitPart')->get(),
+                'exitallowedList' => ProductExitPartsModel::query()->get(),
             ])->display('ProductExitParts/ProductExitParts.tpl');
     }
 
