@@ -839,6 +839,10 @@ $router->mount('/ChequeManagement', function () use ($router) {
             'action' => 'overdueList'
         ]
     ]);
-});$router->mount('/CargoExit', function () use ($router) {
+});
+$router->mount('/CargoExit', function () use ($router) {
     dynamicRoute($router, App\Controllers\CargoExit\CargoExit::class);
+});
+$router->mount('/AddressAnnouncement', function () use ($router) {
+    dynamicRoute($router, App\Controllers\AddressAnnouncement\AddressAnnouncement::class);
 });
