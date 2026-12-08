@@ -9,6 +9,7 @@ use App\Models\ProductExitPartsModel\ProductExitPartsModel;
 use App\Models\ProductPartItemModel\ProductPartItemModel;
 use App\Models\StateModel\StateModel;
 use App\Models\UserModel\UserModel;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -24,16 +25,16 @@ class AddressAnnouncementModel extends Model
     use SoftDeletes;
 
     protected $fillable = [
-        //col Name
         "product_exit_part_id",
         "country_id",
         "state_id",
         "city_id",
         "address",
         "address_file",
+        "status",
         "user_id",
         "create_at",
-        "update_at",
+        "updated_at",
         "deleted_at",
     ];
 
@@ -63,5 +64,19 @@ class AddressAnnouncementModel extends Model
     public function cargoExit(): HasOne
     {
         return $this->hasOne(CargoExitModel::class,'address_announcement_id','id');
+    }
+
+    public function productPartExit(): HasOne
+    {
+        return $this->hasOne(ProductExitPartsModel::class,'id','product_exit_part_id');
+    }
+
+    public function actionCreatedDate(): Attribute
+    {
+        return Attribute::make(get:fn()=>jdate("Y/m/d",strtotime($this->created_at)));
+    }
+    public function actionCreatedTime(): Attribute
+    {
+        return Attribute::make(get:fn()=>jdate("H:i",strtotime($this->created_at)));
     }
 }

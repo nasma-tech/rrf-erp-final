@@ -34,9 +34,9 @@ class ProductExitPartsModel extends Model
         'deleted_at'
     ];
 
-    public function proformaInvoice(): BelongsTo
+    public function proformaInvoice(): hasOne
     {
-        return $this->belongsTo(ProformaInvoiceModel::class, 'proforma_invoice_id');
+        return $this->hasOne(ProformaInvoiceModel::class,'id', 'proforma_invoice_id');
     }
 
     public function productParts(): HasOne

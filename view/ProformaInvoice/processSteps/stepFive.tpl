@@ -111,13 +111,13 @@
                 <div class="card-footer d-flex justify-content-between border-top">
                     {if $exist}
                         <span></span>
-                    <div class="badge badge-light-success text-white" style="font-size: 10px">
+                        <div class="badge badge-light-success text-white" style="font-size: 10px">
                             در تاریخ
-                            <code>{(jdate("Y/m/d | H:m",strtotime($check->create_at)))}</code>
+                            <code>{$check.actionCreatedDate}</code>
                             توسط
                             <code>{$check->userData->full_name}</code>
                             اعلام آدرس شد
-                    </div>
+                        </div>
                     {else}
                         <button type="submit" class="btn btn-primary glow w-100">
                             ثبت اعلام آدرس
