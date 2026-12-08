@@ -3,16 +3,17 @@
 namespace App\Controllers\CargoExit;
 
 use App\Controllers\scheme\ControllerScheme;
+use App\Models\AddressAnnouncementModel\AddressAnnouncementModel;
 use App\Models\CargoExitCarInfoModel\CargoExitCarInfoModel;
 use App\Models\CargoExitModel\CargoExitModel;
 
 class CargoExit extends ControllerScheme
 {
-    const string singleName = '';
-    const string pluralName = '';
+    const string singleName = 'خروج بار';
+    const string pluralName = 'خروج بارها';
     protected string $defaultModel = CargoExitModel::class;
 
-    public function main()
+    public function main(): void
     {
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
@@ -30,13 +31,19 @@ class CargoExit extends ControllerScheme
             'vendors/js/tables/datatable/buttons.colVis.min',
             //'js/CargoExit/CargoExit'
         ],
-            ['vendors/css/tables/datatable/datatables.min'],
             [
-                //vars
+                'vendors/css/tables/datatable/datatables.min',
+                'css/CargoExit/main-CargoExit'
+            ],
+            [
+                'waitingExitList' => AddressAnnouncementModel::query()
+                    ->whereDoesntHave('cargoExit')
+                    ->get(),
+                'exitedList' => CargoExitModel::query()->get(),
             ])->display('CargoExit/CargoExit.tpl');
     }
 
-    public function addIndex()
+    public function addIndex(): void
     {
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
@@ -49,7 +56,7 @@ class CargoExit extends ControllerScheme
         )->display('CargoExit/add-CargoExit.tpl');
     }
 
-    public function editIndex($id)
+    public function editIndex($id): void
     {
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
@@ -107,7 +114,7 @@ class CargoExit extends ControllerScheme
         }
     }
 
-    public function removeCargoExitInfo()
+    public function removeCargoExitInfo(): void
     {
         $cargoExitCarInfoId = $this->requestArray('cargoExitCarInfoId');
         $delete = CargoExitCarInfoModel::query()->find($cargoExitCarInfoId)->delete();
