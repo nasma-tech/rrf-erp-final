@@ -29,6 +29,7 @@ class ProductExitPartsModel extends Model
         'proforma_invoice_id',
         'product_part_id',
         'total_sum_part',
+        'status',
         'user_id',
         'updated_at',
         'deleted_at'
@@ -85,6 +86,15 @@ class ProductExitPartsModel extends Model
     public function exitException(): HasOne
     {
         return $this->hasOne(ExitPartsExceptionModel::class,'product_exit_part_id','id');
+    }
+
+    public function actionCreatedDate(): Attribute
+    {
+        return Attribute::make(get:fn()=>jdate("Y/m/d",strtotime($this->created_at)));
+    }
+    public function actionCreatedTime(): Attribute
+    {
+        return Attribute::make(get:fn()=>jdate("H:i",strtotime($this->created_at)));
     }
 
 }

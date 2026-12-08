@@ -66,7 +66,7 @@
                         </span>
 
                                     <span class="dispatch-tab-count">
-                            {$waitingExitList->count()}
+                            {$waitingExitList->count()} رکورد
                         </span>
 
                                 </a>
