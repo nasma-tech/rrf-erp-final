@@ -14,7 +14,6 @@ class AddressAnnouncement extends ControllerScheme
 
     public function main(): void
     {
-        $_ENV['APP_DEBUG'] = 1;
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
@@ -68,5 +67,57 @@ class AddressAnnouncement extends ControllerScheme
         ], [], [
             //var
         ])->display('AddressAnnouncement/edit-AddressAnnouncement.tpl');
+    }
+
+    public function add(): void
+    {
+        $_ENV['APP_DEBUG'] = 1;
+        csrf->csrfValidate();
+        $data = $this->requestArray();
+        try {
+            $data = $this->requestArray();
+            $this->checkRequired([
+                'country_id' => 'کشور انتخاب نشده است',
+                'state_id' => 'استان انتخاب نشده است',
+                'city_id' => 'شهر انتخاب نشده است',
+                'address' => 'آدرس وارد نشده است',
+            ], $data);
+            $makeData = [
+                'product_exit_part_id' => $data['product_exit_part_id'],
+                'country_id' => $data['country_id'],
+                'state_id' => $data['state_id'],
+                'city_id' => $data['city_id'],
+                'address' => $data['address'],
+                'user_id' => userObject()->userId,
+            ];
+            $add = AddressAnnouncementModel::query()->create($makeData);
+            if ($_FILES['address_file']['size'] > 0) {
+                $add->update([
+                    'address_file' => fileHelper->fileUpload('AddressAnnouncement', 'address_file', $add->id)
+                ]);
+            }
+            $this->successCallBack("/ProformaInvoice/process/{$data['proforma_invoice_id']}", 'اعلام آدرس با موفقیت انجام شد');
+        } catch (\Exception $exception) {
+            $this->failedCallBack("/ProformaInvoice/process/{$data['proforma_invoice_id']}", 'اعلام آدرس با خطا مواجه شد');
+        }
+    }
+
+    public function addressDelete($id): void
+    {
+        csrf->csrfValidate();
+        $proforma_invoice_id = $this->requestArray()['proforma_invoice_id'];
+        try {
+            AddressAnnouncementModel::query()->getConnection()->transaction(function () use ($id,$proforma_invoice_id) {
+                $find = AddressAnnouncementModel::query()->find($id);
+                if (!$find->cargoExit) {
+                    $find->delete();
+                    $this->successCallBack("/ProformaInvoice/process/{$proforma_invoice_id}",'ثبت اعلام آدرس با موفقیت انجام شد');
+                }else{
+                    $this->failedCallBack("/ProformaInvoice/process/{$proforma_invoice_id}",'به دلیل ثبت خروج بار امکان حذف وجود ندارد');
+                }
+            });
+        } catch (\Exception $exception) {
+            $this->failedCallBack("/ProformaInvoice/process/{$proforma_invoice_id}");
+        }
     }
 }

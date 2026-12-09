@@ -855,10 +855,12 @@ class ProformaInvoice extends ControllerScheme
                 'invoiceLog',
                 'contract',
                 'exitProductData',
+                'exitProductData.addressAnnouncement',
             ])
             ->withCount('invoiceProduct')
             ->withCount('invoiceLog')
             ->find($invoiceId);
+
         if ($getData) {
 
             $scripts = [
@@ -983,6 +985,7 @@ class ProformaInvoice extends ControllerScheme
                             "brand" => $getData->brand ?? [],
                             "state" => $getData->state ?? [],
                             'countries' => countryModel::query()->get() ?? [],
+                            'states' => StateModel::query()->where('country_id',102)->get() ?? [],
                             "city" => $getData->city ?? [],
                             "showAddPartButton" => false,
                             "getAllocationData" => $this->getAllocationData($getData->id),
@@ -1162,6 +1165,7 @@ class ProformaInvoice extends ControllerScheme
                     'css/ProformaInvoice/process/summaryProcess',
                     'css/ProformaInvoice/process/financialProcess',
                     'css/ProformaInvoice/process/stepFour',
+                    'css/ProformaInvoice/process/stepFive',
                 ],
                 array_merge(
                     [

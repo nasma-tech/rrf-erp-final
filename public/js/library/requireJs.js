@@ -93,4 +93,28 @@ $(function () {
             ajaxCardLoader = null;
         }
     });
+
+    //flash card
+    $('.erp-flash--success').each(function () {
+        const $message = $(this);
+        setTimeout(function () {
+            if (!$message.length) return;
+            if ($message.hasClass('erp-flash--hiding')) return;
+            $message.addClass('erp-flash--hiding');
+            $message.stop(true, true).animate({
+                opacity: 0,
+                top: '-10px'
+            }, {
+                duration: 450,
+                easing: 'swing',
+                complete: function () {
+                    $message.slideUp(500, function () {
+                        $message.remove();
+                    });
+                }
+            });
+        }, 4000);
+    });
+
+
 });
