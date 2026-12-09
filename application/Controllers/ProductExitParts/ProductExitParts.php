@@ -9,7 +9,9 @@ use App\Models\PaymentAllocationModel\PaymentAllocationModel;
 use App\Models\PaymentAllocationPartModel\PaymentAllocationPartModel;
 use App\Models\ProductExitPartItemsModel\ProductExitPartItemsModel;
 use App\Models\ProductExitPartsModel\ProductExitPartsModel;
+use App\Models\ProductPartItemModel\ProductPartItemModel;
 use App\Models\ProductPartModel\ProductPartModel;
+use Exception;
 use Illuminate\Support\Facades\DB;
 use Packages\Http\Response;
 
@@ -127,6 +129,11 @@ class ProductExitParts extends ControllerScheme
                             'invoice_sum_tax_details' => json_encode($sumTax, JSON_UNESCAPED_UNICODE),
                             'exit_part_total_sum' => round($exit_part_total_sum + $sum_unit_price),
                         ];
+                        //check allocation part items amount and exit part amount
+                        $partItems = ProductPartItemModel::query()->find($item['part_item_id']);
+                        if ($partItems->amount < $exit_amount) {
+                            throw new Exception('خطا');
+                        }
                         $total_sum_part += round($exit_part_total_sum + $sum_unit_price);
                         ProductExitPartItemsModel::query()->create($makeExitPartItems);
                     }
@@ -134,7 +141,7 @@ class ProductExitParts extends ControllerScheme
                     $this->dynamicAllocationPaymentToPart($addExitPart->id);
                 }
             });
-            $this->successCallBack("/ProformaInvoice/process/{$data['proforma_invoice_id']}", $this->dynamicAllocationPaymentToPart($addExitPart->id)['message']);
+            $this->successCallBack("/ProformaInvoice/process/{$data['proforma_invoice_id']}", 'خروج با موفقیت ثبت شد');
         } catch (\Exception $exception) {
             $this->failedCallBack("/ProformaInvoice/process/{$data['proforma_invoice_id']}", "خطا در ثبت پارت خروج");
         }

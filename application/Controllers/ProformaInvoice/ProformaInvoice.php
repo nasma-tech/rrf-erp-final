@@ -511,6 +511,7 @@ class ProformaInvoice extends ControllerScheme
         else
             return false;
     }
+
     public function edit($id): void
     {
         csrf->csrfValidate();
@@ -855,7 +856,6 @@ class ProformaInvoice extends ControllerScheme
                 'invoiceLog',
                 'contract',
                 'exitProductData',
-                'exitProductData.addressAnnouncement',
             ])
             ->withCount('invoiceProduct')
             ->withCount('invoiceLog')
@@ -985,7 +985,7 @@ class ProformaInvoice extends ControllerScheme
                             "brand" => $getData->brand ?? [],
                             "state" => $getData->state ?? [],
                             'countries' => countryModel::query()->get() ?? [],
-                            'states' => StateModel::query()->where('country_id',102)->get() ?? [],
+                            'states' => StateModel::query()->where('country_id', 102)->get() ?? [],
                             "city" => $getData->city ?? [],
                             "showAddPartButton" => false,
                             "getAllocationData" => $this->getAllocationData($getData->id),
@@ -1003,8 +1003,11 @@ class ProformaInvoice extends ControllerScheme
                                 ->get(),
                             "warehouses" => WarehousesModel::query()->whereJsonContains('warehouse_brand_ids', $getData->brand_id)->get(),
                             "ProductExitParts" => ProductExitPartsModel::query()->where('proforma_invoice_id', $invoiceId)->get(),
-                            "AddressAnnouncementData" => AddressAnnouncementModel::query()->get(),
-                            "exitProductData" => $getData->exitProductData ?? []
+                            "exitProductData" => $getData->exitProductData ?? [],
+                            'addressData' => ProductExitPartsModel::query()
+                                ->whereHas('addressAnnouncement')
+                                ->where('proforma_invoice_id', $invoiceId)
+                                ->get()
                         ]
                     ],
                     [
@@ -1166,6 +1169,7 @@ class ProformaInvoice extends ControllerScheme
                     'css/ProformaInvoice/process/financialProcess',
                     'css/ProformaInvoice/process/stepFour',
                     'css/ProformaInvoice/process/stepFive',
+                    'css/ProformaInvoice/process/stepSix',
                 ],
                 array_merge(
                     [

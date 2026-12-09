@@ -1,0 +1,348 @@
+
+/* =========================================
+   Iranian National Car Plate
+   Responsive + Editable
+========================================= */
+
+.ir-plate-wrapper {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 10px;
+    box-sizing: border-box;
+}
+
+/* Main Plate */
+
+.ir-plate {
+    width: 100%;
+    max-width: 520px;
+    aspect-ratio: 4.65 / 1;
+
+    display: grid;
+    grid-template-columns: 9% 68% 23%;
+
+    background: #fff;
+    border: 3px solid #111;
+    border-radius: 4px;
+    overflow: hidden;
+
+    box-sizing: border-box;
+    direction: ltr;
+
+    box-shadow: 0 3px 7px rgba(0, 0, 0, .15),
+    inset 0 0 3px rgba(0, 0, 0, .12);
+
+    container-type: inline-size;
+}
+
+/* =========================================
+   Country Section
+========================================= */
+
+.ir-plate-country {
+    background: #063d9b;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 5% 3% 7%;
+    box-sizing: border-box;
+}
+
+.ir-plate-flag {
+    width: 100%;
+    aspect-ratio: 1.5 / 1;
+
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    border: 1px solid rgba(255, 255, 255, .6);
+}
+
+.ir-flag-green,
+.ir-flag-white,
+.ir-flag-red {
+    flex: 1;
+    display: block;
+}
+
+.ir-flag-green {
+    background: #239b56;
+}
+
+.ir-flag-white {
+    background: #fff;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.ir-flag-white i {
+    width: 15%;
+    height: 65%;
+    background: #da251d;
+    border-radius: 2px;
+}
+
+.ir-flag-red {
+    background: #da251d;
+}
+
+.ir-plate-country-text {
+    color: #fff;
+    font-family: Arial, sans-serif;
+
+    font-size: 3.2cqw;
+    font-weight: 700;
+    line-height: 1.05;
+
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* =========================================
+   Main Number Section
+========================================= */
+
+.ir-plate-main {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #fff;
+    border-right: 2px solid #111;
+
+    overflow: hidden;
+}
+
+.ir-plate-number {
+    width: 100%;
+    height: 100%;
+
+    display: grid;
+    grid-template-columns: 23% 21% 56%;
+
+    align-items: center;
+    justify-items: center;
+
+    direction: ltr;
+    padding: 0 2%;
+    box-sizing: border-box;
+}
+
+/* Number Inputs */
+
+.ir-plate-input,
+.ir-plate-select,
+.ir-plate-city-code {
+    width: 100%;
+    height: 100%;
+
+    padding: 0;
+    margin: 0;
+
+    border: none !important;
+    outline: none !important;
+    background: transparent !important;
+
+    box-shadow: none !important;
+
+    color: #080808;
+    font-family: B-Traffic, Tahoma, sans-serif;
+
+    font-weight: 900;
+    text-align: center;
+
+    direction: ltr;
+    appearance: none;
+    -webkit-appearance: none;
+
+    border-radius: 0 !important;
+    box-sizing: border-box;
+}
+
+/* First Two Digits */
+
+.ir-plate-first {
+    font-size: 12.5cqw !important;
+    letter-spacing: -2px;
+    line-height: 1;
+}
+
+/* Middle Letter */
+
+.ir-plate-select {
+    font-size: 12.5cqw !important;
+    line-height: 1;
+    cursor: pointer;
+    text-align: center;
+    text-align-last: center;
+}
+
+/* Last Three Digits */
+
+.ir-plate-last {
+    font-size: 12.5cqw !important;
+    letter-spacing: -2px;
+    line-height: 1;
+}
+
+/* Placeholder */
+
+.ir-plate-input::placeholder,
+.ir-plate-city-code::placeholder {
+    color: #080808;
+    opacity: .9;
+}
+
+/* Focus */
+
+.ir-plate-input:focus,
+.ir-plate-select:focus,
+.ir-plate-city-code:focus {
+    background: rgba(0, 80, 180, .035) !important;
+}
+
+/* Select Options */
+
+.ir-plate-select option {
+    font-family: B-Traffic, Tahoma, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: #111;
+    background: #fff;
+}
+
+/* =========================================
+   City Code Section
+========================================= */
+
+.ir-plate-city {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background: #fff;
+    overflow: hidden;
+
+    font-family: B-Traffic, Tahoma, sans-serif;
+}
+
+.ir-plate-city-title {
+    position: absolute;
+    top: 3%;
+    left: 0;
+
+    width: 100%;
+
+    color: #080808;
+    text-align: center;
+
+    font-size: 4.5cqw;
+    font-weight: 900;
+    line-height: 1.2;
+}
+
+.ir-plate-city-code {
+    width: 100%;
+    height: 65%;
+    font-size: 9.5cqw !important;
+    font-weight: 900;
+    line-height: 1;
+}
+
+/* =========================================
+   Screws
+========================================= */
+
+.ir-plate-screw {
+    position: absolute;
+
+    width: 2.8%;
+    aspect-ratio: 1;
+
+    background: radial-gradient(
+            circle at 35% 35%,
+            #fff 0%,
+            #c9c9c9 35%,
+            #777 75%,
+            #ddd 100%
+    );
+
+    border: 1px solid #aaa;
+    border-radius: 50%;
+
+    box-shadow: 0 0 2px rgba(0, 0, 0, .3);
+    z-index: 2;
+
+    pointer-events: none;
+}
+
+.ir-screw-main-left {
+    left: 2%;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.ir-screw-main-right {
+    right: 2%;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.ir-screw-city {
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* =========================================
+   Responsive
+========================================= */
+
+@media (max-width: 480px) {
+
+    .ir-plate-wrapper {
+        padding: 12px 0;
+    }
+
+    .ir-plate {
+        border-width: 2px;
+        border-radius: 6px;
+    }
+
+    .ir-plate-first,
+    .ir-plate-last,
+    .ir-plate-city-code {
+        font-size: 10cqw;
+    }
+
+    .ir-plate-select {
+        font-size: 11cqw;
+    }
+
+    .ir-plate-city-title {
+        font-size: 4.5cqw !important;
+    }
+
+}
+
+@media (max-width: 350px) {
+
+    .ir-plate {
+        border-width: 1.5px;
+        border-radius: 5px;
+    }
+
+}

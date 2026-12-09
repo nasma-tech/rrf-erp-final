@@ -72,6 +72,7 @@ class CargoExit extends ControllerScheme
 
     public function add(): void
     {
+        $_ENV['APP_DEBUG'] = 1;
         csrf->csrfValidate();
         $data = $this->requestArray();
         $this->checkRequired([
@@ -87,12 +88,12 @@ class CargoExit extends ControllerScheme
                     $makeData = [
                         'cargo_exit_id' => $addCargoExit->id,
                         'driver_full_name' => $item['driver_full_name'],
-                        'driver_phone' => $item['driver_phone'],
-                        'driver_national_id' => $item['driver_national_id'],
-                        'two_left_digit_plate' => $item['plate']['two_left_digit_plate'] ?? '',
+                        'driver_phone' =>  persianTextNormalizer->persianNumberToEnglish($item['driver_phone']),
+                        'driver_national_id' =>  persianTextNormalizer->persianNumberToEnglish($item['driver_national_id']),
+                        'two_left_digit_plate' =>  persianTextNormalizer->persianNumberToEnglish($item['plate']['two_left_digit_plate']) ?? '',
                         'license_plate_letter' => $item['plate']['license_plate_letter'] ?? '',
-                        'three_digit_plate' => $item['plate']['three_digit_plate'] ?? '',
-                        'two_right_digit_plate' => $item['plate']['two_right_digit_plate'] ?? '',
+                        'three_digit_plate' =>  persianTextNormalizer->persianNumberToEnglish($item['plate']['three_digit_plate']) ?? '',
+                        'two_right_digit_plate' => persianTextNormalizer->persianNumberToEnglish($item['plate']['two_right_digit_plate']) ?? '',
                     ];
                     $addCargoExitInfo = CargoExitCarInfoModel::query()->create($makeData);
                     if ($addCargoExitInfo) {
