@@ -131,7 +131,7 @@
                     </div>
                     <div class="card-footer d-flex justify-content-between border-top">
                         <small class="text-danger" style="font-size: 10px">توجه : در محاسبات بالا اعداد رند شده اند
-                            است</small>
+                            </small>
                         {if !$item.productExitPart}
                             <button class="btn btn-sm btn-light-primary exitPartSubmit" data-part="{$item.id}">ثبت
                                 خروج
