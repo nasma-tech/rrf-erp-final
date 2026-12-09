@@ -11,9 +11,7 @@
             <!-- Profile -->
             <div class="col-lg-4 col-md-5">
                 <div class="card shadow h-100 cc-dashboard-profile">
-
                     <div class="cc-dashboard-profile-header"></div>
-
                     <div class="cc-dashboard-profile-body">
                         <div class="cc-dashboard-avatar">
                             <img src="{$userHelper->getUserImage()}"
@@ -656,6 +654,175 @@
                 </div>
 
             </div>
+
+            <div class="col-md-6">
+                <div class="cc-sales-alert-card shadow" style="margin-top: 3px">
+                    <div class="cc-sales-alert-header">
+                        <div class="cc-sales-alert-heading">
+                            <div class="cc-sales-alert-main-icon">
+                                <i class="bx bx-git-branch"></i>
+                            </div>
+                            <div>
+                                <h5>نقاط توقف عملیات</h5>
+                                <span>قراردادهای متوقف‌شده در مراحل عملیاتی</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cc-sales-alert-list">
+                        <div class="cc-sales-alert-item danger">
+                            <div class="cc-sales-alert-icon">
+                                <i class="bx bx-package"></i>
+                            </div>
+
+                            <div class="cc-sales-alert-content">
+                                <strong>قراردادهای بدون تخصیص محصول</strong>
+                                <span>قرارداد ثبت شده ولی محصولی تخصیص داده نشده</span>
+                            </div>
+
+                            <div class="cc-sales-alert-action">
+                                <strong>{$dashboardStats['points']['noAllocation']} مورد</strong>
+                                <a href="/ProductPart/main" target="_blank">مشاهده</a>
+                            </div>
+                        </div>
+
+                        <div class="cc-sales-alert-item warning">
+                            <div class="cc-sales-alert-icon">
+                                <i class="bx bx-exit"></i>
+                            </div>
+
+                            <div class="cc-sales-alert-content">
+                                <strong>در انتظار اعلام خروج</strong>
+                                <span>تخصیص محصول انجام شده ولی اعلام خروج ثبت نشده</span>
+                            </div>
+
+                            <div class="cc-sales-alert-action">
+                                <strong>{$dashboardStats['points']['watingExit']} مورد</strong>
+                                <a href="/ProductExitParts/main" target="_blank">مشاهده</a>
+                            </div>
+                        </div>
+
+                        <div class="cc-sales-alert-item purple">
+                            <div class="cc-sales-alert-icon">
+                                <i class="bx bx-map-pin"></i>
+                            </div>
+
+                            <div class="cc-sales-alert-content">
+                                <strong>در انتظار اعلام آدرس</strong>
+                                <span>اعلام خروج ثبت شده ولی آدرسی تعیین نشده</span>
+                            </div>
+
+                            <div class="cc-sales-alert-action">
+                                <strong>{$dashboardStats['points']['watingAddress']} مورد</strong>
+                                <a href="/AddressAnnouncement/main" target="_blank">مشاهده</a>
+                            </div>
+                        </div>
+
+                        <div class="cc-sales-alert-item danger">
+                            <div class="cc-sales-alert-icon">
+                                <i class="bx bx-truck"></i>
+                            </div>
+
+                            <div class="cc-sales-alert-content">
+                                <strong>در انتظار خروج بار</strong>
+                                <span>آدرس ثبت شده ولی خروج بار انجام نشده</span>
+                            </div>
+
+                            <div class="cc-sales-alert-action">
+                                <strong>{$dashboardStats['points']['watingCargoExit']} مورد</strong>
+                                <a href="/CargoExit/main" target="_blank">مشاهده</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cc-sales-alert-footer">
+                        <span>
+                            <i class="bx bx-refresh"></i>
+                            آخرین به‌روزرسانی: {jdate("Y/m/d")}
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="col-md-6 pl-md-0">
+                <div class="cc-sales-alert-card shadow" style="margin-top: 3px">
+
+                    <div class="cc-sales-alert-header">
+                        <div class="cc-sales-alert-heading">
+                            <div class="cc-sales-alert-main-icon">
+                                <i class="bx bx-file"></i>
+                            </div>
+
+                            <div>
+                                <h5>آخرین قراردادها</h5>
+                                <span>آخرین قراردادهای واردشده به چرخه عملیات</span>
+                            </div>
+                        </div>
+
+                        <span class="cc-sales-alert-total">
+                             {$contracts->count()} قرارداد اخیر
+                        </span>
+                    </div>
+
+                    <div class="cc-sales-alert-list cc-latest-contracts">
+                        {foreach $contracts|default:[] as $item}
+                            <div class="cc-latest-contract-item">
+                                <div class="cc-latest-contract-number">
+                                    <i class="bx bx-file-blank"></i>
+                                </div>
+                                <div class="cc-latest-contract-info">
+                                    <div class="cc-latest-contract-title">
+                                        <strong>
+                                            قرارداد شماره {$item.proformaInvoice.invoice_number}
+                                            - {$item.proformaInvoice.company.company_name|default:$item.proformaInvoice.contact.contactFullName}
+                                        </strong>
+                                        <span>
+                                            {$item.proformaInvoice.contact.full_name}
+                                        </span>
+                                    </div>
+                                    <div class="cc-latest-contract-meta">
+                                        <span>
+                                            <i class="bx bx-calendar"></i>
+                                            {$item.actionCreatedDate|default:'-' }
+                                        </span>
+                                        <span>
+                                            <i class="bx bx-user"></i>
+                                            {$item.proformaInvoice.expert.full_name|default:'-' }
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="cc-latest-contract-status">
+                                    <span class="cc-latest-stage {$item.stage_color}">
+                                        {$item.current_stage}
+                                    </span>
+                                    <a href="/SaleContracts/saleContractDetail/{$item.id}"
+                                       target="_blank"
+                                       title="مشاهده قرارداد">
+                                        <i class="bx bx-left-arrow-alt"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            {foreachelse}
+                            <div class="text-center p-4 text-muted">
+                                <i class="bx bx-folder-open" style="font-size: 30px"></i>
+                                <div>قراردادی برای نمایش وجود ندارد.</div>
+                            </div>
+                        {/foreach}
+                    </div>
+                    <div class="cc-sales-alert-footer">
+                        <span>
+                            <i class="bx bx-refresh"></i>
+                            آخرین به‌روزرسانی: {jdate("Y/m/d")}
+                        </span>
+                        <a href="/SaleContracts/main" target="_blank">
+                            مشاهده همه قراردادها
+                            <i class="bx bx-left-arrow-alt"></i>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+
         </div>
 
     </div>

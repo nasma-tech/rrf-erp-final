@@ -1368,3 +1368,116 @@
     }
 
 }
+
+.cc-latest-contracts {
+    gap: 0 !important;
+}
+
+.cc-latest-contract-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 13px 10px;
+    border-bottom: 1px solid #edf0f4;
+    transition: background .2s ease;
+    min-width: 0;
+}
+
+.cc-latest-contract-item:last-child {
+    border-bottom: 0;
+}
+
+.cc-latest-contract-item:hover {
+    background: #f7f9fc;
+}
+
+.cc-latest-contract-number {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #edf3fa;
+    color: #24496f;
+    font-size: 21px;
+}
+
+.cc-latest-contract-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.cc-latest-contract-title {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 7px;
+}
+
+.cc-latest-contract-title strong {
+    color: #142b49;
+    font-size: 12px;
+}
+
+.cc-latest-contract-title span {
+    color: #68778a;
+    font-size: 11px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cc-latest-contract-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    color: #8994a3;
+    font-size: 10px;
+}
+
+.cc-latest-contract-meta span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.cc-latest-contract-meta i {
+    font-size: 13px;
+}
+
+.cc-latest-contract-status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+}
+
+.cc-latest-stage {
+    padding: 5px 8px;
+    border-radius: 6px;
+    background: #edf3fa;
+    color: #24496f;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.cc-latest-contract-status a {
+    width: 29px;
+    height: 29px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 7px;
+    background: #f1f4f8;
+    color: #24496f;
+    font-size: 18px;
+    transition: .2s;
+}
+
+.cc-latest-contract-status a:hover {
+    background: #142b49;
+    color: #fff;
+}
+
