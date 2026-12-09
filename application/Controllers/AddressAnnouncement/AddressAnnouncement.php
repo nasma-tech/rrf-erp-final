@@ -71,7 +71,7 @@ class AddressAnnouncement extends ControllerScheme
 
     public function add(): void
     {
-        $_ENV['APP_DEBUG'] = 1;
+        
         csrf->csrfValidate();
         $data = $this->requestArray();
         try {

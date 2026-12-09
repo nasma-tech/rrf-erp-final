@@ -35,12 +35,14 @@
                         <div class="col-md-12 exit_main_info" id="exit_main_info_{$item.id}"></div>
                     </div>
                 </div>
-                <div class="card-footer d-flex justify-content-between border-top">
-                    <button class="btn btn-sm btn-light-secondary exitPartInfoAppendButton" type="button"
-                            data-part="{$item.id}">افزودن اطلاعات راننده
-                    </button>
-                    <button class="btn btn-sm btn-light-primary" type="submit">ثبت خروج</button>
-                </div>
+                {if !$item.addressAnnouncement.cargoExit}
+                    <div class="card-footer d-flex justify-content-between border-top">
+                        <button class="btn btn-sm btn-light-secondary exitPartInfoAppendButton" type="button"
+                                data-part="{$item.id}">افزودن اطلاعات راننده
+                        </button>
+                        <button class="btn btn-sm btn-light-primary" type="submit">ثبت خروج</button>
+                    </div>
+                {/if}
             </div>
         </div>
     </form>
