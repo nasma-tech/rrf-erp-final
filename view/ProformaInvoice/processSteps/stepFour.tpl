@@ -1,5 +1,5 @@
 <div class="row product-exit-wrapper">
-    {foreach $productPart as $item}
+    {foreach $productPart|default:[] as $item}
         <div class="col-md-12">
             <form id="formExitPart_{$item.id}"
                     {if $item.productExitPart.partDebt|default:''}
@@ -66,6 +66,9 @@
                                                        data-part="{$item.id}"
                                                        value="{$partItem.invoiceProduct.total_unit_price}"
                                                        name="exitData[{$partItem.id}][total_unit_price]">
+                                                <input type="hidden" class="form-control allocationAmount" readonly
+                                                       data-part="{$item.id}"
+                                                       value="{$partItem.amount}">
                                                 {foreach $decodeChargesDeductions as $chargesDeductions}
                                                     <input type="hidden" class="form-control chargesDeductionInputs"
                                                            data-coefficient="{$chargesDeductions['coefficient']}"
@@ -76,7 +79,8 @@
                                                 {/foreach}
                                             </td>
                                             <td class="border">{$partItem.invoiceProduct.product.serial_number}
-                                                - {$partItem.invoiceProduct.product.label}</td>
+                                                - {$partItem.invoiceProduct.product.label}
+                                            </td>
                                             <td class="border">{$numberNormalizer->floatNumberFormat($partItem.amount)}</td>
                                             <td class="border">{$saleProcessHelper->productUnitBadge($partItem.invoiceProduct)}</td>
                                             <td class="border">
@@ -131,7 +135,7 @@
                     </div>
                     <div class="card-footer d-flex justify-content-between border-top">
                         <small class="text-danger" style="font-size: 10px">توجه : در محاسبات بالا اعداد رند شده اند
-                            </small>
+                        </small>
                         {if !$item.productExitPart}
                             <button class="btn btn-sm btn-light-primary exitPartSubmit" data-part="{$item.id}">ثبت
                                 خروج
@@ -154,6 +158,12 @@
                     </div>
                 </div>
             </form>
+        </div>
+        {foreachelse}
+        <div class="erp-exit-address-empty">
+            <i class="bx bx-package"></i>
+            <strong>اطلاعاتی برای نمایش وجود ندارد</strong>
+            <span>تخصیص محصول انجام نشده است.</span>
         </div>
     {/foreach}
 </div>

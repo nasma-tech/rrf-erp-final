@@ -174,7 +174,7 @@
         </form>
         {foreachelse}
         <div class="erp-exit-address-empty">
-            <i class="bx bx-map-alt"></i>
+            <i class="bx bx-log-out"></i>
             <strong>اطلاعاتی برای نمایش وجود ندارد</strong>
             <span>هنوز پارت خروجی برای اعلام آدرس ثبت نشده است.</span>
         </div>
