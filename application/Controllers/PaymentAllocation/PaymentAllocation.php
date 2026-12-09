@@ -137,7 +137,7 @@ class PaymentAllocation extends ControllerScheme
 
     public function allocationPaymentInPaymentManagement(): void
     {
-        $_ENV['APP_DEBUG'] = 1;
+        
         csrf->csrfValidate();
         $data = $this->requestArray();
         $this->checkRequired([

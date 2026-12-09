@@ -86,7 +86,7 @@ class MarketersCommissionReport extends ControllerScheme
 
     public function makeResultReport($data): array
     {
-        $_ENV['APP_DEBUG'] = 1;
+        
         $get = $this->getReportMethod($data);
         $output = [];
         switch ($data['dataBy']) {

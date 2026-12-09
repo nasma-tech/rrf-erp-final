@@ -91,6 +91,35 @@ class SaleContracts extends ControllerScheme
         $type = $this->requestArray()['type'];
         try {
             $contract = SaleContractsModel::query()->findOrFail($contractId);
+            $discrepancy = true;
+            if ($type == 'endContract') {
+                $products = [
+                    'contract' => [],
+                    'exit' => []
+                ];
+                foreach ($contract->proformaInvoice->invoiceProduct as $item) {
+                    $products['contract'][$item->id] = $item->amount;
+                    foreach ($item->allocation as $row) {
+                        $products['exit'][$row->invoice_product_id] =
+                            $row->productExitPartItem->exit_amount;
+                    }
+                }
+                $discrepancyList=[];
+                foreach ($products['contract'] as $productInvoiceId => $contractAmount) {
+                    $allocationAmount = $products['exit'][$productInvoiceId] ?? 0;
+                    if ((float)$contractAmount !== (float)$allocationAmount) {
+                        $discrepancy = false;
+                        $discrepancyList[] = [
+                            'productInvoiceId'=>$productInvoiceId,
+                            'contractAmount'=>$contractAmount,
+                            'exitAmount'=>$allocationAmount,
+                        ];
+                    }
+                }
+            }
+            if (!$discrepancy){
+                Response::error('به دلیل بالانس نبودن مقدار قرارداد و خروج امکان بستن قرارداد وجود ندارد ابتدا موارد را چک کنید');
+            }
             $makeData = [
                 'sale_contract_id' => $contract->id,
                 'status' => $type,
