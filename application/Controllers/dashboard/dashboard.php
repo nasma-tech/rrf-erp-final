@@ -3,10 +3,13 @@
 namespace App\Controllers\dashboard;
 
 use App\Controllers\CartableDefinition\CartableDefinition;
+use App\Models\AddressAnnouncementModel\AddressAnnouncementModel;
 use App\Models\ChequeManagementModel\ChequeManagementModel;
 use App\Models\ContactProjectsFollowUpModel\ContactProjectsFollowUpModel;
 use App\Models\CustomerContactInformationModel\CustomerContactInformationModel;
 use App\Models\PriceSuggestionModel\PriceSuggestionModel;
+use App\Models\ProductExitPartsModel\ProductExitPartsModel;
+use App\Models\ProductPartModel\ProductPartModel;
 use App\Models\ProformaInvoiceDetailsModel\ProformaInvoiceDetailsModel;
 use App\Models\ProformaInvoiceModel\ProformaInvoiceModel;
 use App\Models\RoleModel\RoleModel;
@@ -26,6 +29,7 @@ class dashboard
      */
     public function main(): void
     {
+        $_ENV['APP_DEBUG'] = 1;
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
@@ -79,7 +83,7 @@ class dashboard
                         $query->select('cheque_management_id')->from('ChequeManagementStatus');
                     })
                     ->where('cheque_deposit_date', '<', strtotime('today'))->count(),
-                'overdueSumAmount'=>ChequeManagementModel::query()
+                'overdueSumAmount' => ChequeManagementModel::query()
                     ->whereNotIn('id', function ($query) {
                         $query->select('cheque_management_id')->from('ChequeManagementStatus');
                     })->where('cheque_deposit_date', '<', strtotime('today'))->sum('cheque_amount'),
@@ -88,6 +92,20 @@ class dashboard
                         $query->select('cheque_management_id')->from('ChequeManagementStatus');
                     })
                     ->where('cheque_deposit_date', '<', strtotime('today'))->limit(3)->orderByDesc('id')->get(),
+            ],
+            'points' => [
+                'noAllocation'=>SaleContractsModel::query()
+                    ->whereHas('proformaInvoice')
+                    ->whereDoesntHave('proformaInvoice.productPart')
+                    ->whereDoesntHave('contractStatus')
+                    ->count(),
+                'watingExit'=> ProductPartModel::query()->whereDoesntHave('productExitPart')->count(),
+                'watingAddress'=>ProductExitPartsModel::query()
+                    ->whereDoesntHave('addressAnnouncement')
+                    ->count(),
+                'watingCargoExit'=>AddressAnnouncementModel::query()
+                    ->whereDoesntHave('cargoExit')
+                    ->count()
             ]
         ];
         $tabData = [
@@ -147,6 +165,43 @@ class dashboard
                 })
             ]
         ];
+        $contracts = SaleContractsModel::query()
+            ->with([
+                'proformaInvoice.company',
+                'proformaInvoice.contact',
+                'proformaInvoice.expert',
+                'proformaInvoice.productPart',
+                'proformaInvoice.exitProductData',
+                'proformaInvoice.exitProductData.addressAnnouncement',
+                'proformaInvoice.exitProductData.addressAnnouncement.cargoExit',
+            ])
+            ->orderByDesc('created_at')
+            ->whereDoesntHave('contractStatus')
+            ->limit(6)
+            ->get();
+        foreach ($contracts as $contract) {
+            $proforma = $contract->proformaInvoice;
+            $hasAllocation = $proforma && $proforma->productPart->isNotEmpty();
+            $hasExitAnnouncement = $proforma && $proforma->exitProductData->isNotEmpty();
+            $hasAddressAnnouncement = $proforma && $proforma->exitProductData->contains(fn($item) => $item->addressAnnouncement !== null);
+            $hasCargoExit = $proforma && $proforma->exitProductData->contains(fn($item) => $item->addressAnnouncement?->cargoExit !== null);
+            if ($hasCargoExit) {
+                $contract->current_stage = 'خروج بار انجام شده';
+                $contract->stage_color = 'success';
+            } elseif ($hasAddressAnnouncement) {
+                $contract->current_stage = 'در انتظار خروج بار';
+                $contract->stage_color = 'info';
+            } elseif ($hasExitAnnouncement) {
+                $contract->current_stage = 'در انتظار اعلام آدرس';
+                $contract->stage_color = 'warning';
+            } elseif ($hasAllocation) {
+                $contract->current_stage = 'در انتظار اعلام خروج';
+                $contract->stage_color = 'warning';
+            } else {
+                $contract->current_stage = 'در انتظار تخصیص محصول';
+                $contract->stage_color = 'danger';
+            }
+        }
         view->ui([
             'vendors/js/tables/datatable/datatables.min',
             'vendors/js/tables/datatable/dataTables.bootstrap4.min',
@@ -179,7 +234,8 @@ class dashboard
                     2 => 'bg-rgba-danger',
                     3 => 'bg-rgba-warning',
                 ],
-                'dashboardStats' => $dashboardStats
+                'dashboardStats' => $dashboardStats,
+                'contracts' => $contracts,
             ]
         )->display('dashboard/dashboard.tpl');
     }

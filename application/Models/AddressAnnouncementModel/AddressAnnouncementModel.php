@@ -26,6 +26,7 @@ class AddressAnnouncementModel extends Model
 
     protected $fillable = [
         "product_exit_part_id",
+        "active_product_exit_part_id",
         "country_id",
         "state_id",
         "city_id",

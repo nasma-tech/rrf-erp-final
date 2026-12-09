@@ -844,5 +844,11 @@ $router->mount('/CargoExit', function () use ($router) {
     dynamicRoute($router, App\Controllers\CargoExit\CargoExit::class);
 });
 $router->mount('/AddressAnnouncement', function () use ($router) {
-    dynamicRoute($router, App\Controllers\AddressAnnouncement\AddressAnnouncement::class);
+    dynamicRoute($router, App\Controllers\AddressAnnouncement\AddressAnnouncement::class,[
+        [
+            'method' => 'POST',
+            'path' => '/addressDelete/(\d+)',
+            'action' => 'addressDelete'
+        ]
+    ]);
 });
