@@ -26,6 +26,9 @@
                                         <th class="border">کد محصول</th>
                                         <th class="border">عنوان محصول</th>
                                         <th class="border">گروه محصول</th>
+                                        <th class="border">جامع تجارت</th>
+                                        <th class="border">کد مالیاتی</th>
+                                        <th class="border">کد هاترا</th>
                                         <th class="border">عملیات</th>
                                     </tr>
                                     </thead>
@@ -46,6 +49,22 @@
                                             </td>
                                             <td class="border">
                                                 {$data->productGroup->label}
+                                            </td>
+                                            <td class="border">
+                                                <input class="form-control changeCode"
+                                                       data-last="{$data.trade_comprehensive_code|default:''}" value="{$data.trade_comprehensive_code|default:''}"
+                                                       data-type="trade_comprehensive_code" data-id="{$data.id}" id=""
+                                                       name="">
+                                            </td>
+                                            <td class="border">
+                                                <input class="form-control changeCode"
+                                                       data-last="{$data.tax_code|default:''}" value="{$data.tax_code|default:''}" data-type="tax_code"
+                                                       data-id="{$data.id}" id="" name="">
+                                            </td>
+                                            <td class="border">
+                                                <input class="form-control changeCode"
+                                                       data-last="{$data.hotra_code|default:''}" value="{$data.hotra_code|default:''}" data-type="hotra_code"
+                                                       data-id="{$data.id}" id="" name="">
                                             </td>
                                             <td class="border">
                                                 {$buttonHelper->actionButtons($data->id)}
