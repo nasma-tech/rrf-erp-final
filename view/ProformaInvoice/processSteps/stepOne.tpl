@@ -45,35 +45,51 @@
                     <div class="invoice-subtotal">
                         <div class="invoice-calc d-flex justify-content-between mt-2">
                             <span class="invoice-title">جمع ناخالص</span>
-                            <span class="invoice-value">{$numberNormalizer->floatNumberFormat($getData.invoiceDetail.invoice_sum)} <span>ریال</span></span>
+                            <span class="invoice-value">{$getData.invoiceDetail.invoice_sum|default:0|number_format} <span>ریال</span></span>
                         </div>
                         <div class="invoice-calc d-flex justify-content-between mt-2">
                             <span class="invoice-title">تخفیف</span>
-                            <span class="invoice-value">{$numberNormalizer->floatNumberFormat($getData.invoiceDetail.invoice_sum_discount)} <span>ریال</span></span>
+                            <span class="invoice-value">{$getData.invoiceDetail.invoice_sum_discount|default:0|number_format} <span>ریال</span></span>
                         </div>
                         <div class="invoice-calc d-flex justify-content-between mt-2">
                             <span class="invoice-title">جمع خالص</span>
-                            <span class="invoice-value">{$numberNormalizer->floatNumberFormat($getData.invoiceDetail.invoice_net_sum)} <span>ریال</span></span>
+                            <span class="invoice-value">{$getData.invoiceDetail.invoice_net_sum|default:0|number_format} <span>ریال</span></span>
                         </div>
-                        {assign var="decodeChargesDeductions" value=json_decode($getData.invoiceDetail.charges_deductions,true)}
-                        {assign var="decodeChargesDeductionsCalculate" value=json_decode($getData.invoiceDetail.invoice_sum_tax_details,true)}
-                        {foreach $decodeChargesDeductions as $item}
-                            {assign var="calculate" value=0}
-                            {foreach $decodeChargesDeductionsCalculate as $calculateItem}
-                                {if $calculateItem.charges_deduction_id == $item.charges_deduction_id}
-                                    {assign var="calculate" value=$calculateItem.calculate}
-                                    {break}
+                        {assign var="decodeChargesDeductions" value=[]}
+                        {assign var="decodeChargesDeductionsCalculate" value=[]}
+                        {if $getData.invoiceDetail}
+                            {assign var="decodeChargesDeductions" value=$getData.invoiceDetail.charges_deductions|json_decode:true|default:[]}
+                            {assign var="decodeChargesDeductionsCalculate" value=$getData.invoiceDetail.invoice_sum_tax_details|json_decode:true|default:[]}
+                        {/if}
+                        {if is_array($decodeChargesDeductions) && is_array($decodeChargesDeductionsCalculate)}
+                            {foreach $decodeChargesDeductions as $item}
+                                {assign var="calculate" value=0}
+                                {if isset($item.charges_deduction_id)}
+                                    {foreach $decodeChargesDeductionsCalculate as $calculateItem}
+                                        {if isset($calculateItem.charges_deduction_id) && $calculateItem.charges_deduction_id == $item.charges_deduction_id}
+                                            {assign var="calculate" value=$calculateItem.calculate|default:0}
+                                            {break}
+                                        {/if}
+                                    {/foreach}
                                 {/if}
+                                <div class="invoice-calc d-flex justify-content-between mt-2">
+                                    <span class="invoice-title">
+                                        {$item.title|default:'-'}
+                                    </span>
+
+                                    <span class="invoice-value">
+                                        {$calculate|number_format:0:'.':','}
+                                        <span>ریال</span>
+                                    </span>
+                                </div>
+
                             {/foreach}
-                            <div class="invoice-calc d-flex justify-content-between mt-2">
-                                <span class="invoice-title">{$item.title}</span>
-                                <span class="invoice-value">{$calculate|number_format:0:'.':','} <span>ریال</span></span>
-                            </div>
-                        {/foreach}
+
+                        {/if}
                         <hr>
                         <div class="invoice-calc d-flex justify-content-between mt-2">
                             <span class="invoice-title">جمع کل</span>
-                            <span class="invoice-value">{$numberNormalizer->floatNumberFormat($getData.invoiceDetail.invoice_sum_total)} <span>ریال</span></span>
+                            <span class="invoice-value">{$getData.invoiceDetail.invoice_sum_total|default:0|number_format} <span>ریال</span></span>
                         </div>
                     </div>
                 </div>

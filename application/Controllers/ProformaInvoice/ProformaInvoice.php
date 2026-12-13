@@ -954,7 +954,7 @@ class ProformaInvoice extends ControllerScheme
             ];
 
             //*********************** steps configs ***********************//
-
+            $_ENV['APP_DEBUG'] = 1;
             //*********************** sections configs ***********************//
             $sectionsConfig = [
                 "mainSections" => [
@@ -967,7 +967,42 @@ class ProformaInvoice extends ControllerScheme
                         "sectionFile" => "view/ProformaInvoice/sectionsProcess/summaryProcess-sectionsProcess.tpl",
                         "scriptFile" => "js/ProformaInvoice/sectionsProcess/summaryProcess-sectionsProcess",
                         "variables" => [
-                            "invoiceLog" => $getData->invoiceLog
+                            "invoiceLog" => $getData->invoiceLog,
+                            "paymentPercentage" => (function () use ($getData) {
+                                $invoiceSumPrice = $getData->invoiceDetail->invoice_sum_total ?? 0;
+                                $paymentAllocation = $getData->paymentAllocation ? $getData->paymentAllocation->where('status', 1)->sum('payment_amount') : 0;
+                                $remaining = max(0, $invoiceSumPrice - $paymentAllocation);
+                                $percent = $invoiceSumPrice > 0 ? round(($paymentAllocation * 100) / $invoiceSumPrice) : 0;
+                                return [
+                                    'invoicePrice' => $invoiceSumPrice,
+                                    'payment' => $paymentAllocation,
+                                    'remianing' => $remaining,
+                                    'percent' => $percent,
+                                ];
+                            })(),
+                            'paymentType' => (function () use ($getData) {
+                                $type = 4;
+                                $creditSalesmethod = [1, 5];
+                                if ($getData->paymentAllocation) {
+                                    $hasCash = false;
+                                    $hasCheque = false;
+                                    foreach ($getData->paymentAllocation->where('status', 1) as $item) {
+                                        if (in_array($item->payment->payment_method_id, $creditSalesmethod)) {
+                                            $hasCheque = true;
+                                        } else {
+                                            $hasCash = true;
+                                        }
+                                    }
+                                    if ($hasCash && $hasCheque) {
+                                        $type = 3;
+                                    } elseif ($hasCheque) {
+                                        $type = 2;
+                                    } elseif ($hasCash) {
+                                        $type = 1;
+                                    }
+                                }
+                                return $type;
+                            })()
                         ]
                     ],
                     [
@@ -1036,7 +1071,6 @@ class ProformaInvoice extends ControllerScheme
             $sectionsVariables = call_user_func(function () use ($sectionsConfig) {
                 foreach ($sectionsConfig as $sectionKey => $sectionData) {
                     $output[$sectionKey] = [];
-
                     foreach ($sectionData as $item) {
                         if (!empty($item['variables'])) {
                             $output[$sectionKey] += $item['variables'];
@@ -1165,8 +1199,10 @@ class ProformaInvoice extends ControllerScheme
                 ),
                 [
                     'vendors/css/tables/datatable/datatables.min',
+                    'css/ProformaInvoice/process/mainProcess',
                     'css/ProformaInvoice/process/summaryProcess',
                     'css/ProformaInvoice/process/financialProcess',
+                    'css/ProformaInvoice/process/stepTwo',
                     'css/ProformaInvoice/process/stepThree',
                     'css/ProformaInvoice/process/stepFour',
                     'css/ProformaInvoice/process/stepFive',
@@ -1198,19 +1234,17 @@ class ProformaInvoice extends ControllerScheme
     public function getInvoicePaymentData($id): array
     {
         $invoiceData = ProformaInvoiceModel::query()->find($id);
-        $paymentAllocation = PaymentAllocationModel::query()->where('invoice_id', $id);
-        $makeData = [
+        return [
             "invoice_sum" => $invoiceData->invoice_sum,
-            "invoice_sum_discount" => $invoiceData->invoiceDetail->invoice_sum_discount,
-            "invoice_net_sum" => $invoiceData->invoiceDetail->invoice_net_sum,
-            "invoice_sum_tax" => $invoiceData->invoiceDetail->invoice_sum_tax,
-            "invoice_sum_tax_details" => $invoiceData->invoiceDetail->invoice_sum_tax_details,
-            "invoice_sum_total" => $invoiceData->invoiceDetail->invoice_sum_total,
+            "invoice_sum_discount" => $invoiceData->invoiceDetail->invoice_sum_discount ?? 0,
+            "invoice_net_sum" => $invoiceData->invoiceDetail->invoice_net_sum ?? 0,
+            "invoice_sum_tax" => $invoiceData->invoiceDetail->invoice_sum_tax ?? 0,
+            "invoice_sum_tax_details" => $invoiceData->invoiceDetail->invoice_sum_tax_details ?? 0,
+            "invoice_sum_total" => $invoiceData->invoiceDetail->invoice_sum_total ?? 0,
             "approvedPayment" => PaymentAllocationModel::query()->where('invoice_id', $id)->where('status', 1)->sum('payment_amount'),
             "preparingPayment" => PaymentAllocationModel::query()->where('invoice_id', $id)->where('status', 0)->sum('payment_amount'),
             "canceledPayment" => PaymentAllocationModel::query()->where('invoice_id', $id)->where('status', 2)->sum('payment_amount'),
         ];
-        return $makeData;
     }
 
     public function removeProductRow(): void

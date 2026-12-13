@@ -39,9 +39,14 @@ class PaymentAllocationModel extends Model
         'deleted_at'
     ];
 
-    public function payment():BelongsTo
+//    public function payment():BelongsTo
+//    {
+//        return $this->belongsTo(PaymentManagementModel::class, 'payment_management_id');
+//    }
+
+    public function payment(): HasOne
     {
-        return $this->belongsTo(PaymentManagementModel::class, 'payment_management_id');
+        return $this->hasOne(PaymentManagementModel::class,'id','payment_management_id');
     }
 
     public function proformaInvoice(): HasOne
