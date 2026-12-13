@@ -202,6 +202,11 @@ $router->mount('/Products', function () use ($router) {
             'path' => '/getProductDataFilterByBrand',
             'action' => 'getProductDataFilterByBrand'
         ],
+        [
+            'method' => 'POST',
+            'path' => '/createOrChange',
+            'action' => 'createOrChange'
+        ],
     ]);
 });
 $router->mount('/ProductGroup', function () use ($router) {
