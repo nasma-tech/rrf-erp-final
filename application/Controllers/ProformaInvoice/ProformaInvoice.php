@@ -62,7 +62,7 @@ class ProformaInvoice extends ControllerScheme
             ['vendors/css/tables/datatable/datatables.min'],
             [
                 'list' => ProformaInvoiceModel::query()
-                    ->orderByDesc('id')
+                    ->orderByDesc('created_at')
                     ->withCount('paymentAllocation')
                     ->get()
             ])->display('ProformaInvoice/ProformaInvoice.tpl');
@@ -1167,6 +1167,7 @@ class ProformaInvoice extends ControllerScheme
                     'vendors/css/tables/datatable/datatables.min',
                     'css/ProformaInvoice/process/summaryProcess',
                     'css/ProformaInvoice/process/financialProcess',
+                    'css/ProformaInvoice/process/stepThree',
                     'css/ProformaInvoice/process/stepFour',
                     'css/ProformaInvoice/process/stepFive',
                     'css/ProformaInvoice/process/stepSix',
