@@ -1,3 +1,318 @@
+/* ============================================
+   PRODUCT EXIT DASHBOARD
+============================================ */
+
+.proforma-history-dashboard .exit-dashboard-card {
+    margin-top: 5px;
+}
+
+.proforma-history-dashboard .exit-dashboard-card .card-body {
+    padding: 20px;
+}
+
+/* List */
+.proforma-history-dashboard .exit-parts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Part Item */
+.proforma-history-dashboard .exit-part-item {
+    position: relative;
+    padding: 15px;
+    background: #fff;
+    border: 1px solid #e9edf4;
+    border-radius: 11px;
+    transition: all .25s ease;
+}
+
+.proforma-history-dashboard .exit-part-item:hover {
+    border-color: #cbd7e6;
+    background: #fcfdff;
+    box-shadow: 0 5px 16px rgba(20, 43, 73, .055);
+    transform: translateY(-2px);
+}
+
+/* Header */
+.proforma-history-dashboard .exit-part-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid #f0f2f6;
+}
+
+.proforma-history-dashboard .exit-part-identity {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+}
+
+.proforma-history-dashboard .exit-part-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    color: #355a84;
+    background: #edf3fa;
+}
+
+.proforma-history-dashboard .exit-part-icon i {
+    font-size: 22px;
+}
+
+.proforma-history-dashboard .exit-part-title {
+    color: #344563;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.proforma-history-dashboard .exit-part-title strong {
+    color: #142b49;
+    font-size: 13px;
+    margin-right: 4px;
+}
+
+.proforma-history-dashboard .exit-part-subtitle {
+    margin-top: 5px;
+    color: #99a3b2;
+    font-size: 10px;
+}
+
+/* Status */
+.proforma-history-dashboard .exit-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    flex-shrink: 0;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.proforma-history-dashboard .exit-status i {
+    font-size: 14px;
+}
+
+.proforma-history-dashboard .status-registered {
+    color: #18845c;
+    background: #eaf7f0;
+    border: 1px solid #d5efdf;
+}
+
+.proforma-history-dashboard .status-pending {
+    color: #b47b25;
+    background: #fff7e9;
+    border: 1px solid #f4e5c7;
+}
+
+/* Details */
+.proforma-history-dashboard .exit-part-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+    padding: 14px 0;
+}
+
+.proforma-history-dashboard .exit-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.proforma-history-dashboard .detail-label {
+    color: #9aa4b3;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.proforma-history-dashboard .detail-value {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #43536a;
+    font-size: 11px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.proforma-history-dashboard .detail-value i {
+    font-size: 15px;
+    color: #8797ab;
+}
+
+.proforma-history-dashboard .debt-value {
+    color: #d34e58;
+}
+
+.proforma-history-dashboard .debt-value i {
+    color: #d34e58;
+}
+
+.proforma-history-dashboard .settled-value {
+    color: #19845d;
+}
+
+.proforma-history-dashboard .settled-value i {
+    color: #19845d;
+}
+
+/* Footer */
+.proforma-history-dashboard .exit-part-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid #f0f2f6;
+}
+
+.proforma-history-dashboard .exit-footer-hint {
+    color: #9aa4b3;
+    font-size: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.proforma-history-dashboard .exit-footer-hint i {
+    font-size: 15px;
+}
+
+.proforma-history-dashboard .registered-hint {
+    color: #19845d;
+}
+
+/* Button */
+.proforma-history-dashboard .exit-view-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 7px;
+    background: #142b49;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    transition: all .25s ease;
+}
+
+.proforma-history-dashboard .exit-view-btn i {
+    font-size: 16px;
+}
+
+.proforma-history-dashboard .exit-view-btn:hover {
+    background: #294c72;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(20, 43, 73, .16);
+}
+
+/* Empty State */
+.proforma-history-dashboard .exit-empty-state {
+    padding: 45px 15px;
+    text-align: center;
+}
+
+.proforma-history-dashboard .exit-empty-state .empty-icon {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    border-radius: 18px;
+    background: #f1f4f8;
+    color: #9aa8ba;
+}
+
+.proforma-history-dashboard .exit-empty-state .empty-icon i {
+    font-size: 32px;
+}
+
+.proforma-history-dashboard .exit-empty-state h6 {
+    color: #43536a;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.proforma-history-dashboard .exit-empty-state p {
+    color: #9aa4b3;
+    font-size: 11px;
+    line-height: 1.9;
+    margin: 8px 0 0;
+}
+
+/* ============================================
+   RESPONSIVE
+============================================ */
+
+@media (max-width: 767px) {
+
+    .proforma-history-dashboard .exit-dashboard-card .card-body {
+        padding: 13px;
+    }
+
+    .proforma-history-dashboard .exit-part-item {
+        padding: 12px;
+    }
+
+    .proforma-history-dashboard .exit-part-details {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px 8px;
+    }
+
+    .proforma-history-dashboard .exit-part-footer {
+        flex-wrap: wrap;
+    }
+
+    .proforma-history-dashboard .exit-footer-hint {
+        line-height: 1.8;
+    }
+
+    .proforma-history-dashboard .exit-view-btn {
+        min-height: 36px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .proforma-history-dashboard .exit-part-header {
+        align-items: flex-start;
+    }
+
+    .proforma-history-dashboard .exit-part-icon {
+        width: 35px;
+        height: 35px;
+    }
+
+    .proforma-history-dashboard .exit-status {
+        font-size: 9px;
+        padding: 5px 7px;
+    }
+
+    .proforma-history-dashboard .exit-part-footer {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .proforma-history-dashboard .exit-view-btn {
+        width: 100%;
+    }
+
+}
 
 /* ============================================
    PROFORMA HISTORY - PREMIUM ERP UI
@@ -322,5 +637,156 @@
 
     .proforma-history-dashboard .section-title {
         font-size: 12px;
+    }
+}
+
+
+
+/* ============================================
+   PAYMENT PROGRESS CARD
+============================================ */
+
+.proforma-history-dashboard .payment-progress-card {
+    margin-top: 5px;
+}
+
+.proforma-history-dashboard .payment-progress-card .card-body {
+    padding: 20px;
+}
+
+.proforma-history-dashboard .payment-progress-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.proforma-history-dashboard .payment-progress-title {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.proforma-history-dashboard .payment-progress-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: #e8f7f0;
+    color: #1fa477;
+    flex-shrink: 0;
+}
+
+.proforma-history-dashboard .payment-progress-icon i {
+    font-size: 23px;
+}
+
+.proforma-history-dashboard .payment-progress-title h6 {
+    margin: 0 0 6px;
+    color: #344563;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.proforma-history-dashboard .payment-progress-title span {
+    color: #99a3b2;
+    font-size: 10px;
+}
+
+.proforma-history-dashboard .payment-percent-badge {
+    padding: 7px 13px;
+    border-radius: 8px;
+    background: #eaf7f0;
+    color: #19845d;
+    font-size: 17px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* Progress Bar */
+
+.proforma-history-dashboard .payment-progress-bar {
+    width: 100%;
+    height: 11px;
+    background: #edf0f5;
+    border-radius: 20px;
+    overflow: hidden;
+    direction: rtl;
+}
+
+.proforma-history-dashboard .payment-progress-fill {
+    height: 100%;
+    max-width: 100%;
+    min-width: 0;
+    background: linear-gradient(270deg, #35bd8b, #16865e);
+    border-radius: 20px;
+    transition: width .5s ease;
+}
+
+/* Details */
+
+.proforma-history-dashboard .payment-progress-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.proforma-history-dashboard .payment-detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.proforma-history-dashboard .payment-detail-label {
+    color: #929daf;
+    font-size: 10px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.proforma-history-dashboard .payment-detail-label i {
+    font-size: 15px;
+}
+
+.proforma-history-dashboard .payment-detail-item strong {
+    font-size: 13px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.proforma-history-dashboard .payment-detail-item strong small {
+    font-size: 9px;
+    font-weight: 600;
+    color: #99a3b2;
+}
+
+.proforma-history-dashboard .payment-paid {
+    color: #19845d;
+}
+
+.proforma-history-dashboard .payment-remain {
+    color: #d58b35;
+}
+
+/* Responsive */
+
+@media (max-width: 767px) {
+    .proforma-history-dashboard .payment-progress-card .card-body {
+        padding: 15px;
+    }
+
+    .proforma-history-dashboard .payment-progress-details {
+        gap: 10px;
+    }
+
+    .proforma-history-dashboard .payment-detail-item strong {
+        font-size: 11px;
     }
 }
