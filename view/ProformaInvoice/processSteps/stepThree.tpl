@@ -1,11 +1,12 @@
 {$showAddPartButton = false}
-
-<form action="/ProformaInvoice/addProductPartForm/{$getData.id}" method="POST" id="allocationForm" dir="rtl">
+<form action="/ProformaInvoice/addProductPartForm/{$getData.id}"
+      method="POST"
+      id="allocationForm"
+      class="erp-allocation-page"
+      dir="rtl">
 
     {$csrf->csrfTokenInput()}
-
     <div class="row">
-
         <div class="col-12 col-md-4">
             <div class="form-group">
                 <label for="allocationWarehouseId">انتخاب انبار</label>
@@ -39,7 +40,6 @@
                         <th class="border">وضعیت</th>
                     </tr>
                     </thead>
-
                     <tbody>
                     {foreach $getData.invoiceProduct as $item}
                         {$allocationData = $getAllocationData[$item.id]|default:[]}
