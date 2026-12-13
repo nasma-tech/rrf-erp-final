@@ -16,11 +16,11 @@ $(function () {
                             </div>
                             <div class="col-md-3 mt-2">
                                 <label>شماره تماس راننده</label>
-                                <input class="form-control" id="" name="driverInfo[${driverInfoCounter}][driver_phone]">
+                                <input class="form-control" id="driver_phone_${driverInfoCounter}" name="driverInfo[${driverInfoCounter}][driver_phone]">
                             </div>
                             <div class="col-md-3 mt-2">
                                 <label>کدملی راننده</label>
-                                <input class="form-control" id="" name="driverInfo[${driverInfoCounter}][driver_national_id]">
+                                <input class="form-control driver_national_id" id="driver_national_id_${driverInfoCounter}" name="driverInfo[${driverInfoCounter}][driver_national_id]">
                             </div>
                             <div class="col-md-3 mt-2">
                                 <label>بارنامه</label>
@@ -28,9 +28,7 @@ $(function () {
                             </div>
                             <div class="col-md-4 mt-2"></div>
                             <div class="col-md-4 mt-2">
-                                
-
-<div class="ir-plate-wrapper">
+                                <div class="ir-plate-wrapper">
     <div class="ir-plate">
         <div class="ir-plate-country">
             <div class="ir-plate-flag">
@@ -134,8 +132,6 @@ $(function () {
         </div>
     </div>
 </div>
-
-
                             </div>
                             <div class="col-md-4 mt-2"></div>
                         </div>
@@ -174,6 +170,17 @@ $(function () {
             $(this).val(value);
 
         });
+        $(`#driver_national_id_${driverInfoCounter}`).checkNationalCode({
+            onValid: function () {
+                $(this).removeClass('is-invalid').addClass('is-valid');
+                $('button[type=submit]').show();
+            },
+            onInvalid: function () {
+                $(this).removeClass('is-valid').addClass('is-invalid');
+                $('button[type=submit]').hide();
+            }
+        })
+        $(`#driver_phone_${driverInfoCounter}`).numberInput(11)
         driverInfoCounter++;
     })
 
@@ -220,5 +227,6 @@ $(function () {
             confirmButtonText: 'بستن',
         })
     })
+
 
 })

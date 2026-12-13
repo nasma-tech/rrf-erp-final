@@ -35,6 +35,7 @@ class SaleContracts extends ControllerScheme
             ['vendors/css/tables/datatable/datatables.min'],
             [
                 'list' => SaleContractsModel::query()
+                    ->orderByDesc('created_at')
                     ->withCount('addendum')
                     ->get()
             ])->display('SaleContracts/SaleContracts.tpl');
