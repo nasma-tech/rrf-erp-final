@@ -271,8 +271,8 @@
 .cheque-status-options {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 13px;
-    margin-bottom: 22px;
+    gap: 5px;
+    margin-bottom: 15px;
 }
 
 .cheque-status-option {
@@ -330,6 +330,10 @@
     color: #d94b55;
 }
 
+.cheque-status-box.transferred > i {
+    color: #386dc5;
+}
+
 .cheque-status-option:hover .cheque-status-box {
     transform: translateY(-2px);
 }
@@ -352,6 +356,11 @@
 .cheque-status-option > input:checked + .cheque-status-box.returned {
     background: #fff5f5;
     border-color: #df747b;
+}
+
+.cheque-status-option > input:checked + .cheque-status-box.transferred {
+    background: #ebf1ff;
+    border-color: #386dc5;
 }
 
 /* -------------------------
