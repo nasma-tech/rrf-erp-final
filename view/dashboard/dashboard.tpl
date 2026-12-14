@@ -620,7 +620,7 @@
                                 </div>
                                 <div class="erp-overdue-item-info">
                                     <div class="erp-overdue-customer">
-                                        {$item.cheque_owner_name|default:'بدون نام'}
+                                        {$item.paymentManagement.contact.contactFullName|default:'ثبت نشده'}
                                     </div>
                                     <div class="erp-overdue-meta">
                                         <span>شماره چک: {$item.cheque_number}</span>

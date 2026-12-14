@@ -133,6 +133,7 @@
         {else}
             <div style="display:none">
                 <input type="hidden" id="invoiceId" value="{$getData.id}">
+                <input type="hidden" id="contactId" value="{$getData.contact_id}">
             </div>
             <!-- INFORMATION CARDS -->
             <div class="row">

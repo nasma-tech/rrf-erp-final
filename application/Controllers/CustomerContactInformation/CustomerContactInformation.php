@@ -20,6 +20,7 @@ use App\Models\ProductModel\ProductModel;
 use App\Models\SocialNetworksListModel\SocialNetworksListModel;
 use App\Models\StateModel\StateModel;
 use InvalidArgumentException;
+use Packages\Http\Response;
 use Packages\View\handleHttpErrorView;
 
 class CustomerContactInformation extends ControllerScheme
@@ -373,5 +374,19 @@ class CustomerContactInformation extends ControllerScheme
         $addContactProject = $this->addContactProject($addContact);
         $this->addFollowUp($addContactProject);
         $this->successCallBack('/CustomerContactInformation/main');
+    }
+
+    public function contactsList(): void
+    {
+        $get = CustomerContactInformationModel::query()->where('user_id', userObject()->userId)->get();
+        $result = [];
+        foreach ($get as $item) {
+            $result[] = [
+                'id' => $item->id,
+                'fullName' => $item->contactFullName,
+                'nationalCode'=>$item->national_code
+            ];
+        }
+        Response::success($result,'با موفقیت یافت شد');
     }
 }

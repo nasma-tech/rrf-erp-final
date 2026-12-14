@@ -40,7 +40,7 @@
                                         {foreach $overdueList as $item}
                                             <tr>
                                                 <td class="border">{$item.cheque_number}</td>
-                                                <td class="border">{$item.cheque_owner_name}</td>
+                                                <td class="border">{$item.paymentManagement.contact.contactFullName|default:'ثبت نشده'}</td>
                                                 <td class="border">{$item.createdDate}</td>
                                                 <td class="border">{$item.depositDate}</td>
                                                 <td class="border">{$item.cheque_amount|default:0|number_format}</td>
@@ -77,7 +77,7 @@
                                         {foreach $list as $item}
                                             <tr>
                                                 <td class="border">{$item.cheque_number}</td>
-                                                <td class="border">{$item.cheque_owner_name}</td>
+                                                <td class="border">{$item.paymentManagement.contact.contactFullName|default:'ثبت نشده'}</td>
                                                 <td class="border">{$item.createdDate}</td>
                                                 <td class="border">{$item.depositDate}</td>
                                                 <td class="border">{$item.cheque_amount|default:0|number_format}</td>

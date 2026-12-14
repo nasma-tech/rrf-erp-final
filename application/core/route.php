@@ -328,6 +328,11 @@ $router->mount('/CustomerContactInformation', function () use ($router) {
             'method' => 'GET',
             'path' => '/contactDetailCall(/\w+)?',
             'action' => 'contactDetailCall'
+        ],
+        [
+            'method' => 'GET',
+            'path' => '/contactsList',
+            'action' => 'contactsList'
         ]
     ]);
 });
