@@ -1,0 +1,240 @@
+
+/* ==========================================
+   Invoice Step Four - Final Preview
+========================================== */
+
+.cc-invoice-step-four {
+    border: 1px solid #e8edf3;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(20, 43, 73, 0.04) !important;
+    overflow: hidden;
+}
+
+.cc-invoice-step-four .card-body {
+    padding: 22px;
+}
+
+/* Header */
+
+.cc-invoice-step-four .cc-invoice-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 18px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.cc-invoice-step-four .cc-invoice-section-icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #edf2f8;
+    color: #142b49;
+    border-radius: 9px;
+    font-size: 21px;
+}
+
+.cc-invoice-step-four .cc-invoice-section-title {
+    color: #142b49;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.cc-invoice-step-four .cc-invoice-section-subtitle {
+    color: #8995a5;
+    font-size: 11px;
+}
+
+/* Preview Sections */
+
+.cc-invoice-step-four .cc-invoice-preview-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.cc-invoice-step-four .cc-invoice-preview-section {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #e9edf2;
+    border-radius: 9px;
+    background: #fff;
+}
+
+.cc-invoice-step-four .cc-invoice-preview-section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #142b49;
+    font-size: 12px;
+    font-weight: 700;
+    padding-bottom: 13px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.cc-invoice-step-four .cc-invoice-preview-section-title i {
+    font-size: 18px;
+    color: #60758e;
+}
+
+/* Information Tables */
+
+.cc-invoice-step-four .cc-invoice-preview-table {
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+}
+
+.cc-invoice-step-four .cc-invoice-preview-table td {
+    padding: 11px 13px;
+    border: 1px solid #edf0f4;
+    color: #34445a;
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.cc-invoice-step-four .cc-invoice-preview-table td:first-child {
+    width: 190px;
+    min-width: 130px;
+    background: #f7f9fb;
+    color: #65758a;
+    font-weight: 600;
+}
+
+.cc-invoice-step-four .cc-invoice-preview-table td:last-child {
+    font-weight: 500;
+    color: #263b55;
+}
+
+/* Brand */
+
+.cc-invoice-step-four .cc-invoice-preview-brand {
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    padding: 10px 13px;
+    background: #f7f9fc;
+    border: 1px solid #edf0f4;
+    border-radius: 7px;
+    color: #34445a;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Products Table */
+
+.cc-invoice-step-four .cc-invoice-products-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.cc-invoice-step-four .cc-invoice-products-table {
+    width: 100%;
+    min-width: 950px;
+    margin: 0;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+.cc-invoice-step-four .cc-invoice-products-table thead th {
+    padding: 12px 10px;
+    background: #f0f3f7;
+    color: #40536b;
+    border: 1px solid #e5eaf0;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.cc-invoice-step-four .cc-invoice-products-table tbody td,
+.cc-invoice-step-four .cc-invoice-products-table tfoot td {
+    padding: 11px 10px;
+    border: 1px solid #edf0f4;
+    color: #34445a;
+    font-size: 11px;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.cc-invoice-step-four .cc-invoice-products-table tbody tr:nth-child(even) {
+    background: #f9fafc;
+}
+
+.cc-invoice-step-four .cc-invoice-products-table tbody tr:hover {
+    background: #f2f5f9;
+}
+
+.cc-invoice-step-four .cc-invoice-products-table tfoot {
+    background: #f5f7fa;
+    font-weight: 700;
+}
+
+.cc-invoice-step-four .cc-invoice-products-table tfoot td {
+    color: #142b49;
+}
+
+/* Textareas */
+
+.cc-invoice-step-four .cc-invoice-preview-textarea {
+    width: 100%;
+    min-height: 105px;
+    padding: 13px 15px;
+    border: 1px solid #e5eaf0;
+    border-radius: 7px;
+    background: #f9fafc;
+    color: #34445a;
+    font-family: inherit;
+    font-size: 12px;
+    line-height: 2;
+    resize: vertical;
+    box-shadow: none;
+    cursor: default;
+}
+
+.cc-invoice-step-four .cc-invoice-preview-textarea-large {
+    min-height: 135px;
+}
+
+.cc-invoice-step-four .cc-invoice-preview-textarea:focus {
+    border-color: #e5eaf0;
+    box-shadow: none;
+    outline: none;
+}
+
+.cc-invoice-step-four .cc-invoice-preview-textarea::placeholder {
+    color: #aab4c0;
+    font-size: 11px;
+}
+
+/* Responsive */
+
+@media (max-width: 767px) {
+    .cc-invoice-step-four .card-body {
+        padding: 14px;
+    }
+
+    .cc-invoice-step-four .cc-invoice-preview-section {
+        padding: 12px;
+    }
+
+    .cc-invoice-step-four .cc-invoice-preview-table td {
+        padding: 9px;
+        font-size: 11px;
+    }
+
+    .cc-invoice-step-four .cc-invoice-preview-table td:first-child {
+        width: 115px;
+        min-width: 100px;
+    }
+
+    .cc-invoice-step-four .cc-invoice-section-heading {
+        align-items: flex-start;
+    }
+}
