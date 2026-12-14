@@ -474,10 +474,6 @@
                                 <span>فرصت‌هایی که نیاز به اقدام دارند</span>
                             </div>
                         </div>
-
-                        <span class="cc-sales-alert-total">
-                            ۱۲ هشدار فعال
-                        </span>
                     </div>
 
                     <div class="cc-sales-alert-list">
@@ -609,7 +605,7 @@
                             <h6>آخرین چک‌های سررسید گذشته</h6>
                             <span>بر اساس بیشترین میزان تأخیر</span>
                         </div>
-                        <span class="erp-overdue-count">۱۲ چک</span>
+                        <span class="erp-overdue-count">{$dashboardStats['cheque']['overdueCount']} چک</span>
                     </div>
 
                     <div class="erp-overdue-items">

@@ -18,10 +18,6 @@ class ButtonHelper
         return $this->addButton($name) . $this->refreshBtn();
     }
 
-//    public function refreshAndBackButton(int $size = 1): string
-//    {
-//        return $this->backBtn($size) . $this->refreshBtn($size);
-//    }
 
     public function refreshAndBackButton(int $size = 1): string
     {
@@ -101,5 +97,99 @@ class ButtonHelper
         $path = explode('/', trim($_SERVER['REQUEST_URI'], '/'))[0] ?? '';
         $menu = MenuModel::query()->where('menu_english_name', '=', "$path")->first();
         return (int)$menu?->id;
+    }
+
+
+    //new
+
+    public function createButton(): string
+    {
+        return "<a type='button' class='erp-btn-add'>
+                <i class='bx bx-plus'></i>
+                <span>افزودن</span>
+            </a>";
+    }
+
+    public function backButton(): string
+    {
+        return "<button type='button' class='erp-btn-back'>
+                <i class='bx bx-left-arrow-alt'></i>
+                <span>بازگشت</span>
+            </button>";
+    }
+
+    public function refreshButton(): string
+    {
+        return "<button type='button' class='erp-btn-reload'>
+                <i class='bx bx-revision'></i>
+                <span>بارگذاری مجدد</span>
+            </button>";
+    }
+
+    public function createAndBackButton(): string
+    {
+        return $this->backButton().' '. $this->refreshButton().' '.$this->createButton();
+    }
+
+    public function refreshAndBackButtonn(): string
+    {
+        return $this->backButton().' '. $this->refreshButton();
+    }
+
+    public function mainButton(): string
+    {
+        return "
+        <div class='dropdown erp-action-menu' dir='rtl'>
+
+            <button type='button'
+                class='erp-action-trigger'
+                data-toggle='dropdown'
+                aria-haspopup='true'
+                aria-expanded='false'
+                aria-label='عملیات'>
+
+                <i class='bx bx-dots-vertical-rounded'></i>
+            </button>
+
+            <div class='dropdown-menu dropdown-menu-right erp-action-dropdown'>
+
+                {$this->updateButton()}
+                {$this->showButton()}
+                <div class='erp-action-divider'></div>
+                {$this->distroyButton()}
+
+            </div>
+        </div>
+    ";
+    }
+
+    public function updateButton(): string
+    {
+        return "
+        <a class='dropdown-item action-edit' href='#'>
+            <i class='bx bx-edit-alt'></i>
+            <span>ویرایش</span>
+        </a>
+    ";
+    }
+
+    public function showButton(): string
+    {
+        return "
+        <a class='dropdown-item action-show' href='#'>
+            <i class='bx bx-show'></i>
+            <span>مشاهده</span>
+        </a>
+    ";
+    }
+
+    public function distroyButton(): string
+    {
+        return "
+        <a class='dropdown-item action-delete' href='#'>
+            <i class='bx bx-trash'></i>
+            <span>حذف</span>
+        </a>
+    ";
     }
 }

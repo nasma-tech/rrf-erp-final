@@ -1,0 +1,323 @@
+
+/* =========================================
+   ERP BUTTON SYSTEM
+========================================= */
+
+.erp-btn-add,
+.erp-btn-back,
+.erp-btn-reload {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    min-height: 42px;
+    padding: 0 19px;
+
+    border: 1px solid transparent;
+    border-radius: 9px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+
+    white-space: nowrap;
+    cursor: pointer;
+
+    transition:
+            background .2s ease,
+            border-color .2s ease,
+            color .2s ease,
+            box-shadow .2s ease,
+            transform .2s ease;
+}
+
+.erp-btn-add i,
+.erp-btn-back i,
+.erp-btn-reload i {
+    font-size: 19px;
+    line-height: 1;
+    transition: transform .25s ease;
+}
+
+/* ADD BUTTON */
+
+.erp-btn-add {
+    color: #fff;
+    background: linear-gradient(135deg, #1B3A60, #142B49);
+    border-color: #142B49;
+    box-shadow: 0 3px 8px rgba(20, 43, 73, .16);
+}
+
+.erp-btn-add:hover {
+    color: #fff;
+    background: linear-gradient(135deg, #254C79, #1B3A60);
+    border-color: #254C79;
+    box-shadow: 0 5px 13px rgba(20, 43, 73, .22);
+    transform: translateY(-2px);
+}
+
+.erp-btn-add:hover i {
+    transform: rotate(90deg);
+}
+
+/* BACK BUTTON */
+
+.erp-btn-back {
+    color: #475569;
+    background: #F4F6F9;
+    border-color: #E1E6ED;
+}
+
+.erp-btn-back:hover {
+    color: #142B49;
+    background: #E9EEF5;
+    border-color: #CBD5E1;
+    box-shadow: 0 3px 9px rgba(20, 43, 73, .08);
+    transform: translateY(-2px);
+}
+
+.erp-btn-back:hover i {
+    transform: translateX(-3px);
+}
+
+/* RELOAD BUTTON */
+
+.erp-btn-reload {
+    color: #2865A5;
+    background: #EDF5FF;
+    border-color: #D7E8FC;
+}
+
+.erp-btn-reload:hover {
+    color: #174F89;
+    background: #DFEDFF;
+    border-color: #BDD8F6;
+    box-shadow: 0 3px 10px rgba(40, 101, 165, .12);
+    transform: translateY(-2px);
+}
+
+.erp-btn-reload:hover i {
+    transform: rotate(180deg);
+}
+
+/* ACTIVE STATE */
+
+.erp-btn-add:active,
+.erp-btn-back:active,
+.erp-btn-reload:active {
+    transform: translateY(0) scale(.98);
+    box-shadow: none;
+}
+
+/* FOCUS STATE */
+
+.erp-btn-add:focus-visible,
+.erp-btn-back:focus-visible,
+.erp-btn-reload:focus-visible {
+    outline: 3px solid rgba(40, 101, 165, .2);
+    outline-offset: 3px;
+}
+
+/* DISABLED STATE */
+
+.erp-btn-add:disabled,
+.erp-btn-back:disabled,
+.erp-btn-reload:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* REDUCE MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .erp-btn-add,
+    .erp-btn-back,
+    .erp-btn-reload,
+    .erp-btn-add i,
+    .erp-btn-back i,
+    .erp-btn-reload i {
+        transition: none;
+    }
+}
+
+.erp-btn-add,
+.erp-btn-back,
+.erp-btn-reload,
+.erp-btn-add:hover,
+.erp-btn-back:hover,
+.erp-btn-reload:hover,
+.erp-btn-add:focus,
+.erp-btn-back:focus,
+.erp-btn-reload:focus,
+.erp-btn-add:active,
+.erp-btn-back:active,
+.erp-btn-reload:active {
+    outline: none !important;
+}
+
+.erp-btn-add:focus:not(:focus-visible),
+.erp-btn-back:focus:not(:focus-visible),
+.erp-btn-reload:focus:not(:focus-visible) {
+    box-shadow: none;
+}
+
+/* حذف استایل پیش‌فرض کلیک ماوس */
+.erp-btn-add:focus,
+.erp-btn-back:focus,
+.erp-btn-reload:focus {
+    outline: none;
+}
+
+/* =========================================
+   ERP ACTION DROPDOWN - RTL
+========================================= */
+
+.erp-action-menu {
+    position: relative;
+    display: inline-block;
+    direction: rtl;
+    vertical-align: middle;
+}
+
+/* Trigger */
+
+.erp-action-trigger {
+    width: 36px;
+    height: 36px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+    border: 1px solid #E5EAF0;
+    border-radius: 8px;
+
+    background: #F7F9FC;
+    color: #52647A;
+
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+.erp-action-trigger i {
+    font-size: 21px;
+}
+
+.erp-action-trigger:hover,
+.erp-action-trigger[aria-expanded="true"] {
+    background: #EAF0F7;
+    border-color: #D2DCE8;
+    color: #142B49;
+}
+
+.erp-action-trigger:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+/* Dropdown */
+
+.erp-action-menu .erp-action-dropdown {
+    min-width: 175px;
+    margin-top: 6px !important;
+
+    padding: 6px;
+
+    direction: rtl;
+    text-align: right;
+
+    background: #fff;
+    border: 1px solid #E8EDF3;
+    border-radius: 10px;
+
+    box-shadow: 0 8px 24px rgba(20, 43, 73, .12);
+
+    /* موقعیت توسط Bootstrap / Popper مدیریت شود */
+}
+
+/* Items */
+
+.erp-action-dropdown .dropdown-item {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-direction: row;
+
+    gap: 10px;
+
+    padding: 10px 12px;
+    margin: 2px 0;
+
+    border-radius: 7px;
+
+    direction: rtl;
+    text-align: right;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+
+    color: #475569;
+    transition: background .18s ease, color .18s ease;
+}
+
+.erp-action-dropdown .dropdown-item i {
+    width: 19px;
+    flex-shrink: 0;
+    margin: 0 !important;
+    text-align: center;
+    font-size: 18px;
+}
+
+/* Edit */
+
+.erp-action-dropdown .action-edit i {
+    color: #2865A5;
+}
+
+.erp-action-dropdown .action-edit:hover {
+    background: #EDF5FF;
+    color: #205A98;
+}
+
+/* Show */
+
+.erp-action-dropdown .action-show i {
+    color: #16856B;
+}
+
+.erp-action-dropdown .action-show:hover {
+    background: #EAF7F2;
+    color: #11745C;
+}
+
+/* Delete */
+
+.erp-action-dropdown .action-delete i {
+    color: #D94B55;
+}
+
+.erp-action-dropdown .action-delete:hover {
+    background: #FFF0F0;
+    color: #C63843;
+}
+
+/* Divider */
+
+.erp-action-divider {
+    height: 1px;
+    margin: 5px 7px;
+    background: #EDF0F4;
+}
+
+/* Focus */
+
+.erp-action-dropdown .dropdown-item:focus {
+    outline: none;
+    background: #F1F4F8;
+}
