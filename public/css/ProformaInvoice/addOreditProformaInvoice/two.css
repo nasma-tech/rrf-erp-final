@@ -1,0 +1,689 @@
+
+/* =====================================================
+   INVOICE STEP TWO
+===================================================== */
+
+.cc-invoice-step-two {
+    direction: rtl;
+    border: 1px solid #e8edf3;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 3px 14px rgba(20, 43, 73, 0.045) !important;
+    overflow: visible;
+}
+
+.cc-invoice-step-two > .card-content > .card-body {
+    padding: 22px;
+}
+
+/* =====================================================
+   SECTION HEADER
+===================================================== */
+
+.cc-invoice-step-two .cc-invoice-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 17px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.cc-invoice-step-two .cc-invoice-section-icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #edf2f8;
+    color: #142b49;
+    border-radius: 10px;
+    font-size: 22px;
+}
+
+.cc-invoice-step-two .cc-invoice-section-title {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.cc-invoice-step-two .cc-invoice-section-title span {
+    color: #142b49;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.cc-invoice-step-two .cc-invoice-section-title small {
+    color: #8793a3;
+    font-size: 11px;
+}
+
+/* =====================================================
+   BRAND
+===================================================== */
+
+.cc-invoice-brand-section {
+    max-width: 420px;
+    margin-bottom: 25px;
+}
+
+.cc-invoice-step-two .cc-invoice-field {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cc-invoice-step-two .cc-invoice-field label {
+    display: block;
+    margin: 0;
+    color: #34445a;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 18px;
+}
+
+/* =====================================================
+   MAIN LAYOUT
+===================================================== */
+
+.cc-invoice-step-two-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2.1fr) minmax(280px, 0.9fr);
+    gap: 18px;
+    align-items: start;
+}
+
+.cc-invoice-products-column,
+.cc-invoice-sidebar-column {
+    min-width: 0;
+}
+
+.cc-invoice-sidebar-column {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* =====================================================
+   PANELS
+===================================================== */
+
+.cc-invoice-step-two .cc-invoice-panel {
+    min-width: 0;
+    margin-bottom: 15px;
+    border: 1px solid #e5eaf0;
+    border-radius: 10px;
+    background: #fff;
+    overflow: visible;
+}
+
+.cc-invoice-step-two .cc-invoice-panel-header {
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 16px;
+    background: #f8fafc;
+    border-bottom: 1px solid #edf0f4;
+    border-radius: 10px 10px 0 0;
+}
+
+.cc-invoice-step-two .cc-invoice-panel-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #142b49;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.cc-invoice-step-two .cc-invoice-panel-heading i {
+    font-size: 19px;
+}
+
+.cc-invoice-step-two .cc-invoice-panel-description {
+    color: #929eac;
+    font-size: 10px;
+}
+
+.cc-invoice-step-two .cc-invoice-panel-body {
+    padding: 15px;
+}
+
+/* =====================================================
+   FORM CONTROLS - SAME STANDARD AS STEP ONE
+===================================================== */
+
+.cc-invoice-step-two .form-control,
+.cc-invoice-step-two .select2-container .select2-selection--single {
+    width: 100%;
+    height: 44px !important;
+    min-height: 44px !important;
+    box-sizing: border-box;
+    border: 1px solid #dfe5ec !important;
+    border-radius: 8px !important;
+    background-color: #fff;
+    color: #34445a;
+    font-family: inherit;
+    font-size: 12px !important;
+    font-weight: 400;
+    box-shadow: none !important;
+    transition: border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.cc-invoice-step-two input.form-control {
+    padding: 0 12px;
+    line-height: 42px;
+}
+
+.cc-invoice-step-two .form-control[readonly],
+.cc-invoice-step-two .form-control:disabled {
+    background: #f7f9fb;
+    color: #657386;
+}
+
+.cc-invoice-step-two .form-control:focus,
+.cc-invoice-step-two .select2-container--default.select2-container--focus .select2-selection--single {
+    border-color: #8296af !important;
+    background-color: #fff;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(20, 43, 73, 0.06) !important;
+}
+
+.cc-invoice-step-two .form-control::placeholder {
+    color: #a0aab7;
+    font-size: 11px;
+}
+
+/* Select2 */
+
+.cc-invoice-step-two .select2-container {
+    width: 100% !important;
+}
+
+.cc-invoice-step-two .select2-container .select2-selection--single {
+    display: flex;
+    align-items: center;
+    padding: 0;
+}
+
+.cc-invoice-step-two .select2-container .select2-selection__rendered {
+    width: 100%;
+    padding-right: 12px !important;
+    padding-left: 32px !important;
+    color: #34445a;
+    font-size: 12px;
+    line-height: 42px !important;
+}
+
+.cc-invoice-step-two .select2-container .select2-selection__arrow {
+    top: 1px !important;
+    right: auto !important;
+    left: 7px !important;
+    height: 42px !important;
+}
+
+/* =====================================================
+   PRODUCT TABLE
+===================================================== */
+
+.cc-invoice-product-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 5px;
+}
+
+.cc-invoice-product-table {
+    width: 100%;
+    min-width: 1050px;
+    margin-bottom: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.cc-invoice-product-table thead th {
+    padding: 13px 10px;
+    background: #142b49;
+    color: #fff;
+    border: 1px solid #263e5d !important;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.cc-invoice-product-table thead th:first-child {
+    border-radius: 0 7px 0 0;
+}
+
+.cc-invoice-product-table thead th:last-child {
+    border-radius: 7px 0 0 0;
+}
+
+.cc-invoice-product-table tbody td {
+    padding: 10px 8px;
+    border: 1px solid #edf0f4 !important;
+    color: #526174;
+    font-size: 11px;
+    vertical-align: middle;
+}
+
+.cc-invoice-product-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.cc-invoice-product-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.cc-invoice-product-table .cc-invoice-row-number {
+    width: 45px;
+    color: #142b49;
+    font-weight: 700;
+    background: #f8fafc;
+}
+
+.cc-invoice-product-table .cc-invoice-product-select {
+    min-width: 220px;
+}
+
+.cc-invoice-product-table .product_id {
+    min-width: 210px;
+}
+
+.cc-invoice-product-table .product_child_id {
+    min-width: 120px;
+}
+
+.cc-invoice-product-table .product_amount,
+.cc-invoice-product-table .product_unit_price {
+    min-width: 115px;
+    text-align: center;
+    direction: ltr;
+    font-variant-numeric: tabular-nums;
+}
+
+.cc-invoice-product-table .productSumRow {
+    min-width: 115px;
+    text-align: center;
+    direction: ltr;
+    font-weight: 700;
+    color: #142b49;
+    background: #f5f7fa;
+}
+
+/* Product totals */
+
+.cc-invoice-product-total-cell {
+    min-width: 245px;
+}
+
+.cc-invoice-product-table .input-group {
+    display: flex;
+    flex-wrap: nowrap;
+    width: 100%;
+}
+
+.cc-invoice-product-table .input-group .form-control {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.cc-invoice-product-table .input-group-text {
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 9px;
+    border: 1px solid #dfe5ec;
+    background: #f3f6f9;
+    color: #64748b;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.cc-invoice-product-table .cc-invoice-money-group {
+    margin-bottom: 7px;
+}
+
+.cc-invoice-product-table .cc-invoice-discount-group {
+    margin-top: 6px;
+}
+
+.cc-invoice-product-table .cc-invoice-discount-group .input-group-text {
+    font-size: 9px;
+}
+
+.cc-invoice-product-table .discountUnitAmount,
+.cc-invoice-product-table .discountAmount,
+.cc-invoice-product-table .unitPriceAfterDiscount {
+    text-align: center;
+    direction: ltr;
+    font-size: 11px !important;
+}
+
+/* Product actions */
+
+.cc-invoice-product-actions {
+    width: 55px;
+    min-width: 55px;
+}
+
+.cc-invoice-product-actions .dropdown-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    border-radius: 7px;
+    color: #526174;
+    transition: all 0.2s ease;
+}
+
+.cc-invoice-product-actions .dropdown-toggle:hover {
+    background: #edf2f8;
+    color: #142b49;
+}
+
+.cc-invoice-product-actions .dropdown-menu {
+    min-width: 175px;
+    padding: 6px;
+    border: 1px solid #e5eaf0;
+    border-radius: 8px;
+    box-shadow: 0 7px 22px rgba(20, 43, 73, 0.12);
+}
+
+.cc-invoice-product-actions .dropdown-item {
+    padding: 9px 10px;
+    border-radius: 5px;
+    font-size: 11px;
+}
+
+/* Add product */
+
+.cc-invoice-product-table tfoot th {
+    padding: 12px;
+    background: #f8fafc;
+    border: 1px solid #edf0f4 !important;
+}
+
+.cc-invoice-add-product {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.cc-invoice-add-product button {
+    min-width: 130px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 0 13px;
+    border: none;
+    border-radius: 7px;
+    background: #142b49;
+    color: #fff;
+    font-size: 11px;
+    box-shadow: none;
+}
+
+.cc-invoice-add-product button:hover {
+    background: #203d60;
+    color: #fff;
+}
+
+/* =====================================================
+   SUMMARY TABLE
+===================================================== */
+
+.cc-invoice-summary-panel .cc-invoice-panel-body {
+    padding: 0;
+}
+
+.cc-invoice-summary-table {
+    width: 100%;
+    margin: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.cc-invoice-summary-table thead th {
+    padding: 12px 15px;
+    background: #142b49;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    border: none;
+}
+
+.cc-invoice-summary-table tbody td,
+.cc-invoice-summary-table tfoot td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #edf0f4;
+    color: #526174;
+    font-size: 11px;
+    vertical-align: middle;
+}
+
+.cc-invoice-summary-table tbody td:last-child,
+.cc-invoice-summary-table tfoot td:last-child {
+    text-align: left;
+    white-space: nowrap;
+    direction: ltr;
+    font-variant-numeric: tabular-nums;
+}
+
+.cc-invoice-summary-table tbody td strong,
+.cc-invoice-summary-table tfoot td strong {
+    color: #34445a;
+    font-weight: 700;
+}
+
+.cc-invoice-summary-table .cc-invoice-net-row {
+    background: #f6f8fb;
+}
+
+.cc-invoice-summary-table .cc-invoice-net-row td {
+    color: #142b49;
+    font-weight: 700;
+}
+
+.cc-invoice-summary-table .cc-invoice-final-row td {
+    padding-top: 15px;
+    padding-bottom: 15px;
+    background: #edf2f8;
+    border-bottom: none;
+    color: #142b49;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.cc-invoice-summary-table .cc-invoice-final-row td strong {
+    color: #142b49;
+    font-size: 13px;
+}
+
+/* =====================================================
+   CALCULATION SETTINGS
+===================================================== */
+
+.cc-invoice-settings-table {
+    width: 100%;
+    margin: 0;
+}
+
+.cc-invoice-settings-table tbody td {
+    padding: 11px 8px;
+    border-bottom: 1px solid #edf0f4;
+    color: #526174;
+    font-size: 11px;
+    vertical-align: middle;
+}
+
+.cc-invoice-settings-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.cc-invoice-settings-table tbody td:last-child {
+    width: 65px;
+    text-align: left;
+}
+
+/* =====================================================
+   MARKETER
+===================================================== */
+
+.cc-invoice-marketer-percent {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 13px;
+    padding: 12px 13px;
+    border: 1px solid #e5eaf0;
+    border-radius: 8px;
+    background: #f8fafc;
+}
+
+.cc-invoice-marketer-percent span {
+    color: #657386;
+    font-size: 11px;
+}
+
+.cc-invoice-marketer-percent strong {
+    color: #142b49;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* =====================================================
+   LOCATION FIELDS
+===================================================== */
+
+.cc-invoice-sidebar-column > .cc-invoice-panel .cc-invoice-panel-body > .cc-invoice-field {
+    margin-bottom: 14px;
+}
+
+.cc-invoice-sidebar-column > .cc-invoice-panel .cc-invoice-panel-body > .cc-invoice-field:last-child {
+    margin-bottom: 0;
+}
+
+/* =====================================================
+   DELIVERY
+===================================================== */
+
+.cc-invoice-delivery-group {
+    display: flex;
+    flex-wrap: nowrap;
+    width: 100%;
+}
+
+.cc-invoice-delivery-group .form-control {
+    flex: 1 1 auto;
+    min-width: 0;
+    border-radius: 0 8px 8px 0 !important;
+}
+
+.cc-invoice-delivery-group .input-group-append {
+    display: flex;
+}
+
+.cc-invoice-delivery-group .input-group-text {
+    height: 44px;
+    min-width: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 12px;
+    border: 1px solid #dfe5ec;
+    border-right: 0;
+    border-radius: 8px 0 0 8px;
+    background: #f3f6f9;
+    color: #64748b;
+    font-size: 11px;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 1200px) {
+    .cc-invoice-step-two-layout {
+        grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr);
+        gap: 12px;
+    }
+
+    .cc-invoice-step-two > .card-content > .card-body {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 992px) {
+    .cc-invoice-step-two-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .cc-invoice-sidebar-column {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+        gap: 12px;
+    }
+
+    .cc-invoice-sidebar-column .cc-invoice-panel {
+        margin-bottom: 0;
+    }
+
+    .cc-invoice-summary-panel {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 768px) {
+    .cc-invoice-step-two > .card-content > .card-body {
+        padding: 13px;
+    }
+
+    .cc-invoice-brand-section {
+        max-width: 100%;
+    }
+
+    .cc-invoice-sidebar-column {
+        grid-template-columns: 1fr;
+    }
+
+    .cc-invoice-summary-panel {
+        grid-column: auto;
+    }
+
+    .cc-invoice-step-two .cc-invoice-panel-body {
+        padding: 12px;
+    }
+
+    .cc-invoice-step-two .cc-invoice-panel-header {
+        padding: 11px 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .cc-invoice-step-two .cc-invoice-section-heading {
+        margin-bottom: 16px;
+    }
+
+    .cc-invoice-step-two .cc-invoice-panel-description {
+        width: 100%;
+    }
+
+    .cc-invoice-summary-table tbody td,
+    .cc-invoice-summary-table tfoot td {
+        padding: 10px;
+    }
+}
