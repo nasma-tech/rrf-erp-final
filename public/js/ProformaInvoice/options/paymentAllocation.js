@@ -1,9 +1,12 @@
 $(function () {
     let invoiceId = $("#invoiceId").val()
-    const depositAllocationForm = () => {
+    const depositAllocationForm = (contactId) => {
         $.ajax({
             url: '/PaymentManagement/getPayments',
             dataType: 'json',
+            data:{
+              contactId
+            },
             success: result => {
                 if (result.payment){
                     $.each(result.payment,function (key,item) {
@@ -66,7 +69,7 @@ $(function () {
     $("#option_payment_allocation").on('click',function () {
         swal.fire({
             title: '<h6>فرم تخصیص واریزی</h6>',
-            html: depositAllocationForm(),
+            html: depositAllocationForm($("#contactId").val()),
             width: '70rem',
             confirmButtonText: 'تایید',
             showDenyButton: true,

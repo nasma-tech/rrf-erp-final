@@ -70,9 +70,10 @@
                                     <label>صاحب حساب / صادرکننده</label>
                                     <div class="cheque-input-icon">
                                         <i class="bx bx-user"></i>
-                                        <input type="text" name="owner_name"
+                                        <input type="text"
                                                class="form-control"
-                                               value="{$getData.cheque_owner_name|default:''}"
+                                               readonly
+                                               value="{$getData.paymentManagement.contact.contactFullName|default:'ثبت نشده'}"
                                                placeholder="نام صادرکننده">
                                     </div>
                                 </div>

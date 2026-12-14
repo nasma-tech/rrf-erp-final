@@ -4,6 +4,7 @@ namespace App\Models\PaymentManagementModel;
 
 use App\Models\BankAccountModel\BankAccountModel;
 use App\Models\ChequeManagementModel\ChequeManagementModel;
+use App\Models\CustomerContactInformationModel\CustomerContactInformationModel;
 use App\Models\PaymentAllocationModel\PaymentAllocationModel;
 use App\Models\PaymentMethodModel\PaymentMethodModel;
 use App\Models\UserModel\UserModel;
@@ -22,6 +23,7 @@ class PaymentManagementModel extends Model
     use SoftDeletes;
 
     protected $fillable = [
+        'contact_id',
         'payment_method_id',
         'bank_account_id',
         'cheque_management_id',
@@ -88,6 +90,11 @@ class PaymentManagementModel extends Model
     public function paymentdateDeposit(): Attribute
     {
         return Attribute::make(get:fn()=>jdate("Y/m/d",$this->date_deposit));
+    }
+
+    public function contact(): HasOne
+    {
+        return $this->hasOne(CustomerContactInformationModel::class,'id','contact_id');
     }
 
 
