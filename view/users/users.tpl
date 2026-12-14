@@ -12,8 +12,7 @@
                     <div class="card-header">
                         <h4 class="card-title">لیست {$pluralName}</h4>
                         <div class="heading-elements">
-{*                            {$buttonHelper->refreshAndAddButton({$singleName})}*}
-
+                            {$buttonHelper->refreshAndAddButton({$singleName})}
                         </div>
                     </div>
                     <div class="card-content">
@@ -39,7 +38,6 @@
                                         <td class="border">--------</td>
                                         <td class="border">
                                             {$buttonHelper->actionButtons($item->id)}
-                                            {$buttonHelper->mainButton()}
                                         </td>
                                     </tr>
                                 {/foreach}
