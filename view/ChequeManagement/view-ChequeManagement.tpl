@@ -112,7 +112,7 @@
                                         <input type="radio" name="cheque_status"
                                                value="{$item['value']}" {($item['checked'])?'checked':''}>
                                         <div class="cheque-status-box {$item['value']}">
-                                            <i class="bx bx-time-five"></i>
+                                            <i class="{$item['icon']}"></i>
                                             <strong>{$item['title']}</strong>
                                             <small>{$item['description']}</small>
                                         </div>
