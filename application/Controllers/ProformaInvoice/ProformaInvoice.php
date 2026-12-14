@@ -1731,15 +1731,15 @@ class ProformaInvoice extends ControllerScheme
         }
     }
 
-    #[NoReturn]
     public function getInvoiceList(): void
     {
+        $contactId = $this->requestArray()['contactId'];
         Response::success(
             ProformaInvoiceModel::query()
                 ->select([
                     'id',
                     'invoice_number as invoiceNumber'
-                ])->get()->toArray()
+                ])->where('contact_id',$contactId)->get()->toArray()
         );
     }
 

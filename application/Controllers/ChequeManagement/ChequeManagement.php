@@ -90,7 +90,7 @@ class ChequeManagement extends ControllerScheme
             'statusData' => $checkStatus,
             'optionsStatus' => $statusView,
             'bankAccount' => BankAccountModel::query()->where('bank_status', 1)->get(),
-            'destinationBank' => ChequeManagementDestinationBankModel::query()->where('cheque_management_id', $id)->first()
+            'destinationBank' => ChequeManagementDestinationBankModel::query()->where('cheque_management_id', $id)->first(),
         ])->display('ChequeManagement/view-ChequeManagement.tpl');
     }
 
@@ -117,7 +117,6 @@ class ChequeManagement extends ControllerScheme
                     'cheque_number' => $data['cheque_number'],
                     'cheque_amount' => numberNormalizer->removePriceSeparator($data['cheque_amount']),
                     'cheque_deposit_date' => dateTimeHelper->convertDateToTimestamp($data['depositDate']),
-                    'cheque_owner_name' => $data['owner_name'],
                     'sayad_id' => $data['sayad_id']
                 ];
                 $this->makeLog($id, $update->toArray(), $methodName);
