@@ -56,7 +56,9 @@ $router->get('/notAccess', function () {
     handleHttpErrorView::handle(403);
 });
 $router->get('/Profile', function () {
-    view->ui()->display('view/Profile/Profile.tpl');
+    view->ui([],[
+        'css/profile/profile'
+    ])->display('view/Profile/Profile.tpl');
 });
 
 //baseRoute

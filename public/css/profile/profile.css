@@ -1,0 +1,1543 @@
+/* =========================================================
+   ERP PROFILE — SIGNATURE EXPERIENCE
+   Keeps the existing Smarty / HTML structure and selectors.
+   Load this style after the page's other styles.
+========================================================= */
+.erp-profile-page {
+    --ep-navy: #102744;
+    --ep-navy-2: #173b63;
+    --ep-blue: #2878c8;
+    --ep-cyan: #43b8c5;
+    --ep-red: #e45b65;
+    --ep-text: #24364b;
+    --ep-muted: #8392a6;
+    --ep-border: #e7edf5;
+    --ep-surface: #fff;
+    --ep-soft: #f4f7fb;
+    --ep-green: #1eaa78;
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    padding: 22px 0 42px;
+    background: radial-gradient(ellipse at 94% 2%, rgba(49, 126, 199, .12), transparent 27%),
+    radial-gradient(ellipse at 3% 22%, rgba(67, 184, 197, .09), transparent 25%),
+    linear-gradient(180deg, #f5f8fc 0%, #f7f9fc 52%, #f1f5fa 100%);
+    color: var(--ep-text);
+}
+
+.erp-profile-page .content-wrapper {
+    position: relative;
+    z-index: 1;
+}
+
+/* HERO / IDENTITY */
+.erp-profile-header-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin-bottom: 25px;
+    border: 1px solid rgba(255, 255, 255, .18) !important;
+    border-radius: 23px !important;
+    background: radial-gradient(circle at 7% 115%, rgba(67, 184, 197, .30), transparent 32%),
+    radial-gradient(circle at 88% -20%, rgba(75, 137, 208, .35), transparent 36%),
+    linear-gradient(118deg, #0c2039 0%, #14375d 53%, #1d4b76 100%) !important;
+    box-shadow: 0 18px 48px rgba(13, 39, 69, .20), 0 3px 10px rgba(13, 39, 69, .08) !important;
+}
+
+.erp-profile-header-card:before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    height: auto;
+    background: linear-gradient(115deg, transparent 0 58%, rgba(255, 255, 255, .045) 58.1% 58.5%, transparent 58.6%),
+    linear-gradient(115deg, transparent 0 72%, rgba(255, 255, 255, .035) 72.1% 72.5%, transparent 72.6%);
+    pointer-events: none;
+}
+
+.erp-profile-header-card:after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 360px;
+    height: 360px;
+    left: -115px;
+    bottom: -245px;
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 50%;
+    box-shadow: 0 0 0 28px rgba(255, 255, 255, .025), 0 0 0 58px rgba(255, 255, 255, .02), 0 0 0 90px rgba(255, 255, 255, .015);
+    pointer-events: none;
+}
+
+.erp-profile-header-card .card-content,
+.erp-profile-header-card .card-body {
+    position: relative;
+    z-index: 1;
+    background: transparent !important;
+}
+
+.erp-profile-header-card .card-body {
+    padding: 35px 38px !important;
+}
+
+.erp-profile-header {
+    gap: 27px;
+    align-items: center;
+}
+
+/* Avatar with illuminated ring */
+.erp-profile-avatar {
+    width: 126px;
+    height: 126px;
+    padding: 4px;
+    border-radius: 25px;
+    background: linear-gradient(145deg, #fff 0%, #73d8df 36%, #e45b65 75%, #fff 100%);
+    box-shadow: 0 0 0 8px rgba(255, 255, 255, .07), 0 14px 34px rgba(0, 0, 0, .24);
+    transform: rotate(-2deg);
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.erp-profile-avatar:hover {
+    transform: rotate(0) translateY(-3px) scale(1.025);
+    box-shadow: 0 0 0 9px rgba(255, 255, 255, .10), 0 18px 40px rgba(0, 0, 0, .28);
+}
+
+.erp-profile-avatar img {
+    border: 3px solid rgba(255, 255, 255, .95);
+    border-radius: 21px;
+}
+
+.erp-profile-online {
+    width: 20px;
+    height: 20px;
+    right: 1px;
+    bottom: 1px;
+    border: 4px solid #153b60;
+    box-shadow: 0 0 0 4px rgba(39, 180, 126, .18), 0 0 16px rgba(39, 180, 126, .55);
+}
+
+.erp-profile-main {
+    min-width: 0;
+}
+
+.erp-profile-name-row h4 {
+    margin: 0 0 12px !important;
+    color: #fff !important;
+    font-size: 25px !important;
+    font-weight: 850 !important;
+    letter-spacing: -.55px;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, .14);
+}
+
+.erp-profile-role {
+    padding: 7px 12px;
+    border: 1px solid rgba(255, 255, 255, .16);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, .10);
+    color: #e4effa;
+    backdrop-filter: blur(8px);
+}
+
+.erp-profile-role i {
+    color: #75d5dc;
+}
+
+.erp-profile-user-code {
+    color: rgba(235, 244, 255, .72);
+    font-size: 11px;
+}
+
+.erp-profile-user-code i {
+    color: #83dce0;
+}
+
+.erp-profile-description {
+    max-width: 620px;
+    margin: 17px 0 16px !important;
+    color: rgba(239, 246, 255, .73) !important;
+    font-size: 12px;
+    line-height: 2.15;
+}
+
+.erp-profile-meta {
+    gap: 10px 20px;
+}
+
+.erp-profile-meta span {
+    color: rgba(232, 242, 252, .78);
+    font-size: 11px;
+}
+
+.erp-profile-meta i {
+    color: #72d2dc;
+}
+
+.erp-profile-status {
+    padding: 8px 14px;
+    border: 1px solid rgba(111, 230, 183, .25);
+    background: rgba(35, 177, 124, .17);
+    color: #9bf0c9;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, .08);
+}
+
+.erp-profile-status i {
+    font-size: 8px;
+    text-shadow: 0 0 9px rgba(111, 230, 183, .8);
+}
+
+.erp-profile-actions {
+    align-self: center;
+}
+
+.erp-profile-edit-btn {
+    position: relative;
+    overflow: hidden;
+    padding: 12px 18px;
+    border: 1px solid rgba(255, 255, 255, .25) !important;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #fff, #eaf4fb) !important;
+    color: #15395e !important;
+    font-weight: 800;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .15);
+    transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+}
+
+.erp-profile-edit-btn:before {
+    content: "";
+    position: absolute;
+    top: -60%;
+    left: -80%;
+    width: 55%;
+    height: 220%;
+    transform: rotate(25deg);
+    background: rgba(255, 255, 255, .6);
+    transition: left .55s ease;
+}
+
+.erp-profile-edit-btn:hover {
+    transform: translateY(-3px);
+    background: #fff !important;
+    color: #102744 !important;
+    box-shadow: 0 13px 28px rgba(0, 0, 0, .22);
+}
+
+.erp-profile-edit-btn:hover:before {
+    left: 130%;
+}
+
+.erp-profile-edit-btn i {
+    color: #2878c8;
+}
+
+/* CONTENT GRID AND PANELS */
+.erp-profile-content {
+    margin-top: 0;
+}
+
+.erp-profile-card {
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 22px;
+    border: 1px solid rgba(222, 231, 242, .9) !important;
+    border-radius: 19px !important;
+    background: rgba(255, 255, 255, .94) !important;
+    box-shadow: 0 8px 26px rgba(25, 54, 88, .055), 0 2px 5px rgba(25, 54, 88, .025) !important;
+    transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+}
+
+.erp-profile-card:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 3px;
+    opacity: .0;
+    background: linear-gradient(90deg, #43b8c5, #2878c8, #e45b65);
+    transition: opacity .25s ease;
+}
+
+.erp-profile-card:hover {
+    transform: translateY(-5px);
+    border-color: #d6e3f2 !important;
+    box-shadow: 0 17px 38px rgba(25, 54, 88, .105), 0 4px 10px rgba(25, 54, 88, .035) !important;
+}
+
+.erp-profile-card:hover:before {
+    opacity: 1;
+}
+
+.erp-profile-card .card-content,
+.erp-profile-card .card-body {
+    background: transparent !important;
+}
+
+.erp-profile-card .card-body {
+    padding: 27px !important;
+}
+
+/* Section titles */
+.erp-profile-card-header {
+    gap: 14px;
+    padding-bottom: 19px;
+    margin-bottom: 19px;
+    border-bottom: 1px solid #edf1f6;
+}
+
+.erp-profile-card-header:after {
+    width: 55px;
+    height: 3px;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #e45b65, #f3a0a1);
+}
+
+.erp-profile-card-icon {
+    width: 49px;
+    height: 49px;
+    border: 1px solid #e2ebf5;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #f3f8fd, #e7f0fa);
+    color: #1e5b91;
+    box-shadow: 0 5px 13px rgba(34, 91, 145, .08), inset 0 1px 0 #fff;
+    transition: transform .25s ease, background .25s ease, color .25s ease;
+}
+
+.erp-profile-card:hover .erp-profile-card-icon {
+    transform: translateY(-2px) rotate(-4deg);
+    background: linear-gradient(145deg, #1c4770, #2878c8);
+    color: #fff;
+}
+
+.erp-profile-card-icon i {
+    font-size: 23px;
+}
+
+.erp-profile-card-header h5 {
+    color: #173653;
+    font-size: 15px;
+    font-weight: 850;
+}
+
+.erp-profile-card-header small {
+    color: #91a0b2;
+    font-size: 10px;
+}
+
+/* Personal information — tactile list rows */
+.erp-profile-info-list {
+    gap: 9px;
+}
+
+.erp-profile-info-item {
+    position: relative;
+    gap: 13px;
+    padding: 12px 13px;
+    border: 1px solid #edf1f6;
+    border-radius: 13px;
+    background: linear-gradient(110deg, #fff 0%, #fbfcfe 100%);
+    transition: border-color .22s ease, background .22s ease, transform .22s ease, box-shadow .22s ease;
+}
+
+.erp-profile-info-item:after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 17%;
+    bottom: 17%;
+    width: 3px;
+    border-radius: 4px 0 0 4px;
+    background: linear-gradient(180deg, #43b8c5, #2878c8);
+    opacity: 0;
+    transition: opacity .22s ease;
+}
+
+.erp-profile-info-item:hover {
+    transform: translateX(-4px);
+    border-color: #dce8f5;
+    background: #f8fbff;
+    box-shadow: 0 6px 16px rgba(35, 82, 130, .055);
+}
+
+.erp-profile-info-item:hover:after {
+    opacity: 1;
+}
+
+.erp-profile-info-icon {
+    width: 43px;
+    height: 43px;
+    border: 1px solid #e4edf7;
+    border-radius: 13px;
+    background: linear-gradient(145deg, #f0f6fc, #e8f0f9);
+    color: #28669d;
+}
+
+.erp-profile-info-item:hover .erp-profile-info-icon {
+    background: linear-gradient(145deg, #1a456f, #2878c8);
+    color: #fff;
+    box-shadow: 0 5px 12px rgba(40, 120, 200, .2);
+}
+
+.erp-profile-info-icon i {
+    font-size: 20px;
+}
+
+.erp-profile-info-text {
+    gap: 5px;
+}
+
+.erp-profile-info-text small {
+    color: #92a0b1;
+    font-size: 10px;
+}
+
+.erp-profile-info-text strong {
+    color: #243b54;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+/* Organization details — dashboard-like information tiles */
+.erp-profile-org-grid {
+    row-gap: 13px;
+}
+
+.erp-profile-field {
+    min-height: 83px;
+    gap: 10px;
+    padding: 15px 16px;
+    border: 1px solid #e9eff6;
+    border-radius: 13px;
+    background: radial-gradient(circle at 100% 0%, rgba(57, 132, 195, .055), transparent 55%),
+    linear-gradient(145deg, #fff, #f9fbfe);
+    transition: transform .23s ease, border-color .23s ease, box-shadow .23s ease, background .23s ease;
+}
+
+.erp-profile-field:before {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 16px;
+    bottom: 16px;
+    width: 3px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, #43b8c5, #2878c8);
+    opacity: .45;
+}
+
+.erp-profile-field:hover {
+    transform: translateY(-3px);
+    border-color: #d5e4f3;
+    background: #fff;
+    box-shadow: 0 9px 20px rgba(31, 83, 135, .075);
+}
+
+.erp-profile-field small {
+    color: #8b9bad;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.erp-profile-field strong {
+    color: #193a5c;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.erp-profile-account-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #15966a !important;
+}
+
+.erp-profile-account-status i {
+    font-size: 16px;
+}
+
+/* Biography as a calm editorial note */
+.erp-profile-bio-card {
+    border-right: 0 !important;
+}
+
+.erp-profile-bio-card:after {
+    content: "“";
+    position: absolute;
+    left: 22px;
+    bottom: -46px;
+    color: rgba(40, 120, 200, .055);
+    font-family: Georgia, serif;
+    font-size: 190px;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.erp-profile-bio {
+    position: relative;
+    z-index: 1;
+    padding: 16px 18px;
+    border: 1px solid #eaf0f7;
+    border-right: 3px solid #2878c8;
+    border-radius: 12px;
+    background: linear-gradient(110deg, #f8fbff, #fff);
+    color: #65788e;
+    font-size: 12px;
+    line-height: 2.35;
+}
+
+/* Focus and motion accessibility */
+.erp-profile-page button:focus-visible,
+.erp-profile-page a:focus-visible {
+    outline: 3px solid rgba(40, 120, 200, .35);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .erp-profile-page *,
+    .erp-profile-page *:before,
+    .erp-profile-page *:after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+    .erp-profile-header-card .card-body {
+        padding: 27px !important;
+    }
+
+    .erp-profile-header {
+        flex-wrap: wrap;
+    }
+
+    .erp-profile-actions {
+        margin-right: auto;
+    }
+}
+
+@media (max-width: 767px) {
+    .erp-profile-page {
+        padding-top: 12px;
+    }
+
+    .erp-profile-header-card {
+        border-radius: 18px !important;
+    }
+
+    .erp-profile-header-card .card-body {
+        padding: 22px !important;
+    }
+
+    .erp-profile-header {
+        gap: 17px;
+    }
+
+    .erp-profile-avatar {
+        width: 88px;
+        height: 88px;
+        border-radius: 19px;
+    }
+
+    .erp-profile-avatar img {
+        border-radius: 15px;
+    }
+
+    .erp-profile-name-row {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .erp-profile-name-row h4 {
+        font-size: 19px !important;
+    }
+
+    .erp-profile-description {
+        margin: 13px 0 !important;
+    }
+
+    .erp-profile-actions {
+        width: 100%;
+        margin: 4px 0 0;
+    }
+
+    .erp-profile-edit-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .erp-profile-card {
+        border-radius: 16px !important;
+    }
+
+    .erp-profile-card .card-body {
+        padding: 20px !important;
+    }
+
+    .erp-profile-card:hover {
+        transform: none;
+    }
+
+    .erp-profile-field {
+        min-height: 76px;
+        padding: 12px;
+    }
+}
+
+@media (max-width: 420px) {
+    .erp-profile-name-row h4 {
+        font-size: 17px !important;
+    }
+
+    .erp-profile-user-code {
+        display: flex;
+        margin: 8px 0 0;
+    }
+
+    .erp-profile-meta {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .erp-profile-card .card-body {
+        padding: 16px !important;
+    }
+
+    .erp-profile-info-item {
+        padding: 10px;
+    }
+}
+
+/* =========================================================
+   ICON ALIGNMENT & SPACING REFINEMENT
+   Normalize Boxicons so they sit consistently in every row.
+========================================================= */
+.erp-profile-page .erp-profile-header,
+.erp-profile-page .erp-profile-name-row,
+.erp-profile-page .erp-profile-card-header,
+.erp-profile-page .erp-profile-info-item {
+    display: flex;
+    align-items: center;
+}
+
+.erp-profile-page .erp-profile-header {
+    justify-content: space-between;
+}
+
+.erp-profile-page .erp-profile-main {
+    flex: 1 1 auto;
+}
+
+.erp-profile-page .erp-profile-name-row {
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.erp-profile-page .erp-profile-role,
+.erp-profile-page .erp-profile-user-code,
+.erp-profile-page .erp-profile-status,
+.erp-profile-page .erp-profile-meta span,
+.erp-profile-page .erp-profile-edit-btn,
+.erp-profile-page .erp-profile-account-status {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    gap: 7px;
+}
+
+.erp-profile-page .erp-profile-role,
+.erp-profile-page .erp-profile-user-code {
+    margin-left: 7px;
+}
+
+.erp-profile-page .erp-profile-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.erp-profile-page .erp-profile-card-header {
+    gap: 14px;
+}
+
+.erp-profile-page .erp-profile-card-icon,
+.erp-profile-page .erp-profile-info-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    line-height: 1;
+    text-align: center;
+}
+
+.erp-profile-page .erp-profile-card-icon {
+    width: 49px;
+    height: 49px;
+}
+
+.erp-profile-page .erp-profile-info-icon {
+    width: 43px;
+    height: 43px;
+}
+
+.erp-profile-page .erp-profile-card-icon i,
+.erp-profile-page .erp-profile-info-icon i,
+.erp-profile-page .erp-profile-role i,
+.erp-profile-page .erp-profile-user-code i,
+.erp-profile-page .erp-profile-status i,
+.erp-profile-page .erp-profile-meta i,
+.erp-profile-page .erp-profile-edit-btn i,
+.erp-profile-page .erp-profile-account-status i {
+    display: inline-block;
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 0;
+    line-height: 1 !important;
+    vertical-align: middle;
+    font-style: normal;
+}
+
+.erp-profile-page .erp-profile-card-icon i {
+    font-size: 22px;
+}
+
+.erp-profile-page .erp-profile-info-icon i {
+    font-size: 19px;
+}
+
+.erp-profile-page .erp-profile-info-item {
+    min-width: 0;
+}
+
+.erp-profile-page .erp-profile-info-text {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.erp-profile-page .erp-profile-info-text strong {
+    overflow-wrap: anywhere;
+}
+
+.erp-profile-page .erp-profile-field {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.erp-profile-page .erp-profile-field small,
+.erp-profile-page .erp-profile-field strong {
+    position: relative;
+    z-index: 1;
+}
+
+.erp-profile-page .erp-profile-account-status {
+    width: fit-content;
+}
+
+.erp-profile-page .erp-profile-card:hover .erp-profile-card-icon {
+    transform: translateY(-1px);
+}
+
+.erp-profile-page .erp-profile-edit-btn {
+    justify-content: center;
+    white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+    .erp-profile-page .erp-profile-header {
+        align-items: flex-start;
+    }
+
+    .erp-profile-page .erp-profile-name-row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .erp-profile-page .erp-profile-actions {
+        margin-right: 0;
+    }
+
+    .erp-profile-page .erp-profile-card-header {
+        align-items: center;
+    }
+}
+
+@media (max-width: 420px) {
+    .erp-profile-page .erp-profile-role,
+    .erp-profile-page .erp-profile-user-code {
+        margin: 4px 5px 0 0;
+    }
+
+    .erp-profile-page .erp-profile-info-icon {
+        width: 39px;
+        height: 39px;
+    }
+}
+
+
+/* =========================================================
+   PROFILE HEADER — CLEAN LIGHT SIGNATURE
+   Softer palette, stronger contrast, clearer hierarchy.
+========================================================= */
+.erp-profile-page .erp-profile-header-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: 1px solid #dce6f1 !important;
+    border-radius: 22px !important;
+    background: radial-gradient(circle at 7% 100%, rgba(40, 120, 200, .075), transparent 29%),
+    radial-gradient(circle at 94% 0%, rgba(49, 165, 174, .065), transparent 27%),
+    linear-gradient(135deg, #ffffff 0%, #fbfdff 62%, #f5f9fd 100%) !important;
+    box-shadow: 0 12px 34px rgba(28, 55, 86, .085),
+    0 2px 7px rgba(28, 55, 86, .035) !important;
+}
+
+.erp-profile-page .erp-profile-header-card:before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 auto 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, #142b49 0%, #2878c8 48%, #42aeb4 100%);
+    opacity: .95;
+    pointer-events: none;
+}
+
+.erp-profile-page .erp-profile-header-card:after {
+    width: 300px;
+    height: 300px;
+    left: -175px;
+    bottom: -220px;
+    border: 1px solid rgba(40, 120, 200, .10);
+    box-shadow: 0 0 0 24px rgba(40, 120, 200, .025),
+    0 0 0 52px rgba(40, 120, 200, .018),
+    0 0 0 82px rgba(40, 120, 200, .012);
+}
+
+.erp-profile-page .erp-profile-header-card .card-content,
+.erp-profile-page .erp-profile-header-card .card-body {
+    background: transparent !important;
+}
+
+.erp-profile-page .erp-profile-header-card .card-body {
+    padding: 34px 38px !important;
+}
+
+.erp-profile-page .erp-profile-header-card .erp-profile-name-row h4 {
+    color: #142b49 !important;
+    text-shadow: none !important;
+    font-weight: 850 !important;
+}
+
+.erp-profile-page .erp-profile-header-card .erp-profile-role {
+    border: 1px solid #d9e8f7;
+    background: #edf5fd;
+    color: #245782;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9);
+    backdrop-filter: none;
+}
+
+.erp-profile-page .erp-profile-header-card .erp-profile-role i {
+    color: #2878c8;
+}
+
+.erp-profile-page .erp-profile-header-card .erp-profile-user-code {
+    color: #64758a;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.erp-profile-page .erp-profile-header-card .erp-profile-user-code i {
+    color: #7892ad;
+}
+
+.erp-profile-page .erp-profile-header-card .erp-profile-description {
+    color: #586b80 !important;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.erp-profile-page .erp-profile-header-card .erp-profile-meta span {
+    color: #61748a;
+    font-weight: 600;
+}
+
+.erp-profile-page .erp-profile-header-card .erp-profile-meta i {
+    color: #3989c8;
+}
+
+.erp-profile-page .erp-profile-header-card .erp-profile-status {
+    border: 1px solid #ccebdc;
+    background: #edfaf3;
+    color: #168253;
+    box-shadow: 0 3px 10px rgba(22, 130, 83, .055);
+    font-weight: 800;
+}
+
+.erp-profile-page .erp-profile-header-card .erp-profile-status i {
+    color: #20a36c;
+    text-shadow: none;
+}
+
+.erp-profile-page .erp-profile-header-card .erp-profile-edit-btn {
+    border: 1px solid #d5e4f2 !important;
+    background: linear-gradient(135deg, #173858, #245b88) !important;
+    color: #fff !important;
+    box-shadow: 0 7px 17px rgba(20, 55, 88, .18);
+}
+
+.erp-profile-page .erp-profile-header-card .erp-profile-edit-btn i {
+    color: #c9e8ff;
+}
+
+.erp-profile-page .erp-profile-header-card .erp-profile-edit-btn:hover {
+    background: linear-gradient(135deg, #102b47, #1d4c76) !important;
+    color: #fff !important;
+    box-shadow: 0 10px 22px rgba(20, 55, 88, .22);
+}
+
+.erp-profile-page .erp-profile-header-card .erp-profile-avatar {
+    background: linear-gradient(145deg, #ffffff 0%, #7fc4e8 48%, #2878c8 100%);
+    box-shadow: 0 0 0 7px rgba(40, 120, 200, .075),
+    0 12px 27px rgba(29, 73, 112, .16);
+}
+
+.erp-profile-page .erp-profile-header-card .erp-profile-online {
+    border-color: #fff;
+    box-shadow: 0 0 0 4px rgba(32, 163, 108, .12),
+    0 0 12px rgba(32, 163, 108, .25);
+}
+
+@media (max-width: 767px) {
+    .erp-profile-page .erp-profile-header-card .card-body {
+        padding: 27px 22px !important;
+    }
+}
+
+
+/* =========================================================
+   PROFILE HERO — FIXED HORIZONTAL IDENTITY LAYOUT
+   Keep avatar beside the user's information.
+========================================================= */
+.erp-profile-page .erp-profile-header-card .erp-profile-header {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 26px !important;
+}
+
+.erp-profile-page .erp-profile-header-card .erp-profile-avatar {
+    flex: 0 0 126px !important;
+    width: 126px !important;
+    height: 126px !important;
+    margin: 0 !important;
+}
+
+.erp-profile-page .erp-profile-header-card .erp-profile-main {
+    display: block !important;
+    flex: 1 1 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+}
+
+.erp-profile-page .erp-profile-header-card .erp-profile-name-row {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: wrap !important;
+    gap: 10px 16px !important;
+}
+
+.erp-profile-page .erp-profile-header-card .erp-profile-name-row > div {
+    flex: 1 1 280px;
+    min-width: 0;
+}
+
+.erp-profile-page .erp-profile-header-card .erp-profile-status {
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+
+.erp-profile-page .erp-profile-header-card .erp-profile-description {
+    margin: 13px 0 14px !important;
+}
+
+.erp-profile-page .erp-profile-header-card .erp-profile-meta {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 8px 20px !important;
+}
+
+.erp-profile-page .erp-profile-header-card .erp-profile-actions {
+    flex: 0 0 auto !important;
+    align-self: center !important;
+    width: auto !important;
+    margin: 0 !important;
+}
+
+@media (max-width: 991px) {
+    .erp-profile-page .erp-profile-header-card .erp-profile-header {
+        gap: 20px !important;
+    }
+
+    .erp-profile-page .erp-profile-header-card .erp-profile-avatar {
+        flex-basis: 108px !important;
+        width: 108px !important;
+        height: 108px !important;
+    }
+
+    .erp-profile-page .erp-profile-header-card .erp-profile-actions {
+        align-self: center !important;
+        margin: 0 !important;
+    }
+}
+
+@media (max-width: 767px) {
+    .erp-profile-page .erp-profile-header-card .erp-profile-header {
+        display: grid !important;
+        grid-template-columns: 88px minmax(0, 1fr) !important;
+        grid-template-rows: auto auto !important;
+        align-items: start !important;
+        column-gap: 16px !important;
+        row-gap: 15px !important;
+    }
+
+    .erp-profile-page .erp-profile-header-card .erp-profile-avatar {
+        grid-column: 1 !important;
+        grid-row: 1 !important;
+        flex: none !important;
+        width: 88px !important;
+        height: 88px !important;
+    }
+
+    .erp-profile-page .erp-profile-header-card .erp-profile-main {
+        grid-column: 2 !important;
+        grid-row: 1 !important;
+        min-width: 0 !important;
+    }
+
+    .erp-profile-page .erp-profile-header-card .erp-profile-name-row {
+        align-items: flex-start !important;
+        flex-direction: column !important;
+        flex-wrap: nowrap !important;
+        gap: 9px !important;
+    }
+
+    .erp-profile-page .erp-profile-header-card .erp-profile-name-row > div {
+        flex: none !important;
+        width: 100% !important;
+    }
+
+    .erp-profile-page .erp-profile-header-card .erp-profile-name-row h4 {
+        margin-bottom: 8px !important;
+        font-size: 19px !important;
+    }
+
+    .erp-profile-page .erp-profile-header-card .erp-profile-status {
+        align-self: flex-start !important;
+    }
+
+    .erp-profile-page .erp-profile-header-card .erp-profile-description {
+        margin: 12px 0 !important;
+        line-height: 1.9 !important;
+    }
+
+    .erp-profile-page .erp-profile-header-card .erp-profile-meta {
+        flex-direction: row !important;
+        gap: 8px 14px !important;
+    }
+
+    .erp-profile-page .erp-profile-header-card .erp-profile-actions {
+        grid-column: 2 !important;
+        grid-row: 2 !important;
+        width: 100% !important;
+        margin: 0 !important;
+    }
+
+    .erp-profile-page .erp-profile-header-card .erp-profile-edit-btn {
+        width: 100% !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .erp-profile-page .erp-profile-header-card .card-body {
+        padding: 20px 16px !important;
+    }
+
+    .erp-profile-page .erp-profile-header-card .erp-profile-header {
+        grid-template-columns: 72px minmax(0, 1fr) !important;
+        column-gap: 12px !important;
+    }
+
+    .erp-profile-page .erp-profile-header-card .erp-profile-avatar {
+        width: 72px !important;
+        height: 72px !important;
+        border-radius: 16px !important;
+    }
+
+    .erp-profile-page .erp-profile-header-card .erp-profile-avatar img {
+        border-radius: 12px !important;
+    }
+
+    .erp-profile-page .erp-profile-header-card .erp-profile-name-row h4 {
+        font-size: 17px !important;
+    }
+
+    .erp-profile-page .erp-profile-header-card .erp-profile-role,
+    .erp-profile-page .erp-profile-header-card .erp-profile-user-code {
+        margin: 3px 0 0 5px !important;
+        font-size: 10px !important;
+    }
+
+    .erp-profile-page .erp-profile-header-card .erp-profile-description {
+        font-size: 11px !important;
+    }
+}
+
+
+/* =========================================================
+   FINAL PROFILE HEADER — DARK PREMIUM + STABLE GRID
+   Grid areas prevent profile text from dropping below avatar.
+========================================================= */
+.erp-profile-page .erp-profile-header-card {
+    --ep-hero-bg: #101d31;
+    --ep-hero-panel: #172941;
+    --ep-hero-border: rgba(157, 184, 216, .16);
+    --ep-hero-text: #f3f7fc;
+    --ep-hero-muted: #aabbd0;
+    position: relative !important;
+    overflow: hidden !important;
+    isolation: isolate;
+    color: var(--ep-hero-text) !important;
+    background: radial-gradient(ellipse at 88% 0%, rgba(42, 112, 151, .28), transparent 38%),
+    radial-gradient(ellipse at 8% 100%, rgba(46, 83, 129, .22), transparent 42%),
+    linear-gradient(118deg, #101b2d 0%, #14243a 52%, #192d45 100%) !important;
+    border: 1px solid rgba(137, 169, 204, .18) !important;
+    border-radius: 20px !important;
+    box-shadow: 0 14px 38px rgba(8, 20, 37, .22) !important;
+}
+
+.erp-profile-page .erp-profile-header-card:before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 0 auto 0 !important;
+    height: 3px !important;
+    background: linear-gradient(90deg, #d66b72 0%, #527fa9 48%, #63c5c5 100%) !important;
+    z-index: 2;
+}
+
+.erp-profile-page .erp-profile-header-card:after {
+    content: "" !important;
+    position: absolute !important;
+    width: 260px !important;
+    height: 260px !important;
+    left: -120px !important;
+    bottom: -175px !important;
+    border-radius: 50% !important;
+    border: 1px solid rgba(164, 197, 225, .08) !important;
+    box-shadow: 0 0 0 24px rgba(164, 197, 225, .025), 0 0 0 48px rgba(164, 197, 225, .018) !important;
+    pointer-events: none !important;
+    z-index: -1;
+}
+
+.erp-profile-page .erp-profile-header-card .card-content,
+.erp-profile-page .erp-profile-header-card .card-body {
+    background: transparent !important;
+}
+
+.erp-profile-page .erp-profile-header-card .card-body {
+    padding: 30px 32px !important;
+}
+
+/* Hard layout: avatar / information / action are separate grid areas. */
+.erp-profile-page .erp-profile-header-card .erp-profile-header {
+    display: grid !important;
+    grid-template-columns: 116px minmax(0, 1fr) auto !important;
+    grid-template-rows: auto !important;
+    grid-template-areas: "avatar main actions" !important;
+    direction: rtl !important;
+    align-items: center !important;
+    justify-content: stretch !important;
+    column-gap: 25px !important;
+    row-gap: 0 !important;
+    flex-wrap: nowrap !important;
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+.erp-profile-page .erp-profile-header-card .erp-profile-avatar {
+    grid-area: avatar !important;
+    width: 116px !important;
+    height: 116px !important;
+    min-width: 116px !important;
+    margin: 0 !important;
+    justify-self: start !important;
+    align-self: center !important;
+    padding: 4px !important;
+    border-radius: 20px !important;
+    background: linear-gradient(145deg, #7fcbd0, #47749b 48%, #d47b83) !important;
+    box-shadow: 0 9px 26px rgba(0, 0, 0, .28), 0 0 0 5px rgba(255, 255, 255, .035) !important;
+}
+
+.erp-profile-page .erp-profile-header-card .erp-profile-avatar img {
+    width: 100% !important;
+    height: 100% !important;
+    display: block !important;
+    object-fit: cover !important;
+    border: 3px solid #17283d !important;
+    border-radius: 16px !important;
+}
+
+.erp-profile-page .erp-profile-header-card .erp-profile-online {
+    border-color: #17283d !important;
+    width: 18px !important;
+    height: 18px !important;
+}
+
+.erp-profile-page .erp-profile-header-card .erp-profile-main {
+    grid-area: main !important;
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    flex: initial !important;
+    align-self: center !important;
+    text-align: right !important;
+}
+
+.erp-profile-page .erp-profile-header-card .erp-profile-name-row {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: wrap !important;
+    gap: 10px 16px !important;
+    width: 100% !important;
+}
+
+.erp-profile-page .erp-profile-header-card .erp-profile-name-row > div {
+    display: block !important;
+    flex: 1 1 260px !important;
+    min-width: 0 !important;
+}
+
+.erp-profile-page .erp-profile-header-card .erp-profile-name-row h4 {
+    color: #f7faff !important;
+    font-size: 23px !important;
+    line-height: 1.55 !important;
+    font-weight: 850 !important;
+    letter-spacing: -.35px !important;
+    margin: 0 0 10px !important;
+    overflow-wrap: anywhere;
+}
+
+.erp-profile-page .erp-profile-header-card .erp-profile-role {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 7px !important;
+    padding: 7px 12px !important;
+    margin: 0 0 5px 6px !important;
+    border: 1px solid rgba(136, 177, 211, .22) !important;
+    border-radius: 8px !important;
+    color: #d5e5f5 !important;
+    background: rgba(91, 133, 173, .17) !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    line-height: 1.5 !important;
+}
+
+.erp-profile-page .erp-profile-header-card .erp-profile-role i {
+    color: #82cbd2 !important;
+}
+
+.erp-profile-page .erp-profile-header-card .erp-profile-user-code {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 7px !important;
+    margin: 0 0 5px 4px !important;
+    padding: 7px 10px !important;
+    border: 1px solid rgba(136, 177, 211, .13) !important;
+    border-radius: 8px !important;
+    color: #b9c9dc !important;
+    background: rgba(255, 255, 255, .045) !important;
+    font-size: 11px !important;
+    line-height: 1.5 !important;
+}
+
+.erp-profile-page .erp-profile-header-card .erp-profile-user-code i {
+    color: #8bb8d4 !important;
+}
+
+.erp-profile-page .erp-profile-header-card .erp-profile-status {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    padding: 8px 13px !important;
+    border: 1px solid rgba(76, 198, 147, .24) !important;
+    border-radius: 30px !important;
+    color: #8de0b8 !important;
+    background: rgba(35, 151, 105, .14) !important;
+    font-size: 11px !important;
+    font-weight: 750 !important;
+}
+
+.erp-profile-page .erp-profile-header-card .erp-profile-status i {
+    color: #58d49a !important;
+    font-size: 8px !important;
+}
+
+.erp-profile-page .erp-profile-header-card .erp-profile-description {
+    margin: 13px 0 14px !important;
+    color: #b3c2d4 !important;
+    font-size: 12px !important;
+    font-weight: 450 !important;
+    line-height: 2.05 !important;
+    max-width: 760px;
+}
+
+.erp-profile-page .erp-profile-header-card .erp-profile-meta {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 9px 20px !important;
+}
+
+.erp-profile-page .erp-profile-header-card .erp-profile-meta span {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    color: #9fb2c8 !important;
+    font-size: 11px !important;
+    line-height: 1.8 !important;
+}
+
+.erp-profile-page .erp-profile-header-card .erp-profile-meta i {
+    color: #78c5ce !important;
+    font-size: 16px !important;
+}
+
+.erp-profile-page .erp-profile-header-card .erp-profile-actions {
+    grid-area: actions !important;
+    align-self: center !important;
+    justify-self: end !important;
+    width: auto !important;
+    margin: 0 !important;
+}
+
+.erp-profile-page .erp-profile-header-card .erp-profile-edit-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 9px !important;
+    min-height: 43px !important;
+    padding: 11px 16px !important;
+    border: 1px solid rgba(129, 185, 211, .34) !important;
+    border-radius: 10px !important;
+    color: #f1f7fc !important;
+    background: linear-gradient(135deg, #315878, #24415f) !important;
+    box-shadow: 0 7px 18px rgba(0, 0, 0, .18) !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+    transition: background .2s ease, transform .2s ease, border-color .2s ease !important;
+}
+
+.erp-profile-page .erp-profile-header-card .erp-profile-edit-btn i {
+    color: #9ce0df !important;
+    font-size: 17px !important;
+}
+
+.erp-profile-page .erp-profile-header-card .erp-profile-edit-btn:hover {
+    color: #fff !important;
+    background: linear-gradient(135deg, #3c7194, #2b536f) !important;
+    border-color: rgba(156, 224, 223, .55) !important;
+    transform: translateY(-2px) !important;
+}
+
+/* Medium screens: action moves below the information, never below the photo. */
+@media (max-width: 1100px) {
+    .erp-profile-page .erp-profile-header-card .erp-profile-header {
+        grid-template-columns: 100px minmax(0, 1fr) !important;
+        grid-template-rows: auto auto !important;
+        grid-template-areas:
+            "avatar main"
+            ". actions" !important;
+        column-gap: 20px !important;
+        row-gap: 15px !important;
+    }
+
+    .erp-profile-page .erp-profile-header-card .erp-profile-avatar {
+        width: 100px !important;
+        height: 100px !important;
+        min-width: 100px !important;
+    }
+
+    .erp-profile-page .erp-profile-header-card .erp-profile-actions {
+        justify-self: start !important;
+        margin: 0 !important;
+    }
+}
+
+/* Mobile: photo and text remain side-by-side; action sits under text. */
+@media (max-width: 600px) {
+    .erp-profile-page .erp-profile-header-card .card-body {
+        padding: 21px 17px !important;
+    }
+
+    .erp-profile-page .erp-profile-header-card .erp-profile-header {
+        grid-template-columns: 76px minmax(0, 1fr) !important;
+        grid-template-rows: auto auto !important;
+        grid-template-areas:
+            "avatar main"
+            ". actions" !important;
+        column-gap: 13px !important;
+        row-gap: 14px !important;
+        align-items: start !important;
+    }
+
+    .erp-profile-page .erp-profile-header-card .erp-profile-avatar {
+        width: 76px !important;
+        height: 76px !important;
+        min-width: 76px !important;
+        border-radius: 15px !important;
+    }
+
+    .erp-profile-page .erp-profile-header-card .erp-profile-avatar img {
+        border-radius: 11px !important;
+    }
+
+    .erp-profile-page .erp-profile-header-card .erp-profile-main {
+        align-self: start !important;
+    }
+
+    .erp-profile-page .erp-profile-header-card .erp-profile-name-row {
+        align-items: flex-start !important;
+        flex-direction: column !important;
+        flex-wrap: nowrap !important;
+        gap: 8px !important;
+    }
+
+    .erp-profile-page .erp-profile-header-card .erp-profile-name-row > div {
+        flex: none !important;
+        width: 100% !important;
+    }
+
+    .erp-profile-page .erp-profile-header-card .erp-profile-name-row h4 {
+        font-size: 17px !important;
+        margin-bottom: 8px !important;
+    }
+
+    .erp-profile-page .erp-profile-header-card .erp-profile-role,
+    .erp-profile-page .erp-profile-header-card .erp-profile-user-code {
+        font-size: 10px !important;
+        padding: 5px 8px !important;
+        margin: 0 0 5px 3px !important;
+    }
+
+    .erp-profile-page .erp-profile-header-card .erp-profile-status {
+        align-self: flex-start !important;
+        padding: 6px 10px !important;
+    }
+
+    .erp-profile-page .erp-profile-header-card .erp-profile-description {
+        margin: 11px 0 !important;
+        font-size: 11px !important;
+        line-height: 1.9 !important;
+    }
+
+    .erp-profile-page .erp-profile-header-card .erp-profile-meta {
+        gap: 6px 12px !important;
+    }
+
+    .erp-profile-page .erp-profile-header-card .erp-profile-meta span {
+        font-size: 10px !important;
+    }
+
+    .erp-profile-page .erp-profile-header-card .erp-profile-actions {
+        justify-self: stretch !important;
+        width: 100% !important;
+    }
+
+    .erp-profile-page .erp-profile-header-card .erp-profile-edit-btn {
+        width: 100% !important;
+    }
+}
+
+@media (max-width: 380px) {
+    .erp-profile-page .erp-profile-header-card .card-body {
+        padding: 17px 13px !important;
+    }
+
+    .erp-profile-page .erp-profile-header-card .erp-profile-header {
+        grid-template-columns: 64px minmax(0, 1fr) !important;
+        column-gap: 10px !important;
+    }
+
+    .erp-profile-page .erp-profile-header-card .erp-profile-avatar {
+        width: 64px !important;
+        height: 64px !important;
+        min-width: 64px !important;
+    }
+
+    .erp-profile-page .erp-profile-header-card .erp-profile-name-row h4 {
+        font-size: 15px !important;
+    }
+}
+
+
+/* Online indicator — explicit visibility and positioning */
+.erp-profile-page .erp-profile-header-card .erp-profile-avatar {
+    position: relative !important;
+    overflow: visible !important;
+}
+
+.erp-profile-page .erp-profile-header-card .erp-profile-online {
+    position: absolute !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    z-index: 20 !important;
+
+    width: 19px !important;
+    height: 19px !important;
+    min-width: 19px !important;
+    min-height: 19px !important;
+
+    right: 1px !important;
+    bottom: 1px !important;
+    left: auto !important;
+    top: auto !important;
+
+    border-radius: 50% !important;
+    border: 3px solid #17283d !important;
+    background: #35d399 !important;
+    box-shadow: 0 0 0 3px rgba(53, 211, 153, .16),
+    0 0 13px rgba(53, 211, 153, .55) !important;
+
+    transform: none !important;
+    pointer-events: none !important;
+}
+
+@media (max-width: 600px) {
+    .erp-profile-page .erp-profile-header-card .erp-profile-online {
+        width: 16px !important;
+        height: 16px !important;
+        min-width: 16px !important;
+        min-height: 16px !important;
+        border-width: 3px !important;
+    }
+}
+
