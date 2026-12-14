@@ -71,6 +71,21 @@ class ProformaInvoice extends ControllerScheme
     public function createProformaInvoice($priceSuggestionId): void
     {
         $getPriceSuggestionData = PriceSuggestionModel::query()->find($priceSuggestionId);
+        $invoiceSetting = ProformaInvoiceSettingsModel::query()
+            ->where('brand_id', $getPriceSuggestionData->brand_id)
+            ->first();
+        $decodeInvoiceSetting = json_decode($invoiceSetting->charges_deductions_order, true);
+        $result = [];
+        foreach ($decodeInvoiceSetting as $item) {
+            $chargesDeductions = ChargesDeductionsModel::query()->find($item['charges_deduction_id']);
+            $result[] = [
+                'charges_deduction_id' => $item['charges_deduction_id'],
+                'title' => $chargesDeductions->title,
+                'identifier' => $chargesDeductions->identifier,
+                'coefficient' => $chargesDeductions->coefficient,
+                'netSumMerge' => $item['netSumMerge'],
+            ];
+        }
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
@@ -91,6 +106,7 @@ class ProformaInvoice extends ControllerScheme
                 'salesTeam' => SalesTeamModel::query()->get(),
                 'marketers' => marketersModel::query()->get(),
                 'products' => ProductModel::query()->get(),
+                'invoiceSettings' => $result,
             ]
         )->display('ProformaInvoice/add|edit-ProformaInvoice.tpl');
     }

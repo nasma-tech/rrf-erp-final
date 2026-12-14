@@ -25,23 +25,19 @@
             {if $getData.contract|default:null}
                 <div class="col-md-12">
                     <div class="cc-invoice-contract-notice">
-
                         <div class="cc-invoice-contract-icon">
                             <i class="bx bx-file-blank"></i>
                             <span class="cc-invoice-contract-check">
-            <i class="bx bx-check"></i>
-        </span>
+                                <i class="bx bx-check"></i>
+                            </span>
                         </div>
-
                         <div class="cc-invoice-contract-content">
-
                             <div class="cc-invoice-contract-heading">
                                 <span>این پیش‌فاکتور به قرارداد تبدیل شده است</span>
-
                                 <span class="cc-invoice-contract-badge">
-                <i class="bx bx-check-circle"></i>
-                قرارداد فعال
-            </span>
+                                    <i class="bx bx-check-circle"></i>
+                                        قرارداد فعال
+                                </span>
                             </div>
 
                             <p>

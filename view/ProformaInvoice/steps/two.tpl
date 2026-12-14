@@ -69,7 +69,8 @@
                                                             name="productList[{$key+1}][product_child_id]"
                                                             disabled
                                                     >
-                                                        <option value="">واحد اصلی - {$item.product.measurementUnit.label}</option>
+                                                        <option value="">واحد اصلی
+                                                            - {$item.product.measurementUnit.label}</option>
                                                     </select>
 
                                                     <input
@@ -384,28 +385,26 @@
                                         <tbody id="mainChargesDeductionsSumTr">
                                         {assign var="decodeChargesDeductions" value=json_decode($getData.invoiceDetail.charges_deductions|default:'[]', true)}
                                         {assign var="decodeChargesDeductionsCalculate" value=json_decode($getData.invoiceDetail.invoice_sum_tax_details|default:'[]', true)}
-                                        {if $decodeChargesDeductions|@count > 0}
-                                            {foreach $invoiceSettings as $item}
-                                                {assign var="calculate" value=0}
-                                                {if $decodeChargesDeductionsCalculate|@count > 0}
-                                                    {foreach $decodeChargesDeductionsCalculate as $calculateItem}
-                                                        {if $calculateItem.charges_deduction_id == $item.charges_deduction_id}
-                                                            {assign var="calculate" value=$calculateItem.calculate}
-                                                            {break}
-                                                        {/if}
-                                                    {/foreach}
-                                                {/if}
-                                                <tr>
-                                                    <td>{$item.title|default:''}</td>
-                                                    <td class="text-right">
+                                        {foreach $invoiceSettings|default:[] as $item}
+                                            {assign var="calculate" value=0}
+                                            {if $decodeChargesDeductionsCalculate|@count > 0}
+                                                {foreach $decodeChargesDeductionsCalculate as $calculateItem}
+                                                    {if $calculateItem.charges_deduction_id == $item.charges_deduction_id}
+                                                        {assign var="calculate" value=$calculateItem.calculate}
+                                                        {break}
+                                                    {/if}
+                                                {/foreach}
+                                            {/if}
+                                            <tr>
+                                                <td>{$item.title|default:''}</td>
+                                                <td class="text-right">
                                                              <span id="{$item.identifier|default:''}_tr" dir="rtl">
                                                                  {$calculate|number_format:0:'.':','}
                                                              </span>
-                                                        <span> ریال</span>
-                                                    </td>
-                                                </tr>
-                                            {/foreach}
-                                        {/if}
+                                                    <span> ریال</span>
+                                                </td>
+                                            </tr>
+                                        {/foreach}
                                         </tbody>
                                         <tfoot>
                                         <tr class="border-top">
@@ -437,6 +436,9 @@
                                         {assign var="decodeChargesDeductions" value=json_decode($getData.invoiceDetail.charges_deductions|default:'[]', true)}
                                         {foreach $invoiceSettings|default:[] as $item}
                                             {assign var="isChecked" value=false}
+                                            {if !$getData}
+                                                {assign var="isChecked" value=$item.netSumMerge}
+                                            {/if}
                                             {foreach $decodeChargesDeductions as $selectedItem}
                                                 {if $selectedItem.charges_deduction_id == $item.charges_deduction_id}
                                                     {assign var="isChecked" value=true}
