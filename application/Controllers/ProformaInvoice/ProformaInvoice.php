@@ -95,6 +95,11 @@ class ProformaInvoice extends ControllerScheme
             'js/ProformaInvoice/two',
             'js/ProformaInvoice/three',
         ], [
+            'css/ProformaInvoice/addOreditProformaInvoice/addOrEditProformaInvoice',
+            'css/ProformaInvoice/addOreditProformaInvoice/one',
+            'css/ProformaInvoice/addOreditProformaInvoice/two',
+            'css/ProformaInvoice/addOreditProformaInvoice/three',
+            'css/ProformaInvoice/addOreditProformaInvoice/four',
             'css/ProformaInvoice/add|edit-ProformaInvoice'
         ],
             [
@@ -137,7 +142,14 @@ class ProformaInvoice extends ControllerScheme
             'js/ProformaInvoice/one',
             'js/ProformaInvoice/two',
             'js/ProformaInvoice/three',
-        ], [], [
+        ], [
+            'css/ProformaInvoice/addOreditProformaInvoice/addOrEditProformaInvoice',
+            'css/ProformaInvoice/addOreditProformaInvoice/one',
+            'css/ProformaInvoice/addOreditProformaInvoice/two',
+            'css/ProformaInvoice/addOreditProformaInvoice/three',
+            'css/ProformaInvoice/addOreditProformaInvoice/four',
+            'css/ProformaInvoice/add|edit-ProformaInvoice'
+        ], [
             'priceSuggestionData' => $getPriceSuggestionData,
             'brands' => brandsModel::query()->get(),
             'country' => CountryModel::query()->get(),

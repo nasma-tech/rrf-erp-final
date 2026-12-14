@@ -1,0 +1,338 @@
+
+/* =====================================
+   INVOICE PAGE HEADER
+===================================== */
+
+.cc-invoice-page {
+    direction: rtl;
+    text-align: right;
+}
+
+.cc-invoice-page .cc-invoice-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 22px;
+    margin-bottom: 12px;
+    background: #fff;
+    border: 1px solid #e8edf3;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(20, 43, 73, .045);
+    direction: rtl;
+}
+
+.cc-invoice-header-main {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+}
+
+.cc-invoice-header-icon {
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: #edf2f8;
+    color: #142b49;
+    font-size: 27px;
+}
+
+.cc-invoice-header-info {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.cc-invoice-header-title {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.cc-invoice-header-title h4 {
+    margin: 0;
+    color: #142b49;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.cc-invoice-header-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    background: #e9f5ed;
+    color: #27834b;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.cc-invoice-header-status i {
+    font-size: 14px;
+}
+
+.cc-invoice-status-edit {
+    background: #edf2f8;
+    color: #355d89;
+}
+
+.cc-invoice-status-new {
+    background: #eef4fc;
+    color: #356aab;
+}
+
+.cc-invoice-header-customer {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #8491a1;
+    font-size: 12px;
+}
+
+.cc-invoice-header-customer i {
+    color: #73869e;
+    font-size: 16px;
+}
+
+.cc-invoice-header-customer strong {
+    color: #34475f;
+    font-weight: 700;
+}
+
+.cc-invoice-header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-shrink: 0;
+}
+
+/* =====================================
+   CONTRACT NOTICE
+===================================== */
+
+.cc-invoice-contract-notice {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 16px 19px;
+    margin-bottom: 12px;
+    background: #f3f8f4;
+    border: 1px solid #dcebe0;
+    border-right: 4px solid #39945a;
+    border-radius: 9px;
+    direction: rtl;
+}
+
+.cc-invoice-contract-icon {
+    position: relative;
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e0efe4;
+    color: #27834b;
+    border-radius: 10px;
+    font-size: 25px;
+}
+
+.cc-invoice-contract-icon span {
+    position: absolute;
+    bottom: -5px;
+    right: -5px;
+    width: 19px;
+    height: 19px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #27834b;
+    color: #fff;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    font-size: 11px;
+}
+
+.cc-invoice-contract-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.cc-invoice-contract-heading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.cc-invoice-contract-heading strong {
+    color: #285d3b;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.cc-invoice-contract-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 9px;
+    background: #e0efe4;
+    color: #27834b;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.cc-invoice-contract-content p {
+    margin: 8px 0 0;
+    color: #718777;
+    font-size: 11px;
+    line-height: 2;
+}
+
+.cc-invoice-contract-decoration {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #8eae98;
+    font-size: 21px;
+    direction: rtl;
+}
+
+/* =====================================
+   FORM MESSAGE
+===================================== */
+
+.cc-invoice-form-message {
+    margin-bottom: 10px;
+    direction: rtl;
+    text-align: right;
+}
+
+.cc-invoice-form {
+    direction: rtl;
+}
+
+/* =====================================
+   STEPS CONTAINER
+===================================== */
+
+.cc-invoice-steps-container {
+    direction: rtl;
+    text-align: right;
+}
+
+/* =====================================
+   FORM NAVIGATION
+===================================== */
+
+.cc-invoice-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px 19px;
+    margin-top: 12px;
+    background: #fff;
+    border: 1px solid #e8edf3;
+    border-radius: 9px;
+    box-shadow: 0 3px 12px rgba(20, 43, 73, .04);
+    direction: rtl;
+}
+
+.cc-invoice-navigation .btn {
+    min-height: 41px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: all .2s ease;
+}
+
+.cc-invoice-navigation .btn i {
+    font-size: 17px;
+}
+
+.cc-invoice-next,
+.cc-invoice-submit {
+    background: #142b49;
+    color: #fff;
+}
+
+.cc-invoice-next:hover,
+.cc-invoice-submit:hover {
+    background: #24496f;
+    color: #fff;
+    box-shadow: 0 3px 9px rgba(20, 43, 73, .15);
+}
+
+.cc-invoice-previous {
+    background: #f0f3f7;
+    color: #52657b;
+}
+
+.cc-invoice-previous:hover {
+    background: #e5eaf0;
+    color: #142b49;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 767px) {
+
+    .cc-invoice-page .cc-invoice-page-header {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 15px;
+    }
+
+    .cc-invoice-header-main {
+        gap: 11px;
+    }
+
+    .cc-invoice-header-icon {
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        font-size: 23px;
+    }
+
+    .cc-invoice-header-title h4 {
+        font-size: 14px;
+    }
+
+    .cc-invoice-header-actions {
+        justify-content: flex-start;
+    }
+
+    .cc-invoice-contract-notice {
+        padding: 13px;
+    }
+
+    .cc-invoice-contract-decoration {
+        display: none;
+    }
+
+    .cc-invoice-navigation {
+        padding: 11px;
+    }
+
+    .cc-invoice-navigation .btn {
+        padding: 0 11px;
+        font-size: 11px;
+    }
+}
