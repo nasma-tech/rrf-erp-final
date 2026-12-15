@@ -1,5 +1,4 @@
 $(function () {
-
     const sumAll = () => {
         let amount = 0;
         $(".paymentAmount").each(function () {
@@ -61,20 +60,20 @@ $(function () {
                                     <div class="row">
                                         <div class="col-md-6">
                                             <label>تاریخ چک</label>
-                                            <input class="form-control" readonly="readonly" data-jdp id="cheque_deposit_date${counter}" name="cheque_deposit_date">
+                                            <input class="form-control" readonly="readonly" data-jdp id="cheque_deposit_date${counter}" name="cheque_deposit_date" required>
                                         </div>
                                         <div class="col-md-6">
                                             <label>شماره چک</label>
-                                            <input class="form-control" dir="ltr" id="cheque_number_${counter}" name="cheque_number">
+                                            <input class="form-control" dir="ltr" id="cheque_number_${counter}" name="cheque_number" required>
                                         </div>
                                         <div class="col-md-6 mt-2">
                                             <label>شماره صیاد چک</label>
-                                            <input class="form-control" dir="ltr" id="sayad_id_${counter}" name="sayad_id">
+                                            <input class="form-control" dir="ltr" id="sayad_id_${counter}" name="sayad_id" required>
                                         </div>
                                         <div class="col-md-6 mt-2">
                                             <label>مبلغ چک</label>
                                             <div class="input-group">
-                                                <input class="form-control" dir="ltr" id="cheque_amount_${counter}" name="cheque_amount">
+                                                <input class="form-control" dir="ltr" id="cheque_amount_${counter}" name="cheque_amount" required>
                                                 <div class="input-group-append">
                                                     <span class="input-group-text">ریال</span>
                                                 </div>
@@ -82,7 +81,7 @@ $(function () {
                                         </div>
                                         <div class="col-md-12 mt-2">
                                             <label>تصویر چک</label>
-                                            <input class="form-control" type="file" id="cheque_document_${counter}" name="cheque_document">
+                                            <input class="form-control" type="file" id="cheque_document_${counter}" name="cheque_document" required>
                                         </div>
                                         <div class="col-md-12 mt-2">
                                             <label>خریدار</label>
@@ -90,7 +89,7 @@ $(function () {
                                         </div>
                                         <div class="col-md-12 mt-2">
                                             <label>توضیحات</label>
-                                            <textarea class="form-control" id="cheque_description_${counter}" name="cheque_description" rows="6" style="resize: none"></textarea>
+                                            <textarea class="form-control" id="cheque_description_${counter}" name="cheque_description" rows="6" required style="resize: none"></textarea>
                                         </div>
                                         <div class="col-md-12 mt-2">
                                             <hr>
@@ -140,15 +139,15 @@ $(function () {
                                     <div class="row">
                                     <div class="col-md-12">
                                         <label>شماره حساب</label>
-                                        <select class="form-control select2" name="bank_account_id" id="bank_account_id_${counter}"></select>
+                                        <select class="form-control select2" name="bank_account_id" id="bank_account_id_${counter}" required></select>
                                     </div>
                                     <div class="col-md-6 mt-2">
                                         <label>شماره پیگیری</label>
-                                        <input class="form-control" dir="ltr" id="reference_no_${counter}" name="reference_no">
+                                        <input class="form-control" dir="ltr" id="reference_no_${counter}" name="reference_no" required>
                                     </div>
                                     <div class="col-md-6 mt-2">
                                         <label>تاریخ واریز</label>
-                                        <input class="form-control" readonly="readonly" data-jdp id="date_deposit_${counter}" name="date_deposit">
+                                        <input class="form-control" readonly="readonly" data-jdp id="date_deposit_${counter}" name="date_deposit" required>
                                     </div>
                                     <div class="col-md-12 mt-2">
                                         <label>خریدار</label>
@@ -157,7 +156,7 @@ $(function () {
                                     <div class="col-md-12 mt-2">
                                         <label>مبلغ</label>
                                         <div class="input-group">
-                                            <input class="form-control" dir="ltr" id="amount_paid_${counter}" name="amount_paid">
+                                            <input class="form-control" dir="ltr" id="amount_paid_${counter}" name="amount_paid" required>
                                             <div class="input-group-append">
                                                 <span class="input-group-text">ریال</span>
                                             </div>
@@ -165,7 +164,7 @@ $(function () {
                                     </div>
                                     <div class="col-md-12 mt-2">
                                         <label>توضیحات</label>
-                                        <textarea class="form-control" rows="6" style="resize: none" id="payment_description_${counter}"
+                                        <textarea class="form-control" rows="6" style="resize: none" required id="payment_description_${counter}"
                                                   name="payment_description"></textarea>
                                     </div>
                                     <div class="col-md-12">
@@ -398,22 +397,23 @@ $(function () {
                     $(`#submitPaymentButton_${counterCard}`).on('click', function () {
                         let thisFormCounter = $(this).data('counter');
                         let form = $("#mainPaidForm_" + thisFormCounter);
-                        let formData = new FormData(form[0])
-                        $.ajax({
-                            url: '/PaymentManagement/add',
-                            type: 'POST',
-                            data: formData,
-                            processData: false,
-                            contentType: false,
-                            cache: false,
-                            dataType: 'json',
-                            success: result => {
-                                if (result.success) {
-                                    customAlert('success', result.message)
-                                    $(`#mainPaid_${thisFormCounter}`).hide('slow');
-                                    setTimeout(function () {
-                                        $(`#mainPaid_${thisFormCounter}`).remove()
-                                    }, 1000)
+                        if (form.formValidate(true, 'exception', 8, true)) {
+                            let formData = new FormData(form[0])
+                            $.ajax({
+                                url: '/PaymentManagement/add',
+                                type: 'POST',
+                                data: formData,
+                                processData: false,
+                                contentType: false,
+                                cache: false,
+                                dataType: 'json',
+                                success: result => {
+                                    if (result.success) {
+                                        customAlert('success', result.message)
+                                        $(`#mainPaid_${thisFormCounter}`).hide('slow');
+                                        setTimeout(function () {
+                                            $(`#mainPaid_${thisFormCounter}`).remove()
+                                        }, 1000)
 
                                     swal.fire({
                                         title: '<h6>تخصیص به پیشفاکتور</h6>',
@@ -440,56 +440,57 @@ $(function () {
                                                 }
                                             })
 
-                                            $("#allocationTableBody").on('click', '.removeAllocationRowButton', function () {
-                                                $(this).closest('tr').remove()
-                                                sumAll()
-                                                countTr()
-                                            })
-                                            $("#allocationTableBody").on('input', '.paymentAmount', function () {
-                                                if (!sumAll()) {
-                                                    swalValidate('مانده کمتر از مقدار ورودی است')
-                                                    swalConfirmButton({enableOrDisable: true})
-                                                    return false;
-                                                } else {
-                                                    swalConfirmButton({enableOrDisable: false})
-                                                    swalClearValidate()
-                                                }
-                                            })
-                                        },
-                                        allowOutsideClick: false,
-                                        allowEscapeKey: false,
-                                        preConfirm: () => {
-                                            if (checkRowPayment()) {
-                                                let form = $("#allocationPaymentForm");
-                                                let formData = new FormData(form[0])
-                                                $.ajax({
-                                                    url: '/PaymentAllocation/allocationPaymentInPaymentManagement',
-                                                    type: 'POST',
-                                                    data: formData,
-                                                    processData: false,
-                                                    contentType: false,
-                                                    cache: false,
-                                                    dataType: 'json',
-                                                    success: result => {
-                                                        if (result.success) {
-                                                            customAlert('success', result.message)
-                                                        } else {
-                                                            swalValidate(result.message)
-                                                        }
+                                                $("#allocationTableBody").on('click', '.removeAllocationRowButton', function () {
+                                                    $(this).closest('tr').remove()
+                                                    sumAll()
+                                                    countTr()
+                                                })
+                                                $("#allocationTableBody").on('input', '.paymentAmount', function () {
+                                                    if (!sumAll()) {
+                                                        swalValidate('مانده کمتر از مقدار ورودی است')
+                                                        swalConfirmButton({enableOrDisable: true})
                                                         return false;
+                                                    } else {
+                                                        swalConfirmButton({enableOrDisable: false})
+                                                        swalClearValidate()
                                                     }
                                                 })
-                                            } else {
-                                                swalValidate('موارد را کامل پر کنید')
-                                                return false;
+                                            },
+                                            allowOutsideClick: false,
+                                            allowEscapeKey: false,
+                                            preConfirm: () => {
+                                                if (checkRowPayment()) {
+                                                    let form = $("#allocationPaymentForm");
+                                                    let formData = new FormData(form[0])
+                                                    $.ajax({
+                                                        url: '/PaymentAllocation/allocationPaymentInPaymentManagement',
+                                                        type: 'POST',
+                                                        data: formData,
+                                                        processData: false,
+                                                        contentType: false,
+                                                        cache: false,
+                                                        dataType: 'json',
+                                                        success: result => {
+                                                            if (result.success) {
+                                                                customAlert('success', result.message)
+                                                            } else {
+                                                                swalValidate(result.message)
+                                                            }
+                                                            return false;
+                                                        }
+                                                    })
+                                                } else {
+                                                    swalValidate('موارد را کامل پر کنید')
+                                                    return false;
+                                                }
                                             }
-                                        }
-                                    })
-                                } else {
-                                    customAlert('error', result.message)
+                                        })
+                                    } else {
+                                        customAlert('error', result.message)
+                                    }
                                 }
-                            }
-                        })
+                            })
+                        }
                     })
                     $(`#cheque_number_${counterCard}`).numberInput(16)
                     $(`#cheque_amount_${counterCard}`).priceInput()
