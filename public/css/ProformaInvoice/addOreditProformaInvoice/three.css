@@ -1,0 +1,150 @@
+
+/* ==========================================
+   Invoice Step Three
+========================================== */
+
+.cc-invoice-step-three {
+    border: 1px solid #e8edf3;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(20, 43, 73, 0.04) !important;
+    overflow: hidden;
+}
+
+.cc-invoice-step-three .card-body {
+    padding: 22px;
+}
+
+/* Section Header */
+
+.cc-invoice-step-three .cc-invoice-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 18px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.cc-invoice-step-three .cc-invoice-section-icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #edf2f8;
+    color: #142b49;
+    border-radius: 9px;
+    font-size: 21px;
+}
+
+.cc-invoice-step-three .cc-invoice-section-title {
+    color: #142b49;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.cc-invoice-step-three .cc-invoice-section-subtitle {
+    color: #8995a5;
+    font-size: 11px;
+}
+
+/* Text Fields */
+
+.cc-invoice-step-three .cc-invoice-text-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.cc-invoice-step-three .cc-invoice-text-field {
+    width: 100%;
+}
+
+.cc-invoice-step-three .cc-invoice-text-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 11px;
+}
+
+.cc-invoice-step-three .cc-invoice-text-label-icon {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: #f2f5f9;
+    color: #526780;
+    font-size: 18px;
+}
+
+.cc-invoice-step-three .cc-invoice-text-label label {
+    display: block;
+    margin: 0 0 4px;
+    color: #34445a;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.cc-invoice-step-three .cc-invoice-text-label span {
+    display: block;
+    color: #9aa4b2;
+    font-size: 10px;
+}
+
+/* Textarea */
+
+.cc-invoice-step-three .cc-invoice-textarea {
+    width: 100%;
+    min-height: 125px;
+    padding: 13px 15px;
+    border: 1px solid #dfe5ec;
+    border-radius: 8px;
+    background: #fff;
+    color: #34445a;
+    font-family: inherit;
+    font-size: 12px;
+    line-height: 2;
+    resize: vertical;
+    box-shadow: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cc-invoice-step-three .cc-invoice-textarea-large {
+    min-height: 155px;
+}
+
+.cc-invoice-step-three .cc-invoice-textarea::placeholder {
+    color: #b2bbc6;
+    font-size: 11px;
+}
+
+.cc-invoice-step-three .cc-invoice-textarea:focus {
+    border-color: #8296af;
+    box-shadow: 0 0 0 3px rgba(20, 43, 73, 0.06);
+    outline: none;
+}
+
+/* Responsive */
+
+@media (max-width: 767px) {
+    .cc-invoice-step-three .card-body {
+        padding: 15px;
+    }
+
+    .cc-invoice-step-three .cc-invoice-section-heading {
+        align-items: flex-start;
+    }
+
+    .cc-invoice-step-three .cc-invoice-text-fields {
+        gap: 20px;
+    }
+
+    .cc-invoice-step-three .cc-invoice-textarea {
+        min-height: 110px;
+    }
+}

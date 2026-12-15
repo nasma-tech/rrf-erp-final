@@ -1083,7 +1083,6 @@ $(function () {
     }
 
     $("#marketer_id").trigger('change');
-    // $("#brand_id").trigger('change');
 
 
 });

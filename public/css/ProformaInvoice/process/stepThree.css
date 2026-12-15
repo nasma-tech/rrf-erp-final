@@ -1,0 +1,593 @@
+
+/* =====================================================
+   ERP - PRODUCT ALLOCATION PAGE
+   Theme: Navy / White / Soft Red
+===================================================== */
+
+.erp-allocation-page {
+    direction: rtl;
+    width: 100%;
+    color: #34445a;
+    font-size: 12px;
+}
+
+/* -------------------------
+   General Cards
+------------------------- */
+
+.erp-allocation-page > .row > .col-12 > .card,
+.erp-allocation-page .card.border {
+    border: 1px solid #e3e9f0 !important;
+    border-radius: 12px !important;
+    background: #fff;
+    box-shadow: 0 3px 14px rgba(20, 43, 73, .045) !important;
+    overflow: hidden;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.erp-allocation-page .card.border:hover {
+    border-color: #ccd7e4 !important;
+}
+
+.erp-allocation-page .card-header {
+    background: #f7f9fc;
+    border-bottom: 1px solid #e8edf3;
+    padding: 12px 15px !important;
+}
+
+.erp-allocation-page .card-body {
+    padding: 16px !important;
+}
+
+.erp-allocation-page .card-footer {
+    background: #fafbfd;
+    border-top: 1px solid #e9edf2 !important;
+    padding: 11px 15px !important;
+}
+
+/* -------------------------
+   Form Controls
+------------------------- */
+
+.erp-allocation-page .form-group {
+    margin-bottom: 12px;
+}
+
+.erp-allocation-page label {
+    display: block;
+    margin-bottom: 7px;
+    color: #344b67;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.erp-allocation-page .form-control {
+    min-height: 38px;
+    border: 1px solid #dce4ed;
+    border-radius: 8px;
+    background-color: #fff;
+    color: #263d59;
+    font-size: 12px;
+    box-shadow: none;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.erp-allocation-page .form-control:focus {
+    border-color: #42658e;
+    box-shadow: 0 0 0 3px rgba(41, 77, 119, .09);
+}
+
+.erp-allocation-page .form-control[readonly] {
+    background: #f5f7fa;
+    color: #53677f;
+    border-color: #e4e9ef;
+    cursor: default;
+}
+
+.erp-allocation-page .form-control:disabled {
+    background: #f0f3f7;
+    color: #9aa7b6;
+    border-color: #e7ebf0;
+    cursor: not-allowed;
+}
+
+.erp-allocation-page select.form-control {
+    cursor: pointer;
+}
+
+/* -------------------------
+   Select2
+------------------------- */
+
+.erp-allocation-page .select2-container {
+    width: 100% !important;
+}
+
+.erp-allocation-page .select2-container .select2-selection--single {
+    height: 38px;
+    border: 1px solid #dce4ed;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.erp-allocation-page .select2-container .select2-selection--single .select2-selection__rendered {
+    line-height: 36px;
+    padding-right: 12px;
+    padding-left: 30px;
+    color: #344b67;
+    font-size: 12px;
+}
+
+.erp-allocation-page .select2-container .select2-selection--single .select2-selection__arrow {
+    height: 36px;
+    right: auto;
+    left: 7px;
+}
+
+.erp-allocation-page .select2-container--default.select2-container--focus .select2-selection--single {
+    border-color: #42658e;
+}
+
+/* -------------------------
+   Section Dividers
+------------------------- */
+
+.erp-allocation-page .divider {
+    display: flex;
+    align-items: center;
+    margin: 15px 0 18px;
+}
+
+.erp-allocation-page .divider::before,
+.erp-allocation-page .divider::after {
+    background: #e5eaf0;
+}
+
+.erp-allocation-page .divider-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 13px;
+    color: #fff !important;
+    background: #142b49;
+    border-radius: 7px;
+    font-size: 11px !important;
+    font-weight: 700;
+    box-shadow: 0 3px 8px rgba(20, 43, 73, .13);
+}
+
+/* -------------------------
+   Tables
+------------------------- */
+
+.erp-allocation-page .table-responsive {
+    border-radius: 9px;
+}
+
+.erp-allocation-page table {
+    width: 100%;
+    margin-bottom: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 11px;
+    background: #fff;
+}
+
+.erp-allocation-page table thead.thead-dark th {
+    padding: 12px 9px;
+    color: #fff !important;
+    background: #142b49 !important;
+    border-color: #294361 !important;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.erp-allocation-page table thead th:first-child {
+    border-top-right-radius: 7px;
+}
+
+.erp-allocation-page table thead th:last-child {
+    border-top-left-radius: 7px;
+}
+
+.erp-allocation-page table tbody td {
+    padding: 10px 9px;
+    color: #42536a;
+    border-color: #edf0f4 !important;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.erp-allocation-page table tbody tr {
+    transition: background .18s ease;
+}
+
+.erp-allocation-page table tbody tr:hover {
+    background: #f5f8fc !important;
+}
+
+.erp-allocation-page table tbody tr:last-child td {
+    border-bottom: 1px solid #e8edf3;
+}
+
+.erp-allocation-page table .form-control {
+    min-width: 90px;
+    min-height: 34px;
+    padding: 5px 8px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.erp-allocation-page table .allocationEnteredAmountInput {
+    min-width: 105px;
+    color: #142b49;
+    background: #fff;
+    border-color: #b9c9dc;
+    font-weight: 700;
+}
+
+.erp-allocation-page table .allocationEnteredAmountInput:not(:disabled):focus {
+    border-color: #294d77;
+    background: #f9fbfe;
+}
+
+.erp-allocation-page table .badge {
+    padding: 6px 9px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+/* -------------------------
+   Buttons
+------------------------- */
+
+.erp-allocation-page .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 34px;
+    padding: 7px 13px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 700;
+    transition: all .2s ease;
+}
+
+.erp-allocation-page .btn i {
+    font-size: 15px;
+}
+
+.erp-allocation-page .btn-light-primary {
+    color: #fff !important;
+    background: #142b49 !important;
+    border: 1px solid #142b49 !important;
+}
+
+.erp-allocation-page .btn-light-primary:hover {
+    background: #203f63 !important;
+    border-color: #203f63 !important;
+    box-shadow: 0 4px 11px rgba(20, 43, 73, .18);
+    transform: translateY(-1px);
+}
+
+.erp-allocation-page .btn-light-secondary {
+    color: #435b77 !important;
+    background: #edf2f7 !important;
+    border: 1px solid #e0e7ef !important;
+}
+
+.erp-allocation-page .btn-light-secondary:hover {
+    color: #142b49 !important;
+    background: #e2eaf3 !important;
+}
+
+.erp-allocation-page .btn-light-danger {
+    color: #bd4851 !important;
+    background: #fff1f1 !important;
+    border: 1px solid #f3d9db !important;
+}
+
+.erp-allocation-page .btn-light-danger:hover {
+    color: #fff !important;
+    background: #c94b50 !important;
+    border-color: #c94b50 !important;
+}
+
+.erp-allocation-page .btn-success {
+    color: #fff;
+    background: #21865b;
+    border-color: #21865b;
+}
+
+.erp-allocation-page .btn-success:hover {
+    background: #176e49;
+    border-color: #176e49;
+    box-shadow: 0 4px 11px rgba(33, 134, 91, .16);
+}
+
+/* -------------------------
+   Product Part Cards
+------------------------- */
+
+.erp-allocation-page .card-header h6 {
+    color: #203b5c;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.erp-allocation-page .card-header .avatar {
+    width: 39px;
+    height: 39px;
+    border-radius: 10px;
+    background: #eaf0f7;
+}
+
+.erp-allocation-page .card-header .avatar i {
+    color: #294d77 !important;
+}
+
+.erp-allocation-page .card-header .badge {
+    padding: 5px 8px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.erp-allocation-page .card-body > .border.rounded {
+    border-color: #e5eaf0 !important;
+    border-radius: 9px !important;
+    background: #fafbfd;
+}
+
+.erp-allocation-page .card-body > .border.rounded small {
+    color: #8391a3;
+    font-size: 10px;
+}
+
+.erp-allocation-page .card-body > .border.rounded .font-weight-bold {
+    color: #304966;
+    font-size: 12px;
+}
+
+.erp-allocation-page .card-body > .border.rounded > .row i {
+    color: #294d77 !important;
+}
+
+/* -------------------------
+   Packaging Conversion
+------------------------- */
+
+.erp-allocation-page .card-body > .row.align-items-center > [class*="col-"] > .border.rounded {
+    height: 100%;
+    padding: 16px 12px !important;
+    border: 1px solid #e3e9f0 !important;
+    border-radius: 10px !important;
+    background: #f9fbfd;
+    transition: border-color .2s ease, background .2s ease;
+}
+
+.erp-allocation-page .card-body > .row.align-items-center > [class*="col-"] > .border.rounded:hover {
+    border-color: #bdccdc !important;
+    background: #fff;
+}
+
+.erp-allocation-page .card-body > .row.align-items-center > [class*="col-"] > .border.rounded p {
+    color: #7d8da1;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.erp-allocation-page .card-body > .row.align-items-center > [class*="col-"] > .border.rounded h3 {
+    margin-top: 8px;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.erp-allocation-page .card-body > .row.align-items-center > [class*="col-"] > .border.rounded small {
+    color: #8794a5;
+    font-size: 10px;
+}
+
+.erp-allocation-page .card-body > .row.align-items-center > .col-md-2 h6 {
+    color: #294d77;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.erp-allocation-page .card-body > .row.align-items-center > .col-md-2 i {
+    color: #294d77 !important;
+}
+
+/* -------------------------
+   Conversion Documents
+------------------------- */
+
+.erp-allocation-page .card-body > .border.rounded.mt-2 {
+    border-color: #e5eaf0 !important;
+    border-radius: 9px !important;
+    background: #fafbfd;
+}
+
+.erp-allocation-page .card-body > .border.rounded.mt-2 h6 {
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.erp-allocation-page .card-body > .border.rounded.mt-2 small {
+    color: #8492a3;
+    font-size: 10px;
+}
+
+/* -------------------------
+   Empty States
+------------------------- */
+
+.erp-allocation-page .cc-convert-card {
+    border: 1px dashed #d7e0ea !important;
+    border-radius: 11px !important;
+    background: #f9fbfd;
+    box-shadow: none !important;
+}
+
+.erp-allocation-page .cc-convert-info {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 7px 3px;
+}
+
+.erp-allocation-page .cc-convert-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 43px;
+    width: 43px;
+    height: 43px;
+    color: #294d77;
+    background: #eaf0f7;
+    border-radius: 11px;
+    font-size: 23px;
+}
+
+.erp-allocation-page .cc-convert-text h6 {
+    margin-bottom: 5px;
+    color: #304966;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.erp-allocation-page .cc-convert-text small {
+    color: #8996a6;
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+/* -------------------------
+   Information Alert
+------------------------- */
+
+.erp-allocation-page .alert-info {
+    padding: 14px 16px;
+    color: #435b76;
+    background: #f0f5fa;
+    border: 1px solid #dce7f1;
+    border-right: 4px solid #294d77;
+    border-radius: 9px;
+}
+
+.erp-allocation-page .alert-info > div > i {
+    color: #294d77;
+    font-size: 21px;
+}
+
+.erp-allocation-page .alert-info strong {
+    color: #203b5c;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.erp-allocation-page .alert-info p {
+    color: #6f8094;
+    font-size: 11px;
+    line-height: 2;
+}
+
+/* -------------------------
+   Product Badges
+------------------------- */
+
+.erp-allocation-page .badge-light-primary {
+    color: #315579;
+    background: #eaf1f8;
+}
+
+.erp-allocation-page .badge-light-success {
+    color: #24744f;
+    background: #e8f5ee;
+}
+
+.erp-allocation-page .badge-light-secondary {
+    color: #748396;
+    background: #eef1f4;
+}
+
+/* -------------------------
+   Checkbox
+------------------------- */
+
+.erp-allocation-page .checkbox label {
+    min-height: 17px;
+    margin-bottom: 0;
+}
+
+.erp-allocation-page .checkbox input:disabled + label {
+    opacity: .65;
+    cursor: not-allowed;
+}
+
+/* -------------------------
+   Responsive
+------------------------- */
+
+@media (max-width: 768px) {
+
+    .erp-allocation-page .card-body {
+        padding: 12px !important;
+    }
+
+    .erp-allocation-page .card-header {
+        padding: 10px !important;
+    }
+
+    .erp-allocation-page .card-footer {
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .erp-allocation-page .card-footer .btn {
+        flex: 1;
+    }
+
+    .erp-allocation-page table {
+        min-width: 850px;
+    }
+
+    .erp-allocation-page .card-body > .row.align-items-center > [class*="col-"] > .border.rounded {
+        margin-bottom: 8px;
+    }
+
+    .erp-allocation-page .cc-convert-info {
+        align-items: flex-start;
+    }
+
+    .erp-allocation-page .card-header .d-flex {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .erp-allocation-page .btn {
+        padding: 7px 9px;
+        font-size: 10px;
+    }
+
+    .erp-allocation-page .divider-text {
+        padding: 6px 10px;
+    }
+
+    .erp-allocation-page .cc-convert-icon {
+        flex-basis: 37px;
+        width: 37px;
+        height: 37px;
+        font-size: 20px;
+    }
+
+    .erp-allocation-page .card-body > .row.align-items-center > [class*="col-"] > .border.rounded h3 {
+        font-size: 20px;
+    }
+}

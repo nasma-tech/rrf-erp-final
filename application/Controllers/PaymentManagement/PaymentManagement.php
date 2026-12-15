@@ -59,7 +59,9 @@ class PaymentManagement extends ControllerScheme
         view->setPluralName(self::pluralName);
         view->ui([
             'js/PaymentManagement/add-PaymentManagement'
-        ], [],
+        ], [
+            'css/PaymentManagement/add-PaymentManagement'
+        ],
             [
 //                'bankAccounts' => BankAccountModel::query()->where('bank_list_id', '!=', 0)->get(),
 //                'bankList' => new BankListModel()
@@ -83,7 +85,7 @@ class PaymentManagement extends ControllerScheme
 
     public function viewIndex($id): void
     {
-        $_ENV['APP_DEBUG'] = 1;
+        
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
@@ -96,49 +98,7 @@ class PaymentManagement extends ControllerScheme
         ])->display('PaymentManagement/view-PaymentManagement.tpl');
     }
 
-//    public function viewIndex($id)
-//    {
-//        $cartable = new \Cartable();
-//
-//        $cartable->setRequestId(222);
-//        $cartable->setDataModel(new colorsModel());
-//
-//        $getCartableCirculationLog = $cartable->getCartableCirculationLog();
-//        $statusDictionary = [
-//            0 => [
-//                'label' => "در انتظار بررسی",
-//                'bs-color' => "info",
-//            ],
-//            1 => [
-//                'label' => "تایید نهایی",
-//                'bs-color' => "success",
-//            ],
-//            2 => [
-//                'label' => "عدم تایید",
-//                'bs-color' => "danger",
-//            ],
-//            3 => [
-//                'label' => "در انتظار بررسی مجدد",
-//                'bs-color' => "warning",
-//            ],
-//        ];
-//
-//        view->setPageTitle(self::pluralName);
-//        view->setSingleName(self::singleName);
-//        view->setPluralName(self::pluralName);
-//        view->setModel($this->defaultModel::query()->find($id));
-//        view->ui([
-//            //'js/PaymentManagement/edit-PaymentManagement'
-//        ], [], [
-//            'getCartableCirculationLog' => $getCartableCirculationLog,
-//            'statusDictionary' => $statusDictionary
-//        ])->display('PaymentManagement/view-PaymentManagement.tpl');
-//    }
-
-    /**
-     * @throws \Exception
-     */
-    public function add()
+    public function add(): void
     {
         $this->validateCSRF();
         $request = $this->requestArray();
@@ -192,6 +152,7 @@ class PaymentManagement extends ControllerScheme
                             'cheque_document' => $document
                         ]);
                         $arrayFill = [
+                            'contact_id' => $request['contact_id'],
                             'payment_method_id' => $request['payment_method_id'],
                             'cheque_management_id' => $lastId,
                             'user_id' => userObject()->userId,
@@ -200,7 +161,8 @@ class PaymentManagement extends ControllerScheme
                         if ($add) {
                             Response::success([
                                 'paymentId' => $add->id,
-                                'amount' => $addCheque->cheque_amount
+                                'amount' => $addCheque->cheque_amount,
+                                'contactId'=>$add->contact_id
                             ], 'چک با موفقیت ثبت شد');
                         } else {
                             Response::error('خطا در ثبت چک');
@@ -209,6 +171,7 @@ class PaymentManagement extends ControllerScheme
                     break;
                 default:
                     $arrayFill = [
+                        'contact_id' => $request['contact_id'],
                         'payment_method_id' => $request['payment_method_id'],
                         'bank_account_id' => $request['bank_account_id'],
                         'reference_no' => persianTextNormalizer->persianNumberToEnglish($request['reference_no']),
@@ -225,7 +188,8 @@ class PaymentManagement extends ControllerScheme
                         ]);
                         Response::success([
                             'paymentId' => $add->id,
-                            'amount' => $add->amount_paid
+                            'amount' => $add->amount_paid,
+                            'contactId'=>$add->contact_id
                         ], 'واریزی با موفقیت ثبت شد');
                     }
                     break;
@@ -245,7 +209,8 @@ class PaymentManagement extends ControllerScheme
 
     public function getPayments(): void
     {
-        $get = $this->defaultModel::byPermission()->get();
+        $contactId = $this->requestArray()['contactId'];
+        $get = $this->defaultModel::byPermission()->where('contact_id',$contactId)->get();
         $result = [];
         $getType = PaymentAllocationTypeModel::all();
         $allocation = new PaymentAllocation();

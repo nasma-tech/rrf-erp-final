@@ -34,9 +34,17 @@ $(function () {
     };
     $(".outBandAmount").on('input', function () {
         let $row = $(this).closest('tr').find('td');
+        let exitValue = parseFloat($(this).val().replaceAll(',',''));
+        let allocationAmount = parseFloat($row.eq(0).find('.allocationAmount').val());
         let partId = $row.eq(0).find('.finalUnitPrice').data('part');
-        sumAll(partId)
+        if (allocationAmount < exitValue){
+            $(this).val(allocationAmount.toLocaleString())
+            customAlert('warning','بیشتر از مقدار اولیه تخصیص نمیتوانید وارد کنید')
+        }else {
+            sumAll(partId)
+        }
     }).priceInput()
+
     $(".outBandAmount").each(function () {
         let $row = $(this).closest('tr').find('td');
         let partId = $row.eq(0).find('.finalUnitPrice').data('part');
@@ -45,7 +53,6 @@ $(function () {
     $(document).on('input', '.outBandAmount', function () {
         let max = parseFloat($(this).attr('max'));
         let value = parseFloat($(this).val());
-
         if (value > max) {
             $(this).val(max);
         }

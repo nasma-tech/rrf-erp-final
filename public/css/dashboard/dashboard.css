@@ -1,80 +1,124 @@
-/* Dashboard */
+/* =========================================================
+   ERP Dashboard
+   Theme: Navy / White / Soft Gray
+   Compatible with the existing Smarty markup.
+   ========================================================= */
+
+/* -------------------------
+   1. Theme variables
+------------------------- */
 .cc-dashboard {
+    --erp-navy: #142b49;
+    --erp-navy-2: #1d3b60;
+    --erp-blue: #315b8b;
+    --erp-red: #d94b55;
+    --erp-text: #26384f;
+    --erp-muted: #8290a3;
+    --erp-border: #e8edf3;
+    --erp-surface: #f7f9fc;
+    --erp-white: #ffffff;
+    --erp-shadow: 0 3px 14px rgba(20, 43, 73, .045);
+    --erp-shadow-hover: 0 9px 24px rgba(20, 43, 73, .085);
+
     direction: rtl;
+    color: var(--erp-text);
+}
+
+.cc-dashboard,
+.cc-dashboard * {
+    box-sizing: border-box;
 }
 
 .cc-dashboard .card {
-    border: 1px solid #e9edf3;
-    border-radius: 12px;
+    border: 1px solid var(--erp-border);
+    border-radius: 14px;
     overflow: hidden;
+    box-shadow: var(--erp-shadow);
+    background: var(--erp-white);
 }
 
-/* Profile */
+/* -------------------------
+   2. Profile
+------------------------- */
 .cc-dashboard-profile {
     position: relative;
+    height: 100%;
     text-align: center;
+    background: var(--erp-white);
 }
 
 .cc-dashboard-profile-header {
-    height: 115px;
-    background: linear-gradient(120deg, #172b4d, #263f68);
     position: relative;
+    height: 112px;
+    background: linear-gradient(125deg, var(--erp-navy), #29496f);
 }
 
-.cc-dashboard-profile-header:after {
-    content: '';
+.cc-dashboard-profile-header::after {
     position: absolute;
-    width: 100%;
-    height: 4px;
-    bottom: 0;
     right: 0;
-    background: linear-gradient(90deg, #e53935, #ff7676);
-}
-
-.cc-dashboard-avatar {
-    width: 104px;
-    height: 104px;
-    padding: 5px;
-    background: #fff;
-    border-radius: 50%;
-    margin: -52px auto 12px;
-    position: relative;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, .12);
-}
-
-.cc-dashboard-avatar img {
+    bottom: 0;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 50%;
+    height: 3px;
+    content: "";
+    background: linear-gradient(90deg, var(--erp-red), #f28a8f);
 }
 
 .cc-dashboard-profile-body {
-    padding: 0 18px 20px;
+    padding: 0 20px 22px;
+}
+
+.cc-dashboard-avatar {
+    position: relative;
+    width: 104px;
+    height: 104px;
+    margin: -52px auto 13px;
+    padding: 5px;
+    border: 1px solid rgba(20, 43, 73, .07);
+    border-radius: 50%;
+    background: var(--erp-white);
+    box-shadow: 0 5px 18px rgba(20, 43, 73, .13);
+}
+
+.cc-dashboard-avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
 }
 
 .cc-dashboard-profile-name {
-    font-size: 17px;
-    font-weight: 700;
-    color: #253858;
-    margin-bottom: 6px;
+    margin: 0 0 8px;
+    color: var(--erp-navy);
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.7;
 }
 
 .cc-dashboard-profile-role {
-    display: inline-block;
-    color: #64748b;
-    background: #f1f5f9;
-    border-radius: 20px;
-    padding: 5px 13px;
-    font-size: 11px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     margin-bottom: 20px;
+    padding: 6px 13px;
+    border: 1px solid #e8edf4;
+    border-radius: 30px;
+    background: #f4f7fb;
+    color: #63748a;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.cc-dashboard-profile-role i {
+    color: var(--erp-blue);
+    font-size: 15px;
 }
 
 .cc-dashboard-profile-stats {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    border-top: 1px solid #edf0f4;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     padding-top: 17px;
+    border-top: 1px solid var(--erp-border);
 }
 
 .cc-dashboard-profile-stat {
@@ -82,137 +126,147 @@
     flex-direction: column;
     align-items: center;
     gap: 5px;
-    color: #64748b;
+    color: var(--erp-muted);
     font-size: 11px;
 }
 
 .cc-dashboard-profile-stat:not(:last-child) {
-    border-left: 1px solid #edf0f4;
+    border-left: 1px solid var(--erp-border);
 }
 
 .cc-dashboard-profile-stat i {
-    font-size: 21px;
-    color: #38577f;
+    color: var(--erp-blue);
+    font-size: 20px;
 }
 
 .cc-dashboard-profile-stat strong {
+    color: var(--erp-navy);
     font-size: 15px;
-    color: #253858;
+    font-weight: 800;
 }
 
-/* Cartable */
+/* -------------------------
+   3. Cartable and tabs
+------------------------- */
 .cc-dashboard-cartable {
     min-height: 430px;
+    height: 100%;
 }
 
 .cc-dashboard-cartable-header {
     padding: 19px 20px 0;
-    border-bottom: 1px solid #edf0f4;
+    border-bottom: 1px solid var(--erp-border);
+    background: #fff;
 }
 
 .cc-dashboard-section-title {
     display: flex;
     align-items: center;
     gap: 9px;
-    color: #253858;
-    font-size: 15px;
-    font-weight: 700;
-    margin-bottom: 17px;
+    margin-bottom: 16px;
+    color: var(--erp-navy);
+    font-size: 14px;
+    font-weight: 800;
 }
 
 .cc-dashboard-section-title i {
+    color: var(--erp-blue);
     font-size: 21px;
-    color: #38577f;
 }
 
 .cc-dashboard-tabs {
     display: flex;
     flex-wrap: wrap;
     gap: 5px;
-    border-bottom: 0;
+    margin: 0;
+    border: 0;
 }
 
 .cc-dashboard-tabs .nav-item {
-    margin-bottom: 0;
+    margin: 0;
 }
 
 .cc-dashboard-tabs .nav-link {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 7px;
-    padding: 12px 14px;
+    padding: 11px 13px;
     border: 0;
     border-radius: 8px 8px 0 0;
-    color: #64748b;
-    font-size: 12px;
-    font-weight: 600;
-    transition: all .2s ease;
-    position: relative;
+    background: transparent;
+    color: #718096;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: background .2s ease, color .2s ease;
 }
 
 .cc-dashboard-tabs .nav-link i {
-    font-size: 17px;
+    font-size: 16px;
 }
 
 .cc-dashboard-tabs .nav-link:hover {
-    color: #253858;
     background: #f5f7fa;
+    color: var(--erp-navy);
 }
 
 .cc-dashboard-tabs .nav-link.active {
-    color: #24466f;
     background: #f0f5fb;
+    color: var(--erp-navy);
 }
 
-.cc-dashboard-tabs .nav-link.active:after {
-    content: '';
+.cc-dashboard-tabs .nav-link.active::after {
     position: absolute;
-    bottom: 0;
     right: 0;
+    bottom: 0;
     width: 100%;
     height: 3px;
-    background: #315b8b;
     border-radius: 3px 3px 0 0;
+    background: var(--erp-blue);
+    content: "";
 }
 
 .cc-dashboard-tab-count {
-    min-width: 19px;
-    height: 19px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border-radius: 20px;
+    min-width: 19px;
+    height: 19px;
     padding: 0 5px;
+    border-radius: 20px;
     background: #e9eef5;
     color: #52657e;
     font-size: 10px;
-    font-weight: 700;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
 }
 
 .cc-dashboard-tabs .nav-link.active .cc-dashboard-tab-count {
-    background: #315b8b;
+    background: var(--erp-blue);
     color: #fff;
 }
 
 .cc-dashboard-table-wrapper {
-    padding: 18px 20px 20px;
+    padding: 17px 20px 20px;
 }
 
 .cc-dashboard-table {
     margin-bottom: 0;
     border-collapse: separate;
     border-spacing: 0;
-    font-size: 12px;
+    color: var(--erp-text);
+    font-size: 11px;
 }
 
 .cc-dashboard-table thead th {
-    background: #f4f6f9;
+    padding: 12px 10px;
+    border-top: 1px solid var(--erp-border);
+    border-bottom: 1px solid var(--erp-border);
+    background: #f3f6fa;
     color: #52657e;
-    font-weight: 700;
-    font-size: 11px;
-    padding: 13px 10px;
-    border-top: 1px solid #e9edf3;
-    border-bottom: 1px solid #e9edf3;
+    font-size: 10px;
+    font-weight: 800;
     white-space: nowrap;
 }
 
@@ -225,31 +279,36 @@
 }
 
 .cc-dashboard-table tbody td {
-    padding: 12px 10px;
-    vertical-align: middle;
-    color: #475569;
-    border-bottom: 1px solid #edf0f4;
+    padding: 11px 10px;
     border-top: 0;
+    border-bottom: 1px solid #edf1f5;
+    color: #526176;
+    vertical-align: middle;
     white-space: nowrap;
 }
 
 .cc-dashboard-table tbody tr {
-    transition: background .2s ease;
+    transition: background .18s ease;
 }
 
 .cc-dashboard-table tbody tr:hover {
-    background: #f8fafc;
+    background: #f7f9fc;
 }
 
 .cc-dashboard-view-btn {
-    width: 32px;
-    height: 32px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border-radius: 8px !important;
+    width: 32px;
+    height: 32px;
     padding: 0;
+    border-radius: 8px !important;
     box-shadow: none !important;
+    transition: transform .2s ease, background .2s ease;
+}
+
+.cc-dashboard-view-btn:hover {
+    transform: translateY(-1px);
 }
 
 .cc-dashboard-view-btn i {
@@ -257,110 +316,76 @@
 }
 
 .cc-dashboard-empty {
-    padding: 45px 15px !important;
+    padding: 42px 15px !important;
+    color: #91a0b2 !important;
     text-align: center;
-    color: #94a3b8 !important;
     white-space: normal !important;
 }
 
 .cc-dashboard-empty i {
     display: block;
-    font-size: 35px;
-    margin-bottom: 10px;
-    color: #cbd5e1;
+    margin-bottom: 9px;
+    color: #c5cfda;
+    font-size: 34px;
 }
 
 .cc-dashboard-empty span {
-    font-size: 12px;
+    font-size: 11px;
 }
 
-@media (max-width: 767px) {
-    .cc-dashboard-profile {
-        margin-bottom: 15px;
-    }
-
-    .cc-dashboard-cartable-header {
-        padding: 15px 12px 0;
-    }
-
-    .cc-dashboard-tabs {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        white-space: nowrap;
-    }
-
-    .cc-dashboard-tabs .nav-link {
-        padding: 11px 10px;
-    }
-
-    .cc-dashboard-table-wrapper {
-        padding: 12px;
-    }
-
-    .cc-dashboard-table {
-        min-width: 750px;
-    }
-}
-
-
-/* ==========================================
-   Dashboard - Sales Statistics
-========================================== */
-
-/* Section Heading */
+/* -------------------------
+   4. Section headings
+------------------------- */
 .cc-dashboard-stats-heading {
     display: flex;
     align-items: center;
     gap: 12px;
-    margin: 12px 0 17px;
-    position: relative;
+    margin: 10px 0 18px;
 }
 
 .cc-dashboard-stats-heading-icon {
-    width: 44px;
-    height: 44px;
-    flex-shrink: 0;
     display: flex;
+    flex: 0 0 44px;
     align-items: center;
     justify-content: center;
-    border-radius: 13px;
-    font-size: 23px;
-    position: relative;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    font-size: 22px;
 }
 
 .cc-dashboard-stats-heading-icon.today {
-    color: #2563eb;
-    background: linear-gradient(135deg, #eaf2ff, #dbeafe);
-    box-shadow: 0 4px 12px rgba(37, 99, 235, .09);
+    background: #edf4ff;
+    color: #2f6fc5;
 }
 
 .cc-dashboard-stats-heading-icon.month {
-    color: #7c3aed;
-    background: linear-gradient(135deg, #f3eaff, #e9ddff);
-    box-shadow: 0 4px 12px rgba(124, 58, 237, .09);
+    background: #f3efff;
+    color: #7954c7;
 }
 
 .cc-dashboard-stats-heading h5 {
-    margin: 0 0 5px;
-    font-size: 15px;
+    margin: 0 0 4px;
+    color: var(--erp-navy);
+    font-size: 14px;
     font-weight: 800;
-    color: #263b59;
 }
 
 .cc-dashboard-stats-heading p {
     margin: 0;
-    color: #8b9bb0;
-    font-size: 11px;
+    color: var(--erp-muted);
+    font-size: 10px;
 }
 
-/* Statistics Grid */
+/* -------------------------
+   5. Statistics cards
+------------------------- */
 .cc-dashboard-stats-grid {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 14px;
+    gap: 12px;
 }
 
-/* Statistic Card */
 .cc-dashboard-stat-card {
     --stat-color: #3b82f6;
     --stat-bg: #eff6ff;
@@ -369,139 +394,127 @@
 
     position: relative;
     min-width: 0;
-    padding: 17px 16px 14px;
-    background: #fff;
-    border: 1px solid #edf0f5;
-    border-radius: 14px;
-    box-shadow: 0 3px 13px rgba(37, 54, 79, .045);
+    padding: 15px 14px 13px;
     overflow: hidden;
-    transition: transform .25s ease,
-    box-shadow .25s ease,
-    border-color .25s ease;
+    border: 1px solid #e9eef4;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 2px 9px rgba(20, 43, 73, .035);
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
 }
 
-/* Top accent */
-.cc-dashboard-stat-card:before {
-    content: '';
+.cc-dashboard-stat-card::before {
     position: absolute;
     top: 0;
     right: 0;
     width: 100%;
     height: 3px;
-    background: linear-gradient(
-            90deg,
-            transparent 0%,
-            var(--stat-color) 100%
-    );
-    opacity: .85;
+    background: var(--stat-color);
+    content: "";
+    opacity: .8;
 }
 
-/* Decorative background */
-.cc-dashboard-stat-card:after {
-    content: '';
+.cc-dashboard-stat-card::after {
     position: absolute;
-    left: -28px;
-    bottom: -43px;
+    left: -35px;
+    bottom: -48px;
     width: 105px;
     height: 105px;
     border-radius: 50%;
     background: var(--stat-bg);
-    opacity: .55;
+    content: "";
+    opacity: .65;
     pointer-events: none;
-    transition: transform .3s ease;
+    transition: transform .25s ease;
 }
 
 .cc-dashboard-stat-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-3px);
     border-color: var(--stat-border);
-    box-shadow: 0 10px 25px rgba(37, 54, 79, .09);
+    box-shadow: 0 8px 19px rgba(20, 43, 73, .075);
 }
 
-.cc-dashboard-stat-card:hover:after {
-    transform: scale(1.3);
+.cc-dashboard-stat-card:hover::after {
+    transform: scale(1.15);
 }
 
-/* Colors */
 .cc-dashboard-stat-card.blue {
-    --stat-color: #3b82f6;
+    --stat-color: #4385dc;
     --stat-bg: #eff6ff;
-    --stat-border: #bfdbfe;
-    --stat-text: #2563eb;
+    --stat-border: #cfe1fa;
+    --stat-text: #2869bb;
 }
 
 .cc-dashboard-stat-card.purple {
-    --stat-color: #8b5cf6;
+    --stat-color: #8b68d5;
     --stat-bg: #f5f0ff;
-    --stat-border: #ddd0ff;
-    --stat-text: #7c3aed;
+    --stat-border: #e1d6fa;
+    --stat-text: #7650bd;
 }
 
 .cc-dashboard-stat-card.green {
-    --stat-color: #16a34a;
-    --stat-bg: #ecfdf3;
-    --stat-border: #bbf7d0;
-    --stat-text: #15803d;
+    --stat-color: #279b67;
+    --stat-bg: #edf9f2;
+    --stat-border: #ccebd9;
+    --stat-text: #208456;
 }
 
 .cc-dashboard-stat-card.orange {
-    --stat-color: #f59e0b;
-    --stat-bg: #fff7e8;
-    --stat-border: #fde2a7;
-    --stat-text: #d97706;
+    --stat-color: #dc9632;
+    --stat-bg: #fff7e9;
+    --stat-border: #f4e1bd;
+    --stat-text: #bd7b1e;
 }
 
 .cc-dashboard-stat-card.teal {
-    --stat-color: #0d9488;
-    --stat-bg: #e9fbf8;
-    --stat-border: #a7f3e8;
-    --stat-text: #0f766e;
+    --stat-color: #15988e;
+    --stat-bg: #eaf9f7;
+    --stat-border: #c5ebe6;
+    --stat-text: #117d75;
 }
 
-/* Card Top */
 .cc-dashboard-stat-top {
+    position: relative;
+    z-index: 1;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    position: relative;
-    z-index: 1;
 }
 
 .cc-dashboard-stat-top > span {
     color: #64748b;
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 700;
 }
 
-/* Icon */
 .cc-dashboard-stat-icon {
-    width: 39px;
-    height: 39px;
-    flex-shrink: 0;
     display: flex;
+    flex: 0 0 37px;
     align-items: center;
     justify-content: center;
-    border-radius: 12px;
+    width: 37px;
+    height: 37px;
+    border: 1px solid rgba(0, 0, 0, .025);
+    border-radius: 11px;
     background: var(--stat-bg);
     color: var(--stat-text);
-    font-size: 21px;
-    border: 1px solid rgba(0, 0, 0, .025);
-    transition: transform .25s ease;
+    font-size: 20px;
+    transition: transform .2s ease;
 }
 
 .cc-dashboard-stat-card:hover .cc-dashboard-stat-icon {
-    transform: rotate(-7deg) scale(1.08);
+    transform: scale(1.06);
 }
 
-/* Number */
 .cc-dashboard-stat-value {
     position: relative;
     z-index: 1;
-    margin-top: 17px;
-    color: #263b59;
-    font-size: 27px;
+    margin-top: 15px;
+    color: var(--erp-navy);
+    font-size: 25px;
     font-weight: 800;
-    line-height: 1.3;
+    line-height: 1.35;
     direction: ltr;
     text-align: right;
     font-variant-numeric: tabular-nums;
@@ -509,93 +522,41 @@
 }
 
 .cc-dashboard-stat-value.amount {
-    font-size: 19px;
-    letter-spacing: -.4px;
+    font-size: 18px;
+    letter-spacing: -.3px;
 }
 
-/* Footer */
 .cc-dashboard-stat-footer {
     position: relative;
     z-index: 1;
     display: flex;
     align-items: center;
     gap: 6px;
-    margin-top: 13px;
-    padding-top: 11px;
-    border-top: 1px dashed #e9edf3;
-    color: #94a3b8;
-    font-size: 10px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed #e8edf3;
+    color: #8b98a9;
+    font-size: 9px;
 }
 
-.cc-dashboard-stat-footer:before {
-    content: '';
+.cc-dashboard-stat-footer::before {
+    flex: 0 0 6px;
     width: 6px;
     height: 6px;
-    flex-shrink: 0;
     border-radius: 50%;
     background: var(--stat-color);
+    content: "";
 }
 
-/* Responsive */
-@media (max-width: 1199px) {
-    .cc-dashboard-stats-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 767px) {
-    .cc-dashboard-sales {
-        margin-top: 15px;
-    }
-
-    .cc-dashboard-stats-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-    }
-
-    .cc-dashboard-stat-card {
-        padding: 14px 12px 12px;
-    }
-
-    .cc-dashboard-stat-top > span {
-        font-size: 10px;
-    }
-
-    .cc-dashboard-stat-icon {
-        width: 34px;
-        height: 34px;
-        font-size: 19px;
-    }
-
-    .cc-dashboard-stat-value {
-        font-size: 23px;
-        margin-top: 13px;
-    }
-
-    .cc-dashboard-stat-value.amount {
-        font-size: 16px;
-    }
-
-    .cc-dashboard-stat-footer {
-        font-size: 9px;
-    }
-}
-
-@media (max-width: 380px) {
-    .cc-dashboard-stats-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-
-/*قیف*/
-
+/* -------------------------
+   6. Sales funnel
+------------------------- */
 .sales-funnel-card {
+    padding: 21px;
+    border: 1px solid var(--erp-border, #e8edf3);
+    border-radius: 14px;
     background: #fff;
-    border: 1px solid #e9edf3;
-    border-radius: 12px;
-    padding: 22px;
-    box-shadow: 0 3px 15px rgba(30, 42, 70, .04);
+    box-shadow: var(--erp-shadow, 0 3px 14px rgba(20, 43, 73, .045));
     direction: rtl;
     font-family: inherit;
 }
@@ -604,145 +565,153 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 28px;
+    gap: 12px;
+    margin-bottom: 23px;
 }
 
 .sales-funnel-title {
     display: flex;
     align-items: center;
     gap: 9px;
-    font-size: 15px;
-    font-weight: 700;
-    color: #27364b;
+    color: #26384f;
+    font-size: 14px;
+    font-weight: 800;
 }
 
 .sales-funnel-title i {
-    font-size: 22px;
-    color: #4056a1;
+    color: #315b8b;
+    font-size: 21px;
 }
 
 .sales-funnel-period {
-    background: #edf2ff;
-    color: #4056a1;
-    padding: 6px 13px;
-    border-radius: 6px;
-    font-size: 11px;
-    font-weight: 600;
+    padding: 6px 11px;
+    border: 1px solid #e1eaf5;
+    border-radius: 7px;
+    background: #f1f6fc;
+    color: #315b8b;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
 }
 
 .sales-funnel-steps {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 9px;
 }
 
 .sales-funnel-step {
-    flex: 1;
+    flex: 1 1 0;
     min-width: 0;
+    padding: 16px 7px;
+    border: 1px solid #e9eef4;
+    border-radius: 11px;
+    background: #f8fafc;
     text-align: center;
-    background: #f8f9fc;
-    border: 1px solid #edf0f5;
-    border-radius: 10px;
-    padding: 17px 8px;
-    transition: all .25s ease;
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
 }
 
 .sales-funnel-step:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 5px 15px rgba(30, 42, 70, .08);
+    transform: translateY(-2px);
+    border-color: #d8e2ee;
+    box-shadow: 0 6px 15px rgba(20, 43, 73, .06);
 }
 
 .sales-funnel-icon {
-    width: 43px;
-    height: 43px;
-    border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 0 auto 12px;
+    width: 42px;
+    height: 42px;
+    margin: 0 auto 11px;
+    border-radius: 11px;
 }
 
 .sales-funnel-icon i {
-    font-size: 23px;
+    font-size: 22px;
 }
 
 .funnel-blue {
-    background: #e8f0ff;
+    background: #eaf2ff;
     color: #3674db;
 }
 
 .funnel-purple {
-    background: #f0eaff;
+    background: #f1ebff;
     color: #8052d5;
 }
 
 .funnel-orange {
-    background: #fff1df;
-    color: #e8952c;
+    background: #fff4e5;
+    color: #d98a24;
 }
 
 .funnel-green {
-    background: #e3f7ed;
-    color: #20a46b;
+    background: #e9f7ef;
+    color: #219765;
 }
 
 .sales-funnel-label {
-    color: #68768a;
-    font-size: 12px;
-    font-weight: 600;
-    margin-bottom: 9px;
+    margin-bottom: 8px;
+    color: #68788e;
+    font-size: 11px;
+    font-weight: 700;
     white-space: nowrap;
 }
 
 .sales-funnel-count {
-    font-size: 25px;
+    color: #26384f;
+    font-size: 24px;
     font-weight: 800;
-    color: #28364b;
-    direction: ltr;
     line-height: 1.4;
+    direction: ltr;
+    font-variant-numeric: tabular-nums;
 }
 
 .sales-funnel-description {
-    font-size: 10px;
-    color: #98a3b3;
     margin-top: 5px;
+    color: #96a2b1;
+    font-size: 9px;
 }
 
 .sales-funnel-arrow {
     display: flex;
+    flex: 0 0 42px;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-width: 45px;
-    color: #a0aabd;
     gap: 4px;
+    color: #a0adbc;
 }
 
 .sales-funnel-arrow i {
-    font-size: 25px;
+    font-size: 23px;
 }
 
 .sales-funnel-rate {
-    font-size: 12px;
+    color: #218b61;
+    font-size: 11px;
     font-weight: 800;
-    color: #16a36a;
     direction: ltr;
+    font-variant-numeric: tabular-nums;
 }
 
 .sales-funnel-footer {
-    margin-top: 22px;
-    padding-top: 17px;
+    margin-top: 20px;
+    padding-top: 15px;
     border-top: 1px solid #edf0f5;
 }
 
 .sales-funnel-total {
-    background: linear-gradient(135deg, #f1f7ff, #f2f9f6);
-    border-radius: 9px;
-    padding: 13px 17px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 12px;
+    padding: 13px 16px;
+    border: 1px solid #e5edf4;
+    border-radius: 10px;
+    background: #f6f9fc;
 }
 
 .sales-funnel-total div {
@@ -753,51 +722,35 @@
 
 .sales-funnel-total span {
     color: #34445b;
-    font-size: 12px;
-    font-weight: 700;
+    font-size: 11px;
+    font-weight: 800;
 }
 
 .sales-funnel-total small {
-    font-size: 10px;
     color: #8995a6;
+    font-size: 9px;
 }
 
 .sales-funnel-total strong {
-    font-size: 25px;
-    color: #16a36a;
+    color: #218b61;
+    font-size: 24px;
+    font-weight: 800;
     direction: ltr;
+    font-variant-numeric: tabular-nums;
 }
 
-/* Responsive */
-
-@media (max-width: 767px) {
-    .sales-funnel-steps {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 12px;
-    }
-
-    .sales-funnel-arrow {
-        display: none;
-    }
-
-    .sales-funnel-step {
-        padding: 15px 5px;
-    }
-
-    .sales-funnel-card {
-        padding: 15px;
-    }
-}
-
-/*alarm*/
+/* -------------------------
+   7. Alerts and operational cards
+------------------------- */
 .cc-sales-alert-card {
-    background: #fff;
-    border: 1px solid #e9edf3;
-    border-radius: 12px;
-    padding: 18px;
-    box-shadow: 0 3px 14px rgba(30, 45, 70, 0.045);
+    display: flex;
+    flex-direction: column;
     height: 100%;
+    padding: 18px;
+    border: 1px solid var(--erp-border, #e8edf3);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: var(--erp-shadow, 0 3px 14px rgba(20, 43, 73, .045));
     direction: rtl;
 }
 
@@ -805,91 +758,102 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-bottom: 16px;
+    gap: 12px;
+    padding-bottom: 14px;
     border-bottom: 1px solid #edf0f4;
 }
 
 .cc-sales-alert-heading {
     display: flex;
     align-items: center;
-    gap: 11px;
+    gap: 10px;
+    min-width: 0;
 }
 
 .cc-sales-alert-main-icon {
-    width: 42px;
-    height: 42px;
     display: flex;
+    flex: 0 0 41px;
     align-items: center;
     justify-content: center;
-    background: #fff0f0;
-    color: #d94343;
-    border-radius: 10px;
-    font-size: 23px;
+    width: 41px;
+    height: 41px;
+    border-radius: 11px;
+    background: #f0f4f9;
+    color: #315b8b;
+    font-size: 22px;
 }
 
 .cc-sales-alert-heading h5 {
-    font-size: 14px;
+    margin: 0 0 4px;
+    color: #25364d;
+    font-size: 13px;
     font-weight: 800;
-    color: #25334a;
-    margin: 0 0 5px;
+    line-height: 1.6;
 }
 
 .cc-sales-alert-heading span {
-    color: #8993a3;
-    font-size: 11px;
+    display: block;
+    color: #8995a5;
+    font-size: 10px;
+    line-height: 1.6;
 }
 
 .cc-sales-alert-total {
-    background: #fff0f0;
-    color: #d94343;
-    font-size: 11px;
-    font-weight: 700;
-    padding: 6px 10px;
+    flex-shrink: 0;
+    padding: 6px 9px;
+    border: 1px solid #f3dfe0;
     border-radius: 7px;
+    background: #fff5f5;
+    color: #c64a52;
+    font-size: 10px;
+    font-weight: 800;
     white-space: nowrap;
 }
 
 .cc-sales-alert-list {
     display: flex;
+    flex: 1 1 auto;
     flex-direction: column;
 }
 
 .cc-sales-alert-item {
     display: flex;
     align-items: center;
-    gap: 11px;
-    padding: 13px 0;
+    gap: 10px;
+    padding: 12px 0;
     border-bottom: 1px solid #f0f2f5;
 }
 
 .cc-sales-alert-item:last-child {
-    border-bottom: none;
+    border-bottom: 0;
 }
 
 .cc-sales-alert-icon {
-    width: 38px;
-    height: 38px;
-    flex-shrink: 0;
     display: flex;
+    flex: 0 0 37px;
     align-items: center;
     justify-content: center;
-    border-radius: 9px;
-    font-size: 20px;
+    width: 37px;
+    height: 37px;
+    border-radius: 10px;
+    background: #f0f4f9;
+    color: #315b8b;
+    font-size: 19px;
 }
 
 .cc-sales-alert-item.warning .cc-sales-alert-icon {
-    background: #fff6e7;
-    color: #df9a27;
+    background: #fff6e8;
+    color: #ce8b28;
 }
 
 .cc-sales-alert-item.danger .cc-sales-alert-icon {
-    background: #fff0f0;
-    color: #d94343;
+    background: #fff0f1;
+    color: #d34d56;
 }
 
 .cc-sales-alert-item.purple .cc-sales-alert-icon {
-    background: #f3efff;
-    color: #8767ce;
+    background: #f4f0ff;
+    color: #8060c5;
 }
 
 .cc-sales-alert-item.info .cc-sales-alert-icon {
@@ -898,26 +862,29 @@
 }
 
 .cc-sales-alert-content {
-    flex: 1;
-    min-width: 0;
     display: flex;
+    flex: 1 1 auto;
     flex-direction: column;
-    gap: 5px;
+    gap: 4px;
+    min-width: 0;
 }
 
 .cc-sales-alert-content strong {
-    font-size: 12px;
-    font-weight: 700;
-    color: #354156;
+    color: #35445a;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.7;
 }
 
 .cc-sales-alert-content span {
-    font-size: 10px;
-    color: #929baa;
+    color: #929eac;
+    font-size: 9px;
+    line-height: 1.7;
 }
 
 .cc-sales-alert-action {
     display: flex;
+    flex: 0 0 auto;
     flex-direction: column;
     align-items: flex-end;
     gap: 5px;
@@ -925,213 +892,204 @@
 }
 
 .cc-sales-alert-action strong {
-    font-size: 12px;
-    color: #354156;
+    color: #35445a;
+    font-size: 11px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
 }
 
 .cc-sales-alert-action a {
+    color: #3e78b5;
     font-size: 10px;
-    color: #4386ca;
+    font-weight: 700;
     text-decoration: none;
-    font-weight: 600;
+    transition: color .2s ease;
 }
 
 .cc-sales-alert-action a:hover {
-    color: #205e9d;
+    color: var(--erp-red, #d94b55);
     text-decoration: underline;
 }
 
 .cc-sales-alert-footer {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     gap: 10px;
-    padding-top: 13px;
+    margin-top: auto;
+    padding-top: 12px;
     border-top: 1px solid #edf0f4;
 }
 
 .cc-sales-alert-footer span {
-    color: #9aa3b1;
-    font-size: 10px;
+    color: #96a1af;
+    font-size: 9px;
+    white-space: nowrap;
 }
 
 .cc-sales-alert-footer span i {
+    margin-left: 3px;
     font-size: 13px;
     vertical-align: middle;
 }
 
 .cc-sales-alert-footer a {
-    color: #344c6b;
-    font-size: 11px;
-    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    color: #315b8b;
+    font-size: 10px;
+    font-weight: 800;
     text-decoration: none;
+    transition: color .2s ease;
 }
 
 .cc-sales-alert-footer a:hover {
-    color: #d94343;
+    color: var(--erp-red, #d94b55);
 }
 
-@media (max-width: 576px) {
-    .cc-sales-alert-card {
-        padding: 13px;
-    }
-
-    .cc-sales-alert-header {
-        gap: 8px;
-    }
-
-    .cc-sales-alert-content strong {
-        font-size: 11px;
-    }
-
-    .cc-sales-alert-footer {
-        flex-wrap: wrap;
-    }
-}
-/*test*/
-
-/* =========================================
-   ERP - Overdue Cheques Dashboard
-========================================= */
-
+/* -------------------------
+   8. Overdue cheques
+------------------------- */
 .erp-overdue {
-    --overdue-navy: #142B49;
-    --overdue-red: #D94B55;
-    --overdue-red-dark: #C53C48;
-    --overdue-red-light: #FFF1F1;
-    --overdue-border: #E9EDF3;
-    --overdue-muted: #8793A4;
+    --overdue-navy: #142b49;
+    --overdue-red: #d94b55;
+    --overdue-red-dark: #c53c48;
+    --overdue-red-light: #fff3f3;
+    --overdue-border: #e8edf3;
+    --overdue-muted: #8793a4;
 
-    direction: rtl;
     width: 100%;
-    background: #FFFFFF;
+    height: 100%;
+    padding: 19px;
+    overflow: hidden;
     border: 1px solid var(--overdue-border);
     border-radius: 14px;
-    padding: 20px;
-    box-shadow: 0 3px 15px rgba(20, 43, 73, .045);
-    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 3px 14px rgba(20, 43, 73, .045);
+    direction: rtl;
     font-family: inherit;
-    transition: box-shadow .25s ease;
+    transition: box-shadow .2s ease;
 }
 
 .erp-overdue:hover {
-    box-shadow: 0 8px 25px rgba(20, 43, 73, .075);
+    box-shadow: 0 8px 22px rgba(20, 43, 73, .07);
 }
-
-/* Header */
 
 .erp-overdue-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
 }
 
 .erp-overdue-heading {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 11px;
+    min-width: 0;
 }
 
 .erp-overdue-icon {
-    width: 45px;
-    height: 45px;
-    min-width: 45px;
     display: flex;
+    flex: 0 0 43px;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(145deg, #FFF1F1, #FFE6E8);
+    width: 43px;
+    height: 43px;
+    border-radius: 11px;
+    background: #fff0f1;
     color: var(--overdue-red);
-    border-radius: 12px;
-    font-size: 23px;
+    font-size: 22px;
 }
 
 .erp-overdue-heading h5 {
+    margin: 0 0 4px;
     color: var(--overdue-navy);
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 800;
-    margin: 0 0 5px;
 }
 
 .erp-overdue-heading span {
     display: block;
-    font-size: 11px;
     color: var(--overdue-muted);
+    font-size: 10px;
+    line-height: 1.7;
 }
 
 .erp-overdue-status {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    white-space: nowrap;
-    background: #FFF1F1;
-    color: var(--overdue-red-dark);
-    border: 1px solid #FADCDD;
+    flex-shrink: 0;
+    padding: 6px 10px;
+    border: 1px solid #f4dfe0;
     border-radius: 30px;
-    padding: 6px 11px;
-    font-size: 10px;
-    font-weight: 700;
+    background: var(--overdue-red-light);
+    color: var(--overdue-red-dark);
+    font-size: 9px;
+    font-weight: 800;
+    white-space: nowrap;
 }
 
 .erp-overdue-status-dot {
     width: 7px;
     height: 7px;
-    background: var(--overdue-red);
     border-radius: 50%;
-    box-shadow: 0 0 0 3px rgba(217, 75, 85, .12);
+    background: var(--overdue-red);
+    box-shadow: 0 0 0 3px rgba(217, 75, 85, .1);
 }
-
-/* Summary */
 
 .erp-overdue-summary {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    margin-bottom: 24px;
+    gap: 10px;
+    margin-bottom: 21px;
 }
 
 .erp-overdue-stat {
     position: relative;
-    padding: 15px 16px;
-    background: #F7F9FC;
-    border: 1px solid #EDF0F5;
-    border-radius: 11px;
+    padding: 13px 14px;
     overflow: hidden;
-    transition: all .25s ease;
+    border: 1px solid #e9eef4;
+    border-radius: 10px;
+    background: #f7f9fc;
+    transition: border-color .2s ease, transform .2s ease;
 }
 
 .erp-overdue-stat:hover {
-    border-color: #F2C8CB;
     transform: translateY(-2px);
+    border-color: #e9c7ca;
 }
 
 .erp-overdue-stat-amount {
-    background: linear-gradient(135deg, #FFF7F7, #FFF0F1);
-    border-color: #F9E3E4;
+    border-color: #f3e2e3;
+    background: #fff7f7;
 }
 
 .erp-overdue-stat-label {
     display: flex;
     align-items: center;
-    gap: 7px;
-    color: #78879A;
-    font-size: 11px;
-    font-weight: 600;
-    margin-bottom: 10px;
+    gap: 6px;
+    margin-bottom: 9px;
+    color: #78879a;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.7;
 }
 
 .erp-overdue-stat-label i {
-    font-size: 16px;
     color: var(--overdue-red);
+    font-size: 15px;
 }
 
 .erp-overdue-stat-value {
     color: var(--overdue-navy);
-    font-size: 25px;
+    font-size: 23px;
     font-weight: 800;
-    line-height: 1.3;
-    direction: rtl;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
 }
 
 .erp-overdue-stat-amount .erp-overdue-stat-value {
@@ -1139,42 +1097,40 @@
 }
 
 .erp-overdue-stat-value small {
-    font-size: 11px;
-    font-weight: 600;
-    color: #8895A6;
+    color: #8995a5;
+    font-size: 10px;
+    font-weight: 700;
 }
-
-/* List Header */
 
 .erp-overdue-list-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 10px;
+    gap: 10px;
+    margin-bottom: 9px;
 }
 
 .erp-overdue-list-header h6 {
+    margin: 0 0 4px;
     color: var(--overdue-navy);
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 800;
-    margin: 0 0 5px;
 }
 
 .erp-overdue-list-header > div > span {
     color: var(--overdue-muted);
-    font-size: 10px;
+    font-size: 9px;
 }
 
 .erp-overdue-count {
-    color: var(--overdue-red-dark);
-    background: var(--overdue-red-light);
+    padding: 5px 8px;
     border-radius: 6px;
-    padding: 5px 9px;
-    font-size: 10px;
-    font-weight: 700;
+    background: var(--overdue-red-light);
+    color: var(--overdue-red-dark);
+    font-size: 9px;
+    font-weight: 800;
+    white-space: nowrap;
 }
-
-/* Items */
 
 .erp-overdue-items {
     display: flex;
@@ -1184,43 +1140,43 @@
 .erp-overdue-item {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 13px 10px;
-    text-decoration: none !important;
-    border-bottom: 1px solid #F0F2F6;
+    gap: 10px;
+    padding: 11px 8px;
+    border-bottom: 1px solid #eff2f6;
     border-radius: 8px;
-    transition: all .2s ease;
+    text-decoration: none !important;
+    transition: background .18s ease, padding .18s ease;
 }
 
 .erp-overdue-item:hover {
-    background: #FFF8F8;
-    padding-right: 14px;
+    padding-right: 12px;
+    background: #fff8f8;
 }
 
 .erp-overdue-item-icon {
     display: flex;
+    flex: 0 0 36px;
     align-items: center;
     justify-content: center;
-    width: 38px;
-    height: 38px;
-    min-width: 38px;
-    border-radius: 10px;
-    background: #FFF0F0;
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: #fff0f1;
     color: var(--overdue-red);
-    font-size: 19px;
+    font-size: 18px;
 }
 
 .erp-overdue-item-info {
-    flex: 1;
+    flex: 1 1 auto;
     min-width: 0;
 }
 
 .erp-overdue-customer {
-    color: var(--overdue-navy);
-    font-size: 12px;
-    font-weight: 750;
-    margin-bottom: 6px;
+    margin-bottom: 5px;
     overflow: hidden;
+    color: var(--overdue-navy);
+    font-size: 11px;
+    font-weight: 800;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
@@ -1229,16 +1185,16 @@
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 7px;
-    color: #929EAD;
-    font-size: 10px;
+    gap: 6px;
+    color: #929eac;
+    font-size: 9px;
 }
 
 .erp-overdue-separator {
     width: 3px;
     height: 3px;
-    background: #C4CBD4;
     border-radius: 50%;
+    background: #c4cbd4;
 }
 
 .erp-overdue-delay {
@@ -1246,77 +1202,358 @@
     align-items: center;
     gap: 3px;
     color: var(--overdue-red);
-    font-weight: 700;
+    font-weight: 800;
 }
 
 .erp-overdue-delay i {
-    font-size: 13px;
+    font-size: 12px;
 }
 
 .erp-overdue-item-amount {
     display: flex;
+    flex: 0 0 auto;
     flex-direction: column;
     align-items: flex-end;
+    gap: 3px;
     white-space: nowrap;
-    gap: 4px;
 }
 
 .erp-overdue-item-amount strong {
     color: var(--overdue-navy);
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 800;
+    font-variant-numeric: tabular-nums;
 }
 
 .erp-overdue-item-amount span {
-    color: #9AA5B2;
-    font-size: 10px;
+    color: #9aa5b2;
+    font-size: 9px;
 }
 
 .erp-overdue-arrow {
-    color: #AAB4C0;
-    font-size: 19px;
-    transition: all .2s ease;
+    flex: 0 0 auto;
+    color: #aab4c0;
+    font-size: 18px;
+    transition: color .2s ease, transform .2s ease;
 }
 
 .erp-overdue-item:hover .erp-overdue-arrow {
+    transform: translateX(-2px);
     color: var(--overdue-red);
-    transform: translateX(-3px);
 }
-
-/* Footer */
 
 .erp-overdue-footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 14px 5px 0;
-    color: #315C91 !important;
+    gap: 8px;
+    padding: 13px 5px 0;
+    color: #315b8b !important;
+    font-size: 10px;
+    font-weight: 800;
     text-decoration: none !important;
-    font-size: 11px;
-    font-weight: 700;
     transition: color .2s ease;
 }
 
 .erp-overdue-footer span {
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: 6px;
 }
 
 .erp-overdue-footer > i {
-    font-size: 19px;
+    font-size: 18px;
 }
 
 .erp-overdue-footer:hover {
     color: var(--overdue-red) !important;
 }
 
-/* Responsive */
+/* -------------------------
+   9. Latest contracts
+------------------------- */
+.cc-latest-contracts {
+    gap: 0 !important;
+}
 
-@media (max-width: 480px) {
+.cc-latest-contract-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 12px 8px;
+    border-bottom: 1px solid #edf0f4;
+    transition: background .18s ease;
+}
 
+.cc-latest-contract-item:last-child {
+    border-bottom: 0;
+}
+
+.cc-latest-contract-item:hover {
+    background: #f7f9fc;
+}
+
+.cc-latest-contract-number {
+    display: flex;
+    flex: 0 0 38px;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: #edf3fa;
+    color: #315b8b;
+    font-size: 20px;
+}
+
+.cc-latest-contract-info {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.cc-latest-contract-title {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 6px;
+}
+
+.cc-latest-contract-title strong {
+    overflow: hidden;
+    color: #142b49;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.7;
+    text-overflow: ellipsis;
+}
+
+.cc-latest-contract-title span {
+    overflow: hidden;
+    color: #748297;
+    font-size: 10px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cc-latest-contract-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: #8994a3;
+    font-size: 9px;
+}
+
+.cc-latest-contract-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.cc-latest-contract-meta i {
+    font-size: 12px;
+}
+
+.cc-latest-contract-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 0 0 auto;
+}
+
+.cc-latest-stage {
+    display: inline-block;
+    padding: 5px 8px;
+    border: 1px solid #e4ebf3;
+    border-radius: 6px;
+    background: #f1f5fa;
+    color: #315b8b;
+    font-size: 9px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.cc-latest-contract-status a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 29px;
+    height: 29px;
+    border-radius: 7px;
+    background: #f0f4f8;
+    color: #315b8b;
+    font-size: 17px;
+    text-decoration: none;
+    transition: background .2s ease, color .2s ease;
+}
+
+.cc-latest-contract-status a:hover {
+    background: var(--erp-navy, #142b49);
+    color: #fff;
+}
+
+/* -------------------------
+   10. Responsive
+------------------------- */
+@media (max-width: 1199px) {
+    .cc-dashboard-stats-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 991px) {
+    .cc-dashboard-cartable {
+        min-height: 400px;
+    }
+
+    .sales-funnel-steps {
+        gap: 6px;
+    }
+
+    .sales-funnel-arrow {
+        flex-basis: 32px;
+    }
+
+    .sales-funnel-count {
+        font-size: 21px;
+    }
+}
+
+@media (max-width: 767px) {
+    .cc-dashboard-sales {
+        margin-top: 14px;
+    }
+
+    .cc-dashboard-profile {
+        margin-bottom: 14px;
+    }
+
+    .cc-dashboard-cartable-header {
+        padding: 15px 12px 0;
+    }
+
+    .cc-dashboard-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        white-space: nowrap;
+        scrollbar-width: thin;
+    }
+
+    .cc-dashboard-tabs .nav-link {
+        padding: 10px 9px;
+    }
+
+    .cc-dashboard-table-wrapper {
+        padding: 12px;
+    }
+
+    .cc-dashboard-table {
+        min-width: 750px;
+    }
+
+    .cc-dashboard-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .cc-dashboard-stat-card {
+        padding: 13px 11px 11px;
+    }
+
+    .cc-dashboard-stat-top > span {
+        font-size: 10px;
+    }
+
+    .cc-dashboard-stat-icon {
+        flex-basis: 34px;
+        width: 34px;
+        height: 34px;
+        font-size: 18px;
+    }
+
+    .cc-dashboard-stat-value {
+        margin-top: 12px;
+        font-size: 22px;
+    }
+
+    .cc-dashboard-stat-value.amount {
+        font-size: 15px;
+    }
+
+    .cc-dashboard-stat-footer {
+        font-size: 9px;
+    }
+
+    .sales-funnel-card {
+        padding: 15px;
+    }
+
+    .sales-funnel-steps {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .sales-funnel-arrow {
+        display: none;
+    }
+
+    .sales-funnel-step {
+        padding: 14px 6px;
+    }
+
+    .sales-funnel-label {
+        font-size: 10px;
+    }
+
+    .sales-funnel-count {
+        font-size: 22px;
+    }
+
+    .cc-sales-alert-card,
     .erp-overdue {
         padding: 14px;
+    }
+
+    .cc-sales-alert-header {
+        gap: 8px;
+    }
+
+    .cc-sales-alert-content strong {
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 576px) {
+    .cc-sales-alert-footer {
+        flex-wrap: wrap;
+    }
+
+    .cc-sales-alert-footer span {
+        white-space: normal;
+    }
+
+    .cc-latest-contract-item {
+        gap: 8px;
+        padding-right: 4px;
+        padding-left: 4px;
+    }
+
+    .cc-latest-contract-number {
+        flex-basis: 33px;
+        width: 33px;
+        height: 33px;
+        font-size: 18px;
+    }
+
+    .cc-latest-contract-status {
+        gap: 4px;
+    }
+
+    .cc-latest-stage {
+        max-width: 82px;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 
     .erp-overdue-summary {
@@ -1324,7 +1561,7 @@
     }
 
     .erp-overdue-stat {
-        padding: 12px;
+        padding: 11px;
     }
 
     .erp-overdue-stat-value {
@@ -1332,31 +1569,30 @@
     }
 
     .erp-overdue-item {
-        gap: 8px;
-        padding: 12px 5px;
+        gap: 7px;
+        padding: 10px 4px;
     }
 
     .erp-overdue-item-icon {
-        width: 33px;
-        height: 33px;
-        min-width: 33px;
+        flex-basis: 32px;
+        width: 32px;
+        height: 32px;
+        font-size: 16px;
     }
 
     .erp-overdue-item-amount strong {
         font-size: 10px;
     }
-
-    .erp-overdue-arrow {
-        font-size: 16px;
-    }
-
 }
 
-@media (max-width: 350px) {
+@media (max-width: 380px) {
+    .cc-dashboard-stats-grid {
+        grid-template-columns: 1fr;
+    }
 
     .erp-overdue-status {
-        font-size: 9px;
         padding: 5px 7px;
+        font-size: 8px;
     }
 
     .erp-overdue-heading span {
@@ -1367,4 +1603,1034 @@
         display: none;
     }
 
+    .sales-funnel-total {
+        padding: 11px;
+    }
+
+    .sales-funnel-total strong {
+        font-size: 20px;
+    }
+}
+
+/* -------------------------
+   11. Accessibility / motion
+------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    .cc-dashboard *,
+    .sales-funnel-card *,
+    .erp-overdue * {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}
+
+/* =========================================================
+   12. Premium visual refinement
+   Final override layer — keeps all Smarty/HTML logic intact
+   ========================================================= */
+.cc-dashboard {
+    background: #f3f6fa;
+    min-height: 100vh;
+    padding-bottom: 24px;
+    --erp-navy: #142b49;
+    --erp-navy-2: #203f64;
+    --erp-blue: #426b9b;
+    --erp-red: #d84c58;
+    --erp-text: #26384f;
+    --erp-muted: #8491a2;
+    --erp-border: #e5ebf2;
+    --erp-surface: #f7f9fc;
+}
+
+.cc-dashboard > .content-overlay { display: none; }
+.cc-dashboard .content-wrapper { padding-top: 8px; }
+.cc-dashboard .row { row-gap: 18px; }
+.cc-dashboard [class*="col-"] { min-width: 0; }
+
+.cc-dashboard .card,
+.cc-dashboard .sales-funnel-card,
+.cc-dashboard .cc-sales-alert-card,
+.cc-dashboard .erp-overdue {
+    border: 1px solid #e5ebf2;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 5px 18px rgba(22, 43, 70, .055);
+    transition: box-shadow .25s ease, border-color .25s ease, transform .25s ease;
+}
+
+.cc-dashboard .sales-funnel-card:hover,
+.cc-dashboard .cc-sales-alert-card:hover,
+.cc-dashboard .erp-overdue:hover {
+    border-color: #dce5ef;
+    box-shadow: 0 11px 28px rgba(22, 43, 70, .085);
+}
+
+/* Profile — refined hero */
+.cc-dashboard-profile { overflow: hidden; }
+.cc-dashboard-profile-header {
+    height: 126px;
+    background:
+            radial-gradient(circle at 15% 15%, rgba(255,255,255,.13), transparent 28%),
+            radial-gradient(circle at 85% 80%, rgba(255,255,255,.10), transparent 24%),
+            linear-gradient(125deg, #10243e 0%, #1c3b60 58%, #2b527d 100%);
+}
+.cc-dashboard-profile-header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: .16;
+    background-image: linear-gradient(135deg, transparent 48%, rgba(255,255,255,.22) 49%, transparent 50%);
+    background-size: 24px 24px;
+}
+.cc-dashboard-profile-header::after { height: 4px; }
+.cc-dashboard-avatar {
+    width: 110px;
+    height: 110px;
+    margin-top: -55px;
+    padding: 5px;
+    border: 3px solid #fff;
+    box-shadow: 0 7px 22px rgba(17, 39, 65, .17);
+}
+.cc-dashboard-profile-name { font-size: 17px; letter-spacing: -.2px; }
+.cc-dashboard-profile-role { background: #f5f8fc; border-color: #e8eef5; }
+.cc-dashboard-profile-stats { margin-top: 2px; padding-top: 18px; }
+.cc-dashboard-profile-stat { line-height: 1.8; }
+.cc-dashboard-profile-stat i { width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; border-radius: 11px; background: #f0f5fb; }
+
+/* Cartable and data table */
+.cc-dashboard-cartable-header { padding-top: 22px; }
+.cc-dashboard-section-title { font-size: 15px; letter-spacing: -.15px; }
+.cc-dashboard-tabs { gap: 7px; }
+.cc-dashboard-tabs .nav-link { padding: 12px 15px; border-radius: 9px 9px 0 0; }
+.cc-dashboard-tabs .nav-link.active { background: #edf3fa; color: #183858; }
+.cc-dashboard-tabs .nav-link.active::after { height: 3px; background: linear-gradient(90deg, #244c76, #6d8fb5); }
+.cc-dashboard-tab-count { min-width: 21px; height: 21px; background: #edf1f6; }
+.cc-dashboard-table-wrapper { padding: 20px; }
+.cc-dashboard-table { border-spacing: 0; }
+.cc-dashboard-table thead th {
+    padding: 14px 12px;
+    background: #f3f6fa;
+    color: #53677f;
+    border-color: #e8edf3;
+    font-size: 11px;
+    letter-spacing: .05px;
+}
+.cc-dashboard-table tbody td { padding: 14px 12px; color: #43546a; border-color: #edf1f5; }
+.cc-dashboard-table tbody tr:nth-child(even) { background: #fcfdff; }
+.cc-dashboard-table tbody tr:hover { background: #f2f6fb; }
+.cc-dashboard-view-btn { border: 1px solid #e2eaf3 !important; background: #f4f7fb !important; color: #315b86 !important; }
+.cc-dashboard-view-btn:hover { background: #e8f0f8 !important; border-color: #cbd9e8 !important; }
+
+/* Section titles and KPI cards */
+.cc-dashboard-stats-heading { margin: 18px 0 16px; }
+.cc-dashboard-stats-heading-icon { width: 46px; height: 46px; border-radius: 14px; }
+.cc-dashboard-stats-heading h5 { color: #183653; font-size: 15px; }
+.cc-dashboard-stats-grid { gap: 16px; }
+.cc-dashboard-stat-card {
+    padding: 18px 17px 15px;
+    border-color: #e7edf4;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(25, 48, 76, .045);
+}
+.cc-dashboard-stat-card::before { height: 3px; }
+.cc-dashboard-stat-card::after { width: 120px; height: 120px; opacity: .42; }
+.cc-dashboard-stat-card:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(25, 48, 76, .09); }
+.cc-dashboard-stat-icon { width: 42px; height: 42px; border-radius: 13px; }
+.cc-dashboard-stat-top > span { color: #62738a; font-size: 11px; }
+.cc-dashboard-stat-value { margin-top: 19px; color: #172f4b; font-size: 29px; letter-spacing: -.5px; }
+.cc-dashboard-stat-value.amount { font-size: 20px; }
+.cc-dashboard-stat-footer { margin-top: 14px; padding-top: 12px; color: #8794a5; }
+
+/* Sales funnel */
+.sales-funnel-card { padding: 23px; }
+.sales-funnel-header { margin-bottom: 25px; }
+.sales-funnel-title { color: #183653; font-size: 15px; }
+.sales-funnel-title i { width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center; border-radius: 11px; background: #eef3fa; color: #315b86; }
+.sales-funnel-period { border: 1px solid #e2eaf4; border-radius: 20px; background: #f4f7fb; color: #536e8d; padding: 6px 12px; }
+.sales-funnel-step { border-color: #e8edf3; border-radius: 13px; background: linear-gradient(180deg, #fff 0%, #f8fafd 100%); padding: 18px 9px; }
+.sales-funnel-step:hover { border-color: #d8e3ef; transform: translateY(-4px); box-shadow: 0 9px 20px rgba(30, 55, 85, .075); }
+.sales-funnel-icon { width: 46px; height: 46px; border-radius: 14px; }
+.sales-funnel-label { color: #5e7087; font-weight: 700; }
+.sales-funnel-count { color: #183653; font-size: 27px; }
+.sales-funnel-arrow { color: #a2afbe; }
+.sales-funnel-rate { color: #16845d; }
+.sales-funnel-footer { border-color: #e9eef4; }
+.sales-funnel-total { border: 1px solid #e1eaf2; border-radius: 12px; background: linear-gradient(110deg, #f1f6fc, #f7fafc); padding: 15px 18px; }
+.sales-funnel-total span { color: #29445f; }
+.sales-funnel-total strong { color: #177d5a; }
+
+/* Alert cards and operation bottlenecks */
+.cc-sales-alert-card { padding: 20px; }
+.cc-sales-alert-header { padding-bottom: 17px; border-color: #e9eef4; }
+.cc-sales-alert-main-icon { width: 45px; height: 45px; border-radius: 13px; background: #fff1f2; color: #d84c58; box-shadow: inset 0 0 0 1px rgba(216,76,88,.06); }
+.cc-sales-alert-heading h5 { color: #193652; font-size: 14px; letter-spacing: -.1px; }
+.cc-sales-alert-heading span { color: #8794a5; }
+.cc-sales-alert-total { border: 1px solid #f5dfe2; border-radius: 20px; background: #fff5f5; color: #c74752; padding: 6px 11px; }
+.cc-sales-alert-item { gap: 12px; padding: 14px 1px; border-color: #edf1f5; }
+.cc-sales-alert-icon { width: 40px; height: 40px; border-radius: 12px; }
+.cc-sales-alert-content { gap: 6px; }
+.cc-sales-alert-content strong { color: #354960; font-size: 12px; }
+.cc-sales-alert-content span { color: #8b97a7; line-height: 1.7; }
+.cc-sales-alert-action strong { color: #233c57; font-size: 12px; font-weight: 800; }
+.cc-sales-alert-action a { display: inline-flex; align-items: center; justify-content: center; padding: 4px 9px; border-radius: 6px; background: #f1f6fb; color: #315f8d; font-size: 10px; transition: .2s ease; }
+.cc-sales-alert-action a:hover { background: #e5eef7; color: #183e65; text-decoration: none; }
+.cc-sales-alert-footer { margin-top: 4px; padding-top: 14px; border-color: #e9eef4; }
+.cc-sales-alert-footer span { color: #929eac; }
+.cc-sales-alert-footer a { color: #315779; }
+.cc-sales-alert-footer a:hover { color: var(--erp-red); }
+
+/* Latest contracts */
+.cc-latest-contracts { padding-top: 3px; }
+.cc-latest-contract-item { padding: 14px 2px; border-bottom: 1px solid #edf1f5; transition: background .2s ease, padding .2s ease; }
+.cc-latest-contract-item:hover { padding-right: 7px; padding-left: 7px; background: #f8fafd; }
+.cc-latest-contract-number { border: 1px solid #e4ebf3; border-radius: 11px; background: #f1f5fa; color: #315b86; }
+.cc-latest-contract-title strong { color: #30465f; line-height: 1.8; }
+.cc-latest-contract-title span { color: #8b97a7; }
+.cc-latest-contract-meta { color: #8794a5; }
+.cc-latest-contract-status a { border: 1px solid #e3eaf2; border-radius: 8px; background: #f5f8fb; color: #315b86; }
+.cc-latest-contract-status a:hover { background: #eaf1f8; }
+
+/* Overdue cheques */
+.erp-overdue { padding: 21px; }
+.erp-overdue-header { padding-bottom: 17px; border-bottom: 1px solid #e9eef4; }
+.erp-overdue-icon { width: 46px; height: 46px; border: 1px solid #f5e0e2; border-radius: 13px; }
+.erp-overdue-heading h5 { color: #193652; font-size: 14px; }
+.erp-overdue-heading span { color: #8794a5; }
+.erp-overdue-status { border: 1px solid #f3dfe1; border-radius: 20px; background: #fff5f5; color: #c74752; }
+.erp-overdue-summary { gap: 12px; }
+.erp-overdue-stat { border: 1px solid #e8edf3; border-radius: 12px; background: #f9fbfd; }
+.erp-overdue-stat-label { color: #738399; }
+.erp-overdue-stat-value { color: #193652; }
+.erp-overdue-list-header { padding-bottom: 12px; border-bottom: 1px solid #edf1f5; }
+.erp-overdue-list-header h6 { color: #29445f; }
+.erp-overdue-item { border-bottom: 1px solid #edf1f5; transition: background .2s ease, padding .2s ease; }
+.erp-overdue-item:hover { background: #f7fafd; padding-right: 7px; padding-left: 7px; }
+.erp-overdue-item-icon { border: 1px solid #e4ebf3; border-radius: 10px; background: #f1f5fa; color: #315b86; }
+.erp-overdue-customer { color: #344a62; }
+.erp-overdue-meta { color: #8a96a5; }
+.erp-overdue-item-amount strong { color: #203a56; }
+.erp-overdue-arrow { color: #9aa8b8; }
+.erp-overdue-footer { border-top: 1px solid #e9eef4; color: #315779; }
+.erp-overdue-footer:hover { color: #c74752; }
+
+/* Consistent typography, focus and responsive rhythm */
+.cc-dashboard h5, .cc-dashboard h6 { letter-spacing: -.12px; }
+.cc-dashboard a { outline-offset: 3px; }
+.cc-dashboard a:focus-visible, .cc-dashboard button:focus-visible, .cc-dashboard .nav-link:focus-visible { outline: 2px solid #7c9cbd; outline-offset: 2px; }
+@media (min-width: 1200px) {
+    .cc-dashboard .content-wrapper > .row { margin-right: -9px; margin-left: -9px; }
+    .cc-dashboard .content-wrapper > .row > [class*="col-"] { padding-right: 9px; padding-left: 9px; }
+}
+@media (max-width: 991px) {
+    .cc-dashboard .row { row-gap: 14px; }
+    .cc-dashboard-cartable { min-height: 0; }
+}
+@media (max-width: 767px) {
+    .cc-dashboard { padding-right: 8px; padding-left: 8px; }
+    .cc-dashboard .content-wrapper { padding-top: 4px; }
+    .cc-dashboard .card, .cc-dashboard .sales-funnel-card, .cc-dashboard .cc-sales-alert-card, .cc-dashboard .erp-overdue { border-radius: 13px; }
+    .cc-dashboard-stats-heading { margin-top: 12px; }
+    .sales-funnel-card, .cc-sales-alert-card, .erp-overdue { padding: 15px; }
+    .sales-funnel-header { gap: 10px; align-items: flex-start; }
+    .sales-funnel-title { font-size: 13px; }
+    .sales-funnel-steps { gap: 9px; }
+    .sales-funnel-step { padding: 14px 6px; }
+    .sales-funnel-count { font-size: 23px; }
+    .cc-sales-alert-item { gap: 9px; }
+}
+@media (max-width: 420px) {
+    .cc-dashboard-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cc-dashboard-stat-value { font-size: 22px; }
+    .cc-dashboard-stat-value.amount { font-size: 15px; }
+    .cc-sales-alert-content strong { font-size: 11px; }
+    .cc-sales-alert-content span { font-size: 9px; }
+    .cc-sales-alert-action strong { font-size: 10px; }
+    .cc-sales-alert-footer { align-items: flex-start; }
+    .erp-overdue-summary { grid-template-columns: 1fr; }
+}
+
+
+
+/* =========================================================
+   PREMIUM VISUAL LAYER — ERP Executive Dashboard
+   Adds richer depth, contrast and visual hierarchy.
+   Existing HTML / Smarty markup remains unchanged.
+========================================================= */
+
+.cc-dashboard {
+    --erp-navy: #102844;
+    --erp-navy-2: #183b60;
+    --erp-blue: #376b9f;
+    --erp-red: #d94d5b;
+    --erp-text: #263b52;
+    --erp-muted: #8291a3;
+    --erp-border: #e5ebf2;
+    --erp-surface: #f4f7fb;
+    --erp-white: #fff;
+    color: var(--erp-text);
+    isolation: isolate;
+}
+
+.cc-dashboard .content-wrapper {
+    position: relative;
+    background:
+            radial-gradient(ellipse at 94% 0%, rgba(70, 116, 164, .075), transparent 28%),
+            radial-gradient(ellipse at 4% 32%, rgba(217, 77, 91, .035), transparent 25%);
+}
+
+.cc-dashboard .card,
+.cc-dashboard .sales-funnel-card,
+.cc-dashboard .cc-sales-alert-card,
+.cc-dashboard .erp-overdue {
+    position: relative;
+    border: 1px solid rgba(220, 229, 239, .95);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, .97);
+    box-shadow:
+            0 2px 5px rgba(16, 40, 68, .025),
+            0 12px 32px rgba(16, 40, 68, .055);
+    transition: transform .28s cubic-bezier(.2,.7,.2,1),
+    box-shadow .28s ease,
+    border-color .28s ease;
+}
+
+.cc-dashboard .sales-funnel-card:hover,
+.cc-dashboard .cc-sales-alert-card:hover,
+.cc-dashboard .erp-overdue:hover {
+    transform: translateY(-3px);
+    border-color: #d5e0ec;
+    box-shadow: 0 18px 38px rgba(16, 40, 68, .09);
+}
+
+/* Profile — premium identity panel */
+.cc-dashboard-profile {
+    border-radius: 18px;
+    background:
+            linear-gradient(180deg, #fff 0%, #fff 66%, #f8fafd 100%);
+}
+
+.cc-dashboard-profile-header {
+    height: 128px;
+    overflow: hidden;
+    background:
+            radial-gradient(circle at 15% 15%, rgba(255,255,255,.16), transparent 25%),
+            radial-gradient(circle at 82% 120%, rgba(113,160,207,.35), transparent 42%),
+            linear-gradient(125deg, #0d223a 0%, #173b60 55%, #28557e 100%);
+}
+
+.cc-dashboard-profile-header::before {
+    position: absolute;
+    content: "";
+    width: 190px;
+    height: 190px;
+    left: -55px;
+    top: -105px;
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 50%;
+    box-shadow: 0 0 0 22px rgba(255,255,255,.035), 0 0 0 46px rgba(255,255,255,.025);
+}
+
+.cc-dashboard-profile-header::after {
+    height: 4px;
+    background: linear-gradient(90deg, #d84d5a 0%, #f0a0a5 42%, rgba(255,255,255,.2) 100%);
+}
+
+.cc-dashboard-avatar {
+    width: 110px;
+    height: 110px;
+    border: 5px solid #fff;
+    box-shadow: 0 8px 26px rgba(13, 34, 58, .18);
+}
+
+.cc-dashboard-profile-name {
+    color: #102b49;
+    font-size: 17px;
+    letter-spacing: -.3px;
+}
+
+.cc-dashboard-profile-role {
+    padding: 7px 14px;
+    border-color: #e5edf5;
+    background: linear-gradient(135deg, #f7fafe, #edf3f9);
+    color: #536a83;
+}
+
+.cc-dashboard-profile-stats {
+    margin-top: 3px;
+    padding-top: 19px;
+}
+
+.cc-dashboard-profile-stat i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 37px;
+    height: 37px;
+    margin-bottom: 2px;
+    border: 1px solid #e7eef6;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #f8fbff, #edf3f9);
+    color: #315f8c;
+}
+
+/* Cartable — sharper navigation and table */
+.cc-dashboard-cartable {
+    overflow: hidden;
+    border-radius: 18px;
+}
+
+.cc-dashboard-cartable-header {
+    padding: 21px 22px 0;
+    background:
+            linear-gradient(180deg, #fff 0%, #fbfcfe 100%);
+}
+
+.cc-dashboard-section-title {
+    color: #122f4e;
+    font-size: 15px;
+    font-weight: 850;
+}
+
+.cc-dashboard-section-title i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid #e5edf6;
+    border-radius: 11px;
+    background: linear-gradient(145deg, #f5f9fd, #eaf1f8);
+    color: #2e5d8b;
+}
+
+.cc-dashboard-tabs {
+    gap: 8px;
+}
+
+.cc-dashboard-tabs .nav-link {
+    padding: 12px 15px;
+    border-radius: 10px 10px 0 0;
+    color: #728196;
+    transition: color .2s ease, background .2s ease;
+}
+
+.cc-dashboard-tabs .nav-link.active {
+    background: linear-gradient(180deg, #edf4fb, #f7fafe);
+    color: #173b60;
+}
+
+.cc-dashboard-tabs .nav-link.active::after {
+    height: 3px;
+    border-radius: 4px 4px 0 0;
+    background: linear-gradient(90deg, #244f7a, #6f9bc6);
+}
+
+.cc-dashboard-tab-count {
+    border: 1px solid #e2eaf3;
+    background: #f1f5fa;
+    color: #526b86;
+    font-weight: 800;
+}
+
+.cc-dashboard-tabs .nav-link.active .cc-dashboard-tab-count {
+    border-color: #d5e2ef;
+    background: #fff;
+    color: #244f7a;
+}
+
+.cc-dashboard-table-wrapper {
+    padding: 19px 21px 22px;
+}
+
+.cc-dashboard-table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.cc-dashboard-table thead th {
+    padding: 13px 12px;
+    border-top: 1px solid #e7edf4;
+    border-bottom: 1px solid #e3eaf2;
+    background: linear-gradient(180deg, #f7f9fc, #f0f4f8);
+    color: #53677f;
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: .1px;
+}
+
+.cc-dashboard-table thead th:first-child {
+    border-top-right-radius: 10px;
+}
+
+.cc-dashboard-table thead th:last-child {
+    border-top-left-radius: 10px;
+}
+
+.cc-dashboard-table tbody td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #edf1f6;
+    color: #40546b;
+    font-size: 11px;
+    vertical-align: middle;
+}
+
+.cc-dashboard-table tbody tr {
+    transition: background .18s ease;
+}
+
+.cc-dashboard-table tbody tr:nth-child(even) {
+    background: #fbfcfe;
+}
+
+.cc-dashboard-table tbody tr:hover {
+    background: #f0f6fc;
+}
+
+.cc-dashboard-view-btn {
+    min-width: 34px;
+    min-height: 32px;
+    border: 1px solid #dce7f1 !important;
+    border-radius: 9px !important;
+    background: linear-gradient(145deg, #f8fbff, #edf3f9) !important;
+    color: #2d5c89 !important;
+    transition: .2s ease;
+}
+
+.cc-dashboard-view-btn:hover {
+    transform: translateY(-1px);
+    border-color: #bfd1e3 !important;
+    background: #e8f1fa !important;
+    box-shadow: 0 5px 12px rgba(35, 79, 122, .1);
+}
+
+/* KPI section heading */
+.cc-dashboard-stats-heading {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin: 25px 0 17px;
+    padding: 2px 0;
+}
+
+.cc-dashboard-stats-heading::after {
+    flex: 1;
+    height: 1px;
+    margin-right: 8px;
+    background: linear-gradient(90deg, #e4ebf3, transparent);
+    content: "";
+}
+
+.cc-dashboard-stats-heading-icon {
+    width: 47px;
+    height: 47px;
+    border: 1px solid #e2eaf3;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #fff, #edf3f9);
+    box-shadow: 0 5px 14px rgba(24, 59, 96, .07);
+}
+
+.cc-dashboard-stats-heading h5 {
+    margin-bottom: 3px;
+    color: #132f4d;
+    font-size: 15px;
+    font-weight: 850;
+}
+
+.cc-dashboard-stats-heading p {
+    color: #8795a6;
+    font-size: 10px;
+}
+
+/* KPI cards — vivid but restrained */
+.cc-dashboard-stats-grid {
+    gap: 16px;
+}
+
+.cc-dashboard-stat-card {
+    min-height: 158px;
+    padding: 19px 19px 16px;
+    overflow: hidden;
+    border: 1px solid #e4ebf3;
+    border-radius: 17px;
+    background:
+            linear-gradient(145deg, rgba(255,255,255,.99) 0%, rgba(248,251,254,.98) 100%);
+    box-shadow: 0 5px 18px rgba(16, 40, 68, .045);
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+.cc-dashboard-stat-card::before {
+    height: 4px;
+    opacity: .95;
+}
+
+.cc-dashboard-stat-card::after {
+    right: auto;
+    left: -26px;
+    bottom: -48px;
+    width: 145px;
+    height: 145px;
+    border: 1px solid rgba(50, 91, 137, .07);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(57, 105, 155, .055), transparent 68%);
+    opacity: 1;
+}
+
+.cc-dashboard-stat-card:hover {
+    transform: translateY(-5px);
+    border-color: #d4e0ec;
+    box-shadow: 0 15px 32px rgba(16, 40, 68, .105);
+}
+
+.cc-dashboard-stat-top {
+    position: relative;
+    z-index: 1;
+}
+
+.cc-dashboard-stat-top > span {
+    color: #63758b;
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.cc-dashboard-stat-icon {
+    width: 45px;
+    height: 45px;
+    border: 1px solid rgba(255,255,255,.8);
+    border-radius: 14px;
+    box-shadow: 0 5px 13px rgba(20, 43, 73, .09);
+}
+
+.cc-dashboard-stat-value {
+    position: relative;
+    z-index: 1;
+    margin-top: 18px;
+    color: #102c4a;
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: -.7px;
+}
+
+.cc-dashboard-stat-value.amount {
+    font-size: 21px;
+}
+
+.cc-dashboard-stat-footer {
+    position: relative;
+    z-index: 1;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed #e4ebf2;
+    color: #8b98a8;
+    font-size: 10px;
+}
+
+/* Sales funnel — process visualization */
+.sales-funnel-card {
+    padding: 24px;
+    overflow: hidden;
+    background:
+            radial-gradient(circle at 100% 0%, rgba(69, 115, 163, .07), transparent 30%),
+            linear-gradient(180deg, #fff 0%, #fbfcfe 100%);
+}
+
+.sales-funnel-card::before {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #173b60, #4f82b3 62%, #d94d5b);
+    content: "";
+}
+
+.sales-funnel-header {
+    margin-bottom: 23px;
+}
+
+.sales-funnel-title {
+    color: #132f4d;
+    font-size: 15px;
+    font-weight: 850;
+}
+
+.sales-funnel-title i {
+    width: 41px;
+    height: 41px;
+    border: 1px solid #e1eaf3;
+    border-radius: 13px;
+    background: linear-gradient(145deg, #f9fbfe, #eaf1f8);
+    color: #315f8c;
+}
+
+.sales-funnel-period {
+    border: 1px solid #e1eaf3;
+    border-radius: 30px;
+    background: #f7f9fc;
+    color: #58718d;
+    font-weight: 700;
+}
+
+.sales-funnel-step {
+    position: relative;
+    border: 1px solid #e5ebf2;
+    border-radius: 15px;
+    background: linear-gradient(155deg, #fff, #f7fafd);
+    box-shadow: 0 4px 12px rgba(16, 40, 68, .025);
+    transition: transform .23s ease, box-shadow .23s ease, border-color .23s ease;
+}
+
+.sales-funnel-step:hover {
+    transform: translateY(-5px);
+    border-color: #cbdbea;
+    box-shadow: 0 12px 24px rgba(23, 59, 96, .09);
+}
+
+.sales-funnel-icon {
+    width: 49px;
+    height: 49px;
+    border: 1px solid rgba(255,255,255,.9);
+    border-radius: 15px;
+    box-shadow: 0 5px 13px rgba(20, 43, 73, .08);
+}
+
+.sales-funnel-label {
+    color: #64778d;
+    font-weight: 750;
+}
+
+.sales-funnel-count {
+    color: #143452;
+    font-size: 28px;
+    font-weight: 900;
+}
+
+.sales-funnel-description {
+    color: #8a98a8;
+}
+
+.sales-funnel-arrow {
+    color: #9eafc1;
+}
+
+.sales-funnel-rate {
+    font-weight: 850;
+}
+
+.sales-funnel-total {
+    border: 1px solid #dfe8f1;
+    border-radius: 14px;
+    background:
+            radial-gradient(circle at 0% 100%, rgba(57, 105, 155, .09), transparent 42%),
+            linear-gradient(110deg, #f0f5fa, #f9fbfd);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.9);
+}
+
+/* Alerts — stronger visual priority */
+.cc-sales-alert-card {
+    padding: 21px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #fff 0%, #fff 70%, #fffafb 100%);
+}
+
+.cc-sales-alert-card::before {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(180deg, #d94d5b, rgba(217,77,91,.12));
+    content: "";
+}
+
+.cc-sales-alert-header {
+    padding-bottom: 17px;
+    border-color: #e9eef4;
+}
+
+.cc-sales-alert-main-icon {
+    width: 47px;
+    height: 47px;
+    border: 1px solid #f3dfe2;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #fff8f8, #ffeded);
+    color: #d34b58;
+    box-shadow: 0 5px 14px rgba(217, 77, 91, .07);
+}
+
+.cc-sales-alert-heading h5 {
+    color: #173653;
+    font-size: 14px;
+    font-weight: 850;
+}
+
+.cc-sales-alert-heading span {
+    color: #8795a5;
+}
+
+.cc-sales-alert-total {
+    border: 1px solid #f1d9dd;
+    border-radius: 30px;
+    background: linear-gradient(145deg, #fff8f8, #ffeff1);
+    color: #c44451;
+    font-weight: 850;
+}
+
+.cc-sales-alert-item {
+    padding: 15px 2px;
+    border-color: #edf1f5;
+    transition: padding .2s ease, background .2s ease;
+}
+
+.cc-sales-alert-item:hover {
+    padding-right: 8px;
+    padding-left: 8px;
+    border-radius: 11px;
+    background: #fbfcfe;
+}
+
+.cc-sales-alert-icon {
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(225, 233, 242, .9);
+    border-radius: 13px;
+    box-shadow: 0 3px 9px rgba(16, 40, 68, .045);
+}
+
+.cc-sales-alert-content strong {
+    color: #314a64;
+    font-weight: 850;
+}
+
+.cc-sales-alert-action a {
+    padding: 6px 11px;
+    border: 1px solid #e2eaf3;
+    border-radius: 8px;
+    background: linear-gradient(145deg, #f9fbfe, #edf3f9);
+    color: #315f8c;
+    font-weight: 750;
+}
+
+.cc-sales-alert-action a:hover {
+    transform: translateY(-1px);
+    border-color: #cbdbea;
+    background: #eaf2fa;
+    box-shadow: 0 4px 10px rgba(35, 79, 122, .08);
+}
+
+/* Overdue cheque panel */
+.erp-overdue {
+    padding: 22px;
+    overflow: hidden;
+    background:
+            radial-gradient(circle at 100% 0%, rgba(217,77,91,.055), transparent 27%),
+            linear-gradient(180deg, #fff, #fdfdfe);
+}
+
+.erp-overdue::before {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #c94754, #ee9299);
+    content: "";
+}
+
+.erp-overdue-header {
+    padding-bottom: 17px;
+    border-color: #e9eef4;
+}
+
+.erp-overdue-icon {
+    width: 47px;
+    height: 47px;
+    border: 1px solid #f1dfe2;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #fff8f8, #ffedef);
+    box-shadow: 0 4px 12px rgba(217, 77, 91, .06);
+}
+
+.erp-overdue-heading h5 {
+    color: #173653;
+    font-size: 14px;
+    font-weight: 850;
+}
+
+.erp-overdue-status {
+    border: 1px solid #f0d9dd;
+    border-radius: 30px;
+    background: #fff4f5;
+    color: #c74754;
+    font-weight: 800;
+}
+
+.erp-overdue-stat {
+    padding: 14px;
+    border: 1px solid #e6edf4;
+    border-radius: 13px;
+    background: linear-gradient(145deg, #fff, #f7f9fc);
+    box-shadow: 0 3px 10px rgba(16, 40, 68, .025);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.erp-overdue-stat:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 17px rgba(16, 40, 68, .065);
+}
+
+.erp-overdue-stat-value {
+    color: #173653;
+    font-weight: 900;
+}
+
+.erp-overdue-list-header h6 {
+    color: #294762;
+    font-weight: 850;
+}
+
+.erp-overdue-item {
+    padding-top: 13px;
+    padding-bottom: 13px;
+    transition: background .2s ease, padding .2s ease;
+}
+
+.erp-overdue-item:hover {
+    border-radius: 10px;
+    background: #fff8f8;
+}
+
+.erp-overdue-item-icon {
+    width: 39px;
+    height: 39px;
+    border: 1px solid #e3eaf2;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #fff, #eff4f9);
+}
+
+.erp-overdue-item-amount strong {
+    color: #193956;
+    font-weight: 900;
+}
+
+.erp-overdue-footer {
+    border-color: #e9eef4;
+    font-weight: 800;
+}
+
+/* Latest contracts — clean activity feed */
+.cc-latest-contract-item {
+    position: relative;
+    padding: 15px 4px;
+    border-bottom: 1px solid #edf1f5;
+    transition: background .2s ease, padding .2s ease;
+}
+
+.cc-latest-contract-item:hover {
+    padding-right: 10px;
+    padding-left: 10px;
+    border-radius: 11px;
+    background: #f5f8fc;
+}
+
+.cc-latest-contract-number {
+    min-width: 39px;
+    min-height: 39px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e0e8f1;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #fff, #edf3f9);
+    color: #315f8c;
+    font-weight: 850;
+}
+
+.cc-latest-contract-title strong {
+    color: #2c455f;
+    font-weight: 850;
+}
+
+.cc-latest-contract-status a {
+    padding: 6px 10px;
+    border: 1px solid #dfe8f1;
+    border-radius: 9px;
+    background: linear-gradient(145deg, #fff, #f0f5fa);
+    color: #315f8c;
+    font-weight: 750;
+    transition: .2s ease;
+}
+
+.cc-latest-contract-status a:hover {
+    transform: translateY(-1px);
+    border-color: #cbdbea;
+    background: #e9f1f9;
+}
+
+/* Fine details, accessibility and responsive behavior */
+.cc-dashboard a,
+.cc-dashboard button,
+.cc-dashboard .nav-link {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.cc-dashboard a:focus-visible,
+.cc-dashboard button:focus-visible,
+.cc-dashboard .nav-link:focus-visible {
+    outline: 3px solid rgba(69, 119, 170, .3);
+    outline-offset: 3px;
+}
+
+@media (min-width: 1200px) {
+    .cc-dashboard .content-wrapper > .row {
+        margin-right: -10px;
+        margin-left: -10px;
+    }
+    .cc-dashboard .content-wrapper > .row > [class*="col-"] {
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+}
+
+@media (max-width: 767px) {
+    .cc-dashboard .card,
+    .cc-dashboard .sales-funnel-card,
+    .cc-dashboard .cc-sales-alert-card,
+    .cc-dashboard .erp-overdue {
+        border-radius: 14px;
+    }
+    .cc-dashboard-cartable-header {
+        padding: 17px 15px 0;
+    }
+    .cc-dashboard-table-wrapper {
+        padding: 13px;
+        overflow-x: auto;
+    }
+    .cc-dashboard-stats-grid {
+        gap: 11px;
+    }
+    .cc-dashboard-stat-card {
+        min-height: 143px;
+        padding: 15px;
+    }
+    .cc-dashboard-stat-value {
+        font-size: 25px;
+    }
+    .sales-funnel-card,
+    .cc-sales-alert-card,
+    .erp-overdue {
+        padding: 17px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cc-dashboard *,
+    .cc-dashboard *::before,
+    .cc-dashboard *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+    }
 }

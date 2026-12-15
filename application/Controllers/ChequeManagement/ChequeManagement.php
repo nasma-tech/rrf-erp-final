@@ -60,22 +60,25 @@ class ChequeManagement extends ControllerScheme
         $checkStatus = ChequeManagementStatusModel::query()->orderByDesc('id')->where('cheque_management_id', $id)->first();
         $statusView = [
             [
-                'value' => 'pending',
-                'title' => 'در انتظار وصول',
-                'description' => 'چک هنوز تعیین تکلیف نشده است',
-                'checked' => ($checkStatus && $checkStatus->cheque_status == 'pending')
-            ],
-            [
                 'value' => 'collected',
                 'title' => 'وصول شده',
+                'icon'=>'bx bx-check-circle',
                 'description' => 'مبلغ چک به حساب واریز شده است',
                 'checked' => ($checkStatus && $checkStatus->cheque_status == 'collected')
             ],
             [
                 'title' => 'برگشت خورده',
                 'value' => 'returned',
-                'description' => 'چک توسط بانک برگشت خورده است',
+                'icon'=>'bx bx-x-circle',
+                'description' => 'چک توسط بانک برگشت خورده است.',
                 'checked' => ($checkStatus && $checkStatus->cheque_status == 'returned')
+            ],
+            [
+                'title' => 'واگذار شده',
+                'value' => 'transferred',
+                'icon'=>'bx bx-transfer',
+                'description' => 'به شخص یا شرکت دیگری انتقال داده شده است.',
+                'checked' => ($checkStatus && $checkStatus->cheque_status == 'transferred')
             ]
         ];
         view->setPageTitle(self::pluralName);
@@ -90,7 +93,7 @@ class ChequeManagement extends ControllerScheme
             'statusData' => $checkStatus,
             'optionsStatus' => $statusView,
             'bankAccount' => BankAccountModel::query()->where('bank_status', 1)->get(),
-            'destinationBank' => ChequeManagementDestinationBankModel::query()->where('cheque_management_id', $id)->first()
+            'destinationBank' => ChequeManagementDestinationBankModel::query()->where('cheque_management_id', $id)->first(),
         ])->display('ChequeManagement/view-ChequeManagement.tpl');
     }
 
@@ -117,7 +120,6 @@ class ChequeManagement extends ControllerScheme
                     'cheque_number' => $data['cheque_number'],
                     'cheque_amount' => numberNormalizer->removePriceSeparator($data['cheque_amount']),
                     'cheque_deposit_date' => dateTimeHelper->convertDateToTimestamp($data['depositDate']),
-                    'cheque_owner_name' => $data['owner_name'],
                     'sayad_id' => $data['sayad_id']
                 ];
                 $this->makeLog($id, $update->toArray(), $methodName);

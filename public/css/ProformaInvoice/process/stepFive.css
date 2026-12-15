@@ -1,0 +1,526 @@
+/* =========================================
+   ERP - Exit Address Announcement
+========================================= */
+
+.erp-exit-address-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    direction: rtl;
+    width: 100%;
+}
+
+.erp-exit-address-form {
+    width: 100%;
+    margin: 0;
+}
+
+.erp-exit-address-card {
+    background: #fff;
+    border: 1px solid #e5eaf0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 14px rgba(20, 43, 73, .045);
+}
+
+/* Header */
+
+.erp-exit-address-header {
+    min-height: 82px;
+    padding: 16px 22px;
+    background: #142b49;
+    border-right: 4px solid #c94b50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.erp-exit-address-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.erp-exit-address-icon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, .1);
+    color: #fff;
+    font-size: 23px;
+}
+
+.erp-exit-address-heading h4 {
+    margin: 0 0 6px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.erp-exit-address-heading span {
+    display: block;
+    color: rgba(255, 255, 255, .65);
+    font-size: 11px;
+}
+
+.erp-exit-address-part {
+    min-width: 95px;
+    padding: 8px 13px;
+    border: 1px solid rgba(255, 255, 255, .14);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, .06);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.erp-exit-address-part span {
+    color: rgba(255, 255, 255, .6);
+    font-size: 10px;
+}
+
+.erp-exit-address-part strong {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Body */
+
+.erp-exit-address-body {
+    padding: 22px;
+}
+
+.erp-exit-address-notice {
+    min-height: 42px;
+    padding: 10px 13px;
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: #f3f6fa;
+    border: 1px solid #e7edf4;
+    border-radius: 8px;
+    color: #52677f;
+    font-size: 11px;
+}
+
+.erp-exit-address-notice > i {
+    color: #56769b;
+    font-size: 18px;
+}
+
+.erp-exit-address-notice-success {
+    background: #f0f8f3;
+    border-color: #dceee2;
+    color: #33734b;
+}
+
+.erp-exit-address-notice-success > i {
+    color: #39915b;
+    font-size: 21px;
+}
+
+.erp-exit-address-notice-success div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.erp-exit-address-notice-success strong {
+    font-size: 11px;
+}
+
+.erp-exit-address-notice-success span {
+    color: #718b79;
+    font-size: 10px;
+}
+
+/* Fields */
+
+.erp-exit-address-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px 16px;
+}
+
+.erp-exit-address-field {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.erp-exit-address-full {
+    grid-column: 1 / -1;
+}
+
+.erp-exit-address-field > label {
+    margin: 0;
+    color: #34465d;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Disabled Select / Input
+   Select2 styles intentionally untouched */
+
+.erp-exit-address-field select:disabled,
+.erp-exit-address-field input:disabled {
+    opacity: .75;
+    cursor: not-allowed;
+}
+
+/* Address */
+
+.erp-exit-address-textarea {
+    width: 100%;
+    min-height: 105px;
+    padding: 12px 14px;
+    border: 1px solid #dfe5ed;
+    border-radius: 8px;
+    color: #34465d;
+    background: #fff;
+    font-size: 12px;
+    line-height: 1.9;
+    box-shadow: none;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.erp-exit-address-textarea:focus {
+    border-color: #8297b2;
+    box-shadow: 0 0 0 3px rgba(20, 43, 73, .06);
+    outline: none;
+}
+
+.erp-exit-address-textarea:disabled {
+    background: #f5f7fa;
+    color: #65768a;
+    border-color: #e5eaf0;
+    opacity: 1;
+}
+
+/* File */
+
+.erp-exit-address-file {
+    min-height: 42px;
+    padding: 6px 10px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    border: 1px dashed #cbd6e3;
+    border-radius: 8px;
+    background: #f8fafc;
+    transition: .2s;
+}
+
+.erp-exit-address-file:hover {
+    border-color: #8297b2;
+    background: #f2f6fb;
+}
+
+.erp-exit-address-file > i {
+    flex-shrink: 0;
+    color: #526d91;
+    font-size: 20px;
+}
+
+.erp-exit-address-file input {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #68788c;
+    font-size: 10px;
+    box-shadow: none;
+}
+
+.erp-exit-address-file input:focus {
+    box-shadow: none;
+}
+
+.erp-exit-address-field > small {
+    color: #96a1af;
+    font-size: 10px;
+}
+
+.erp-exit-address-file-registered {
+    min-height: 42px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid #dce5ef;
+    border-radius: 8px;
+    background: #f5f8fc;
+    color: #426184;
+    font-size: 10px;
+}
+
+.erp-exit-address-file-registered i:first-child {
+    font-size: 19px;
+}
+
+.erp-exit-address-file-registered i:last-child {
+    margin-right: auto;
+    color: #39915b;
+    font-size: 16px;
+}
+
+/* Footer */
+
+.erp-exit-address-footer {
+    min-height: 65px;
+    padding: 12px 22px;
+    background: #fcfdfe;
+    border-top: 1px solid #edf0f4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.erp-exit-address-registered,
+.erp-exit-address-hint {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #8491a1;
+    font-size: 10px;
+}
+
+.erp-exit-address-registered i,
+.erp-exit-address-hint i {
+    color: #617b9a;
+    font-size: 17px;
+}
+
+.erp-exit-address-registered strong {
+    color: #475b73;
+    font-weight: 700;
+}
+
+.erp-exit-address-done {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 12px;
+    border-radius: 7px;
+    background: #edf7f0;
+    color: #287447;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.erp-exit-address-done i {
+    font-size: 15px;
+}
+
+.erp-exit-address-submit {
+    min-height: 39px;
+    padding: 0 19px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: 0;
+    border-radius: 7px;
+    background: #142b49;
+    color: #fff !important;
+    font-size: 11px;
+    font-weight: 700;
+    box-shadow: 0 2px 6px rgba(20, 43, 73, .12);
+    transition: .2s;
+}
+
+.erp-exit-address-submit i {
+    font-size: 16px;
+}
+
+.erp-exit-address-submit:hover {
+    background: #203e63;
+    box-shadow: 0 4px 11px rgba(20, 43, 73, .18);
+    transform: translateY(-1px);
+}
+
+/* Empty */
+
+.erp-exit-address-empty {
+    padding: 42px 20px;
+    background: #fff;
+    border: 1px dashed #dce3ec;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    text-align: center;
+}
+
+.erp-exit-address-empty i {
+    font-size: 36px;
+    color: #8b9bb0;
+}
+
+.erp-exit-address-empty strong {
+    color: #34465d;
+    font-size: 13px;
+}
+
+.erp-exit-address-empty span {
+    color: #929eac;
+    font-size: 11px;
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+    .erp-exit-address-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 576px) {
+    .erp-exit-address-header {
+        padding: 14px;
+    }
+
+    .erp-exit-address-heading h4 {
+        font-size: 12px;
+    }
+
+    .erp-exit-address-heading span {
+        font-size: 10px;
+    }
+
+    .erp-exit-address-part {
+        min-width: 70px;
+        padding: 7px;
+    }
+
+    .erp-exit-address-body {
+        padding: 15px;
+    }
+
+    .erp-exit-address-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .erp-exit-address-full {
+        grid-column: auto;
+    }
+
+    .erp-exit-address-footer {
+        align-items: stretch;
+        flex-direction: column;
+        padding: 14px 15px;
+    }
+
+    .erp-exit-address-submit {
+        width: 100%;
+    }
+}
+
+.erp-exit-address-delete {
+    height: 36px;
+    padding: 0 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: 1px solid rgba(255, 255, 255, .2);
+    border-radius: 7px;
+    background: rgba(201, 75, 80, .13);
+    color: #ffb9bc;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .2s ease;
+    flex-shrink: 0;
+}
+
+.erp-exit-address-delete i {
+    font-size: 16px;
+}
+
+.erp-exit-address-delete:hover {
+    background: #c94b50;
+    border-color: #c94b50;
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(201, 75, 80, .2);
+}
+
+.erp-exit-address-delete:active {
+    transform: scale(.97);
+}
+
+.erp-exit-address-file-registered {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 42px;
+    padding: 0 14px;
+    border: 1px solid #dce5ef;
+    border-radius: 8px;
+    background: #f5f8fc;
+    color: #142b49;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .2s ease;
+    user-select: none;
+}
+
+.erp-exit-address-file-registered > i:first-child {
+    font-size: 18px;
+    color: #647d9b;
+}
+
+.erp-exit-address-file-registered > i:last-child {
+    margin-right: 5px;
+    font-size: 17px;
+    color: #287a58;
+}
+
+.erp-exit-address-file-registered:hover {
+    background: #edf3fa;
+    border-color: #9aafc8;
+    box-shadow: 0 3px 10px rgba(20, 43, 73, .08);
+    transform: translateY(-1px);
+}
+
+.erp-exit-address-file-empty {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 12px;
+    background: #f7f8fa;
+    border: 1px dashed #d9e0e8;
+    border-radius: 9px;
+    color: #8491a1;
+    font-size: 11px;
+    font-weight: 600;
+    direction: rtl;
+}
+
+.erp-exit-address-file-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    background: #edf0f4;
+    border-radius: 8px;
+    color: #8c99a9;
+    font-size: 17px;
+}
+

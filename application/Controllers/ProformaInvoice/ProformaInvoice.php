@@ -62,7 +62,7 @@ class ProformaInvoice extends ControllerScheme
             ['vendors/css/tables/datatable/datatables.min'],
             [
                 'list' => ProformaInvoiceModel::query()
-                    ->orderByDesc('id')
+                    ->orderByDesc('created_at')
                     ->withCount('paymentAllocation')
                     ->get()
             ])->display('ProformaInvoice/ProformaInvoice.tpl');
@@ -71,6 +71,21 @@ class ProformaInvoice extends ControllerScheme
     public function createProformaInvoice($priceSuggestionId): void
     {
         $getPriceSuggestionData = PriceSuggestionModel::query()->find($priceSuggestionId);
+        $invoiceSetting = ProformaInvoiceSettingsModel::query()
+            ->where('brand_id', $getPriceSuggestionData->brand_id)
+            ->first();
+        $decodeInvoiceSetting = json_decode($invoiceSetting->charges_deductions_order, true);
+        $result = [];
+        foreach ($decodeInvoiceSetting as $item) {
+            $chargesDeductions = ChargesDeductionsModel::query()->find($item['charges_deduction_id']);
+            $result[] = [
+                'charges_deduction_id' => $item['charges_deduction_id'],
+                'title' => $chargesDeductions->title,
+                'identifier' => $chargesDeductions->identifier,
+                'coefficient' => $chargesDeductions->coefficient,
+                'netSumMerge' => $item['netSumMerge'],
+            ];
+        }
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
@@ -80,6 +95,11 @@ class ProformaInvoice extends ControllerScheme
             'js/ProformaInvoice/two',
             'js/ProformaInvoice/three',
         ], [
+            'css/ProformaInvoice/addOreditProformaInvoice/addOrEditProformaInvoice',
+            'css/ProformaInvoice/addOreditProformaInvoice/one',
+            'css/ProformaInvoice/addOreditProformaInvoice/two',
+            'css/ProformaInvoice/addOreditProformaInvoice/three',
+            'css/ProformaInvoice/addOreditProformaInvoice/four',
             'css/ProformaInvoice/add|edit-ProformaInvoice'
         ],
             [
@@ -91,6 +111,7 @@ class ProformaInvoice extends ControllerScheme
                 'salesTeam' => SalesTeamModel::query()->get(),
                 'marketers' => marketersModel::query()->get(),
                 'products' => ProductModel::query()->get(),
+                'invoiceSettings' => $result,
             ]
         )->display('ProformaInvoice/add|edit-ProformaInvoice.tpl');
     }
@@ -121,7 +142,14 @@ class ProformaInvoice extends ControllerScheme
             'js/ProformaInvoice/one',
             'js/ProformaInvoice/two',
             'js/ProformaInvoice/three',
-        ], [], [
+        ], [
+            'css/ProformaInvoice/addOreditProformaInvoice/addOrEditProformaInvoice',
+            'css/ProformaInvoice/addOreditProformaInvoice/one',
+            'css/ProformaInvoice/addOreditProformaInvoice/two',
+            'css/ProformaInvoice/addOreditProformaInvoice/three',
+            'css/ProformaInvoice/addOreditProformaInvoice/four',
+            'css/ProformaInvoice/add|edit-ProformaInvoice'
+        ], [
             'priceSuggestionData' => $getPriceSuggestionData,
             'brands' => brandsModel::query()->get(),
             'country' => CountryModel::query()->get(),
@@ -511,6 +539,7 @@ class ProformaInvoice extends ControllerScheme
         else
             return false;
     }
+
     public function edit($id): void
     {
         csrf->csrfValidate();
@@ -859,6 +888,7 @@ class ProformaInvoice extends ControllerScheme
             ->withCount('invoiceProduct')
             ->withCount('invoiceLog')
             ->find($invoiceId);
+
         if ($getData) {
 
             $scripts = [
@@ -952,7 +982,7 @@ class ProformaInvoice extends ControllerScheme
             ];
 
             //*********************** steps configs ***********************//
-
+            $_ENV['APP_DEBUG'] = 1;
             //*********************** sections configs ***********************//
             $sectionsConfig = [
                 "mainSections" => [
@@ -965,7 +995,42 @@ class ProformaInvoice extends ControllerScheme
                         "sectionFile" => "view/ProformaInvoice/sectionsProcess/summaryProcess-sectionsProcess.tpl",
                         "scriptFile" => "js/ProformaInvoice/sectionsProcess/summaryProcess-sectionsProcess",
                         "variables" => [
-                            "invoiceLog" => $getData->invoiceLog
+                            "invoiceLog" => $getData->invoiceLog,
+                            "paymentPercentage" => (function () use ($getData) {
+                                $invoiceSumPrice = $getData->invoiceDetail->invoice_sum_total ?? 0;
+                                $paymentAllocation = $getData->paymentAllocation ? $getData->paymentAllocation->where('status', 1)->sum('payment_amount') : 0;
+                                $remaining = max(0, $invoiceSumPrice - $paymentAllocation);
+                                $percent = $invoiceSumPrice > 0 ? round(($paymentAllocation * 100) / $invoiceSumPrice) : 0;
+                                return [
+                                    'invoicePrice' => $invoiceSumPrice,
+                                    'payment' => $paymentAllocation,
+                                    'remianing' => $remaining,
+                                    'percent' => $percent,
+                                ];
+                            })(),
+                            'paymentType' => (function () use ($getData) {
+                                $type = 4;
+                                $creditSalesmethod = [1, 5];
+                                if ($getData->paymentAllocation) {
+                                    $hasCash = false;
+                                    $hasCheque = false;
+                                    foreach ($getData->paymentAllocation->where('status', 1) as $item) {
+                                        if (in_array($item->payment->payment_method_id, $creditSalesmethod)) {
+                                            $hasCheque = true;
+                                        } else {
+                                            $hasCash = true;
+                                        }
+                                    }
+                                    if ($hasCash && $hasCheque) {
+                                        $type = 3;
+                                    } elseif ($hasCheque) {
+                                        $type = 2;
+                                    } elseif ($hasCash) {
+                                        $type = 1;
+                                    }
+                                }
+                                return $type;
+                            })()
                         ]
                     ],
                     [
@@ -983,6 +1048,7 @@ class ProformaInvoice extends ControllerScheme
                             "brand" => $getData->brand ?? [],
                             "state" => $getData->state ?? [],
                             'countries' => countryModel::query()->get() ?? [],
+                            'states' => StateModel::query()->where('country_id', 102)->get() ?? [],
                             "city" => $getData->city ?? [],
                             "showAddPartButton" => false,
                             "getAllocationData" => $this->getAllocationData($getData->id),
@@ -1000,8 +1066,11 @@ class ProformaInvoice extends ControllerScheme
                                 ->get(),
                             "warehouses" => WarehousesModel::query()->whereJsonContains('warehouse_brand_ids', $getData->brand_id)->get(),
                             "ProductExitParts" => ProductExitPartsModel::query()->where('proforma_invoice_id', $invoiceId)->get(),
-                            "AddressAnnouncementData" => AddressAnnouncementModel::query()->get(),
-                            "exitProductData" => $getData->exitProductData ?? []
+                            "exitProductData" => $getData->exitProductData ?? [],
+                            'addressData' => ProductExitPartsModel::query()
+                                ->whereHas('addressAnnouncement')
+                                ->where('proforma_invoice_id', $invoiceId)
+                                ->get()
                         ]
                     ],
                     [
@@ -1030,7 +1099,6 @@ class ProformaInvoice extends ControllerScheme
             $sectionsVariables = call_user_func(function () use ($sectionsConfig) {
                 foreach ($sectionsConfig as $sectionKey => $sectionData) {
                     $output[$sectionKey] = [];
-
                     foreach ($sectionData as $item) {
                         if (!empty($item['variables'])) {
                             $output[$sectionKey] += $item['variables'];
@@ -1077,7 +1145,7 @@ class ProformaInvoice extends ControllerScheme
                     "target" => "blank",
                     "scriptFile" => '',
                     "show" => (function () use ($getData) {
-                        if (!$getData->contract || !$getData->contract->cancelContract) {
+                        if (!$getData->contract || !$getData->contract->contractStatus) {
                             return true;
                         }
                         return false;
@@ -1100,7 +1168,7 @@ class ProformaInvoice extends ControllerScheme
                     "icon" => "bx-check-shield primary",
                     "scriptFile" => 'js/ProformaInvoice/options/paymentAllocation',
                     "show" => (function () use ($getData) {
-                        if ($getData?->contract?->cancelContract) {
+                        if ($getData?->contract?->contractStatus) {
                             return false;
                         }
                         return true;
@@ -1115,21 +1183,7 @@ class ProformaInvoice extends ControllerScheme
                     "icon" => "bxs-file-plus info",
                     "scriptFile" => '',
                     "show" => (function () use ($getData) {
-                        if ($getData->contract && !$getData->contract->cancelContract) {
-                            return true;
-                        }
-                        return false;
-                    })()
-                ],
-                [
-                    "name" => "cancel_contract",
-                    "title" => "لغو قرارداد",
-                    "description" => "",
-                    "type" => 'button',
-                    "icon" => "bx-x-circle danger",
-                    "scriptFile" => '',
-                    "show" => (function () use ($getData) {
-                        if ($getData->contract && !$getData->contract->cancelContract) {
+                        if ($getData->contract && !$getData->contract->contractStatus) {
                             return true;
                         }
                         return false;
@@ -1144,7 +1198,7 @@ class ProformaInvoice extends ControllerScheme
                     "icon" => "bx-show primary",
                     "scriptFile" => "",
                     "show" => (function () use ($getData) {
-                        if ($getData?->contract?->cancelContract) {
+                        if ($getData->contract) {
                             return true;
                         }
                         return false;
@@ -1173,8 +1227,14 @@ class ProformaInvoice extends ControllerScheme
                 ),
                 [
                     'vendors/css/tables/datatable/datatables.min',
+                    'css/ProformaInvoice/process/mainProcess',
                     'css/ProformaInvoice/process/summaryProcess',
+                    'css/ProformaInvoice/process/financialProcess',
+                    'css/ProformaInvoice/process/stepTwo',
+                    'css/ProformaInvoice/process/stepThree',
                     'css/ProformaInvoice/process/stepFour',
+                    'css/ProformaInvoice/process/stepFive',
+                    'css/ProformaInvoice/process/stepSix',
                 ],
                 array_merge(
                     [
@@ -1202,19 +1262,17 @@ class ProformaInvoice extends ControllerScheme
     public function getInvoicePaymentData($id): array
     {
         $invoiceData = ProformaInvoiceModel::query()->find($id);
-        $paymentAllocation = PaymentAllocationModel::query()->where('invoice_id', $id);
-        $makeData = [
+        return [
             "invoice_sum" => $invoiceData->invoice_sum,
-            "invoice_sum_discount" => $invoiceData->invoiceDetail->invoice_sum_discount,
-            "invoice_net_sum" => $invoiceData->invoiceDetail->invoice_net_sum,
-            "invoice_sum_tax" => $invoiceData->invoiceDetail->invoice_sum_tax,
-            "invoice_sum_tax_details" => $invoiceData->invoiceDetail->invoice_sum_tax_details,
-            "invoice_sum_total" => $invoiceData->invoiceDetail->invoice_sum_total,
+            "invoice_sum_discount" => $invoiceData->invoiceDetail->invoice_sum_discount ?? 0,
+            "invoice_net_sum" => $invoiceData->invoiceDetail->invoice_net_sum ?? 0,
+            "invoice_sum_tax" => $invoiceData->invoiceDetail->invoice_sum_tax ?? 0,
+            "invoice_sum_tax_details" => $invoiceData->invoiceDetail->invoice_sum_tax_details ?? 0,
+            "invoice_sum_total" => $invoiceData->invoiceDetail->invoice_sum_total ?? 0,
             "approvedPayment" => PaymentAllocationModel::query()->where('invoice_id', $id)->where('status', 1)->sum('payment_amount'),
             "preparingPayment" => PaymentAllocationModel::query()->where('invoice_id', $id)->where('status', 0)->sum('payment_amount'),
             "canceledPayment" => PaymentAllocationModel::query()->where('invoice_id', $id)->where('status', 2)->sum('payment_amount'),
         ];
-        return $makeData;
     }
 
     public function removeProductRow(): void
@@ -1673,15 +1731,15 @@ class ProformaInvoice extends ControllerScheme
         }
     }
 
-    #[NoReturn]
     public function getInvoiceList(): void
     {
+        $contactId = $this->requestArray()['contactId'];
         Response::success(
             ProformaInvoiceModel::query()
                 ->select([
                     'id',
                     'invoice_number as invoiceNumber'
-                ])->get()->toArray()
+                ])->where('contact_id',$contactId)->get()->toArray()
         );
     }
 

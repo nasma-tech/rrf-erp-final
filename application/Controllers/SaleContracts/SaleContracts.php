@@ -4,6 +4,8 @@ namespace App\Controllers\SaleContracts;
 
 use App\Controllers\scheme\ControllerScheme;
 use App\Models\SaleContractsModel\SaleContractsModel;
+use App\Models\SaleContractsStatusModel\SaleContractsStatusModel;
+use Packages\Http\Response;
 use Packages\Helpers\SaleProcessHelper;
 
 class SaleContracts extends ControllerScheme
@@ -32,7 +34,8 @@ class SaleContracts extends ControllerScheme
         ],
             ['vendors/css/tables/datatable/datatables.min'],
             [
-                'list'=>SaleContractsModel::query()
+                'list' => SaleContractsModel::query()
+                    ->orderByDesc('created_at')
                     ->withCount('addendum')
                     ->get()
             ])->display('SaleContracts/SaleContracts.tpl');
@@ -57,9 +60,12 @@ class SaleContracts extends ControllerScheme
             'vendors/js/tables/datatable/pdfmake.min',
             'vendors/js/tables/datatable/vfs_fonts',
             'vendors/js/tables/datatable/buttons.colVis.min',
-            //'js/SaleContracts/SaleContracts'
+            'js/SaleContracts/SaleContracts'
         ],
-            ['vendors/css/tables/datatable/datatables.min'],
+            [
+                'vendors/css/tables/datatable/datatables.min',
+                'css/SaleContracts/SaleContracts'
+            ],
             [
                 "saleProcessHelper" => new SaleProcessHelper()
             ])->display('SaleContracts/view-SaleContracts.tpl');
@@ -78,6 +84,54 @@ class SaleContracts extends ControllerScheme
             echo 'convertSuccess';
         else
             echo 'convertFailed';
+    }
+
+    public function closeContract(): void
+    {
+        $contractId = $this->requestArray()['contractId'];
+        $type = $this->requestArray()['type'];
+        try {
+            $contract = SaleContractsModel::query()->findOrFail($contractId);
+            $discrepancy = true;
+            if ($type == 'endContract') {
+                $products = [
+                    'contract' => [],
+                    'exit' => []
+                ];
+                foreach ($contract->proformaInvoice->invoiceProduct as $item) {
+                    $products['contract'][$item->id] = $item->amount;
+                    foreach ($item->allocation as $row) {
+                        $products['exit'][$row->invoice_product_id] =
+                            $row->productExitPartItem->exit_amount;
+                    }
+                }
+                $discrepancyList=[];
+                foreach ($products['contract'] as $productInvoiceId => $contractAmount) {
+                    $allocationAmount = $products['exit'][$productInvoiceId] ?? 0;
+                    if ((float)$contractAmount !== (float)$allocationAmount) {
+                        $discrepancy = false;
+                        $discrepancyList[] = [
+                            'productInvoiceId'=>$productInvoiceId,
+                            'contractAmount'=>$contractAmount,
+                            'exitAmount'=>$allocationAmount,
+                        ];
+                    }
+                }
+            }
+            if (!$discrepancy){
+                Response::error('به دلیل بالانس نبودن مقدار قرارداد و خروج امکان بستن قرارداد وجود ندارد ابتدا موارد را چک کنید');
+            }
+            $makeData = [
+                'sale_contract_id' => $contract->id,
+                'status' => $type,
+                'user_id' => userObject()->userId,
+            ];
+            SaleContractsStatusModel::query()->create($makeData);
+            Response::success([], 'قرارداد با موفقیت بسته شد');
+        } catch (\Exception $exception) {
+            Response::error('خطا در بستن قرارداد');
+        }
+
     }
 
 

@@ -32,6 +32,16 @@ $(function () {
     }
 
     const inputsMethodPayment = (counter, paymentMethod) => {
+        $.ajax({
+            url: '/CustomerContactInformation/contactsList',
+            success: result => {
+                $(`#contact_id_${counter}`).append('<option selected disabled>انتخاب خریدار</option>').select2()
+                $.each(result.data, function (key, item) {
+                    $(`#contact_id_${counter}`).append(`<option value="${item.id}">${item.fullName} - ${item.nationalCode}</option>`)
+                })
+
+            }
+        })
         switch (paymentMethod) {
             case 1: {
                 return `
@@ -53,8 +63,12 @@ $(function () {
                                             <input class="form-control" readonly="readonly" data-jdp id="cheque_deposit_date${counter}" name="cheque_deposit_date" required>
                                         </div>
                                         <div class="col-md-6">
-                                            <label>شماره صیاد چک</label>
+                                            <label>شماره چک</label>
                                             <input class="form-control" dir="ltr" id="cheque_number_${counter}" name="cheque_number" required>
+                                        </div>
+                                        <div class="col-md-6 mt-2">
+                                            <label>شماره صیاد چک</label>
+                                            <input class="form-control" dir="ltr" id="sayad_id_${counter}" name="sayad_id" required>
                                         </div>
                                         <div class="col-md-6 mt-2">
                                             <label>مبلغ چک</label>
@@ -65,9 +79,13 @@ $(function () {
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="col-md-6 mt-2">
+                                        <div class="col-md-12 mt-2">
                                             <label>تصویر چک</label>
                                             <input class="form-control" type="file" id="cheque_document_${counter}" name="cheque_document" required>
+                                        </div>
+                                        <div class="col-md-12 mt-2">
+                                            <label>خریدار</label>
+                                            <select class="form-control" required id="contact_id_${counter}" name="contact_id"></select>
                                         </div>
                                         <div class="col-md-12 mt-2">
                                             <label>توضیحات</label>
@@ -130,6 +148,10 @@ $(function () {
                                     <div class="col-md-6 mt-2">
                                         <label>تاریخ واریز</label>
                                         <input class="form-control" readonly="readonly" data-jdp id="date_deposit_${counter}" name="date_deposit" required>
+                                    </div>
+                                    <div class="col-md-12 mt-2">
+                                        <label>خریدار</label>
+                                        <select class="form-control" required id="contact_id_${counter}" name="contact_id"></select>
                                     </div>
                                     <div class="col-md-12 mt-2">
                                         <label>مبلغ</label>
@@ -226,10 +248,14 @@ $(function () {
         })
     }
 
-    const allocationTrBodyForm = (counter) => {
+    const allocationTrBodyForm = (counter, data) => {
+        let contactId = data.contactId;
         $.ajax({
             url: '/ProformaInvoice/getInvoiceList',
             dataType: 'json',
+            data: {
+                contactId
+            },
             success: result => {
                 $(`#invoice_id_${counter}`).append(`<option selected disabled>انتخاب کنید</option>`)
                 $.each(result.data, function (key, item) {
@@ -389,30 +415,30 @@ $(function () {
                                             $(`#mainPaid_${thisFormCounter}`).remove()
                                         }, 1000)
 
-                                        swal.fire({
-                                            title: '<h6>تخصیص به پیشفاکتور</h6>',
-                                            html: allocationForm(result.data),
-                                            width: '70%',
-                                            confirmButtonText: 'تایید',
-                                            showDenyButton: true,
-                                            denyButtonText: 'انصراف',
-                                            didOpen: () => {
-                                                let count = 1;
-                                                $("#addedAllocationToListButton").on('click', function () {
-                                                    if (!sumAll()) {
-                                                        swalValidate('مقدار مانده ندارید !')
-                                                    }
-                                                    if (checkRowPayment()) {
-                                                        $("#allocationTableBody").append(allocationTrBodyForm(count))
-                                                        $('#allocationTableBody > tr:last').find('select').first().focus();
-                                                        $(".paymentAmount").priceInput()
-                                                        swalClearValidate()
-                                                        countTr()
-                                                        count++;
-                                                    } else {
-                                                        swalValidate('موارد را کامل پر کنید')
-                                                    }
-                                                })
+                                    swal.fire({
+                                        title: '<h6>تخصیص به پیشفاکتور</h6>',
+                                        html: allocationForm(result.data),
+                                        width: '70%',
+                                        confirmButtonText: 'تایید',
+                                        showDenyButton: true,
+                                        denyButtonText: 'انصراف',
+                                        didOpen: () => {
+                                            let count = 1;
+                                            $("#addedAllocationToListButton").on('click', function () {
+                                                if (!sumAll()) {
+                                                    swalValidate('مقدار مانده ندارید !')
+                                                }
+                                                if (checkRowPayment()) {
+                                                    $("#allocationTableBody").append(allocationTrBodyForm(count, result.data))
+                                                    $('#allocationTableBody > tr:last').find('select').first().focus();
+                                                    $(".paymentAmount").priceInput()
+                                                    swalClearValidate()
+                                                    countTr()
+                                                    count++;
+                                                } else {
+                                                    swalValidate('موارد را کامل پر کنید')
+                                                }
+                                            })
 
                                                 $("#allocationTableBody").on('click', '.removeAllocationRowButton', function () {
                                                     $(this).closest('tr').remove()

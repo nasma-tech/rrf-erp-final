@@ -1,7 +1,6 @@
 {include 'sections/header.tpl'}
 {include 'sections/top-bar.tpl'}
 {include 'sections/side-menu.tpl'}
-
 <div class="app-content content">
     <div class="content-overlay"></div>
     <div class="content-wrapper">
@@ -64,9 +63,11 @@
                                                 {/if}
                                             </td>
                                             <td class="border">
-                                                {if $item.contract && !$item.contract.cancelContract}
+                                                {if $item.contract && !$item.contract.contractStatus}
                                                     <div class="badge badge-light-success w-100">دارد</div>
-                                                {elseif $item.contract.cancelContract|default:''}
+                                                {elseif $item.contract.contractStatus|default:'' == 'endContract'}
+                                                    <div class="badge badge-light-danger w-100">بسته شده</div>
+                                                {elseif $item.contract.contractStatus|default:'' == 'cancelContract'}
                                                     <div class="badge badge-light-danger w-100">لغو شده</div>
                                                 {else}
                                                     <div class="badge badge-light-warning w-100">ندارد</div>

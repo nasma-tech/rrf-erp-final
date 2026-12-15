@@ -16,8 +16,10 @@ class View
     private $pluralName;
     private $Model;
 
+
     public function ui($scriptsPath = '', $cssPath = '', array $variables = []): Smarty
     {
+        $_ENV['APP_DEBUG'] = 1;
         $ui = new Smarty();
         $ui->setTemplateDir('view');
         $ui->setCompileDir('compiled/');
@@ -38,7 +40,7 @@ class View
         $ui->assign('numberToWord', numberToWord);
         $ui->caching = Smarty::CACHING_OFF;
         $ui->compile_check = true;
-        $ui->force_compile = true;
+        $ui->force_compile = false;
         $ui->cache_lifetime = 0;
 
         foreach ($variables as $key => $item) {
@@ -57,6 +59,15 @@ class View
         return $ui;
     }
 
+    private function assetVersion($file,$suffix): false|int
+    {
+        $path = __SOURCE__ .'public/'. $file.'.'.$suffix;
+        if (file_exists($path)) {
+            return filemtime($path);
+        }
+        return 1;
+    }
+
 
     public function readCss(array|string $path): string
     {
@@ -67,7 +78,7 @@ class View
         $css = [];
         foreach ($paths as $cssAddress) {
             $cssAddress = trim($cssAddress, '/');
-            $filePath = '/public/'. $cssAddress. '.css';
+            $filePath = '/public/' . $cssAddress . ".css?v={$this->assetVersion($cssAddress,'css')}";
             $css[] = '<link rel="stylesheet" type="text/css" href="' . $filePath . '"/>';
         }
         return implode("\n", $css);
@@ -82,9 +93,7 @@ class View
         $scripts = [];
         foreach ($paths as $scriptAddress) {
             $scriptAddress = trim($scriptAddress, '/');
-            $filePath = '/public/'. $scriptAddress. '.js';
-            $version = is_file($filePath)? filemtime($filePath): time();
-            $src = '/public/'. htmlspecialchars($scriptAddress, ENT_QUOTES, 'UTF-8'). '.js?v='. $version;
+            $src = '/public/' . htmlspecialchars($scriptAddress, ENT_QUOTES, 'UTF-8') . '.js?v=' . $this->assetVersion($scriptAddress,'js');
             $scripts[] = '<script src="' . $src . '"></script>';
         }
         return implode("\n", $scripts);

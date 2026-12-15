@@ -3,17 +3,22 @@
 namespace App\Controllers\ProductExitParts;
 
 use App\Controllers\scheme\ControllerScheme;
+use App\Models\ExitPartsExceptionModel\ExitPartsExceptionModel;
 use App\Models\PartExitDebtModel\PartExitDebtModel;
 use App\Models\PaymentAllocationModel\PaymentAllocationModel;
 use App\Models\PaymentAllocationPartModel\PaymentAllocationPartModel;
 use App\Models\ProductExitPartItemsModel\ProductExitPartItemsModel;
 use App\Models\ProductExitPartsModel\ProductExitPartsModel;
+use App\Models\ProductPartItemModel\ProductPartItemModel;
+use App\Models\ProductPartModel\ProductPartModel;
+use Exception;
 use Illuminate\Support\Facades\DB;
+use Packages\Http\Response;
 
 class ProductExitParts extends ControllerScheme
 {
-    const string singleName = 'خروج پارت';
-    const string pluralName = 'خروج پارت ها';
+    const string singleName = 'اعلام خروج پارت';
+    const string pluralName = 'اعلام خروج پارت ها';
     protected string $defaultModel = ProductExitPartsModel::class;
 
     public function main(): void
@@ -32,11 +37,14 @@ class ProductExitParts extends ControllerScheme
             'vendors/js/tables/datatable/pdfmake.min',
             'vendors/js/tables/datatable/vfs_fonts',
             'vendors/js/tables/datatable/buttons.colVis.min',
-            //'js/ProductExitParts/ProductExitParts'
         ],
-            ['vendors/css/tables/datatable/datatables.min'],
             [
-                //vars
+                'vendors/css/tables/datatable/datatables.min',
+                'css/ProductExitParts/ProductExitParts'
+            ],
+            [
+                'exitNotallowedList' => ProductPartModel::query()->whereDoesntHave('productExitPart')->get(),
+                'exitallowedList' => ProductExitPartsModel::query()->get(),
             ])->display('ProductExitParts/ProductExitParts.tpl');
     }
 
@@ -121,6 +129,11 @@ class ProductExitParts extends ControllerScheme
                             'invoice_sum_tax_details' => json_encode($sumTax, JSON_UNESCAPED_UNICODE),
                             'exit_part_total_sum' => round($exit_part_total_sum + $sum_unit_price),
                         ];
+                        //check allocation part items amount and exit part amount
+                        $partItems = ProductPartItemModel::query()->find($item['part_item_id']);
+                        if ($partItems->amount < $exit_amount) {
+                            throw new Exception('خطا');
+                        }
                         $total_sum_part += round($exit_part_total_sum + $sum_unit_price);
                         ProductExitPartItemsModel::query()->create($makeExitPartItems);
                     }
@@ -128,7 +141,7 @@ class ProductExitParts extends ControllerScheme
                     $this->dynamicAllocationPaymentToPart($addExitPart->id);
                 }
             });
-            $this->successCallBack("/ProformaInvoice/process/{$data['proforma_invoice_id']}", $this->dynamicAllocationPaymentToPart($addExitPart->id)['message']);
+            $this->successCallBack("/ProformaInvoice/process/{$data['proforma_invoice_id']}", 'خروج با موفقیت ثبت شد');
         } catch (\Exception $exception) {
             $this->failedCallBack("/ProformaInvoice/process/{$data['proforma_invoice_id']}", "خطا در ثبت پارت خروج");
         }
@@ -193,7 +206,7 @@ class ProductExitParts extends ControllerScheme
             $newAllocation = PaymentAllocationPartModel::query()->create([
                 'payment_allocation_id' => $paymentAllocation->id,
                 'product_exit_part_id' => $productExitPartId,
-                'debt_id' => (($debt->id)?:null),
+                'debt_id' => (($debt->id) ?: null),
                 'amount' => $allocationAmount,
                 'user_id' => userObject()->userId
             ]);
@@ -230,6 +243,22 @@ class ProductExitParts extends ControllerScheme
             'is_settled' => $remainingDebt <= 0,
             'allocation_details' => $allocationDetails
         ];
+    }
+
+    public function exitPartsException(): void
+    {
+        $exitPartId = $this->requestArray()['exitPartId'];
+        try {
+            $exitPart = ProductExitPartsModel::query()->findOrFail($exitPartId);
+            $makeData = [
+                'product_exit_part_id' => $exitPart->id,
+                'user_id' => userObject()->userId,
+            ];
+            ExitPartsExceptionModel::query()->create($makeData);
+            Response::success([], 'خروج با بدهی انجام شد');
+        } catch (\Exception $exception) {
+            Response::error('خروج یافت نشد');
+        }
     }
 
 }

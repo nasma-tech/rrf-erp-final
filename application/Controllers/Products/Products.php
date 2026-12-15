@@ -12,6 +12,8 @@ use App\Models\ProductGradeModel\ProductGradeModel;
 use App\Models\ProductGroupModel\ProductGroupModel;
 use App\Models\ProductModel\ProductModel;
 use App\Models\ProductQualitiesModel\ProductQualitiesModel;
+use mysql_xdevapi\Exception;
+use Packages\Http\Response;
 
 class Products extends ControllerScheme
 {
@@ -517,4 +519,21 @@ class Products extends ControllerScheme
     }
 
     //************** methods **************//
+
+    public function createOrChange(): void
+    {
+        $data = $this->requestArray();
+        $this->checkRequired([
+            'value' => 'مقدار وارد نشده است'
+        ], $data);
+        try {
+            $update = ProductModel::query()->find($data['id']);
+            $update->update([
+                $data['typeData'] =>  $data['value']
+            ]);
+            Response::success([], 'با موفقیت انجام شد');
+        } catch (\Exception $exception) {
+            Response::error('خطا در عملیات');
+        }
+    }
 }

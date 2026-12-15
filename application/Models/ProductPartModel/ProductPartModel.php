@@ -8,6 +8,7 @@ use App\Models\ProductPartItemModel\ProductPartItemModel;
 use App\Models\ProformaInvoiceModel\ProformaInvoiceModel;
 use App\Models\UserModel\UserModel;
 use App\Models\WarehousesModel\WarehousesModel;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
@@ -57,5 +58,14 @@ class ProductPartModel extends Model
     public function exitWarehousePackage(): HasOne
     {
         return $this->hasOne(ExitWarehousePackageModel::class, 'product_part_id', 'id');
+    }
+
+    public function actionCreatedDate(): Attribute
+    {
+        return Attribute::make(get:fn()=>jdate("Y/m/d",strtotime($this->created_at)));
+    }
+    public function actionCreatedTime(): Attribute
+    {
+        return Attribute::make(get:fn()=>jdate("H:i",strtotime($this->created_at)));
     }
 }

@@ -56,7 +56,9 @@ $router->get('/notAccess', function () {
     handleHttpErrorView::handle(403);
 });
 $router->get('/Profile', function () {
-    view->ui()->display('view/Profile/Profile.tpl');
+    view->ui([],[
+        'css/profile/profile'
+    ])->display('view/Profile/Profile.tpl');
 });
 
 //baseRoute
@@ -202,6 +204,11 @@ $router->mount('/Products', function () use ($router) {
             'path' => '/getProductDataFilterByBrand',
             'action' => 'getProductDataFilterByBrand'
         ],
+        [
+            'method' => 'POST',
+            'path' => '/createOrChange',
+            'action' => 'createOrChange'
+        ],
     ]);
 });
 $router->mount('/ProductGroup', function () use ($router) {
@@ -323,6 +330,11 @@ $router->mount('/CustomerContactInformation', function () use ($router) {
             'method' => 'GET',
             'path' => '/contactDetailCall(/\w+)?',
             'action' => 'contactDetailCall'
+        ],
+        [
+            'method' => 'GET',
+            'path' => '/contactsList',
+            'action' => 'contactsList'
         ]
     ]);
 });
@@ -720,6 +732,11 @@ $router->mount('/SaleContracts', function () use ($router) {
             'action' => 'convertToContract'
         ],
         [
+            'method' => 'POST',
+            'path' => '/closeContract',
+            'action' => 'closeContract'
+        ],
+        [
             'method' => 'GET',
             'path' => '/saleContractDetail/(\d+)',
             'action' => 'saleContractDetail'
@@ -744,17 +761,16 @@ $router->mount('/ProductExitParts', function () use ($router) {
             'method' => 'POST',
             'path' => '/settlement',
             'action' => 'settlement'
+        ],
+        [
+            'method' => 'POST',
+            'path' => '/exitPartsException',
+            'action' => 'exitPartsException'
         ]
     ]);
 });
 $router->mount('/CancelledSaleContracts', function () use ($router) {
-    dynamicRoute($router, App\Controllers\CancelledSaleContracts\CancelledSaleContracts::class, [
-        [
-            'method' => 'POST',
-            'path' => '/cancelContract',
-            'action' => 'cancelContract'
-        ]
-    ]);
+    dynamicRoute($router, App\Controllers\CancelledSaleContracts\CancelledSaleContracts::class);
 });
 $router->mount('/CargoExit', function () use ($router) {
     dynamicRoute($router, App\Controllers\CargoExit\CargoExit::class, [
@@ -833,6 +849,18 @@ $router->mount('/ChequeManagement', function () use ($router) {
             'method' => 'GET',
             'path' => '/overdueList',
             'action' => 'overdueList'
+        ]
+    ]);
+});
+$router->mount('/CargoExit', function () use ($router) {
+    dynamicRoute($router, App\Controllers\CargoExit\CargoExit::class);
+});
+$router->mount('/AddressAnnouncement', function () use ($router) {
+    dynamicRoute($router, App\Controllers\AddressAnnouncement\AddressAnnouncement::class,[
+        [
+            'method' => 'POST',
+            'path' => '/addressDelete/(\d+)',
+            'action' => 'addressDelete'
         ]
     ]);
 });
