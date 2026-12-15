@@ -56,7 +56,9 @@ $router->get('/notAccess', function () {
     handleHttpErrorView::handle(403);
 });
 $router->get('/Profile', function () {
-    view->ui()->display('view/Profile/Profile.tpl');
+    view->ui([],[
+        'css/profile/profile'
+    ])->display('view/Profile/Profile.tpl');
 });
 
 //baseRoute
@@ -328,6 +330,11 @@ $router->mount('/CustomerContactInformation', function () use ($router) {
             'method' => 'GET',
             'path' => '/contactDetailCall(/\w+)?',
             'action' => 'contactDetailCall'
+        ],
+        [
+            'method' => 'GET',
+            'path' => '/contactsList',
+            'action' => 'contactsList'
         ]
     ]);
 });

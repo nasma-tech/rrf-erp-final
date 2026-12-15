@@ -70,9 +70,10 @@
                                     <label>صاحب حساب / صادرکننده</label>
                                     <div class="cheque-input-icon">
                                         <i class="bx bx-user"></i>
-                                        <input type="text" name="owner_name"
+                                        <input type="text"
                                                class="form-control"
-                                               value="{$getData.cheque_owner_name|default:''}"
+                                               readonly
+                                               value="{$getData.paymentManagement.contact.contactFullName|default:'ثبت نشده'}"
                                                placeholder="نام صادرکننده">
                                     </div>
                                 </div>
@@ -111,7 +112,7 @@
                                         <input type="radio" name="cheque_status"
                                                value="{$item['value']}" {($item['checked'])?'checked':''}>
                                         <div class="cheque-status-box {$item['value']}">
-                                            <i class="bx bx-time-five"></i>
+                                            <i class="{$item['icon']}"></i>
                                             <strong>{$item['title']}</strong>
                                             <small>{$item['description']}</small>
                                         </div>
