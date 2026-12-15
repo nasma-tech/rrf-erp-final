@@ -23,7 +23,7 @@
                     <div class="card-content">
                         <div class="card-body">
                             <div class="table-responsive">
-                                <table class="table table-bordered table-striped">
+                                <table class="table table-bordered table-striped tableDataShow">
                                     <thead class="thead-dark">
                                     <tr class="text-center">
                                         <th>نام گروه</th>

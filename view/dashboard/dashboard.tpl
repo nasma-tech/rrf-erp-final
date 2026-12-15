@@ -203,7 +203,7 @@
                         </div>
 
                         <div class="sales-funnel-arrow">
-                            <div class="sales-funnel-rate">{($dashboardStats['SalesFunnel']['followUpCount'] > 0)? ($dashboardStats['SalesFunnel']['proposalCount'] / $dashboardStats['SalesFunnel']['followUpCount']) * 100: 0}
+                            <div class="sales-funnel-rate">{(($dashboardStats['SalesFunnel']['followUpCount']) ? number_format(($dashboardStats['SalesFunnel']['proposalCount'] / $dashboardStats['SalesFunnel']['followUpCount'])*100) : '0')}
                                 %
                             </div>
                             <i class="bx bx-left-arrow-alt"></i>
@@ -219,7 +219,7 @@
                         </div>
 
                         <div class="sales-funnel-arrow">
-                            <div class="sales-funnel-rate">{($dashboardStats['SalesFunnel']['proposalCount'] > 0)?(($dashboardStats['SalesFunnel']['proformaCount'] / $dashboardStats['SalesFunnel']['proposalCount'])*100):0}
+                            <div class="sales-funnel-rate">{(($dashboardStats['SalesFunnel']['proposalCount'] > 0) ? number_format(($dashboardStats['SalesFunnel']['proformaCount'] / $dashboardStats['SalesFunnel']['proposalCount']) * 100) : '0')}
                                 %
                             </div>
                             <i class="bx bx-left-arrow-alt"></i>
@@ -235,7 +235,7 @@
                         </div>
 
                         <div class="sales-funnel-arrow">
-                            <div class="sales-funnel-rate">{($dashboardStats['SalesFunnel']['proformaCount'] > 0)?(($dashboardStats['SalesFunnel']['contractCount'] / $dashboardStats['SalesFunnel']['proformaCount'])*100):0}
+                            <div class="sales-funnel-rate">{(($dashboardStats['SalesFunnel']['proformaCount']) ? number_format(($dashboardStats['SalesFunnel']['contractCount'] / $dashboardStats['SalesFunnel']['proformaCount'])*100) : '0')}
                                 %
                             </div>
                             <i class="bx bx-left-arrow-alt"></i>
@@ -259,7 +259,7 @@
                                 <span>نرخ تبدیل کل قیف فروش</span>
                                 <small>از پیگیری تا عقد قرارداد</small>
                             </div>
-                            <strong>{($dashboardStats['SalesFunnel']['followUpCount'] > 0)?(($dashboardStats['SalesFunnel']['contractCount'] / $dashboardStats['SalesFunnel']['followUpCount'])*100):0}
+                            <strong>{(($dashboardStats['SalesFunnel']['followUpCount']) ? number_format(($dashboardStats['SalesFunnel']['contractCount'] / $dashboardStats['SalesFunnel']['followUpCount'])*100) : '0')}
                                 %</strong>
                         </div>
 
