@@ -32,12 +32,9 @@ function dynamicRoute($router, string $controllerClass, ?array $customRoutes = n
     if (!class_exists($controllerClass)) {
         throw new Exception("Controller class '{$controllerClass}' not found.");
     }
-
     $reflection = new ReflectionClass($controllerClass);
     $methods = $reflection->getMethods(ReflectionMethod::IS_PUBLIC);
-
     $routes = [];
-
     $excludedMethods = [
         '__construct',
         '__call',
@@ -54,13 +51,10 @@ function dynamicRoute($router, string $controllerClass, ?array $customRoutes = n
     ];
 
     foreach ($methods as $method) {
-
         $methodName = $method->getName();
-
         if (in_array($methodName, $excludedMethods, true)) {
             continue;
         }
-
         $httpMethod = match (true) {
             str_starts_with($methodName, 'main') => 'GET',
             str_starts_with($methodName, 'addIndex') => 'GET',
@@ -80,9 +74,7 @@ function dynamicRoute($router, string $controllerClass, ?array $customRoutes = n
 
         $params = $method->getParameters();
 
-        $paramPattern = count($params) > 0
-            ? str_repeat('/(\d+)', count($params))
-            : '';
+        $paramPattern = count($params) > 0? str_repeat('/(\d+)', count($params)): '';
 
         $routes[] = [
             'method' => $httpMethod,
@@ -141,15 +133,8 @@ function dynamicRoute($router, string $controllerClass, ?array $customRoutes = n
                     '/auth/authentication'
                 ];
 
-                $isFreePermissionRoute = in_array(
-                    $currentPath,
-                    $freePermissionRoutes,
-                    true
-                );
+                $isFreePermissionRoute = in_array($currentPath,$freePermissionRoutes,true);
 
-                /*
-                 * تشخیص عملیات
-                 */
                 $permissionAction = match (true) {
                     str_starts_with($action, 'add') => 'create',
                     str_starts_with($action, 'edit') => 'edit',
@@ -164,19 +149,12 @@ function dynamicRoute($router, string $controllerClass, ?array $customRoutes = n
                  * این درخواست‌ها مجوز مستقل منو نمی‌خواهند.
                  * عملیات تغییردهنده همچنان محافظت می‌شوند.
                  */
-                $isReadOnlyAjax = (
-                    isAjaxRequest()
-                    && $permissionAction === null
-                );
+                $isReadOnlyAjax = (isAjaxRequest() && $permissionAction === null );
 
                 /*
                  * مسیرهای عمومی و AJAX خواندنی
                  */
-                $isPublic = (
-                    ($route['public'] ?? false)
-                    || $isFreePermissionRoute
-                    || $isReadOnlyAjax
-                );
+                $isPublic = (($route['public'] ?? false) || $isFreePermissionRoute || $isReadOnlyAjax);
 
                 /*
                  * بررسی مجوز برای سایر درخواست‌ها

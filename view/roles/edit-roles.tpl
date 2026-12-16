@@ -147,7 +147,6 @@
                                                 {$data = json_decode($getData->access_json,true)}
 
                                                 {foreach $menuList::query()->where('menu_parent','=',0)->get() as $item}
-
                                                     <tr class="role-category-row">
                                                         <td colspan="6">
                                                             <div class="role-category-title">
@@ -156,9 +155,7 @@
                                                             </div>
                                                         </td>
                                                     </tr>
-
                                                     {foreach $menuList::query()->where('menu_parent','=',$item->id)->get() as $row}
-
                                                         <tr class="role-access-row">
 
                                                             <td class="role-menu-title">
@@ -170,6 +167,7 @@
                                                             <td>
                                                                 <label class="role-custom-checkbox">
                                                                     <input type="checkbox"
+                                                                           class="checkbox"
                                                                            value="{(isset($data[$row->id]['menu']))?1:0}"
                                                                            name="parentMenu[{$row->id}][menu]"
                                                                            id="menu_{$counter}"
@@ -182,6 +180,7 @@
                                                             <td>
                                                                 <label class="role-custom-checkbox">
                                                                     <input type="checkbox"
+                                                                           class="checkbox"
                                                                            value="{(isset($data[$row->id]['create']))?1:0}"
                                                                            name="parentMenu[{$row->id}][create]"
                                                                            id="create_{$counter}"
@@ -194,6 +193,7 @@
                                                             <td>
                                                                 <label class="role-custom-checkbox">
                                                                     <input type="checkbox"
+                                                                           class="checkbox"
                                                                            name="parentMenu[{$row->id}][edit]"
                                                                            value="{(isset($data[$row->id]['edit']))?1:0}"
                                                                            id="edit_{$counter}"
@@ -206,6 +206,7 @@
                                                             <td>
                                                                 <label class="role-custom-checkbox">
                                                                     <input type="checkbox"
+                                                                           class="checkbox"
                                                                            name="parentMenu[{$row->id}][view]"
                                                                            value="{(isset($data[$row->id]['view']))?1:0}"
                                                                            id="view_{$counter}"
@@ -218,6 +219,7 @@
                                                             <td>
                                                                 <label class="role-custom-checkbox">
                                                                     <input type="checkbox"
+                                                                           class="checkbox"
                                                                            name="parentMenu[{$row->id}][delete]"
                                                                            value="{(isset($data[$row->id]['delete']))?1:0}"
                                                                            id="delete_{$counter}"
@@ -227,7 +229,6 @@
                                                             </td>
 
                                                         </tr>
-
                                                         {$counter = $counter + 1}
 
                                                     {/foreach}
