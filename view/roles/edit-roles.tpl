@@ -9,7 +9,7 @@
                 <div class="card">
                     <div class="card-header">
                         <h4 class="card-title">افزودن {$singleName} جدید</h4>
-                        {$buttonHelper->refreshAndBackButton()}
+                        {$buttonHelper->reloadAndBackButton()}
                     </div>
                     <div class="card-content">
                         <div class="card-body">

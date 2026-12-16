@@ -11,7 +11,7 @@
                     <div class="card-header">
                         <h4 class="card-title">لیست {$pluralName}</h4>
                         <div class="heading-elements">
-                            {$buttonHelper->refreshbtn()}
+                            {$buttonHelper->reloadButton()}
                         </div>
                     </div>
                     <div class="card-content">

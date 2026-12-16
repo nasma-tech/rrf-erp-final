@@ -8,7 +8,7 @@
             <div class="card">
                 <div class="card-header">
                     <h4 class="card-title" style="float: right">افزودن {$singleName} جدید</h4>
-                    {$buttonHelper->refreshAndBackBtn()}
+                    {$buttonHelper->reloadAndBackButton()}
                 </div>
                 <div class="card-body">
                     <form action="/users/add" method="post" enctype="multipart/form-data">

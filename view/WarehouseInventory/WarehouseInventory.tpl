@@ -16,7 +16,7 @@
                             گزارش {$singleName}
                         </h4>
 
-                        {$buttonHelper->refreshAndBackBtn()}
+                        {$buttonHelper->reloadAndBackButton()}
                     </div>
 
                     <hr>

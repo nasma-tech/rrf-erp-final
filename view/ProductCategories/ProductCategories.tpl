@@ -12,13 +12,13 @@
                     <div class="card-header">
                         <h4 class="card-title">لیست {$pluralName}</h4>
                         <div class="heading-elements">
-                            {$buttonHelper->refreshAndAddButton({$singleName})}
+                            {$buttonHelper->createAndBackButton({$singleName})}
                         </div>
                     </div>
                     <div class="card-content">
                         <div class="card-body">
                             <div class="table-responsive">
-                                <table class="table tableDataShow "
+                                <table class="table table-striped table-hover tableDataShow "
                                        style="background-color: #fff;border-radius: 5px;">
                                     <thead class="thead-dark">
                                     <tr>
@@ -36,7 +36,7 @@
                                                 <td class="border">{$data->userData->full_name}</td>
                                                 <td class="border">{jdate("Y/m/d",strtotime($data['create_at']))}</td>
                                                 <td class="border">{jdate("Y/m/d",strtotime($data['update_at']))}</td>
-                                                <td class="border">{$buttonHelper->actionButtons($data['id'])}</td>
+                                                <td class="border">{$buttonHelper->mainButton($data['id'])}</td>
                                             </tr>
                                         {/foreach}
                                     </tbody>

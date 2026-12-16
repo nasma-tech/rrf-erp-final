@@ -5,13 +5,13 @@
 <div class="app-content content">
     <div class="content-wrapper">
         <div class="container">
-            {$helper->formCallBack()}
+            {$flashMessageHelper->formCallBack()}
             <div class="row">
                 <div class="col-md-12">
                     <div class="card shadow">
                         <div class="card-header">
                             <h4 class="card-title" style="float: right">افزودن {$singleName} جدید</h4>
-                            {$buttonHelper->refreshAndBackButton()}
+                            {$buttonHelper->reloadAndBackButton()}
                         </div>
                     </div>
                 </div>
@@ -19,7 +19,7 @@
                     <div class="card shadow">
                         <div class="card-body">
                             <form action="/BankAccount/edit/{$getData->id}" method="post" enctype="multipart/form-data">
-                                {$helper->csrfTokenInput()}
+                                {$csrf->csrfTokenInput()}
                                 <div class="row">
                                     <div class="col-md-3 mt-3">
                                         <div class="checkbox checkbox-primary">

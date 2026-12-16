@@ -26,7 +26,7 @@
                         <i class="bx bx-plus"></i>
                         <span>افزودن واریزی</span>
                     </a>
-                    {$buttonHelper->refreshAndBackButton()}
+                    {$buttonHelper->reloadAndBackButton()}
                 </div>
             </div>
 

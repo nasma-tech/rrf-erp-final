@@ -10,8 +10,7 @@
                     <div class="card-header">
                         <h4 class="card-title">لیست {$pluralName}</h4>
                         <div class="heading-elements">
-                            {$buttonHelper->refreshAndAddButton($singleName)}
-                            <a type="button" class="badge badge-warning text-white searchByProduct">جستجو با محصول</a>
+                            {$buttonHelper->createAndBackButton($singleName)}
                         </div>
                     </div>
                     <div class="card-content">

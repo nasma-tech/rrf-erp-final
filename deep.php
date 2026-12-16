@@ -222,7 +222,7 @@ PHP;
                     <div class="card-header">
                         <h4 class="card-title">{$pluralName}</h4>
                         <div class="heading-elements">
-                            {$buttonHelper->refreshAndAddButton({$singleName})}
+                            {$buttonHelper->createAndBackButton({$singleName})}
                         </div>
                     </div>
                 </div>
@@ -296,7 +296,7 @@ TPL;
                 <div class="card shadow">
                     <div class="card-header">
                         <h4 class="card-title" style="float: right">افزودن {$singleName} جدید</h4>
-                        {$buttonHelper->refreshAndBackButton()}
+                        {$buttonHelper->reloadAndBackButton()}
                     </div>
                 </div>
             </div>
@@ -358,7 +358,7 @@ TPL;
                 <div class="card shadow">
                     <div class="card-header">
                         <h4 class="card-title" style="float: right">افزودن {$singleName} جدید</h4>
-                        {$buttonHelper->refreshAndBackButton()}
+                        {$buttonHelper->reloadAndBackButton()}
                     </div>
                 </div>
             </div>

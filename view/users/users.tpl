@@ -12,7 +12,7 @@
                     <div class="card-header">
                         <h4 class="card-title">لیست {$pluralName}</h4>
                         <div class="heading-elements">
-                            {$buttonHelper->refreshAndAddButton({$singleName})}
+                            {$buttonHelper->createAndBackButton({$singleName})}
                         </div>
                     </div>
                     <div class="card-content">
@@ -37,7 +37,7 @@
                                         <td class="border">{((isset($item->roleData->title)) ? $item->roleData->title : 'نامشخص')}</td>
                                         <td class="border">--------</td>
                                         <td class="border">
-                                            {$buttonHelper->actionButtons($item->id)}
+                                            {$buttonHelper->mainButton($item->id)}
                                         </td>
                                     </tr>
                                 {/foreach}

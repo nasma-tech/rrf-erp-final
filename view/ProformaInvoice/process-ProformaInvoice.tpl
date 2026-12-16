@@ -81,7 +81,7 @@
                         </div>
                     </div>
                     <div class="pd-header-navigation">
-                        {$buttonHelper->refreshAndBackButton(2)}
+                        {$buttonHelper->reloadAndBackButton()}
                     </div>
                 </div>
             </div>

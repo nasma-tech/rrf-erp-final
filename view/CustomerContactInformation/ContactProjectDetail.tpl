@@ -13,7 +13,7 @@
                         <h4 class="card-title">شماره پروژه : <kbd>{$getData.project_code}</kbd> | مشتری
                             : {$getData.contactData.first_name} {$getData.contactData.last_name}</h4>
                         <div class="heading-elements">
-                            {$buttonHelper->refreshBtn()}
+                            {$buttonHelper->reloadButton()}
                         </div>
                     </div>
                 </div>
@@ -148,7 +148,7 @@
                                                                    style="cursor: pointer">
                                                                     <i class="bx bxs-file-pdf mr-1 text-secondary"></i>خروجی
                                                                     پیشفاکتور</a>
-                                                                {else}
+                                                            {else}
                                                                 <a class="dropdown-item text-success"
                                                                    href="/PriceSuggestion/createPriceSuggestion/{$getData.id}/{$item.id}"
                                                                    style="cursor: pointer">
