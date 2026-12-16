@@ -1,5 +1,4 @@
 <?php
-
 use Whoops\Handler\PrettyPageHandler;
 
 require dirname(__DIR__) . '/vendor/autoload.php';

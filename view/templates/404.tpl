@@ -27,8 +27,24 @@
             </p>
 
             <div class="error-actions" id="errorActions">
-                <a class="error-button error-button-primary"
-                   id="errorHomeButton" href="/">
+                <button class="error-button error-button-primary"
+                        onclick='window.location.reload()'
+                        id="serverErrorRetryButton" type="button">
+                    <svg class="error-button-icon" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true">
+                        <path d="M20 7v5h-5"/>
+                        <path d="M4.9 16A8 8 0 0 0 18.4 19L20 17"/>
+                        <path d="M4 12a8 8 0 0 1 13.5-5L20 9"/>
+                        <path d="M4 7v5h5"/>
+                    </svg>
+                    <span>تلاش مجدد</span>
+                </button>
+
+                <a class="error-button error-button-secondary"
+                   onclick='history.back()'
+                   id="serverErrorHomeButton" href="/">
                     <svg class="error-button-icon" viewBox="0 0 24 24"
                          fill="none" stroke="currentColor" stroke-width="1.8"
                          stroke-linecap="round" stroke-linejoin="round"
@@ -36,19 +52,8 @@
                         <path d="m3 10 9-7 9 7"/>
                         <path d="M5 9v11h14V9M9 20v-7h6v7"/>
                     </svg>
-                    <span>بازگشت به صفحه اصلی</span>
+                    <span>بازگشت</span>
                 </a>
-
-                <button class="error-button error-button-secondary"
-                        id="errorBackButton" type="button">
-                    <svg class="error-button-icon" viewBox="0 0 24 24"
-                         fill="none" stroke="currentColor" stroke-width="1.8"
-                         stroke-linecap="round" stroke-linejoin="round"
-                         aria-hidden="true">
-                        <path d="M19 12H5M12 19l-7-7 7-7"/>
-                    </svg>
-                    <span>بازگشت به صفحه قبل</span>
-                </button>
             </div>
 
             <div class="error-divider" id="errorDivider"></div>
