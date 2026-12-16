@@ -203,7 +203,8 @@ $(function () {
         return Number.isFinite(number) ? number : 0;
     };
 
-    const updateChildSerialNumber = ($row) => {
+    const updateChildIdentity = ($row) => {
+        const label = String($('#label').val() ?? '').trim();
         const serialNumber = String($('#serial_number').val() ?? '').trim();
         const ratio = normalizeNumber($row.find('[data-child-field="convert_ratio"]').val());
         const ratioText = ratio.toLocaleString('en-US', {
@@ -211,14 +212,18 @@ $(function () {
             maximumFractionDigits: 8
         });
 
+        $row.find('[data-child-field="label"]')
+            // .prop('readonly', true)
+            .val(label && ratio > 0 ? `${label},${ratioText}PCS` : '');
+
         $row.find('[data-child-field="serial_number"]').val(
             serialNumber && ratio > 0 ? `${serialNumber},${ratioText}PCS` : ''
         );
     };
 
-    const updateAllChildSerialNumbers = () => {
+    const updateAllChildIdentities = () => {
         $container.find('.product-child-item').each(function () {
-            updateChildSerialNumber($(this));
+            updateChildIdentity($(this));
         });
     };
 
@@ -337,7 +342,7 @@ $(function () {
         });
         updateChildNames();
         updateChildPrices($row);
-        updateChildSerialNumber($row);
+        updateChildIdentity($row);
     };
 
     $addButton.on('click', function () {
@@ -372,7 +377,7 @@ $(function () {
 
             const $row = $input.closest('.product-child-item');
             updateChildPrices($row);
-            updateChildSerialNumber($row);
+            updateChildIdentity($row);
         }
     );
 
@@ -381,14 +386,14 @@ $(function () {
         updateAllChildPrices
     );
 
-    $('#serial_number').on('input change', updateAllChildSerialNumbers);
+    $('#label, #serial_number').on('input change', updateAllChildIdentities);
 
     $('#measurement_unit_id').on('change', function () {
         updateParentUnitLabels();
     });
 
     $form.on('submit', function (event) {
-        updateAllChildSerialNumbers();
+        updateAllChildIdentities();
 
         let isValid = true;
 
@@ -440,7 +445,7 @@ $(function () {
     updateParentUnitLabels();
     initializeProductChildren();
     updateChildNames();
-    updateAllChildSerialNumbers();
+    updateAllChildIdentities();
 
 });
 
