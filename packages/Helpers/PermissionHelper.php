@@ -7,6 +7,7 @@ use App\Models\RoleModel\RoleModel;
 
 class PermissionHelper
 {
+    public array $developers =[1];
     private static ?array $permissions = null;
 
     /**
@@ -22,13 +23,13 @@ class PermissionHelper
             return false;
         }
 
-        // اگر مدیر کل است (permission = 0)
-        if (empty($user->permission) || (int)$user->permission === 0) {
+        // اگر مدیر کل است (roleId = 0)
+        if (isset($user->roleId) && (int)$user->roleId === 0) {
             return true;
         }
 
         if (self::$permissions === null) {
-            self::loadPermissions((int)$user->permission);
+            self::loadPermissions((int)$user->roleId);
         }
 
         // چک کنیم که مقدار آرایه باشد
@@ -54,7 +55,7 @@ class PermissionHelper
         self::$permissions = is_array($data) ? $data : [];
     }
 
-    public function getUserPermissionName(?int $permissionId = null, string $defaultValue = '')
+    public function getUserPermissionName(?int $permissionId = null, string $defaultValue = ''): string
     {
         if (is_null($permissionId)) {
             $permissionId = userObject()->permissionId;
@@ -69,14 +70,10 @@ class PermissionHelper
         return $output ?? $defaultValue;
     }
 
-    public
-    function isDeveloper(array $ipSelect = []): bool
+    public function isDeveloper(array $ipSelect = []): bool
     {
         if (empty($ipSelect)) {
-            $developerUsers = [
-                1
-            ];
-            return in_array(userObject()->userId, $developerUsers);
+            return in_array(userObject()->userId, $this->developers);
         } else {
             return in_array(userObject()->userId, $ipSelect);
         }
@@ -85,6 +82,6 @@ class PermissionHelper
     public
     function isSuperAdmin(): bool
     {
-        return userObject()->permission == 0;
+        return userObject()->roleId == 0;
     }
 }

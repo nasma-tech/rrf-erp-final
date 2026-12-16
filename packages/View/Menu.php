@@ -124,12 +124,12 @@ HTML;
             return [];
         }
 
-        // ✅ اگر permission = 0 بود => تمام منوها
-        if (empty($user->permission) || (int)$user->permission === 0) {
+        // ✅ اگر roleId = 0 بود => تمام منوها
+        if (empty($user->roleId) || (int)$user->roleId === 0) {
             return MenuModel::query()->pluck('id')->toArray();
         }
 
-        $role = RoleModel::query()->find($user->permission);
+        $role = RoleModel::query()->find($user->roleId);
         if (!$role || empty($role->access_json)) {
             return [];
         }
