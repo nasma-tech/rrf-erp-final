@@ -16,7 +16,7 @@
                                 <code>{jdate("Y/m/d",strtotime($getData.created_at))}</code>
                             {/if}
                         </h4>
-                        {$buttonHelper->refreshAndBackButton()}
+                        {$buttonHelper->reloadAndBackButton()}
                     </div>
                 </div>
             </div>

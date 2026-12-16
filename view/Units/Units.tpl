@@ -12,33 +12,35 @@
                     <div class="card-header">
                         <h4 class="card-title">لیست {$pluralName}</h4>
                         <div class="heading-elements">
-                            {$buttonHelper->refreshAndAddButton({$singleName})}
+                            {$buttonHelper->createAndBackButton({$singleName})}
                         </div>
                     </div>
                     <div class="card-content">
                         <div class="card-body">
-                            <table class="table tableDataShow"
-                                   style="background-color: #fff;border-radius: 5px;">
-                                <thead class="thead-dark">
-                                <tr>
-                                    <th class="border">#</th>
-                                    <th class="border">واحد</th>
-                                    <th class="border">عملیات</th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                {foreach $units as $item}
+                            <div class="table-responsive">
+                                <table class="table table-striped table-hover text-center tableDataShow"
+                                       style="background-color: #fff;border-radius: 5px;">
+                                    <thead class="thead-dark">
                                     <tr>
-                                        <td>{$item->id}</td>
-                                        <td>{$item->label}
-                                        </td>
-                                        <td>
-                                            {$buttonHelper->actionButtons($item->id)}
-                                        </td>
+                                        <th class="border">#</th>
+                                        <th class="border">واحد</th>
+                                        <th class="border">عملیات</th>
                                     </tr>
-                                {/foreach}
-                                </tbody>
-                            </table>
+                                    </thead>
+                                    <tbody>
+                                    {foreach $units as $item}
+                                        <tr>
+                                            <td class="border">{$item->id}</td>
+                                            <td class="border">{$item->label}
+                                            </td>
+                                            <td class="border">
+                                                {$buttonHelper->mainButton($item->id)}
+                                            </td>
+                                        </tr>
+                                    {/foreach}
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
                     </div>
                 </div>

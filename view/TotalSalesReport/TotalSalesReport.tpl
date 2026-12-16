@@ -11,7 +11,7 @@
                     <div class="card-header">
                         <h4 class="card-title">گزارش کل فروش</h4>
                         <div class="heading-elements">
-                            {$buttonHelper->refreshBtn()}
+                            {$buttonHelper->reloadButton()}
                         </div>
                     </div>
                 </div>

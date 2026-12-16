@@ -9,7 +9,7 @@
             <div class="card">
                 <div class="card-header">
                     <h4 class="card-title" style="float: right">مشاهده {$singleName} </h4>
-                    {$buttonHelper->refreshAndBackBtn()}
+                    {$buttonHelper->reloadAndBackButton()}
                 </div>
                 <div class="card-content">
                     <div class="card-body">

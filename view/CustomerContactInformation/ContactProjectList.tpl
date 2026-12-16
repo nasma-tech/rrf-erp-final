@@ -35,20 +35,9 @@
                                     <td class="border">{$item.industryTypeData.title}</td>
                                     <td class="border">{$item.expertData.first_name|default:$item.userData.first_name} {$item.expertData.last_name|default:$item.userData.last_name}</td>
                                     <td class="border">
-                                        <div class="dropup">
-                                                    <span class="bx bx-dots-vertical-rounded font-medium-3 dropdown-toggle nav-hide-arrow cursor-pointer"
-                                                          data-toggle="dropdown" aria-haspopup="true"
-                                                          aria-expanded="false" role="menu">
-                                                    </span>
-                                            <div class="dropdown-menu" x-placement="bottom-start">
-                                                <a class="dropdown-item text-primary"
-                                                   href="/ContactProjects/ContactProjectDetail/{$item.id}"
-                                                   target="_blank">
-                                                    <i class="bx bx-circle text-primary mr-1"></i>
-                                                    پیگیری
-                                                </a>
-                                            </div>
-                                        </div>
+                                        {$buttonHelper->customMainButton($item.id,[
+                                            $buttonHelper->customButton('پیگیری','bx-phone-call',"/ContactProjects/ContactProjectDetail/{$item.id}")
+                                        ])}
                                     </td>
                                 </tr>
                             {/foreach}

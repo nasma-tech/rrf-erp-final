@@ -28,7 +28,7 @@
                                 </div>
                             </div>
                             <div class="permissions-header-actions">
-                                {$buttonHelper->refreshAndBackBtn()}
+                                {$buttonHelper->reloadAndBackButton()}
                                 <button class="btn btn-sm btn-primary text-white"
                                         style="float: left;margin-right: 5px;margin-left: 5px;cursor: pointer"> ثبت
                                     دسترسی های فروش

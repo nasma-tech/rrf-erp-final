@@ -59,7 +59,7 @@
             </div>
 
             <div class="cc-invoice-header-actions">
-                {$buttonHelper->refreshAndBackButton()}
+                {$buttonHelper->reloadAndBackButton()}
             </div>
 
         </div>

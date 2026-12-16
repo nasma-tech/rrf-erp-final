@@ -1,6 +1,6 @@
 $(function () {
     let getLocation = window.location.href;
-    $("#refreshBtn").attr('href', getLocation);
+    $("#reloadButton").attr('href', getLocation);
     $("#backBtn").on('click', function (event) {
         event.preventDefault();
         history.back(1);

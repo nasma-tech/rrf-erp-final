@@ -12,7 +12,7 @@
                     <div class="card-header">
                         <h4 class="card-title">لیست {$pluralName}</h4>
                         <div class="heading-elements">
-                            {$buttonHelper->refreshAndBackBtn()}
+                            {$buttonHelper->reloadAndBackButton()}
                         </div>
                     </div>
                 </div>

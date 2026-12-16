@@ -51,7 +51,7 @@
                     <div class="card-header">
                         <h4 class="card-title" style="float: right">{$singleName}</h4>
                         <div class="heading-elements">
-                            {$buttonHelper->refreshAndBackBtn()}
+                            {$buttonHelper->reloadAndBackButton()}
                         </div>
                     </div>
                     <hr>

@@ -13,7 +13,7 @@
                     <div class="card-header">
                         <h4 class="card-title">{$singleName}</h4>
                         <div class="heading-elements">
-                            {$buttonHelper->refreshAndBackButton()}
+                            {$buttonHelper->reloadAndBackButton()}
                         </div>
                     </div>
                 </div>

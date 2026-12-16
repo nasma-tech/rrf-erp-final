@@ -9,7 +9,7 @@
                     <div class="card-header">
                         <h4 class="card-title"><code> {$packageData->title} - {$packageData->warehouseData->ware_house_name} </code></h4>
                         <div class="heading-elements">
-                            {$buttonHelper->refreshAndBackBtn()}
+                            {$buttonHelper->reloadAndBackButton()}
                             {$csrf->csrfTokenInput()}
                         </div>
                     </div>

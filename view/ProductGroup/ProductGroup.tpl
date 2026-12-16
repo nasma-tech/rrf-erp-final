@@ -11,7 +11,7 @@
                     <div class="card-header">
                         <h4 class="card-title" style="float: right">افزودن {$singleName} جدید</h4>
                         <div class="heading-elements">
-                        {$buttonHelper->refreshAndAddButton($singleName)}
+                        {$buttonHelper->createAndBackButton($singleName)}
                         </div>
                     </div>
                     <hr>
@@ -19,7 +19,7 @@
                         <div class="card-body">
                             <div class="col-md-12">
                                 <div class="table-responsive">
-                                    <table class="table table-hover table-striped">
+                                    <table class="table table-hover table-striped text-center">
                                         <thead class="thead-dark">
                                         <tr>
                                             <th class="border">عنوان</th>
@@ -34,7 +34,7 @@
                                                 <td class="border">{$data['label']}</td>
                                                 <td class="border">{$data->users->full_name}</td>
                                                 <td class="border">{jdate("Y/m/d",strtotime($data['created_at']))}</td>
-                                                <td class="border">{$buttonHelper->editButton($data['id'])}</td>
+                                                <td class="border">{$buttonHelper->mainButton($data['id'])}</td>
                                             </tr>
                                         {/foreach}
                                         </tbody>

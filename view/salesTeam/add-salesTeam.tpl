@@ -11,7 +11,7 @@
                 <div class="card-content">
                     <div class="card-header">
                         <h4 class="card-title" style="float: right">افزودن {$singleName} جدید</h4>
-                        {$buttonHelper->refreshAndBackBtn()}
+                        {$buttonHelper->reloadAndBackButton()}
                         <button class="btn btn-xs btn-primary float-right" type="button" style="margin-right: 0.35rem"
                                 id="btnAddRoot"><i
                                     class="bx bx-plus" style="font-size: 0.9rem"></i>افزودن Root جدید
