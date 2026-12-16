@@ -32,9 +32,9 @@
                                         <label for="bank_list_id">بانک</label>
                                         <select class="form-control select2" disabled="disabled" id="bank_list_id" name="bank_list_id">
                                             <option value="0" selected disabled>یک مورد را انتخاب کنید</option>
-{*                                            {foreach $bankList as $item}*}
-{*                                                <option value="{$item->id}" data-code='{$item->bank_list_code}'>{$item->bank_list_name}</option>*}
-{*                                            {/foreach}*}
+                                            {foreach $bankList as $item}
+                                                <option value="{$item->id}" data-code='{$item->bank_list_code}'>{$item->bank_list_name}</option>
+                                            {/foreach}
                                         </select>
                                     </div>
                                     <div class="col-md-3 mt-2">

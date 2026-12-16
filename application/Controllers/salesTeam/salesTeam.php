@@ -90,7 +90,7 @@ class salesTeam extends ControllerScheme
             '/vendors/js/charts/valadart/dragging-tool',
             '/vendors/js/charts/valadart/diagram-init',
             '/vendors/js/charts/valadart/app',
-            '/js/salesTeam/add-salesTeam',
+            '/js/salesTeam/edit-salesTeam',
         ], [
             '/vendors/css/charts/valadart/style'
         ], [
