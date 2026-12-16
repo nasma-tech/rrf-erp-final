@@ -11,7 +11,7 @@
                     <div class="card-header">
                         <h4 class="card-title">لیست {$pluralName}</h4>
                         <div class="heading-elements">
-                            {$buttonHelper->refreshAndAddButton({$singleName})}
+                            {$buttonHelper->createAndBackButton({$singleName})}
                         </div>
                     </div>
                     <div class="card-content">
@@ -62,22 +62,9 @@
                                                 {$item->contactAcquisitionSource->title|default:'-'}
                                             </td>
                                             <td class="border">
-                                                <div class="dropup">
-                                                    <span class="bx bx-dots-vertical-rounded font-medium-3 dropdown-toggle nav-hide-arrow cursor-pointer"
-                                                          data-toggle="dropdown" aria-haspopup="true"
-                                                          aria-expanded="false" role="menu">
-                                                    </span>
-                                                    <div class="dropdown-menu" x-placement="bottom-start">
-                                                        <a class="dropdown-item text-primary"
-                                                           href="/CustomerContactInformation/contactDetail/{$item->id}">
-                                                            <i class="bx bxs-chip mr-1 text-primary"></i> پیگیری
-                                                        </a>
-                                                        <a class="dropdown-item text-danger" href="#">
-                                                            <i class="bx bx-trash text-danger mr-1"></i>
-                                                            حذف
-                                                        </a>
-                                                    </div>
-                                                </div>
+                                                {$buttonHelper->customMainButton($item.id,[
+                                                    $buttonHelper->customButton('پیگیری','bx-phone-call',"/CustomerContactInformation/contactDetail/{$item.id}")
+                                                ])}
                                             </td>
                                         </tr>
                                     {/foreach}

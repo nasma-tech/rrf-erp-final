@@ -15,7 +15,7 @@
                                     افزودن {$singleName} جدید
                                 {/if}
                             </h4>
-                            {$buttonHelper->refreshAndBackBtn()}
+                            {$buttonHelper->reloadAndBackButton()}
                         </div>
                     </div>
                 </div>

@@ -12,14 +12,10 @@
                     <div class="card-header">
                         <h4 class="card-title">لیست {$pluralName}</h4>
                         <div class="heading-elements">
-                            {$buttonHelper->refreshBtn()}
-                            <a href="addGroupIndex" style="cursor: pointer;" class="badge badge-primary text-white addIndexButton">
-                                <i class="bx bx-plus"></i>
-                                افزودن گروه
-                            </a>
+                            {$buttonHelper->reloadButton()}
+                            {$buttonHelper->createButton('افزودن گروه','addGroupIndex')}
                         </div>
                     </div>
-
                     <div class="card-content">
                         <div class="card-body">
                             <div class="table-responsive">
@@ -36,25 +32,20 @@
                                     <tbody>
                                     {foreach $list AS $data}
                                         <tr class="text-center">
-                                            <td>{$data['label']}</td>
-                                            <td>{jdate("Y/m/d",strtotime($data['created_at']))}</td>
-                                            <td>{$data->users->full_name}</td>
-                                            <td>
-                                                <button class="btn btn-sm btn-warning viewDetail"
-                                                        data-id="{$data['id']}"
-                                                        data-label="{$data['label']}">
-                                                    <i class="bx bxs-cog"></i>
-                                                </button>
-
-                                                <a class="btn btn-sm btn-primary"
-                                                   href="/salesTeam/editGroupIndex/{$data['id']}">
-                                                    <i class="bx bx-edit-alt text-white"></i>
-                                                </a>
-
-                                                <button class="btn btn-sm btn-danger deleteGroup"
-                                                        data-id="{$data['id']}">
-                                                    <i class="bx bx-trash-alt"></i>
-                                                </button>
+                                            <td class="border">{$data['label']}</td>
+                                            <td class="border">{jdate("Y/m/d",strtotime($data['created_at']))}</td>
+                                            <td class="border">{$data->users->full_name}</td>
+                                            <td class="border">
+                                                {$buttonHelper->customMainButton($data.id,[
+                                                    $buttonHelper->customButton('جزئیات','bxs-cog',"","",'viewDetail',[
+                                                        'data-id'=>$data['id'],
+                                                        'data-label'=>{$data['label']}
+                                                    ]),
+                                                    $buttonHelper->customButton('ویرایش گروه','bx-edit-alt',"/salesTeam/editGroupIndex/{$data['id']}"),
+                                                    $buttonHelper->customButton('حذف گروه','bx-trash-alt',"/salesTeam/editGroupIndex/{$data['id']}","","deleteGroup",[
+                                                        'data-id'=>$data['id']
+                                                    ])
+                                                ])}
                                             </td>
                                         </tr>
                                     {/foreach}

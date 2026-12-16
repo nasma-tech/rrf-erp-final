@@ -12,7 +12,7 @@
                     <div class="card-header">
                         <h4 class="card-title">لیست {$pluralName}</h4>
                         <div class="heading-elements">
-                            {$buttonHelper->refreshAndAddButton({$singleName})}
+                            {$buttonHelper->createAndBackButton()}
                         </div>
                     </div>
                     <div class="card-content">
@@ -66,8 +66,8 @@
                                                        data-last="{$data.hotra_code|default:''}" value="{$data.hotra_code|default:''}" data-type="hotra_code"
                                                        data-id="{$data.id}" id="" name="">
                                             </td>
-                                            <td class="border">
-                                                {$buttonHelper->actionButtons($data->id)}
+                                            <td class="border text-center">
+                                                {$buttonHelper->mainButton($data.id)}
                                             </td>
                                         </tr>
                                     {/foreach}

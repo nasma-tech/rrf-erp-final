@@ -12,7 +12,7 @@
                     <div class="card-header">
                         <h4 class="card-title">لیست {$pluralName}</h4>
                         <div class="heading-elements">
-                            {$buttonHelper->refreshAndAddButton({$singleName})}
+                            {$buttonHelper->createAndBackButton({$singleName})}
                         </div>
                     </div>
                     <div class="card-content">
@@ -41,7 +41,7 @@
                                         </td>
                                         <td class="border">{$item->menu_persian_name}</td>
                                         <td class="border">{$item->menu_english_name}</td>
-                                        <td class="border text-center">{$buttonHelper->actionButtons($item->id)}</td>
+                                        <td class="border text-center">{$buttonHelper->mainButton($item->id)}</td>
                                     </tr>
                                 {/foreach}
                                 </tbody>

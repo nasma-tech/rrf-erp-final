@@ -26,18 +26,9 @@
                                     {$item.phone_number}
                                 </td>
                                 <td class="border">
-                                    <div class="dropup">
-                                                    <span class="bx bx-dots-vertical-rounded font-medium-3 dropdown-toggle nav-hide-arrow cursor-pointer"
-                                                          data-toggle="dropdown" aria-haspopup="true"
-                                                          aria-expanded="false" role="menu">
-                                                    </span>
-                                        <div class="dropdown-menu" x-placement="bottom-start">
-                                            <a class="dropdown-item text-danger" href="#">
-                                                <i class="bx bx-trash text-danger mr-1"></i>
-                                                حذف
-                                            </a>
-                                        </div>
-                                    </div>
+                                    {$buttonHelper->customMainButton($item.id,[
+                                        $buttonHelper->customButton('حذف','bx-trash')
+                                    ])}
                                 </td>
                             </tr>
                             <tr id="socialTrRow_{$key+1}">

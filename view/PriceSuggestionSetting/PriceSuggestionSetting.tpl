@@ -12,7 +12,7 @@
                     <div class="card-header">
                         <h4 class="card-title">لیست {$pluralName}</h4>
                         <div class="heading-elements">
-                            {$buttonHelper->refreshAndAddButton({$singleName})}
+                            {$buttonHelper->createAndBackButton({$singleName})}
                         </div>
                     </div>
                     <div class="card-content">
@@ -38,7 +38,8 @@
                                         <td class="border">{jdate("Y/m/d",strtotime($item.created_at))}</td>
                                         <td class="border">{jdate("Y/m/d",strtotime($item.updated_at))}</td>
                                         <td class="border">
-                                            <a href="/ProformaInvoiceSettings/editIndex/{$item['id']}" class="btn btn-sm btn-primary"><i class="bx bx-edit"></i></a></td>
+                                            {$buttonHelper->mainButton($item.id)}
+                                        </td>
                                     </tr>
                                 {/foreach}
                                 </tbody>

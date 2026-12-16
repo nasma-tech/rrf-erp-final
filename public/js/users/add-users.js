@@ -1,42 +1,23 @@
-$(function () {
-    // $("#company_id").on('change', function () {
-    //     let companyId = $(this).val()
-    //     $("#representation_id").html('<option value="0">بدون نمایندگی</option>')
-    //     $.ajax({
-    //         url: '/Representations/getFilterRepresentation',
-    //         type: 'POST',
-    //         data: {companyId},
-    //         success: result => {
-    //             if (result) {
-    //                 let data = JSON.parse(result)
-    //                 $.each(data, function (key, item) {
-    //                     $("#representation_id").append(`<option value="${item.id}">${item.title}</option>`)
-    //                 })
-    //             }
-    //         }
-    //     })
-    // })
-    // $("#full_name").persianInput()
-    // $("#national_code").numberInput(10)
-    // $("#user_mobile").numberInput(11)
 
-    $("#userIdentify_birth_date").datePicker()
+$(function () {
+
+    $("#birth_date").datePicker();
 
     const numberInputs = {
-        userIdentify_national_id: 10,
-        userIdentify_passport_number: 10,
-    }
+        national_id: 10,
+        passport_number: 10,
+    };
 
     const persianInputs = [
-        'userData_first_name',
-        'userData_last_name',
-        'userIdentify_father_name',
-        'userIdentify_birth_place',
+        'first_name',
+        'last_name',
+        'father_name',
+        'birth_place',
     ];
 
     $.each(numberInputs, function (key, value) {
-        $(`#${key}`).numberInput(value)
-    })
+        $(`#${key}`).numberInput(value);
+    });
 
     $.each(persianInputs, function (index, value) {
         $(`#${value}`).persianInput();
@@ -45,100 +26,163 @@ $(function () {
     $(".changeAvatar").on("click", function () {
         $("#avatarInput").click();
     });
+
     $("#avatarInput").on("change", function () {
         readImage(this, "avatarImage");
     });
 
-    $("#userIdentify_national_id").on('input', async function () {
-        let value = $(this).val()
-        let $element = $('#userIdentify_issuing_place_id')
-        let options = `<option selected disabled>لطفا یک مورد را انتخاب کنید</option>`
+    $("#national_id").on('input', async function () {
 
-        if (value.length === 10) {
+        let value = $(this).val();
+        let $element = $('#issuing_place_id');
+
+        let options = `<option selected disabled value="">لطفا یک مورد را انتخاب کنید</option>`;
+
+        $element.html(options).prop('disabled', true).destroySelect2();
+
+        if (value.length !== 10) return;
+
+        try {
+
             let result = await $.ajax({
                 url: "/IssuingPlace/filter",
                 dataType: "json",
                 data: {
                     code: value.slice(0, 3)
                 }
-            })
+            });
+
+            if (value !== $("#national_id").val()) return;
 
             if (result.length > 0) {
 
-                $element.prop('disabled', false)
-                    .destroySelect2()
-
                 $.each(result, function (key, obj) {
-                    options += `<option value="${obj.id}">${obj.title}</option>`
-                })
+                    options += `<option value="${obj.id}">${obj.title}</option>`;
+                });
 
-                $element
-                    .html(options)
-                    .select2({
-                        width: "100%"
-                    })
+                $element.prop('disabled', false).html(options).select2({
+                    width: "100%"
+                });
+
             } else {
-                customAlert('warning', 'محل صدور کد ملی یافت نشد')
+
+                customAlert('warning', 'محل صدور کد ملی یافت نشد');
+
             }
 
-        } else {
-            $element
-                .html(options)
-                .prop('disabled', true)
-                .destroySelect2()
+        } catch (error) {
+            customAlert('error', 'خطا در دریافت محل صدور کد ملی');
         }
-    })
 
-    //*** address ***//
+    });
 
-    let addressCounter = $("#addressTable tbody tr").length
+    // Address
 
-    const addressRow = (addressCounter, data) => {
-        const fullAddress = `شهر ${data.cityTitle}، ${data.main_street}, ${data.side_street}, کوچه ${data.alley_name}, پلاک ${data.plaque}, واحد ${data.unit}`
+    let addressCounter = 0;
+
+    $("#addressTable tbody tr[id^='addressRow_']").each(function () {
+        let id = parseInt(this.id.replace('addressRow_', ''));
+        if (id >= addressCounter) addressCounter = id + 1;
+    });
+
+    const getFullAddress = (data) => {
+        return `شهر ${data.cityTitle}، ${data.main_street}, ${data.side_street}, کوچه ${data.alley_name}, پلاک ${data.plaque}, واحد ${data.unit}`;
+    };
+
+    const updateDefaultAddress = (selectedId) => {
+
+        $("#addressTable tbody tr[id^='addressRow_']").each(function () {
+
+            let id = this.id.replace('addressRow_', '');
+            let isDefault = id == selectedId ? 1 : 0;
+
+            $(`#userAddress_${id}_is_default`).prop('checked', isDefault === 1);
+            $(`#userAddress_${id}_is_default_value`).val(isDefault);
+
+        });
+
+    };
+
+    const addressRow = (id, data) => {
+
+        const fullAddress = getFullAddress(data);
+        const isFirstAddress = $("#addressTable tbody tr[id^='addressRow_']").length === 0;
+
         return `
-        <tr id="addressRow_${addressCounter}">
+        <tr id="addressRow_${id}">
+
             <td class="border">
                 <div class="radio">
-                    <input class="form-control" type="radio" name="userAddress_is_default" id="userAddress_${addressCounter}_is_default"
-                        ${((parseInt($("#addressTable tbody tr").length) === 0) ? 'checked' : '')}
-                        value="${addressCounter}"
-                     > 
-                    <label for="userAddress_${addressCounter}_is_default"></label>
+                    <input
+                        class="form-control addressDefaultRadio"
+                        type="radio"
+                        id="userAddress_${id}_is_default"
+                        value="${id}"
+                        ${isFirstAddress ? 'checked' : ''}
+                    >
+                    <label for="userAddress_${id}_is_default"></label>
                 </div>
+
+                <input
+                    type="hidden"
+                    id="userAddress_${id}_is_default_value"
+                    name="userAddress[${id}][is_default]"
+                    value="${isFirstAddress ? 1 : 0}"
+                >
             </td>
+
             <td class="border">
-                <input type="hidden" id="userAddress_${addressCounter}_alley_name" name="userAddress[${addressCounter}][alley_name]" value='${data.alley_name}'>
-                <input type="hidden" id="userAddress_${addressCounter}_area_code" name="userAddress[${addressCounter}][area_code]" value='${data.area_code}'>
-                <input type="hidden" id="userAddress_${addressCounter}_city_id" name="userAddress[${addressCounter}][city_id]" value='${data.city_id}'>
-                <input type="hidden" id="userAddress_${addressCounter}_landline_number" name="userAddress[${addressCounter}][landline_number]" value='${data.landline_number}'>
-                <input type="hidden" id="userAddress_${addressCounter}_main_street" name="userAddress[${addressCounter}][main_street]" value='${data.main_street}'>
-                <input type="hidden" id="userAddress_${addressCounter}_side_street" name="userAddress[${addressCounter}][side_street]" value='${data.side_street}'>
-                <input type="hidden" id="userAddress_${addressCounter}_plaque" name="userAddress[${addressCounter}][plaque]" value='${data.plaque}'>
-                <input type="hidden" id="userAddress_${addressCounter}_postal_code" name="userAddress[${addressCounter}][postal_code]" value='${data.postal_code}'>
-                <input type="hidden" id="userAddress_${addressCounter}_unit" name="userAddress[${addressCounter}][unit]" value='${data.unit}'>
-                <input type="text" id="userAddress_${addressCounter}_complete_address" class="form-control" name="userAddress[${addressCounter}][complete_address]" value="${fullAddress}">
+
+                <input type="hidden" id="userAddress_${id}_city_id" name="userAddress[${id}][city_id]" value="${data.city_id}">
+                <input type="hidden" id="userAddress_${id}_main_street" name="userAddress[${id}][main_street]" value="${data.main_street}">
+                <input type="hidden" id="userAddress_${id}_side_street" name="userAddress[${id}][side_street]" value="${data.side_street}">
+                <input type="hidden" id="userAddress_${id}_alley_name" name="userAddress[${id}][alley_name]" value="${data.alley_name}">
+                <input type="hidden" id="userAddress_${id}_plaque" name="userAddress[${id}][plaque]" value="${data.plaque}">
+                <input type="hidden" id="userAddress_${id}_unit" name="userAddress[${id}][unit]" value="${data.unit}">
+                <input type="hidden" id="userAddress_${id}_postal_code" name="userAddress[${id}][postal_code]" value="${data.postal_code}">
+                <input type="hidden" id="userAddress_${id}_area_code" name="userAddress[${id}][area_code]" value="${data.area_code}">
+                <input type="hidden" id="userAddress_${id}_landline_number" name="userAddress[${id}][landline_number]" value="${data.landline_number}">
+
+                <input
+                    type="text"
+                    id="userAddress_${id}_complete_address"
+                    class="form-control"
+                    name="userAddress[${id}][complete_address]"
+                    value="${fullAddress}"
+                    readonly
+                >
+
             </td>
+
             <td class="border">
-                <button type="button" class="btn btn-icon rounded-circle btn-light-warning editAddressData" data-id="${addressCounter}">
+
+                <button type="button" class="btn btn-icon rounded-circle btn-light-warning editAddressData" data-id="${id}">
                     <i class="bx bx-edit"></i>
                 </button>
-                <button type="button" class="btn btn-icon rounded-circle btn-light-danger deleteAddressData" data-id="${addressCounter}">
+
+                <button type="button" class="btn btn-icon rounded-circle btn-light-danger deleteAddressData" data-id="${id}">
                     <i class="bx bx-trash"></i>
                 </button>
-            </td>
-        </tr>
-        `
-    }
 
-    const addressForm = async (mode = "add", id) => {
-        let data = []
-        let citiesOption = `<option selected disabled>لطفا یک مورد را انتخاب کنید</option>`
-        let result = await $.ajax({
-            url: "/cities/getFilterCities",
-            dataType: 'json',
-        })
+            </td>
+
+        </tr>
+        `;
+
+    };
+
+    $("#addressTable").on('change', '.addressDefaultRadio', function () {
+        updateDefaultAddress($(this).val());
+    });
+
+    const addressForm = async (mode = "add", id = null) => {
+
+        let data = {};
+
+        let citiesOption = `<option selected disabled value="">لطفا یک مورد را انتخاب کنید</option>`;
 
         if (mode === 'edit') {
+
             data = {
                 alley_name: $(`#userAddress_${id}_alley_name`).val(),
                 area_code: $(`#userAddress_${id}_area_code`).val(),
@@ -149,64 +193,136 @@ $(function () {
                 plaque: $(`#userAddress_${id}_plaque`).val(),
                 postal_code: $(`#userAddress_${id}_postal_code`).val(),
                 unit: $(`#userAddress_${id}_unit`).val(),
-            }
+            };
+
         }
 
-        $.each(result, async function (key, obj) {
-            citiesOption += `<option value="${obj.id}" ${((mode === 'edit' && parseInt(data.city_id) === parseInt(obj.id)) ? 'selected' : '')}>${obj.title}</option>`
-        })
+        let result = await $.ajax({
+            url: "/cities/getFilterCities",
+            dataType: 'json',
+        });
+
+        $.each(result, function (key, obj) {
+
+            citiesOption += `
+                <option
+                    value="${obj.id}"
+                    ${(mode === 'edit' && parseInt(data.city_id) === parseInt(obj.id)) ? 'selected' : ''}
+                >
+                    ${obj.title}
+                </option>
+            `;
+
+        });
 
         return `
         <div class="card">
             <div class="card-body">
+
                 <form id="addressForm">
+
                     <div class="row">
+
                         <div class="col-md-3">
                             <label for="city_id">شهر</label>
-                            <select class="form-control" name="city_id" id="city_id" required>${citiesOption}</select>
+                            <select class="form-control" name="city_id" id="city_id" required>
+                                ${citiesOption}
+                            </select>
                         </div>
+
                         <div class="col-md-5">
                             <label for="main_street">خیابان اصلی</label>
-                            <input class="form-control" type="text" name="main_street" id="main_street" value="${((mode === 'edit') ? data.main_street : '')}" required>
+                            <input class="form-control" type="text" name="main_street" id="main_street" value="${data.main_street || ''}" required>
                         </div>
+
                         <div class="col-md-4">
                             <label for="side_street">خیابان فرعی</label>
-                            <input class="form-control" type="text" name="side_street" id="side_street" value="${((mode === 'edit') ? data.side_street : '')}" required>
+                            <input class="form-control" type="text" name="side_street" id="side_street" value="${data.side_street || ''}" required>
                         </div>
+
                         <div class="col-md-2">
                             <label for="alley_name">کوچه</label>
-                            <input class="form-control" type="text" name="alley_name" id="alley_name" value="${((mode === 'edit') ? data.alley_name : '')}" required>
+                            <input class="form-control" type="text" name="alley_name" id="alley_name" value="${data.alley_name || ''}" required>
                         </div>
+
                         <div class="col-md-2">
                             <label for="plaque">پلاک</label>
-                            <input class="form-control" type="text" name="plaque" id="plaque" value="${((mode === 'edit') ? data.plaque : '')}" required>
+                            <input class="form-control" type="text" name="plaque" id="plaque" value="${data.plaque || ''}" required>
                         </div>
+
                         <div class="col-md-2">
                             <label for="unit">واحد</label>
-                            <input class="form-control" type="text" name="unit" id="unit" value="${((mode === 'edit') ? data.unit : '')}" required>
+                            <input class="form-control" type="text" name="unit" id="unit" value="${data.unit || ''}" required>
                         </div>
+
                         <div class="col-md-3">
                             <label for="postal_code">کد پستی</label>
-                            <input class="form-control" type="text" name="postal_code" id="postal_code" value="${((mode === 'edit') ? data.postal_code : '')}" required>
+                            <input class="form-control" type="text" name="postal_code" id="postal_code" value="${data.postal_code || ''}" required>
                         </div>
+
                         <div class="col-md-3">
                             <label for="landline_number">شماره ثابت</label>
+
                             <div class="input-group">
-                                <input class="form-control" type="text" name="landline_number" id="landline_number" value="${((mode === 'edit') ? data.landline_number : '')}" required>
+
+                                <input
+                                    class="form-control"
+                                    type="text"
+                                    name="landline_number"
+                                    id="landline_number"
+                                    value="${data.landline_number || ''}"
+                                    required
+                                >
+
                                 <div class="input-group-append">
-                                    <input class="form-control" type="text" name="area_code" id="area_code" value="${((mode === 'edit') ? data.area_code : '')}" required placeholder="کد" style="max-width: 50px">
+
+                                    <input
+                                        class="form-control"
+                                        type="text"
+                                        name="area_code"
+                                        id="area_code"
+                                        value="${data.area_code || ''}"
+                                        required
+                                        placeholder="کد"
+                                        style="max-width: 50px"
+                                    >
+
                                 </div>
+
                             </div>
                         </div>
+
                     </div>
+
                 </form>
+
             </div>
         </div>
-        `
+        `;
+
+    };
+
+    function addressModalEvents() {
+
+        $("#city_id").select2({
+            width: "100%",
+        });
+
+        const numberInputs = {
+            postal_code: 10,
+            landline_number: 8,
+            area_code: 3,
+        };
+
+        $.each(numberInputs, function (key, value) {
+            $(`#${key}`).numberInput(value, false);
+        });
+
     }
 
     $("#newAddressBtn").on('click', async function () {
-        let addressTable = $("#addressTable")
+
+        let addressTable = $("#addressTable");
 
         swal.fire({
             title: "افزودن آدرس",
@@ -215,107 +331,199 @@ $(function () {
             showDenyButton: true,
             denyButtonText: "انصراف",
             confirmButtonText: "تایید",
+
+            didOpen: () => {
+                addressModalEvents();
+            },
+
             preConfirm: () => {
+
                 if ($("#addressForm").formValidate(false)) {
 
-                    let data = getInputsNested("#addressForm")
+                    let data = getInputsNested("#addressForm");
 
-                    data.cityTitle = $("#city_id").find("option:selected").text()
+                    data.cityTitle = $("#city_id").find("option:selected").text();
 
-                    addressTable.find('tbody').append(addressRow(++addressCounter, data))
-
-                    actionAddressDataEvent()
+                    addressTable.find('tbody').append(
+                        addressRow(addressCounter++, data)
+                    );
 
                 } else {
-                    swalValidate('موارد مشخص شده را پر کنید')
+
+                    swalValidate('موارد مشخص شده را پر کنید');
+                    return false;
+
                 }
+
             }
-        })
 
-        addressModalEvents()
+        });
 
-    })
+    });
 
-    function actionAddressDataEvent() {
-        $(".editAddressData")
-            .off('click')
-            .on('click', async function () {
-                let id = $(this).data('id')
+    $("#addressTable").on('click', '.editAddressData', async function () {
 
-                swal.fire({
-                    title: "ویرایش آدرس",
-                    width: "55vw",
-                    html: await addressForm("edit", id),
-                    showDenyButton: true,
-                    denyButtonText: "انصراف",
-                    confirmButtonText: "تایید",
-                    preConfirm: () => {
-                        if ($("#addressForm").formValidate(false)) {
+        let id = $(this).data('id');
 
-                            let data = getInputsNested("#addressForm")
+        swal.fire({
+            title: "ویرایش آدرس",
+            width: "55vw",
+            html: await addressForm("edit", id),
+            showDenyButton: true,
+            denyButtonText: "انصراف",
+            confirmButtonText: "تایید",
 
-                            $.each(data, function (key, obj) {
-                                $(`#userAddress_${id}_${key}`).val(obj)
-                            })
+            didOpen: () => {
+                addressModalEvents();
+            },
 
-                        } else {
-                            swalValidate('موارد مشخص شده را پر کنید')
-                        }
+            preConfirm: () => {
+
+                if ($("#addressForm").formValidate(false)) {
+
+                    let data = getInputsNested("#addressForm");
+
+                    data.cityTitle = $("#city_id").find("option:selected").text();
+
+                    $.each(data, function (key, value) {
+                        $(`#userAddress_${id}_${key}`).val(value);
+                    });
+
+                    $(`#userAddress_${id}_complete_address`).val(getFullAddress(data));
+
+                } else {
+
+                    swalValidate('موارد مشخص شده را پر کنید');
+                    return false;
+
+                }
+
+            }
+
+        });
+
+    });
+
+    $("#addressTable").on('click', '.deleteAddressData', function () {
+
+        let id = $(this).data('id');
+
+        swal.fire({
+            title: "حذف آدرس",
+            icon: 'error',
+            text: 'از حذف آدرس اطمینان دارید؟',
+            showDenyButton: true,
+            denyButtonText: 'انصراف',
+            confirmButtonText: 'تایید',
+
+            preConfirm: () => {
+
+                let isDefault = $(`#userAddress_${id}_is_default`).is(':checked');
+
+                $(`#addressRow_${id}`).remove();
+
+                if (isDefault) {
+                    let firstAddress = $("#addressTable tbody tr[id^='addressRow_']").first();
+
+                    if (firstAddress.length) {
+                        let newDefaultId = firstAddress.attr('id').replace('addressRow_', '');
+                        updateDefaultAddress(newDefaultId);
                     }
-                })
+                }
 
-                addressModalEvents()
-            })
+            }
 
-        $(".deleteAddressData")
-            .off('click')
-            .on('click', function () {
-                let id = $(this).data('id')
+        });
 
-                swal.fire({
-                    title: "حذف آدرس",
-                    icon: 'error',
-                    text: 'از حذف آدرس اطمینان دارید؟',
-                    showDenyButton: true,
-                    denyButtonText: 'انصراف',
-                    confirmButtonText: 'تایید',
-                    preConfirm: () => {
-                        $(`#addressRow_${id}`).remove()
-                    }
-                })
-            })
-    }
+    });
 
-    function addressModalEvents() {
-        $("#city_id").select2({
-            width: "100%",
-        })
+    // User Contact
 
-        const numberInputs = {
-            postal_code: 10,
-            landline_number: 8,
-            area_code: 3,
+    let phoneCount = 0;
+
+    $(".phoneNumbers tbody input[name^='user_contact']").each(function () {
+        let match = this.name.match(/user_contact\[(\d+)\]/);
+
+        if (match && parseInt(match[1]) >= phoneCount) {
+            phoneCount = parseInt(match[1]) + 1;
         }
+    });
 
-        $.each(numberInputs, function (key, value) {
-            $(`#${key}`).numberInput(value, false)
-        })
-    }
+    const validateContactNumber = function () {
 
-    //*** address ***//
+        let value = $(this).val();
 
-    //*** userContactType ***//
-
-    $(".userContactTypeValue").on('input', function () {
-        const pattern = $(this).attr("data-validation-pattern");
-        const regex = new RegExp(pattern);
-
-        if (regex.test($(this).val())) {
-            $(this).addClass('is-valid').removeClass('is-invalid')
+        if (value.length !== 11) {
+            $(this).addClass('is-invalid').removeClass('is-valid');
         } else {
-            $(this).addClass('is-invalid').removeClass('is-valid')
+            $(this).removeClass('is-invalid').addClass('is-valid');
         }
-    })
 
-    //*** userContactType ***//
-})
+    };
+
+    $('.phoneNumbers').on('input', '.userContactTypeValue', validateContactNumber);
+
+    const phoneContent = (id) => {
+
+        return `
+        <tr>
+
+            <td class="border">${id}</td>
+
+            <td class="border">
+
+                <select class="form-control select2" name="user_contact[${id}][type]">
+
+                    <option value="" selected disabled>لطفا یک مورد را انتخاب کنید</option>
+
+                    ${userContactTypes.map(item => `
+                        <option value="${item.id}">${item.title}</option>
+                    `).join('')}
+
+                </select>
+
+            </td>
+
+            <td class="border">
+
+                <input
+                    type="text"
+                    class="form-control userContactTypeValue"
+                    name="user_contact[${id}][value]"
+                    placeholder="شماره"
+                >
+
+            </td>
+
+            <td class="border">
+
+                <button type="button" class="btn btn-sm btn-danger removePhoneBtn">
+                    <i class="bx bx-minus"></i>
+                </button>
+
+            </td>
+
+        </tr>
+        `;
+
+    };
+
+    $('#newPhoneBtn').on('click', function () {
+
+        const newRow = $(phoneContent(phoneCount++));
+
+        $(this).closest('tr').before(newRow);
+
+        newRow.find('select.select2').select2({
+            width: '100%'
+        });
+
+        newRow.find('.userContactTypeValue').numberInput(11);
+
+    });
+
+    $('.phoneNumbers').on('click', '.removePhoneBtn', function () {
+        $(this).closest('tr').remove();
+    });
+
+});

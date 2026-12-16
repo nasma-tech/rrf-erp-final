@@ -11,14 +11,14 @@
                     <div class="card-header">
                         <h4 class="card-title" style="float: right"> لیست {$pluralName}</h4>
                         <div class="heading-elements">
-                            {$buttonHelper->refreshBtn()}
+                            {$buttonHelper->reloadButton()}
                         </div>
                     </div>
                     <hr>
                     <div class="card-content">
                         <div class="card-body">
                             <div class="table-responsive">
-                                <table class="table table-hover table-striped text-center">
+                                <table class="table table-hover table-striped text-center tableDataShow">
                                     <thead class="thead-dark">
                                     <tr>
                                         <th class="border">#</th>

@@ -11,7 +11,7 @@
                     <div class="card shadow">
                         <div class="card-header">
                             <h4 class="card-title" style="float: right">افزودن {$singleName}</h4>
-                            {$buttonHelper->refreshAndBackBtn()}
+                            {$buttonHelper->reloadAndBackButton()}
                         </div>
                     </div>
                 </div>
