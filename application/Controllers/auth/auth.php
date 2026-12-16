@@ -89,7 +89,6 @@ class auth
 
         if ($userCheck) {
             $role = RoleModel::query()->find($userCheck->role_id);
-
             if ($role) {
                 $this->userName = $userCheck->username;
                 $this->userFullName = $userCheck->full_name;

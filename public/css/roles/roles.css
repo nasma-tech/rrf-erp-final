@@ -1,0 +1,443 @@
+/* ==========================================
+   ERP ROLE FORM
+   Navy / White Design
+========================================== */
+.role-form-content {
+    background: #fff;
+}
+
+.role-form-body {
+    padding: 25px !important;
+    direction: rtl;
+}
+
+/* Section headings */
+
+.role-info-section {
+    padding-bottom: 25px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.role-block-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.role-heading-icon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #edf2f8;
+    color: #142B49;
+    border-radius: 10px;
+    font-size: 23px;
+}
+
+.role-block-heading h5 {
+    font-size: 14px;
+    font-weight: 700;
+    color: #142B49;
+    margin: 0 0 6px;
+}
+
+.role-block-heading p {
+    font-size: 11px;
+    color: #8995a5;
+    margin: 0;
+}
+
+/* Inputs */
+
+.role-field-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #394b60;
+    margin-bottom: 9px;
+}
+
+.role-field-label span {
+    color: #d34b50;
+}
+
+.role-input-wrapper {
+    position: relative;
+}
+
+.role-input-wrapper > i {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: #8291a3;
+    z-index: 2;
+}
+
+.role-input {
+    height: 44px !important;
+    border: 1px solid #e1e7ef !important;
+    border-radius: 8px !important;
+    background: #fafbfd !important;
+    padding-right: 40px !important;
+    padding-left: 12px !important;
+    font-size: 12px !important;
+    color: #34465c !important;
+    box-shadow: none !important;
+    transition: all .2s ease;
+}
+
+.role-input:focus {
+    border-color: #315a83 !important;
+    background: #fff !important;
+    box-shadow: 0 0 0 3px rgba(49, 90, 131, .08) !important;
+}
+
+.role-select-wrapper .select2-container {
+    width: 100% !important;
+}
+
+.role-select-wrapper .select2-container .select2-selection {
+    height: 44px !important;
+    border: 1px solid #e1e7ef !important;
+    border-radius: 8px !important;
+    background: #fafbfd !important;
+}
+
+.role-select-wrapper .select2-container .select2-selection__rendered {
+    line-height: 42px !important;
+    padding-right: 40px !important;
+    font-size: 12px;
+    color: #34465c;
+}
+
+.role-select-wrapper .select2-container .select2-selection__arrow {
+    height: 42px !important;
+}
+
+/* Access section */
+
+.role-access-section {
+    padding-top: 25px;
+}
+
+.role-access-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.role-access-header .role-block-heading {
+    margin-bottom: 0;
+}
+
+.role-access-info {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 13px;
+    background: #f0f3f7;
+    border-radius: 7px;
+    color: #344c68;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.role-access-info i {
+    font-size: 17px;
+}
+
+/* Table */
+
+.role-table-container {
+    border: 1px solid #e7ebf0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.role-table-responsive {
+    max-height: 550px;
+    overflow: auto;
+}
+
+.role-access-table {
+    width: 100%;
+    margin: 0 !important;
+    border-collapse: separate;
+    border-spacing: 0;
+    min-width: 650px;
+}
+
+/* Sticky header */
+
+.role-access-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    height: 53px;
+    background: #edf1f6;
+    color: #34465c;
+    font-size: 11px;
+    font-weight: 700;
+    vertical-align: middle;
+    border: none !important;
+    border-bottom: 1px solid #dfe5ec !important;
+    white-space: nowrap;
+}
+
+.role-access-table thead th i {
+    font-size: 16px;
+    color: #637d99;
+    vertical-align: middle;
+    margin-left: 4px;
+}
+
+.role-access-table .role-first-column {
+    text-align: right;
+    padding-right: 20px;
+    min-width: 240px;
+}
+
+/* Category rows */
+
+.role-access-table .role-category-row td {
+    background: #f4f6f9;
+    padding: 11px 18px;
+    border-bottom: 1px solid #e6ebf1 !important;
+    text-align: right;
+}
+
+.role-category-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #142B49;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.role-category-title i {
+    font-size: 18px;
+    color: #d34b50;
+}
+
+/* Access rows */
+
+.role-access-table .role-access-row td {
+    height: 49px;
+    vertical-align: middle;
+    background: #fff;
+    border-bottom: 1px solid #edf0f4 !important;
+    transition: background .2s;
+}
+
+.role-access-table .role-access-row:last-child td {
+    border-bottom: none !important;
+}
+
+.role-access-table .role-access-row:hover td {
+    background: #f8fafc;
+}
+
+.role-menu-title {
+    text-align: right !important;
+    padding-right: 20px !important;
+    color: #45566b;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.role-menu-title i {
+    font-size: 17px;
+    color: #a0adbb;
+    vertical-align: middle;
+    margin-left: 5px;
+}
+
+/* Custom checkbox */
+
+.role-custom-checkbox {
+    width: 22px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin: 0;
+    cursor: pointer;
+}
+
+.role-custom-checkbox input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.role-custom-checkbox span {
+    width: 19px;
+    height: 19px;
+    border: 1.5px solid #cbd4df;
+    background: #fff;
+    border-radius: 5px;
+    transition: all .2s ease;
+    position: relative;
+}
+
+.role-custom-checkbox:hover span {
+    border-color: #315a83;
+}
+
+.role-custom-checkbox input:checked + span {
+    background: #142B49;
+    border-color: #142B49;
+}
+
+.role-custom-checkbox input:checked + span:after {
+    content: "";
+    position: absolute;
+    width: 5px;
+    height: 9px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    top: 2px;
+    left: 6px;
+}
+
+.role-custom-checkbox input:focus-visible + span {
+    outline: 3px solid rgba(49, 90, 131, .18);
+}
+
+/* Table footer */
+
+.role-table-footer {
+    padding: 12px 15px;
+    background: #fafbfd;
+    border-top: 1px solid #edf0f4;
+    color: #8491a2;
+    font-size: 11px;
+}
+
+.role-table-footer i {
+    color: #d34b50;
+    font-size: 16px;
+    vertical-align: middle;
+    margin-left: 5px;
+}
+
+/* Form actions */
+
+.role-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #edf0f4;
+}
+
+.role-form-note {
+    font-size: 11px;
+    color: #8793a3;
+}
+
+.role-form-note i {
+    font-size: 17px;
+    color: #315a83;
+    vertical-align: middle;
+    margin-left: 5px;
+}
+
+.role-save-button {
+    background: #142B49 !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 8px !important;
+    min-width: 150px;
+    padding: 11px 22px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    transition: all .2s ease;
+}
+
+.role-save-button:hover {
+    background: #25476c !important;
+    box-shadow: 0 5px 15px rgba(20, 43, 73, .17);
+    transform: translateY(-1px);
+}
+
+.role-save-button i {
+    font-size: 18px;
+    vertical-align: middle;
+    margin-left: 5px;
+}
+
+/* Responsive */
+
+@media (max-width: 767px) {
+
+    .role-form-body {
+        padding: 15px !important;
+    }
+
+    .role-access-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .role-access-info {
+        margin-right: 55px;
+    }
+
+    .role-table-responsive {
+        max-height: 430px;
+    }
+
+    .role-access-table {
+        min-width: 650px;
+    }
+
+    .role-form-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .role-form-note {
+        line-height: 2;
+    }
+
+    .role-save-button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .role-heading-icon {
+        width: 37px;
+        height: 37px;
+    }
+
+    .role-block-heading h5 {
+        font-size: 12px;
+    }
+
+    .role-block-heading p {
+        font-size: 10px;
+    }
+}

@@ -1,6 +1,7 @@
 {include 'sections/header.tpl'}
 {include 'sections/top-bar.tpl'}
 {include 'sections/side-menu.tpl'}
+
 <div class="app-content content">
     <div class="content-wrapper">
         {$flashMessageHelper->formCallBack()}
@@ -11,109 +12,227 @@
                         <h4 class="card-title">افزودن {$singleName} جدید</h4>
                         {$buttonHelper->reloadAndBackButton()}
                     </div>
-                    <div class="card-content">
-                        <div class="card-body">
+                    <div class="card-content role-form-content">
+                        <div class="card-body role-form-body">
+
                             <form action="/roles/add" method="post">
                                 {$csrf->csrfTokenInput()}
-                                <div class="row">
-                                    <div class="col-md-4 mb-2">
-                                        <div class="form-group">
-                                            <div class="controls">
-                                                <label for="title">نام مجوز</label>
-                                                <input type="text" id="title" name="title" class="form-control"
+                                <div class="role-info-section">
+                                    <div class="role-block-heading">
+                                        <div class="role-heading-icon">
+                                            <i class="bx bx-shield"></i>
+                                        </div>
+                                        <div>
+                                            <h5>اطلاعات مجوز</h5>
+                                            <p>مشخصات اصلی مجوز جدید را وارد کنید.</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+
+                                        <div class="col-md-6 col-lg-5 mb-2">
+                                            <label for="title" class="role-field-label">
+                                                نام مجوز
+                                                <span>*</span>
+                                            </label>
+
+                                            <div class="role-input-wrapper">
+                                                <i class="bx bx-rename"></i>
+                                                <input type="text"
+                                                       id="title"
+                                                       name="title"
+                                                       class="form-control role-input"
                                                        autofocus
-                                                       placeholder="نام مجوز" required>
+                                                       placeholder="نام مجوز را وارد کنید"
+                                                       required>
                                             </div>
                                         </div>
-                                    </div>
-                                    <div class="col-md-4 mb-2">
-                                        <div class="form-group">
-                                            <label for="status">وضعیت</label>
-                                            <select class="form-control select2" name="status" id="status" required>
-                                                <option value="1">فعال</option>
-                                                <option value="0">غیرفعال</option>
-                                            </select>
+
+                                        <div class="col-md-6 col-lg-4 mb-2">
+                                            <label for="status" class="role-field-label">
+                                                وضعیت مجوز
+                                                <span>*</span>
+                                            </label>
+
+                                            <div class="role-input-wrapper role-select-wrapper">
+                                                <i class="bx bx-toggle-right"></i>
+                                                <select class="form-control select2 role-input"
+                                                        name="status"
+                                                        id="status"
+                                                        required>
+                                                    <option value="1">فعال</option>
+                                                    <option value="0">غیرفعال</option>
+                                                </select>
+                                            </div>
                                         </div>
+
                                     </div>
-                                    <div class="col-md-12">
-                                        <div class="table-responsive tableFixHead">
-                                            <table class="table table-hover table-striped text-center">
-                                                <thead class="thead-dark">
+                                </div>
+
+                                <!-- مدیریت دسترسی ها -->
+                                <div class="role-access-section">
+
+                                    <div class="role-access-header">
+
+                                        <div class="role-block-heading">
+                                            <div class="role-heading-icon">
+                                                <i class="bx bx-lock-alt"></i>
+                                            </div>
+                                            <div>
+                                                <h5>سطح دسترسی بخش‌ها</h5>
+                                                <p>دسترسی‌های موردنظر را برای هر آیتم مشخص کنید.</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="role-access-info">
+                                            <i class="bx bx-list-check"></i>
+                                            مدیریت دسترسی‌ها
+                                        </div>
+
+                                    </div>
+
+                                    <div class="role-table-container">
+                                        <div class="table-responsive role-table-responsive">
+
+                                            <table class="table role-access-table text-center">
+
+                                                <thead>
                                                 <tr>
-                                                    <th class="border">آیتم</th>
-                                                    <th class="border">نمایش در منو</th>
-                                                    <th class="border">ساختن</th>
-                                                    <th class="border">ویرایش</th>
-                                                    <th class="border">نمایش</th>
-                                                    <th class="border">حذف</th>
+                                                    <th class="role-first-column">عنوان بخش</th>
+                                                    <th>
+                                                        <i class="bx bx-menu"></i>
+                                                        نمایش در منو
+                                                    </th>
+                                                    <th>
+                                                        <i class="bx bx-plus-circle"></i>
+                                                        ساختن
+                                                    </th>
+                                                    <th>
+                                                        <i class="bx bx-edit"></i>
+                                                        ویرایش
+                                                    </th>
+                                                    <th>
+                                                        <i class="bx bx-show"></i>
+                                                        نمایش
+                                                    </th>
+                                                    <th>
+                                                        <i class="bx bx-trash"></i>
+                                                        حذف
+                                                    </th>
                                                 </tr>
                                                 </thead>
+
                                                 <tbody>
+
                                                 {$counter = 0}
+
                                                 {foreach $menuList::query()->where('menu_parent','=',0)->get() as $item}
-                                                    <tr class="bg-secondary text-white">
-                                                        <td colspan="6"
-                                                            class="text-center font-size-2">{$item->menu_persian_name}</td>
+                                                    <tr class="role-category-row">
+                                                        <td colspan="6">
+                                                            <div class="role-category-title">
+                                                                <i class="bx bx-folder-open"></i>
+                                                                <span>{$item->menu_persian_name}</span>
+                                                            </div>
+                                                        </td>
                                                     </tr>
                                                     {foreach $menuList::query()->where('menu_parent','=',$item->id)->get() as $row}
-                                                        <tr>
-                                                            <td>{$row->menu_persian_name}</td>
+                                                        <tr class="role-access-row">
+
+                                                            <td class="role-menu-title">
+                                                                <i class="bx bx-chevron-left"></i>
+                                                                {$row->menu_persian_name}
+                                                            </td>
+
                                                             <td>
-                                                                <div class="checkbox checkbox-primary checkbox-glow">
-                                                                    <input type="checkbox" value="0"
+                                                                <label class="role-custom-checkbox">
+                                                                    <input type="checkbox"
+                                                                           value="0"
                                                                            name="parentMenu[{$row->id}][menu]"
                                                                            id="menu_{$counter}">
-                                                                    <label for="menu_{$counter}"></label>
-                                                                </div>
+                                                                    <span></span>
+                                                                </label>
                                                             </td>
+
                                                             <td>
-                                                                <div class="checkbox checkbox-primary checkbox-glow">
-                                                                    <input type="checkbox" value="0"
+                                                                <label class="role-custom-checkbox">
+                                                                    <input type="checkbox"
+                                                                           value="0"
                                                                            name="parentMenu[{$row->id}][create]"
                                                                            id="create_{$counter}">
-                                                                    <label for="create_{$counter}"></label>
-                                                                </div>
+                                                                    <span></span>
+                                                                </label>
                                                             </td>
+
                                                             <td>
-                                                                <div class="checkbox checkbox-primary checkbox-glow">
+                                                                <label class="role-custom-checkbox">
                                                                     <input type="checkbox"
-                                                                           name="parentMenu[{$row->id}][edit]" value="0"
+                                                                           name="parentMenu[{$row->id}][edit]"
+                                                                           value="0"
                                                                            id="edit_{$counter}">
-                                                                    <label for="edit_{$counter}"></label>
-                                                                </div>
+                                                                    <span></span>
+                                                                </label>
                                                             </td>
+
                                                             <td>
-                                                                <div class="checkbox checkbox-primary checkbox-glow">
+                                                                <label class="role-custom-checkbox">
                                                                     <input type="checkbox"
-                                                                           name="parentMenu[{$row->id}][view]" value="0"
+                                                                           name="parentMenu[{$row->id}][view]"
+                                                                           value="0"
                                                                            id="view_{$counter}">
-                                                                    <label for="view_{$counter}"></label>
-                                                                </div>
+                                                                    <span></span>
+                                                                </label>
                                                             </td>
+
                                                             <td>
-                                                                <div class="checkbox checkbox-primary checkbox-glow">
+                                                                <label class="role-custom-checkbox">
                                                                     <input type="checkbox"
                                                                            name="parentMenu[{$row->id}][delete]"
                                                                            value="0"
                                                                            id="delete_{$counter}">
-                                                                    <label for="delete_{$counter}"></label>
-                                                                </div>
+                                                                    <span></span>
+                                                                </label>
                                                             </td>
+
                                                         </tr>
-                                                        <div style="display: none">{$counter++}</div>
+                                                        {$counter = $counter + 1}
+
                                                     {/foreach}
+
                                                 {/foreach}
+
                                                 </tbody>
+
                                             </table>
+
                                         </div>
                                     </div>
-                                    <div class="col-md-12">
-                                        <button type="submit" class="btn btn-primary float-right m-1 ">
-                                            ثبت {$singleName}</button>
+
+                                    <div class="role-table-footer">
+                                        <div>
+                                            <i class="bx bx-info-circle"></i>
+                                            دسترسی‌های انتخاب‌شده برای این مجوز اعمال خواهند شد.
+                                        </div>
                                     </div>
+
+                                </div>
+
+                                <!-- دکمه ثبت -->
+                                <div class="role-form-actions">
+
+                                    <div class="role-form-note">
+                                        <i class="bx bx-shield-quarter"></i>
+                                        لطفاً قبل از ثبت، سطح دسترسی‌ها را بررسی کنید.
+                                    </div>
+
+                                    <button type="submit" class="btn role-save-button">
+                                        <i class="bx bx-check-circle"></i>
+                                        ثبت {$singleName}
+                                    </button>
+
                                 </div>
 
                             </form>
+
                         </div>
                     </div>
                 </div>
