@@ -6,6 +6,13 @@ use App\Models\MenuModel\MenuModel;
 
 class ButtonHelper
 {
+
+    protected array $crudAccess = [
+        'edit',
+        'view',
+        'delete',
+    ];
+
     //get id from current url
     private function getCurrentMenuId(): int
     {
@@ -14,7 +21,7 @@ class ButtonHelper
         return (int)$menu?->id;
     }
 
-    public function createButton(string $label='افزودن',string $link='addIndex'): ?string
+    public function createButton(string $label = 'افزودن', string $link = 'addIndex'): ?string
     {
         $menuId = $this->getCurrentMenuId();
         if (PermissionHelper::can('create', $menuId)) {
@@ -72,31 +79,39 @@ class ButtonHelper
     ";
     }
 
-    public function mainButton(int $id, array $customButtons = []): string
+    public function mainButton(int $id, array $customButtons = []): ?string
     {
+        $menuId = $this->getCurrentMenuId();
+        $countCrud = 0;
+        foreach ($this->crudAccess as $row) {
+            if (PermissionHelper::can($row, $menuId)) {
+                $countCrud++;
+            }
+        }
+        $disabled = (($countCrud == 0)?'disabled':'');
         $customHtml = !empty($customButtons) ? "<div class='erp-action-divider'></div>" . implode('', $customButtons) : "";
         return "
-        <div class='dropdown erp-action-menu' dir='rtl'>
-            <button type='button'
-                class='erp-action-trigger'
-                data-toggle='dropdown'
-                aria-haspopup='true'
-                aria-expanded='false'
-                aria-label='عملیات'>
-                <i class='bx bx-dots-vertical-rounded'></i>
-            </button>
-            <div class='dropdown-menu dropdown-menu-right erp-action-dropdown'>
+                <div class='dropdown erp-action-menu' dir='rtl'>
+                    <button type='button'
+                        $disabled
+                        class='erp-action-trigger'
+                        data-toggle='dropdown'
+                        aria-haspopup='true'
+                        aria-expanded='false'
+                        aria-label='عملیات'>
+                    <i class='bx bx-dots-vertical-rounded'></i>
+                </button>
+                    <div class='dropdown-menu dropdown-menu-right erp-action-dropdown'>
                 {$this->updateButton($id)}
                 {$this->showButton($id)}
                 {$customHtml}
                 <div class='erp-action-divider'></div>
                 {$this->distroyButton($id)}
             </div>
-        </div>
-    ";
+                </div>";
     }
 
-    public function customButton(string $label, string $bxIcon = '', string $link = '',string $id='',string $calss='',array $data=[]): string
+    public function customButton(string $label, string $bxIcon = '', string $link = '', string $id = '', string $calss = '', array $data = []): string
     {
         $attributes = '';
         foreach ($data as $key => $value) {
