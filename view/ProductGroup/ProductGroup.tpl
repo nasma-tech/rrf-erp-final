@@ -34,7 +34,7 @@
                                                 <td class="border">{$data['label']}</td>
                                                 <td class="border">{$data->users->full_name}</td>
                                                 <td class="border">{jdate("Y/m/d",strtotime($data['created_at']))}</td>
-                                                <td class="border">{$buttonHelper->actionButtons($data['id'])}</td>
+                                                <td class="border">{$buttonHelper->editButton($data['id'])}</td>
                                             </tr>
                                         {/foreach}
                                         </tbody>

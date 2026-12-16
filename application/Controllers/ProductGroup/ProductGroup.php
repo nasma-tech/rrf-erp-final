@@ -70,27 +70,45 @@ class ProductGroup extends ControllerScheme
 
     public function add()
     {
+        csrf->csrfValidate();
         $data = $this->requestArray();
-        $add = ProductGroupModel::query()->insert([
-            "label" => $data['title'],
-            "category_id" => $data['category_id'],
-            "user_id" => userObject()->userId,
-        ]);
-        if ($add) {
-            $this->successCallBack("/ProductGroup/main");
+        $needle = [
+            'label',
+            'category_id'
+        ];
+        if (validator->validateRequestsData($needle)) {
+            $add = ProductGroupModel::query()->insert([
+                "label" => trim($data['label']),
+                "category_id" => $data['category_id'],
+                "user_id" => userObject()->userId,
+            ]);
+            if ($add) {
+                $this->successCallBack("/ProductGroup/main");
+            }
+        } else {
+            $this->failedCallBack("/ProductGroup/main", "ورودی نامعتبر");
         }
     }
 
     public function edit($id)
     {
+        csrf->csrfValidate();
         $data = $this->requestArray();
-        $edit = ProductGroupModel::query()->find($id)->update([
-            "label" => $data['title'],
-            "category_id" => $data['category_id'],
-            'updated_at' => date("Y-m-d H:i:s"),
-        ]);
-        if ($edit) {
-            $this->successCallBack("/ProductGroup/main",'با موفقیت بروزرسانی شد');
+        $needle = [
+            'label',
+            'category_id'
+        ];
+        if (validator->validateRequestsData($needle)) {
+            $edit = ProductGroupModel::query()->find($id)->update([
+                "label" => trim($data['label']),
+                "category_id" => $data['category_id'],
+                'updated_at' => date("Y-m-d H:i:s"),
+            ]);
+            if ($edit) {
+                $this->successCallBack("/ProductGroup/main", 'با موفقیت بروزرسانی شد');
+            }
+        } else {
+            $this->failedCallBack("/ProductGroup/main", "ورودی نامعتبر");
         }
     }
 }
