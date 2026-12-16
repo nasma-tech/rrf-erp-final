@@ -20,20 +20,36 @@ $router = new \Bramus\Router\Router();
 
 
 //baseRoute
-$router->before('GET|POST', '/.*', function () {
-    $freeRoutes = ['/login', '/auth/authentication', '/webApi'];
-    $uri = strtok($_SERVER['REQUEST_URI'], '?');
-    $isFree = in_array($uri, $freeRoutes) || str_starts_with($uri, '/webApi');
-    if (!isset($_SESSION['userId']) && !$isFree) {
-        if (isAjaxRequest()) {
-            header('Content-Type: application/json');
-            echo json_encode(['error' => 'unauthorized']);
+
+$router->before('GET|POST|PUT|PATCH|DELETE', '/.*', function () {
+    $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?? '/';
+    $uri = strtolower('/' . trim($uri, '/'));
+    $freeRoutes = ['/login','/auth/authentication'];
+    $isFreeRoute = in_array($uri, $freeRoutes, true);
+    $isApiRoute = ($uri === '/webapi'|| str_starts_with($uri, '/webapi/'));
+    if ($isFreeRoute || $isApiRoute) {
+        return;
+    }
+    $isAuthenticated = (isset($_SESSION['userId']) && is_numeric($_SESSION['userId']) && (int) $_SESSION['userId'] > 0);
+
+    if (!$isAuthenticated) {
+        $isAjax = isAjaxRequest();
+        if ($isAjax) {
+            http_response_code(401);
+            header('Content-Type: application/json; charset=utf-8');
+            echo json_encode([
+                'success' => false,
+                'error' => 'unauthorized',
+                'message' => 'Authentication required.'
+            ], JSON_UNESCAPED_UNICODE);
+
         } else {
-            header('Location:/login');
+            header('Location: /login', true, 302);
         }
         exit();
     }
 });
+
 $router->get('/', function () {
     header('location: /dashboard/main');
 });

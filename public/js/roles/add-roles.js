@@ -1,5 +1,5 @@
 $(function () {
-    $('.checkbox').find('input').each(function () {
+    $('.checkbox').on('change').each(function () {
         $(this).checkBoxEvent()
     })
 })
