@@ -23,7 +23,11 @@
 
             <p class="error-description" id="serverErrorDescription">
                 {if gettype($errorText) == 'array'}
-                    {var_print($errorText)}
+                    {foreach $errorText as $item}
+                        {$item}
+                        {foreachelse}
+                        نامشخص
+                    {/foreach}
                 {else}
                     {$errorText|default: 'نامشخص'}
                 {/if}
@@ -31,6 +35,7 @@
 
             <div class="error-actions" id="serverErrorActions">
                 <button class="error-button error-button-primary"
+                        onclick='window.location.reload()'
                         id="serverErrorRetryButton" type="button">
                     <svg class="error-button-icon" viewBox="0 0 24 24"
                          fill="none" stroke="currentColor" stroke-width="1.8"
@@ -45,6 +50,7 @@
                 </button>
 
                 <a class="error-button error-button-secondary"
+                   onclick='history.back()'
                    id="serverErrorHomeButton" href="/">
                     <svg class="error-button-icon" viewBox="0 0 24 24"
                          fill="none" stroke="currentColor" stroke-width="1.8"
@@ -53,7 +59,7 @@
                         <path d="m3 10 9-7 9 7"/>
                         <path d="M5 9v11h14V9M9 20v-7h6v7"/>
                     </svg>
-                    <span>بازگشت به صفحه اصلی</span>
+                    <span>بازگشت</span>
                 </a>
             </div>
 
