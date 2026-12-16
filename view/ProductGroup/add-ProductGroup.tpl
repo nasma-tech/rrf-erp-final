@@ -19,11 +19,11 @@
                                 {$csrf->csrfTokenInput()}
                                 <div class="row">
                                     <div class="col-md-3">
-                                        <label for="">عنوان</label>
-                                        <input type="text" class="form-control" name="label" required></div>
+                                        <label for="label">عنوان</label>
+                                        <input type="text" class="form-control" name="label" id="label" required></div>
                                     <div class="col-md-3">
-                                        <label for="">کتگوری</label>
-                                        <select name="category_id" id=""  class="form-control select2">
+                                        <label for="category_id">دسته بندی</label>
+                                        <select name="category_id" id="category_id" required class="form-control select2">
                                             <option value="" selected disabled>یکی از موارد را انتخاب کنید</option>
                                             {foreach $categories AS $data}
                                                 <option value="{$data['id']}">{$data['label']}</option>
