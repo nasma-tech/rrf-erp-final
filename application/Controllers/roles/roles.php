@@ -31,7 +31,7 @@ class roles extends ControllerScheme
             'vendors/js/tables/datatable/buttons.colVis.min',
             'js/roles/roles'
         ], [
-            'vendors/css/tables/datatable/datatables.min'
+            'vendors/css/tables/datatable/datatables.min',
         ], [
             'permission' => RoleModel::all(),
         ])->display('roles/roles.tpl');
@@ -44,7 +44,9 @@ class roles extends ControllerScheme
         view->setPluralName(self::pluralName);
         view->ui([
             'js/roles/add-roles'
-        ], '', [
+        ], [
+            'css/roles/roles'
+        ], [
             'permissions' => RoleModel::all(),
             'menuList' => new MenuModel()
         ])->display('roles/add-roles.tpl');
@@ -58,7 +60,9 @@ class roles extends ControllerScheme
         view->setModel(RoleModel::query()->find($id));
         view->ui([
             'js/roles/edit-roles'
-        ], '', [
+        ], [
+            'css/roles/roles'
+        ], [
             'permissions' => RoleModel::all(),
             'menuList' => new MenuModel()
         ])->display('roles/edit-roles.tpl');
