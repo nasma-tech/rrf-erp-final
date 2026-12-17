@@ -5,8 +5,8 @@ namespace App\Controllers\PaymentAllocation;
 use App\Controllers\scheme\ControllerScheme;
 use App\Models\PaymentAllocationModel\PaymentAllocationModel;
 use App\Models\PaymentManagementModel\PaymentManagementModel;
-use Helper\Class\Cartable;
 use JetBrains\PhpStorm\NoReturn;
+use Packages\Cartable\Cartable;
 use Packages\Http\Response;
 
 class PaymentAllocation extends ControllerScheme
@@ -36,7 +36,7 @@ class PaymentAllocation extends ControllerScheme
         ],
             ['vendors/css/tables/datatable/datatables.min'],
             [
-
+                'list'=>PaymentAllocationModel::query()->get()
             ])->display('PaymentAllocation/PaymentAllocation.tpl');
     }
 
@@ -67,16 +67,10 @@ class PaymentAllocation extends ControllerScheme
         ])->display('PaymentAllocation/edit-PaymentAllocation.tpl');
     }
 
-    /**
-     * @throws \SmartyException
-     * @throws \Exception
-     */
     public function viewIndex($id): void
     {
-        $cartable = new \Helper\Class\Cartable(new PaymentAllocationModel(), $id);
-
+        $cartable = new Cartable(new PaymentAllocationModel(), $id);
         $getData = $this->defaultModel::query()->find($id);
-
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
@@ -100,7 +94,7 @@ class PaymentAllocation extends ControllerScheme
             echo json_encode([
                 'status' => false,
                 'message' => 'مقدار واریزی بیشتر از حد مجاز'
-            ], JSON_UNESCAPED_UNICODE);
+            ], JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
         } else {
             $add = PaymentAllocationModel::query()->create([
                 'payment_management_id' => $request['payment_management_id'],
