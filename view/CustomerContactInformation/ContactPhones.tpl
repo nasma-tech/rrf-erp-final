@@ -1,5 +1,5 @@
-<div class="card shadow cc-initial-info" style="margin-top: 2px;height: 100%">
-    <div class="card-content">
+<div class="card shadow cc-initial-info">
+    <div class="card-content" style="margin-top: 2px;height: 100%">
         <div class="card-header">
             <div class="divider divider-left">
                 <div class="divider-text" style="font-size: 11px">اطلاعات تماس</div>
@@ -64,18 +64,14 @@
                         {/foreach}
                     {/if}
                     </tbody>
-                    <tfoot>
-                    <tr>
-                        <th class="border" colspan="4">
-                            <button class="btn btn-xs btn-success w-100" id="phoneAppend" type="button">
-                                <i class="bx bx-plus" style="font-size: 14px"></i>
-                            </button>
-                        </th>
-                    </tr>
-                    </tfoot>
                 </table>
             </div>
         </div>
+         <div class="card-footer border-top">
+             <button class="btn btn-xs btn-success w-100" id="phoneAppend" type="button">
+                 <i class="bx bx-plus" style="font-size: 14px"></i>
+             </button>
+         </div>
     </div>
     {if isset($contactData)}
         <div class="card-footer">
