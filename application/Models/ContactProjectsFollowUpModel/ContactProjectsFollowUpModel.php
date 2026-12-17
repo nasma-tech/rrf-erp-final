@@ -3,9 +3,12 @@
 namespace App\Models\ContactProjectsFollowUpModel;
 
 use App\Models\ContactProjectsFollowUpActionsModel\ContactProjectsFollowUpActionsModel;
+use App\Models\ContactProjectsModel\ContactProjectsModel;
+use App\Models\CustomerContactInformationModel\CustomerContactInformationModel;
 use App\Models\FollowUpActionsTitleModel\FollowUpActionsTitleModel;
 use App\Models\PriceSuggestionModel\PriceSuggestionModel;
 use App\Models\UserModel\UserModel;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
@@ -47,5 +50,17 @@ class ContactProjectsFollowUpModel extends Model
     {
         return $this->hasOne(PriceSuggestionModel::class,'contact_project_followup_id','id');
     }
+
+    public function contactProject(): HasOne
+    {
+        return $this->hasOne(ContactProjectsModel::class,'id','contact_project_id');
+    }
+
+    public function createdDate(): Attribute
+    {
+        return Attribute::make(get: fn() => jdate("Y/m/d", strtotime($this->created_at)));
+    }
+
+
 
 }
