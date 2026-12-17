@@ -6,6 +6,7 @@ use App\Models\PaymentAllocationPartModel\PaymentAllocationPartModel;
 use App\Models\PaymentManagementModel\PaymentManagementModel;
 use App\Models\ProformaInvoiceDetailsModel\ProformaInvoiceDetailsModel;
 use App\Models\ProformaInvoiceModel\ProformaInvoiceModel;
+use App\Models\UserModel\UserModel;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -52,6 +53,11 @@ class PaymentAllocationModel extends Model
     public function proformaInvoice(): HasOne
     {
         return $this->hasOne(ProformaInvoiceModel::class,'id','invoice_id');
+    }
+
+    public function userAllocation(): HasOne
+    {
+        return $this->hasOne(UserModel::class,'id','user_id');
     }
 
     public function allocationDate(): Attribute

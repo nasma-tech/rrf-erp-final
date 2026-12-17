@@ -896,3 +896,6 @@ $router->mount('/AddressAnnouncement', function () use ($router) {
     ]);
 });
 
+$router->mount('/PaymentAllocation', function () use ($router) {
+    dynamicRoute($router, App\Controllers\PaymentAllocation\PaymentAllocation::class);
+});
