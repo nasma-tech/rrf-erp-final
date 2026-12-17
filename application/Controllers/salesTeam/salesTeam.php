@@ -190,7 +190,6 @@ class salesTeam extends ControllerScheme
         csrf->csrfValidate();
         $data = $this->requestArray();
 
-
         $needle = [
             'team_title',
             'team_data_json',
