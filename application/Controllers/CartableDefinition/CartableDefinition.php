@@ -80,11 +80,11 @@ class CartableDefinition extends ControllerScheme
                     $permissionId = $item['id'];
                     $query = UserModel::query();
 
-                    if ($permissionId == 1) {
-                        $query->whereIn('permission_id', [0, 1]);
-                    } else {
-                        $query->where(['permission_id' => $permissionId]);
-                    }
+//                    if ($permissionId == 1) {
+//                        $query->whereIn('role_id', [0, 1]);
+//                    } else {
+                        $query->where(['role_id' => $permissionId]);
+//                    }
                     $users = $query->get();
                     $output = [];
                     foreach ($users as $row) {
