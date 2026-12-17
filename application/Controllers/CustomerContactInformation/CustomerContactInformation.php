@@ -264,14 +264,12 @@ class CustomerContactInformation extends ControllerScheme
         $data = $this->requestArray();
         $this->checkRequired([
             'payment_type' => 'نوع پرداخت',
-            'purchase_type' => 'نوع خرید',
             'industry_type_id' => 'نوع صنعت',
         ], $data);
         $makeData = [
             'contact_id' => $contactId,
             'project_code' => $this->createProjectCode($contactId),
             'payment_type' => $data['payment_type'],
-            'purchase_type' => $data['purchase_type'],
             'industry_type_id' => $data['industry_type_id'],
             'user_id' => userObject()->userId,
         ];
@@ -280,7 +278,6 @@ class CustomerContactInformation extends ControllerScheme
         if (isset($data['projectRequest'])) {
             if ($addProject) {
                 $products = [];
-
                 foreach ($data['projectRequest'] as $item) {
                     $key = $item['product_id'] . '_' . $item['product_child_id'];
 
