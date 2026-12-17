@@ -7,6 +7,7 @@ use App\Models\CartableDefinitionModel\CartableDefinitionModel;
 use App\Models\RoleModel\RoleModel;
 use App\Models\UserModel\UserModel;
 use Exception;
+use Packages\Cartable\Cartable;
 
 class CartableDefinition extends ControllerScheme
 {
@@ -54,13 +55,16 @@ class CartableDefinition extends ControllerScheme
         )->display('CartableDefinition/add-CartableDefinition.tpl');
     }
 
+    /**
+     * @throws \SmartyException
+     */
     public function editIndex($id)
     {
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
         //name this model
-        view->setModel();
+        view->setModel($this->defaultModel::query()->get());
         view->ui([
             //'js/CartableDefinition/edit-CartableDefinition'
         ], [], [
@@ -83,7 +87,7 @@ class CartableDefinition extends ControllerScheme
 //                    if ($permissionId == 1) {
 //                        $query->whereIn('role_id', [0, 1]);
 //                    } else {
-                        $query->where(['role_id' => $permissionId]);
+                    $query->where(['role_id' => $permissionId]);
 //                    }
                     $users = $query->get();
                     $output = [];
@@ -151,7 +155,7 @@ class CartableDefinition extends ControllerScheme
         foreach ($get as $item) {
             if (class_exists($item->cartable_model)) {
                 $newInstance = new $item->cartable_model;
-                $cartable = new \Cartable($newInstance);
+                $cartable = new Cartable($newInstance);
 
                 $output[$item->id] = [
                     'definitionData' => $item->toArray(),
