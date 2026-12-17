@@ -8,11 +8,11 @@ use App\Models\ContactProjectsFollowUpModel\ContactProjectsFollowUpModel;
 
 class ContactProjectsFollowUp extends ControllerScheme
 {
-    const string singleName = '';
-    const string pluralName = '';
+    const string singleName = 'پیگیری مشتری';
+    const string pluralName = 'پیگیری مشتریان';
     protected string $defaultModel = ContactProjectsFollowUpModel::class;
 
-    public function main()
+    public function main(): void
     {
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
@@ -32,7 +32,7 @@ class ContactProjectsFollowUp extends ControllerScheme
         ],
             ['vendors/css/tables/datatable/datatables.min'],
             [
-                //vars
+                'list'=>ContactProjectsFollowUpModel::query()->get()
             ])->display('ContactProjectsFollowUp/ContactProjectsFollowUp.tpl');
     }
 
@@ -63,7 +63,7 @@ class ContactProjectsFollowUp extends ControllerScheme
         ])->display('ContactProjectsFollowUp/edit-ContactProjectsFollowUp.tpl');
     }
 
-    public function add()
+    public function add(): void
     {
         csrf->csrfValidate();
         $data = $this->requestArray();
@@ -79,18 +79,17 @@ class ContactProjectsFollowUp extends ControllerScheme
         ];
         $add = ContactProjectsFollowUpModel::query()->create($makeData);
         if ($add) {
-            if ($data['FollowUp_action_id'] == 8){
+            if ($data['FollowUp_action_id'] == 8) {
                 $this->successCallBack("/PriceSuggestion/createPriceSuggestion/{$data['contact_project_id']}/{$add->id}", 'پیگیری با موفقیت اضافه شد');
-            }else{
-
-            $this->successCallBack("/ContactProjects/ContactProjectDetail/{$data['contact_project_id']}", 'پیگیری با موفقیت اضافه شد');
+            } else {
+                $this->successCallBack("/ContactProjects/ContactProjectDetail/{$data['contact_project_id']}", 'پیگیری با موفقیت اضافه شد');
             }
         } else {
             $this->failedCallBack("/ContactProjects/ContactProjectDetail/{$data['contact_project_id']}", 'افزودن پیگیری با خطا مواجه شد');
         }
     }
 
-    public function followUpActionSubmit()
+    public function followUpActionSubmit(): void
     {
         $data = $this->requestArray();
         try {

@@ -21,7 +21,7 @@
                                 tableDataShow text-center"
                                        style="background-color: #fff;border-radius: 5px;">
                                     <thead class="thead-dark">
-                                    <tr>
+                                        <tr>
                                         <th class="border">#</th>
                                         <th class="border">شماره پیشفاکتور</th>
                                         <th class="border">تاریخ صدور</th>
@@ -77,25 +77,10 @@
                                                 -
                                             </td>
                                             <td class="border">
-                                                <div class="dropup">
-                                                        <span class="bx bx-dots-vertical-rounded font-medium-3 dropdown-toggle nav-hide-arrow cursor-pointer"
-                                                              data-toggle="dropdown" aria-haspopup="true"
-                                                              aria-expanded="false" role="menu">
-                                                            </span>
-                                                    <div class="dropdown-menu" x-placement="bottom-start"
-                                                         style="position: absolute; transform: translate3d(53px, 20px, 0px); top: 0px; left: 0px; will-change: transform;">
-                                                        <a class="dropdown-item"
-                                                           target="_blank"
-                                                           href="/ProformaInvoice/ExportInvoice/{$item.id}"><i
-                                                                    class="bx bxs-file-pdf mr-1"></i>خروجی PDF</a>
-                                                        <a class="dropdown-item"
-                                                           href="/ProformaInvoice/editIndex/{$item.id}"><i
-                                                                    class="bx bx-edit-alt mr-1"></i>ویرایش</a>
-                                                        <a class="dropdown-item"
-                                                           href="/ProformaInvoice/process/{$item.id}"><i
-                                                                    class="bx bx-git-branch mr-1"></i>فرایند</a>
-                                                    </div>
-                                                </div>
+                                                {$buttonHelper->mainButton($item.id,[
+                                                    $buttonHelper->customButton('خروجی pdf','bxs-file-pdf',"/ProformaInvoice/ExportInvoice/{$item.id}"),
+                                                    $buttonHelper->customButton('فرایند','bx-git-branch',"/ProformaInvoice/process/{$item.id}")
+                                                ])}
                                             </td>
                                         </tr>
                                     {/foreach}

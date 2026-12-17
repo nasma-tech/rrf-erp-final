@@ -88,7 +88,7 @@ class ButtonHelper
                 $countCrud++;
             }
         }
-        $disabled = (($countCrud == 0)?'disabled':'');
+        $disabled = (($countCrud == 0) ? 'disabled' : '');
         $customHtml = !empty($customButtons) ? "<div class='erp-action-divider'></div>" . implode('', $customButtons) : "";
         return "
                 <div class='dropdown erp-action-menu' dir='rtl'>
@@ -115,10 +115,7 @@ class ButtonHelper
     {
         $attributes = '';
         foreach ($data as $key => $value) {
-            $attributes .= htmlspecialchars($key, ENT_QUOTES, 'UTF-8')
-                . '="'
-                . htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8')
-                . '" ';
+            $attributes .= htmlspecialchars($key, ENT_QUOTES, 'UTF-8') . '="' . htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8') . '" ';
         }
         return "
         <a class='dropdown-item $calss'
