@@ -146,7 +146,7 @@ class ButtonHelper
         $menuId = $this->getCurrentMenuId();
         if (PermissionHelper::can('view', $menuId)) {
             return "
-                <a class='dropdown-item action-show' href='deleteIndex/{$id}'>
+                <a class='dropdown-item action-show' href='viewIndex/{$id}'>
                     <i class='bx bx-show'></i>
                     <span>مشاهده</span>
                 </a>
@@ -160,7 +160,7 @@ class ButtonHelper
         $menuId = $this->getCurrentMenuId();
         if (PermissionHelper::can('delete', $menuId)) {
             return "
-                <a class='dropdown-item action-delete' href='viewIndex/{$id}'>
+                <a class='dropdown-item action-delete' href='deleteIndex/{$id}'>
                     <i class='bx bx-trash'></i>
                     <span>حذف</span>
                 </a>";
