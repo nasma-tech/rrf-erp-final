@@ -3,20 +3,16 @@
 {include 'sections/top-bar.tpl'}
 {include 'sections/side-menu.tpl'}
 
-<div class="app-content content cc-invoice-page" dir="rtl">
+<div class="app-content content cc-invoice-page">
     <div class="content-wrapper">
 
         <!-- Page Header -->
         <div class="cc-invoice-page-header">
-
             <div class="cc-invoice-header-main">
-
                 <div class="cc-invoice-header-icon">
                     <i class="bx bx-receipt"></i>
                 </div>
-
                 <div class="cc-invoice-header-info">
-
                     <div class="cc-invoice-header-title">
                         <h4>
                             {if $getData.contract|default}
@@ -45,7 +41,6 @@
                             </span>
                         {/if}
                     </div>
-
                     <div class="cc-invoice-header-customer">
                         <i class="bx bx-user"></i>
                         <span>مشتری:</span>
@@ -53,6 +48,7 @@
                             {$priceSuggestionData.contactData.first_name|default:$getData.contact.first_name}
                             {$priceSuggestionData.contactData.last_name|default:$getData.contact.last_name}
                         </strong>
+                        <input type="hidden" readonly value="{$getData.contact.national_code|default:''}" id="customerNationalCode">
                     </div>
 
                 </div>
