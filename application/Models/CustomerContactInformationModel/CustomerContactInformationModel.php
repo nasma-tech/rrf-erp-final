@@ -20,7 +20,7 @@ class CustomerContactInformationModel extends Model
 {
     protected $table = 'Contacts';
     protected $primaryKey = 'id';
-    public $timestamps = false;
+    public $timestamps = true;
 
     use SoftDeletes;
 

@@ -21,7 +21,7 @@
     "melipayamak/php": "1.0.0",
     "ext-pdo": "*",
     "illuminate/pagination": "^12.37",
-    "illuminate/database": "^12.37",
+    "illuminate/database": "^12.56",
     "illuminate/events": "^12.37",
     "kavenegar/php": "^1.2",
     "vlucas/phpdotenv": "^5.6",

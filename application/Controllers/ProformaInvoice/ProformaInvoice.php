@@ -984,7 +984,6 @@ class ProformaInvoice extends ControllerScheme
             ];
 
             //*********************** steps configs ***********************//
-            $_ENV['APP_DEBUG'] = 1;
             //*********************** sections configs ***********************//
             $sectionsConfig = [
                 "mainSections" => [

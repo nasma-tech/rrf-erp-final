@@ -62,14 +62,27 @@
                 <div class="cc-invoice-field cc-invoice-field-customer">
                     <label for="contact_name">مشتری</label>
 
-                    <div class="cc-invoice-input-icon">
-                        <i class="bx bx-user"></i>
+                    <div class="cc-invoice-customer-group">
 
-                        <input class="form-control"
-                               required
-                               readonly
-                               id="contact_name"
-                               value="{$priceSuggestionData.contactData.first_name|default:$getData.contact.first_name} {$priceSuggestionData.contactData.last_name|default:$getData.contact.last_name}">
+                        <div class="cc-invoice-input-icon cc-invoice-customer-input">
+                            <i class="bx bx-user"></i>
+
+                            <input class="form-control"
+                                   required
+                                   readonly
+                                   id="contact_name"
+                                   value="{$priceSuggestionData.contactData.first_name|default:$getData.contact.first_name} {$priceSuggestionData.contactData.last_name|default:$getData.contact.last_name}">
+                        </div>
+                        <a class="cc-invoice-icon-button"
+                           href="/CustomerContactInformation/contactDetail/{$priceSuggestionData.contact_id}"
+                           id="editCustomerButton"
+                           type="button"
+                           data-toggle="tooltip"
+                           data-placement="top"
+                           title="ویرایش اطلاعات مشتری">
+                            <i class="bx bx-edit-alt"></i>
+                        </a>
+
                     </div>
                 </div>
 
@@ -177,7 +190,7 @@
                         </div>
                         <div class="cc-invoice-sample-switch">
                             <input type="checkbox"
-                                    {(($getData.need_factor|default:'' == 1)?'checked':'')}
+                                    {(($getData.need_factor|default:1 == 1)?'checked':'')}
                                    value="1"
                                    class="custom-control-input"
                                    name="need_factor"

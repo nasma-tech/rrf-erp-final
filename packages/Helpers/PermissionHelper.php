@@ -58,7 +58,7 @@ class PermissionHelper
     public function getUserPermissionName(?int $permissionId = null, string $defaultValue = ''): string
     {
         if (is_null($permissionId)) {
-            $permissionId = userObject()->permissionId;
+            $permissionId = userObject()->roleId;
         }
 
         $get = RoleModel::query()->find($permissionId);
