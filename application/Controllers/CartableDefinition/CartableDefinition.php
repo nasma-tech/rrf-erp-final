@@ -7,6 +7,7 @@ use App\Models\CartableDefinitionModel\CartableDefinitionModel;
 use App\Models\RoleModel\RoleModel;
 use App\Models\UserModel\UserModel;
 use Exception;
+use Packages\Cartable\Cartable;
 
 class CartableDefinition extends ControllerScheme
 {
@@ -54,13 +55,16 @@ class CartableDefinition extends ControllerScheme
         )->display('CartableDefinition/add-CartableDefinition.tpl');
     }
 
+    /**
+     * @throws \SmartyException
+     */
     public function editIndex($id)
     {
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
         //name this model
-        view->setModel();
+        view->setModel($this->defaultModel::query()->get());
         view->ui([
             //'js/CartableDefinition/edit-CartableDefinition'
         ], [], [
@@ -71,19 +75,19 @@ class CartableDefinition extends ControllerScheme
     public function getPermissionList(): void
     {
         $getAllStaff = RoleModel::all();
-        echo json_encode(array_map(function ($item) {
+        echo json_encode(array_map(static function ($item) {
             return [
                 'id' => $item['id'],
                 'titlePersian' => $item['title'],
                 'titleEnglish' => "-",
-                'users' => (function () use ($item) {
+                'users' => (static function () use ($item) {
                     $permissionId = $item['id'];
                     $query = UserModel::query();
 
 //                    if ($permissionId == 1) {
 //                        $query->whereIn('role_id', [0, 1]);
 //                    } else {
-                        $query->where(['role_id' => $permissionId]);
+                    $query->where(['role_id' => $permissionId]);
 //                    }
                     $users = $query->get();
                     $output = [];
@@ -96,14 +100,14 @@ class CartableDefinition extends ControllerScheme
                     return $output;
                 })()
             ];
-        }, $getAllStaff->toArray()));
+        }, $getAllStaff->toArray()), JSON_THROW_ON_ERROR);
     }
 
     public function add(): void
     {
         $data = $this->requestArray();
         if ($this->validateRequestsData()) {
-            $this->changeRequestValues('cartable_schema', json_encode(array_values($data['cartable_schema']), JSON_UNESCAPED_UNICODE));
+            $this->changeRequestValues('cartable_schema', json_encode(array_values($data['cartable_schema']), JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
             $namespace = "App\\Services\\{$data['service_address']}";
             $classPath = "App\\Services\\{$data['service_address']}\\{$data['service_address']}";
             $content = <<<PHP
@@ -151,7 +155,7 @@ class CartableDefinition extends ControllerScheme
         foreach ($get as $item) {
             if (class_exists($item->cartable_model)) {
                 $newInstance = new $item->cartable_model;
-                $cartable = new \Cartable($newInstance);
+                $cartable = new Cartable($newInstance);
 
                 $output[$item->id] = [
                     'definitionData' => $item->toArray(),

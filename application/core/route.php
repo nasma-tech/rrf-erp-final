@@ -189,7 +189,22 @@ $router->mount('/CartableDefinition', function () use ($router) {
         ]
     ]);
 });
+$router->mount('/CartableManagement', function () use ($router) {
+    dynamicRoute($router, App\Controllers\CartableManagement\CartableManagement::class, [
+        [
+            'method' => 'POST',
+            'path' => '/submitCartableForm',
+            'action' => 'submitCartableForm'
+        ],
+        [
+            'method' => 'POST',
+            'path' => '/actionCartableForm',
+            'action' => 'actionCartableForm'
+        ]
+    ]);
+});
 //baseRoute
+
 
 $router->mount('/IssuingPlace', function () use ($router) {
     dynamicRoute($router, App\Controllers\IssuingPlace\IssuingPlace::class, [

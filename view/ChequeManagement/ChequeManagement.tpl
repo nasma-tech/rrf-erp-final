@@ -7,6 +7,9 @@
     <div class="content-wrapper">
         {$flashMessageHelper->formCallBack()}
         <div class="row">
+            <div class="col-md-12" style="margin-top: 3px">
+                {$cartable->getActivityLogView()}
+            </div>
             <div class="col-md-12">
                 <div class="card shadow">
                     <div class="card-header">
@@ -95,8 +98,8 @@
                                                     {/if}
                                                 </td>
                                                 <td class="border">
-                                                    {$buttonHelper->customMainButton($data.id,[
-                                                        $buttonHelper->customButton('حذف','bx-git-branch',"/ChequeManagement/viewIndex/{$item.id}")
+                                                    {$buttonHelper->customMainButton($item.id,[
+                                                        $buttonHelper->customButton('مشاهده','bx-show',"/ChequeManagement/viewIndex/{$item.id}")
                                                     ])}
                                                 </td>
                                             </tr>

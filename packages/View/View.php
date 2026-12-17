@@ -19,7 +19,6 @@ class View
 
     public function ui($scriptsPath = '', $cssPath = '', array $variables = []): Smarty
     {
-        $_ENV['APP_DEBUG'] = 1;
         $ui = new Smarty();
         $ui->setTemplateDir('view');
         $ui->setCompileDir('compiled/');

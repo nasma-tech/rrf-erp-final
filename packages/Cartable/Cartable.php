@@ -7,6 +7,7 @@ use App\core\Service\ProcessType;
 use App\core\Service\ServiceSchema;
 use App\Models\CartableDefinitionModel\CartableDefinitionModel;
 use App\Models\UserModel\UserModel;
+use Illuminate\Database\Eloquent\Model;
 use Exception;
 
 class Cartable
@@ -15,13 +16,13 @@ class Cartable
     public mixed $requestId;
 
     public readonly ServiceSchema $service;
-    public Illuminate\Database\Eloquent\Model $dataModel;
+    public Model $dataModel;
 
     /**
      * @throws Exception
      */
     public function __construct(
-        Illuminate\Database\Eloquent\Model $dataModel,
+        Model $dataModel,
         ?int                               $requestId = null
     )
     {
@@ -69,7 +70,7 @@ class Cartable
         }
     }
 
-    public function getDataModel(): Illuminate\Database\Eloquent\Model
+    public function getDataModel(): Model
     {
         return $this->dataModel;
     }
@@ -115,7 +116,7 @@ class Cartable
         $getFirst = current($schemeWorkGroup);
 
         if ($getData->cartable_circulation) {
-            $make = json_decode($getData->cartable_circulation, true);
+            $make = json_decode($getData->cartable_circulation, true, 512, JSON_THROW_ON_ERROR);
 
             foreach ($make['cartable'] as &$item) {
                 if (isset($item[$getFirst['user_permission_id']])) {
@@ -153,7 +154,7 @@ class Cartable
             ->get();
         $makeData = [];
         foreach ($Request as $row) {
-            $decode = json_decode($row->cartable_circulation, true);
+            $decode = json_decode($row->cartable_circulation, true, 512, JSON_THROW_ON_ERROR);
             if (isset($decode['cartable'])) {
                 foreach ($decode['cartable'] as $item) {
                     if (isset($item[$userId])) {
@@ -208,7 +209,7 @@ class Cartable
         $currentUser = ((is_null($userId) ? userObject()->userId : $userId));
 
         $getCartable = (($request->cartable_circulation) ? json_decode($request->cartable_circulation, true) : []);
-        $workGroupSchema = json_decode($request->schema_work_group, true);
+        $workGroupSchema = json_decode($request->schema_work_group, true, 512, JSON_THROW_ON_ERROR);
         foreach ($getCartable['cartable'] as $key => $item) {
             if (isset($item[$currentUser])) {
                 $getCartable['cartable'][$key][$currentUser]['confirmation'][] = $this->sampleCartable(1, $description);
@@ -518,285 +519,987 @@ class Cartable
     /**
      * @throws Exception
      */
-    public
-    function getActivityLogView(): string
+//    public
+//    function getActivityLogView(): string
+//    {
+//        $getData = $this->getData();
+//        $getCartableCirculationLog = $this->getCartableCirculationLog();
+//
+//        $html = '';
+//        $cartableDefinition = CartableDefinitionModel::query()->find($getData->cartable_definition_id);
+//        if ($cartableDefinition) {
+//            $statusDictionary = [
+//                null => [
+//                    'label' => 'در انتظار ارسال',
+//                    'bs-color' => 'warning',
+//                ],
+//                0 => [
+//                    'label' => 'در انتظار بررسی',
+//                    'bs-color' => 'info',
+//                ],
+//                1 => [
+//                    'label' => 'تایید نهایی',
+//                    'bs-color' => 'success',
+//                ],
+//                2 => [
+//                    'label' => 'عدم تایید',
+//                    'bs-color' => 'danger',
+//                ],
+//                3 => [
+//                    'label' => 'در انتظار بررسی مجدد',
+//                    'bs-color' => 'warning',
+//                ],
+//            ];
+//
+//            $processDictionary = [
+//                null => [
+//                    'label' => 'در انتظار ارسال',
+//                    'bs-color' => 'warning',
+//                ],
+//                0 => [
+//                    'label' => 'در حال گردش',
+//                    'bs-color' => 'info',
+//                ],
+//                1 => [
+//                    'label' => 'اتمام فرآیند',
+//                    'bs-color' => 'success',
+//                ],
+//                2 => [
+//                    'label' => 'لغو فرآیند',
+//                    'bs-color' => 'danger',
+//                ],
+//                3 => [
+//                    'label' => 'برگشت از کارتابل',
+//                    'bs-color' => 'warning',
+//                ],
+//            ];
+//
+//            $cycleElement = '';
+//
+//            foreach ($getCartableCirculationLog['circle'] as $timestamp => $items) {
+//                foreach ($items as $item) {
+//
+//                    $datetime = jdate("Y/m/d H:i:s", $timestamp);
+//                    $userFullName = userHelper->getUserFullName($item['userId']);
+//                    $userImage = userHelper->getUserImage($item['userId']);
+//                    $label = (($item['isProcessLog']) ? $item['defaultLabel'] : $statusDictionary[$item['confirmation']]['label']);
+//                    $cycleElement .= <<<HTML
+//                <li class="timeline-items timeline-icon-{$statusDictionary[$item['confirmation']]['bs-color']} active">
+//                    <div class="timeline-time" dir="ltr">
+//                        {$datetime}
+//                    </div>
+//
+//                    <p class="timeline-text">
+//                        {$label}
+//                        توسط
+//                        {$userFullName}
+//                    </p>
+//
+//                    <div class="timeline-content mb-1">
+//                        <img src="{$userImage}"
+//                             alt="userImage"
+//                             width="36"
+//                             height="36"
+//                             class="mr-50 rounded-circle">
+//
+//                        توضیحات: {$item['description']}
+//                    </div>
+//                </li>
+//            HTML;
+//                }
+//            }
+//
+//            $lastLog = $getCartableCirculationLog['lastLog'] ?? [];
+//            $confirmation = $lastLog['confirmation'] ?? null;
+//            $actionButtons = '';
+//
+//            if ($getData->process_status == 1) {
+//                $confirmation = 1;
+//            }
+//
+//            if ($lastLog) {
+//                $userId = $lastLog['userId'] ?? 0;
+//
+//                $userName = userHelper->getUserFullName($userId);
+//                $userImage = userHelper->getUserImage($userId);
+//                $permissionName = permissionHelper->getUserPermissionName($lastLog['permissionId'] ?? 0);
+//
+//                if ($userId == userObject()->userId) {
+//                    $actionButtons = <<<HTML
+//            <button class="btn btn-icon btn-light-success mb-1 actionCartable"
+//                    data-definition-id="{$cartableDefinition->id}"
+//                    data-request-id="{$getData->id}"
+//                    data-action="approve"
+//                    data-toggle="tooltip"
+//                    data-placement="bottom"
+//                    data-original-title="تایید نهایی">
+//                <i class="cursor-pointer bx bx-check m-0"></i>
+//            </button>
+//
+//            <button class="btn btn-icon btn-light-danger mb-1 actionCartable"
+//                    data-definition-id="{$cartableDefinition->id}"
+//                    data-request-id="{$getData->id}"
+//                    data-action="reject"
+//                    data-toggle="tooltip"
+//                    data-placement="bottom"
+//                    data-original-title="عدم تایید">
+//                <i class="cursor-pointer bx bx-x m-0"></i>
+//            </button>
+//        HTML;
+//                }
+//
+//            } else {
+//                $userId = $getData->user_id;
+//                $getUser = UserModel::query()->find($userId);
+//
+//                $userName = userHelper->getUserFullName($userId);
+//                $userImage = userHelper->getUserImage($userId);
+//                $permissionName = permissionHelper->getUserPermissionName($getUser->permission_id);
+//
+//                if ($userId == userObject()->userId) {
+//                    $actionButtons = match ($getData->process_status) {
+//                        null => <<<HTML
+//                                <button class="btn btn-icon btn-light-info mb-1 submitCartable"
+//                                        data-definition-id="{$cartableDefinition->id}"
+//                                        data-request-id="{$getData->id}"
+//                                        data-toggle="tooltip"
+//                                        data-placement="bottom"
+//                                        data-original-title="ارسال کارتابل">
+//                                    <i class="cursor-pointer bx bx-send m-0"></i>
+//                                </button>
+//                            HTML,
+//                        2 => <<<HTML
+//                                <button class="btn btn-icon btn-light-warning mb-1 submitCartable"
+//                                        data-definition-id="{$cartableDefinition->id}"
+//                                        data-request-id="{$getData->id}"
+//                                        data-toggle="tooltip"
+//                                        data-placement="bottom"
+//                                        data-original-title="ارسال مجدد کارتابل">
+//                                    <i class="cursor-pointer bx bx-send m-0"></i>
+//                                </button>
+//                            HTML,
+//                        default => ''
+//                    };
+//                }
+//
+//            }
+//
+//            $html = <<<HTML
+//        <div class="row">
+//            <div class="col-12">
+//                <div class="card collapse-header">
+//
+//                    <div id="headingCollapse1" class="card-header">
+//
+//                        <div class="row border">
+//
+//                            <div class="col-12 p-1 col-sm-3 text-center">
+//                                <img src="{$userImage}"
+//                                     class="rounded"
+//                                     alt="group image"
+//                                     width="120"
+//                                     height="120">
+//                            </div>
+//
+//                            <div class="col-12 pt-1 px-0 col-sm-6">
+//
+//                                <div class="row">
+//
+//                                    <div class="col-12 text-center text-sm-left">
+//                                        <h6 class="media-heading mb-0 primary-font">
+//                                            {$userName}
+//
+//                                            <div class="badge badge-light-{$statusDictionary[$confirmation]['bs-color']}">
+//                                                {$statusDictionary[$confirmation]['label']}
+//                                            </div>
+//                                        </h6>
+//
+//                                        <small class="text-muted align-top line-height-2">
+//                                            {$permissionName}
+//                                        </small>
+//                                    </div>
+//
+//                                    <div class="col-12 text-center text-sm-left">
+//
+//                                        <div class="mb-1 mt-50 line-height-2">
+//                                            <small>آخرین بازدید: -</small>
+//                                        </div>
+//
+//                                        {$actionButtons}
+//
+//                                    </div>
+//
+//                                </div>
+//
+//                            </div>
+//
+//                            <div class="col-12 col-sm-3 mt-1">
+//
+//                                <h6 class="text-center">مشخصات کارتابل</h6>
+//
+//                                <p>عنوان: {$cartableDefinition->form_persian_title}</p>
+//
+//                                <span>وضعیت:</span>
+//
+//                                <div class="badge badge-light-{$processDictionary[$getData->process_status]['bs-color']}">
+//                                    {$processDictionary[$getData->process_status]['label']}
+//                                </div>
+//
+//                            </div>
+//
+//                            <div class="col-12 pb-1 text-center">
+//
+//                                <section id="collapsible">
+//                                    <div class="collapsible">
+//                                        <button type="button"
+//                                                class="btn btn-sm p-0"
+//                                                data-toggle="collapse"
+//                                                role="button"
+//                                                data-target="#collapse_{$cartableDefinition->form_english_title}"
+//                                                aria-expanded="true"
+//                                                aria-controls="collapse_{$cartableDefinition->form_english_title}">
+//
+//                                            مشاهده جزئیات
+//                                            <i class="bx bx-down-arrow"></i>
+//
+//                                        </button>
+//                                    </div>
+//                                </section>
+//
+//                            </div>
+//
+//                        </div>
+//
+//                    </div>
+//
+//                    <div id="collapse_{$cartableDefinition->form_english_title}"
+//                         class="collapse border"
+//                         role="tabpanel"
+//                         aria-labelledby="headingCollapse1"
+//                         style="overflow-y:auto;max-height:60vh">
+//
+//                        <div class="card-content p-1">
+//
+//                            <ul class="widget-timeline">
+//                                <div class="col-12">
+//                                    {$cycleElement}
+//                                </div>
+//                            </ul>
+//
+//                        </div>
+//
+//                    </div>
+//
+//                </div>
+//            </div>
+//        </div>
+//    HTML;
+//
+//        }
+//        return $html;
+//    }
+
+
+
+    public function getActivityLogView(): string
     {
         $getData = $this->getData();
+
+        if (!$getData) {
+            return '';
+        }
+
         $getCartableCirculationLog = $this->getCartableCirculationLog();
 
-        $html = '';
-        $cartableDefinition = CartableDefinitionModel::query()->find($getData->cartable_definition_id);
-        if ($cartableDefinition) {
-            $statusDictionary = [
-                null => [
-                    'label' => 'در انتظار ارسال',
-                    'bs-color' => 'warning',
-                ],
-                0 => [
-                    'label' => 'در انتظار بررسی',
-                    'bs-color' => 'info',
-                ],
-                1 => [
-                    'label' => 'تایید نهایی',
-                    'bs-color' => 'success',
-                ],
-                2 => [
-                    'label' => 'عدم تایید',
-                    'bs-color' => 'danger',
-                ],
-                3 => [
-                    'label' => 'در انتظار بررسی مجدد',
-                    'bs-color' => 'warning',
-                ],
-            ];
+        $cartableDefinition = CartableDefinitionModel::query()
+            ->find($getData->cartable_definition_id);
 
-            $processDictionary = [
-                null => [
-                    'label' => 'در انتظار ارسال',
-                    'bs-color' => 'warning',
-                ],
-                0 => [
-                    'label' => 'در حال گردش',
-                    'bs-color' => 'info',
-                ],
-                1 => [
-                    'label' => 'اتمام فرآیند',
-                    'bs-color' => 'success',
-                ],
-                2 => [
-                    'label' => 'لغو فرآیند',
-                    'bs-color' => 'danger',
-                ],
-                3 => [
-                    'label' => 'برگشت از کارتابل',
-                    'bs-color' => 'warning',
-                ],
-            ];
+        if (!$cartableDefinition) {
+            return '';
+        }
 
-            $cycleElement = '';
+        /*
+         * Escape helper
+         */
+        $escape = static function ($value): string {
+            return htmlspecialchars(
+                (string)($value ?? ''),
+                ENT_QUOTES | ENT_SUBSTITUTE,
+                'UTF-8'
+            );
+        };
 
-            foreach ($getCartableCirculationLog['circle'] as $timestamp => $items) {
-                foreach ($items as $item) {
+        /*
+         * Status dictionaries
+         */
+        $statusDictionary = [
+            '' => [
+                'label' => 'در انتظار ارسال',
+                'bs-color' => 'warning',
+                'icon' => 'bx-time-five',
+            ],
+            0 => [
+                'label' => 'در انتظار بررسی',
+                'bs-color' => 'info',
+                'icon' => 'bx-hourglass',
+            ],
+            1 => [
+                'label' => 'تأیید نهایی',
+                'bs-color' => 'success',
+                'icon' => 'bx-check-circle',
+            ],
+            2 => [
+                'label' => 'عدم تأیید',
+                'bs-color' => 'danger',
+                'icon' => 'bx-x-circle',
+            ],
+            3 => [
+                'label' => 'در انتظار بررسی مجدد',
+                'bs-color' => 'warning',
+                'icon' => 'bx-refresh',
+            ],
+        ];
 
-                    $datetime = jdate("Y/m/d H:i:s", $timestamp);
-                    $userFullName = userHelper->getUserFullName($item['userId']);
-                    $userImage = userHelper->getUserImage($item['userId']);
-                    $label = (($item['isProcessLog']) ? $item['defaultLabel'] : $statusDictionary[$item['confirmation']]['label']);
-                    $cycleElement .= <<<HTML
-                <li class="timeline-items timeline-icon-{$statusDictionary[$item['confirmation']]['bs-color']} active">
-                    <div class="timeline-time" dir="ltr">
-                        {$datetime}
-                    </div>
+        $processDictionary = [
+            '' => [
+                'label' => 'در انتظار ارسال',
+                'bs-color' => 'warning',
+                'icon' => 'bx-time-five',
+            ],
+            0 => [
+                'label' => 'در حال گردش',
+                'bs-color' => 'info',
+                'icon' => 'bx-git-branch',
+            ],
+            1 => [
+                'label' => 'اتمام فرآیند',
+                'bs-color' => 'success',
+                'icon' => 'bx-check-circle',
+            ],
+            2 => [
+                'label' => 'لغو فرآیند',
+                'bs-color' => 'danger',
+                'icon' => 'bx-x-circle',
+            ],
+            3 => [
+                'label' => 'برگشت از کارتابل',
+                'bs-color' => 'warning',
+                'icon' => 'bx-undo',
+            ],
+        ];
 
-                    <p class="timeline-text">
-                        {$label}
-                        توسط
-                        {$userFullName}
-                    </p>
+        /*
+         * Normalize logs
+         */
+        $circle = $getCartableCirculationLog['circle'] ?? [];
+        $lastLog = $getCartableCirculationLog['lastLog'] ?? [];
 
-                    <div class="timeline-content mb-1">
-                        <img src="{$userImage}"
-                             alt="userImage"
-                             width="36"
-                             height="36"
-                             class="mr-50 rounded-circle">
+        if (!is_array($circle)) {
+            $circle = [];
+        }
 
-                        توضیحات: {$item['description']}
-                    </div>
-                </li>
-            HTML;
-                }
-            }
+        if (!is_array($lastLog)) {
+            $lastLog = [];
+        }
 
-            $lastLog = $getCartableCirculationLog['lastLog'] ?? [];
-            $confirmation = $lastLog['confirmation'] ?? null;
-            $actionButtons = '';
+        /*
+         * Request information
+         */
+        $requestId = (int)$getData->id;
+        $definitionId = (int)$cartableDefinition->id;
 
-            if ($getData->process_status == 1) {
-                $confirmation = 1;
-            }
+        $collapseId = 'cc_activity_' . $definitionId . '_' . $requestId;
 
-            if ($lastLog) {
-                $userId = $lastLog['userId'] ?? 0;
+        $currentUserId = (int)(userObject()->userId ?? 0);
 
-                $userName = userHelper->getUserFullName($userId);
-                $userImage = userHelper->getUserImage($userId);
-                $permissionName = permissionHelper->getUserPermissionName($lastLog['permissionId'] ?? 0);
+        $processStatus = $getData->process_status ?? null;
 
-                if ($userId == userObject()->userId) {
-                    $actionButtons = <<<HTML
-            <button class="btn btn-icon btn-light-success mb-1 actionCartable"
-                    data-definition-id="{$cartableDefinition->id}"
-                    data-request-id="{$getData->id}"
+        /*
+         * Confirmation status
+         * If process is completed, confirmation is final.
+         */
+        $confirmation = $lastLog['confirmation']
+            ?? $getData->confirmation_status
+            ?? null;
+
+        if ((int)$processStatus === 1) {
+            $confirmation = 1;
+        }
+
+        $confirmationKey = $confirmation === null || $confirmation === ''
+            ? ''
+            : (int)$confirmation;
+
+        $processKey = $processStatus === null || $processStatus === ''
+            ? ''
+            : (int)$processStatus;
+
+        $currentStatus = $statusDictionary[$confirmationKey]
+            ?? $statusDictionary[''];
+
+        $currentProcess = $processDictionary[$processKey]
+            ?? $processDictionary[''];
+
+        /*
+         * Last activity user
+         */
+        $userId = 0;
+        $userName = '';
+        $userImage = '';
+        $permissionName = '';
+
+        if (!empty($lastLog)) {
+
+            $userId = (int)($lastLog['userId'] ?? 0);
+
+            $permissionId = (int)($lastLog['permissionId'] ?? 0);
+
+        } else {
+
+            $userId = (int)($getData->user_id ?? 0);
+
+            $getUser = UserModel::query()->find($userId);
+
+            $permissionId = (int)($getUser->permission_id ?? 0);
+        }
+
+        if ($userId > 0) {
+            $userName = userHelper->getUserFullName($userId);
+            $userImage = userHelper->getUserImage($userId);
+
+            $permissionName = permissionHelper->getUserPermissionName(
+                $permissionId
+            );
+        }
+
+        /*
+         * Action buttons
+         */
+        $actionButtons = '';
+
+        if (!empty($lastLog)) {
+
+            if ($userId === $currentUserId) {
+
+                $actionButtons .=
+                    '<button type="button"
+                    class="cc-activity-btn cc-activity-btn-success actionCartable"
+                    data-definition-id="' . $definitionId . '"
+                    data-request-id="' . $requestId . '"
                     data-action="approve"
                     data-toggle="tooltip"
                     data-placement="bottom"
-                    data-original-title="تایید نهایی">
-                <i class="cursor-pointer bx bx-check m-0"></i>
-            </button>
+                    title="تأیید نهایی">
+                    <i class="bx bx-check"></i>
+                    <span>تأیید نهایی</span>
+                </button>';
 
-            <button class="btn btn-icon btn-light-danger mb-1 actionCartable"
-                    data-definition-id="{$cartableDefinition->id}"
-                    data-request-id="{$getData->id}"
+                $actionButtons .=
+                    '<button type="button"
+                    class="cc-activity-btn cc-activity-btn-danger actionCartable"
+                    data-definition-id="' . $definitionId . '"
+                    data-request-id="' . $requestId . '"
                     data-action="reject"
                     data-toggle="tooltip"
                     data-placement="bottom"
-                    data-original-title="عدم تایید">
-                <i class="cursor-pointer bx bx-x m-0"></i>
-            </button>
-        HTML;
-                }
-
-            } else {
-                $userId = $getData->user_id;
-                $getUser = UserModel::query()->find($userId);
-
-                $userName = userHelper->getUserFullName($userId);
-                $userImage = userHelper->getUserImage($userId);
-                $permissionName = permissionHelper->getUserPermissionName($getUser->permission_id);
-
-                if ($userId == userObject()->userId) {
-                    $actionButtons = match ($getData->process_status) {
-                        null => <<<HTML
-                                <button class="btn btn-icon btn-light-info mb-1 submitCartable"
-                                        data-definition-id="{$cartableDefinition->id}"
-                                        data-request-id="{$getData->id}"
-                                        data-toggle="tooltip"
-                                        data-placement="bottom"
-                                        data-original-title="ارسال کارتابل">
-                                    <i class="cursor-pointer bx bx-send m-0"></i>
-                                </button>
-                            HTML,
-                        2 => <<<HTML
-                                <button class="btn btn-icon btn-light-warning mb-1 submitCartable"
-                                        data-definition-id="{$cartableDefinition->id}"
-                                        data-request-id="{$getData->id}"
-                                        data-toggle="tooltip"
-                                        data-placement="bottom"
-                                        data-original-title="ارسال مجدد کارتابل">
-                                    <i class="cursor-pointer bx bx-send m-0"></i>
-                                </button>
-                            HTML,
-                        default => ''
-                    };
-                }
-
+                    title="عدم تأیید">
+                    <i class="bx bx-x"></i>
+                    <span>عدم تأیید</span>
+                </button>';
             }
 
-            $html = <<<HTML
-        <div class="row">
-            <div class="col-12">
-                <div class="card collapse-header">
+        } else {
 
-                    <div id="headingCollapse1" class="card-header">
+            if ($userId === $currentUserId) {
 
-                        <div class="row border">
+                if ($processStatus === null) {
 
-                            <div class="col-12 p-1 col-sm-3 text-center">
-                                <img src="{$userImage}"
-                                     class="rounded"
-                                     alt="group image"
-                                     width="120"
-                                     height="120">
-                            </div>
+                    $actionButtons =
+                        '<button type="button"
+                        class="cc-activity-btn cc-activity-btn-primary submitCartable"
+                        data-definition-id="' . $definitionId . '"
+                        data-request-id="' . $requestId . '"
+                        data-toggle="tooltip"
+                        data-placement="bottom"
+                        title="ارسال به کارتابل">
+                        <i class="bx bx-send"></i>
+                        <span>ارسال به کارتابل</span>
+                    </button>';
 
-                            <div class="col-12 pt-1 px-0 col-sm-6">
+                } elseif ((int)$processStatus === 2) {
 
-                                <div class="row">
+                    $actionButtons =
+                        '<button type="button"
+                        class="cc-activity-btn cc-activity-btn-warning submitCartable"
+                        data-definition-id="' . $definitionId . '"
+                        data-request-id="' . $requestId . '"
+                        data-toggle="tooltip"
+                        data-placement="bottom"
+                        title="ارسال مجدد کارتابل">
+                        <i class="bx bx-send"></i>
+                        <span>ارسال مجدد</span>
+                    </button>';
+                }
+            }
+        }
 
-                                    <div class="col-12 text-center text-sm-left">
-                                        <h6 class="media-heading mb-0 primary-font">
-                                            {$userName}
+        /*
+         * Last activity date
+         */
+        $lastActivityDate = '-';
 
-                                            <div class="badge badge-light-{$statusDictionary[$confirmation]['bs-color']}">
-                                                {$statusDictionary[$confirmation]['label']}
-                                            </div>
-                                        </h6>
+        if (!empty($lastLog['timestamp'])) {
 
-                                        <small class="text-muted align-top line-height-2">
-                                            {$permissionName}
-                                        </small>
-                                    </div>
+            $lastTimestamp = (int)$lastLog['timestamp'];
 
-                                    <div class="col-12 text-center text-sm-left">
+            $lastActivityDate = jdate(
+                'Y/m/d H:i:s',
+                $lastTimestamp
+            );
 
-                                        <div class="mb-1 mt-50 line-height-2">
-                                            <small>آخرین بازدید: -</small>
-                                        </div>
+        } elseif (!empty($lastLog['created_at'])) {
 
-                                        {$actionButtons}
+            $lastTimestamp = is_numeric($lastLog['created_at'])
+                ? (int)$lastLog['created_at']
+                : strtotime($lastLog['created_at']);
 
-                                    </div>
+            if ($lastTimestamp) {
+                $lastActivityDate = jdate(
+                    'Y/m/d H:i:s',
+                    $lastTimestamp
+                );
+            }
 
+        } else {
+
+            $timestamps = array_filter(
+                array_keys($circle),
+                static function ($value) {
+                    return is_numeric($value);
+                }
+            );
+
+            if (!empty($timestamps)) {
+                $lastTimestamp = max($timestamps);
+
+                $lastActivityDate = jdate(
+                    'Y/m/d H:i:s',
+                    (int)$lastTimestamp
+                );
+            }
+        }
+
+        /*
+         * Timeline
+         */
+        $cycleElement = '';
+        $historyCount = 0;
+
+        foreach ($circle as $timestamp => $items) {
+
+            if (!is_array($items)) {
+                continue;
+            }
+
+            foreach ($items as $item) {
+
+                if (!is_array($item)) {
+                    continue;
+                }
+
+                $historyCount++;
+
+                $itemUserId = (int)($item['userId'] ?? 0);
+
+                $itemUserName = $itemUserId > 0
+                    ? userHelper->getUserFullName($itemUserId)
+                    : 'کاربر سیستم';
+
+                $itemUserImage = $itemUserId > 0
+                    ? userHelper->getUserImage($itemUserId)
+                    : '';
+
+                $isProcessLog = !empty($item['isProcessLog']);
+
+                $itemConfirmation = $item['confirmation'] ?? null;
+
+                $itemConfirmationKey = $itemConfirmation === null
+                    ? ''
+                    : (int)$itemConfirmation;
+
+                $itemStatus = $statusDictionary[$itemConfirmationKey]
+                    ?? $statusDictionary[''];
+
+                $itemLabel = $isProcessLog
+                    ? ($item['defaultLabel'] ?? 'ثبت عملیات')
+                    : $itemStatus['label'];
+
+                $itemDescription = $item['description'] ?? '';
+
+                /*
+                 * Timeline date
+                 */
+                if (is_numeric($timestamp)) {
+
+                    $itemDate = jdate(
+                        'Y/m/d',
+                        (int)$timestamp
+                    );
+
+                    $itemTime = jdate(
+                        'H:i:s',
+                        (int)$timestamp
+                    );
+
+                } else {
+
+                    $itemDate = (string)$timestamp;
+                    $itemTime = '';
+                }
+
+                $itemIcon = $isProcessLog
+                    ? 'bx-git-branch'
+                    : $itemStatus['icon'];
+
+                $itemColor = $isProcessLog
+                    ? 'info'
+                    : $itemStatus['bs-color'];
+
+                /*
+                 * Safe values
+                 */
+                $safeItemUserName = $escape($itemUserName);
+                $safeItemLabel = $escape($itemLabel);
+                $safeItemDescription = nl2br(
+                    $escape($itemDescription)
+                );
+
+                $safeItemDate = $escape($itemDate);
+                $safeItemTime = $escape($itemTime);
+                $safeItemColor = $escape($itemColor);
+                $safeItemIcon = $escape($itemIcon);
+
+                $safeItemUserImage = $escape($itemUserImage);
+
+                /*
+                 * Timeline avatar
+                 */
+                if (!empty($itemUserImage)) {
+
+                    $itemImageHtml =
+                        '<img src="' . $safeItemUserImage . '"
+                        alt="' . $safeItemUserName . '">';
+
+                } else {
+
+                    $itemImageHtml = '<i class="bx bx-user"></i>';
+                }
+
+                /*
+                 * Timeline item
+                 */
+                $cycleElement .=
+                    '<div class="cc-activity-timeline-item">
+
+                    <div class="cc-activity-timeline-marker ' . $safeItemColor . '">
+                        <i class="bx ' . $safeItemIcon . '"></i>
+                    </div>
+
+                    <div class="cc-activity-timeline-card">
+
+                        <div class="cc-activity-timeline-top">
+
+                            <div class="cc-activity-timeline-user">
+
+                                <div class="cc-activity-timeline-avatar">
+                                    ' . $itemImageHtml . '
+                                </div>
+
+                                <div class="cc-activity-timeline-user-info">
+                                    <strong>' . $safeItemUserName . '</strong>
+                                    <span>' . $safeItemLabel . '</span>
                                 </div>
 
                             </div>
 
-                            <div class="col-12 col-sm-3 mt-1">
+                            <span class="cc-activity-timeline-status ' . $safeItemColor . '">
+                                ' . $safeItemLabel . '
+                            </span>
 
-                                <h6 class="text-center">مشخصات کارتابل</h6>
+                        </div>
 
-                                <p>عنوان: {$cartableDefinition->form_persian_title}</p>
+                        <div class="cc-activity-timeline-description">
+                            ' . $safeItemDescription . '
+                        </div>
 
-                                <span>وضعیت:</span>
+                        <div class="cc-activity-timeline-footer">
 
-                                <div class="badge badge-light-{$processDictionary[$getData->process_status]['bs-color']}">
-                                    {$processDictionary[$getData->process_status]['label']}
-                                </div>
+                            <span>
+                                <i class="bx bx-calendar"></i>
+                                ' . $safeItemDate . '
+                            </span>
 
-                            </div>
-
-                            <div class="col-12 pb-1 text-center">
-
-                                <section id="collapsible">
-                                    <div class="collapsible">
-                                        <button type="button"
-                                                class="btn btn-sm p-0"
-                                                data-toggle="collapse"
-                                                role="button"
-                                                data-target="#collapse_{$cartableDefinition->form_english_title}"
-                                                aria-expanded="true"
-                                                aria-controls="collapse_{$cartableDefinition->form_english_title}">
-
-                                            مشاهده جزئیات
-                                            <i class="bx bx-down-arrow"></i>
-
-                                        </button>
-                                    </div>
-                                </section>
-
-                            </div>
+                            <span>
+                                <i class="bx bx-time"></i>
+                                ' . $safeItemTime . '
+                            </span>
 
                         </div>
 
                     </div>
-                            
-                    <div id="collapse_{$cartableDefinition->form_english_title}"
-                         class="collapse border"
-                         role="tabpanel"
-                         aria-labelledby="headingCollapse1"
-                         style="overflow-y:auto;max-height:60vh">
 
-                        <div class="card-content p-1">
+                </div>';
+            }
+        }
 
-                            <ul class="widget-timeline">
-                                <div class="col-12">
-                                    {$cycleElement}
-                                </div>
-                            </ul>
+        /*
+         * Main profile image
+         */
+        $safeUserName = $escape($userName);
+        $safeUserImage = $escape($userImage);
+        $safePermissionName = $escape($permissionName);
 
+        if (!empty($userImage)) {
+
+            $profileImage =
+                '<img src="' . $safeUserImage . '"
+                alt="' . $safeUserName . '">';
+
+        } else {
+
+            $profileImage = '<i class="bx bx-user"></i>';
+        }
+
+        /*
+         * Main information
+         */
+        $safeDefinitionTitle = $escape(
+            $cartableDefinition->form_persian_title ?? ''
+        );
+
+        $safeCurrentStatus = $escape($currentStatus['label']);
+        $safeCurrentStatusClass = $escape($currentStatus['bs-color']);
+        $safeCurrentStatusIcon = $escape($currentStatus['icon']);
+
+        $safeProcessStatus = $escape($currentProcess['label']);
+        $safeProcessStatusClass = $escape($currentProcess['bs-color']);
+        $safeProcessStatusIcon = $escape($currentProcess['icon']);
+
+        $safeLastActivityDate = $escape($lastActivityDate);
+
+        /*
+         * History content
+         */
+        $historyToggle = '';
+        $historyContent = '';
+        $emptyHistory = '';
+
+        if ($historyCount > 0) {
+
+            $historyToggle =
+                '<button
+                type="button"
+                class="cc-activity-toggle"
+                data-toggle="collapse"
+                data-target="#' . $collapseId . '"
+                aria-expanded="false"
+                aria-controls="' . $collapseId . '">
+
+                مشاهده سوابق
+                <i class="bx bx-chevron-down"></i>
+
+            </button>';
+
+            $historyContent =
+                '<div class="collapse cc-activity-collapse" id="' . $collapseId . '">
+
+                <div class="cc-activity-history">
+
+                    <div class="cc-activity-timeline">
+                        ' . $cycleElement . '
+                    </div>
+
+                </div>
+
+            </div>';
+
+        } else {
+
+            $emptyHistory =
+                '<div class="cc-activity-empty">
+
+                <i class="bx bx-history"></i>
+
+                <strong>تاریخچه‌ای ثبت نشده است</strong>
+
+                <span>
+                    پس از انجام اولین اقدام، سوابق گردش درخواست در این قسمت نمایش داده می‌شود.
+                </span>
+
+            </div>';
+        }
+
+        /*
+         * Final HTML
+         */
+        $html =
+            '<div class="cc-activity-wrapper">
+
+            <div class="cc-activity-card">
+
+                <div class="cc-activity-header">
+
+                    <div class="cc-activity-header-title">
+
+                        <span class="cc-activity-header-icon">
+                            <i class="bx bx-git-branch"></i>
+                        </span>
+
+                        <div>
+                            <h4>گردش کارتابل</h4>
+                            <span>وضعیت درخواست و سوابق اقدامات انجام شده</span>
                         </div>
+
+                    </div>
+
+                    <div class="cc-activity-header-status">
+
+                        <span class="cc-activity-status-label">
+                            وضعیت درخواست
+                        </span>
+
+                        <span class="cc-activity-status-badge status-' . $safeCurrentStatusClass . '">
+                            <i class="bx ' . $safeCurrentStatusIcon . '"></i>
+                            ' . $safeCurrentStatus . '
+                        </span>
 
                     </div>
 
                 </div>
-            </div>
-        </div>
-    HTML;
 
+                <div class="cc-activity-main">
+
+                    <div class="cc-activity-profile">
+
+                        <div class="cc-activity-avatar">
+                            ' . $profileImage . '
+                        </div>
+
+                        <div class="cc-activity-profile-info">
+
+                            <span class="cc-activity-caption">
+                                مسئول آخرین اقدام
+                            </span>
+
+                            <h5>' . $safeUserName . '</h5>
+
+                            <span class="cc-activity-user-role">
+                                ' . $safePermissionName . '
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="cc-activity-process">
+
+                        <div class="cc-activity-process-item">
+
+                            <span class="cc-activity-process-label">
+                                عنوان کارتابل
+                            </span>
+
+                            <strong>' . $safeDefinitionTitle . '</strong>
+
+                        </div>
+
+                        <div class="cc-activity-process-divider"></div>
+
+                        <div class="cc-activity-process-item">
+
+                            <span class="cc-activity-process-label">
+                                وضعیت فرآیند
+                            </span>
+
+                            <span class="cc-activity-process-status status-' . $safeProcessStatusClass . '">
+                                <i class="bx ' . $safeProcessStatusIcon . '"></i>
+                                ' . $safeProcessStatus . '
+                            </span>
+
+                        </div>
+
+                        <div class="cc-activity-process-divider"></div>
+
+                        <div class="cc-activity-process-item">
+
+                            <span class="cc-activity-process-label">
+                                آخرین اقدام
+                            </span>
+
+                            <strong>' . $safeLastActivityDate . '</strong>
+
+                        </div>
+
+                    </div>
+
+                </div>';
+
+        /*
+         * Action section
+         */
+        if ($actionButtons !== '') {
+
+            $html .=
+                '<div class="cc-activity-actions">
+
+                <div class="cc-activity-actions-info">
+                    <i class="bx bx-info-circle"></i>
+                    <span>
+                        برای ادامه فرآیند، اقدام موردنظر را انتخاب کنید.
+                    </span>
+                </div>
+
+                <div class="cc-activity-actions-buttons">
+                    ' . $actionButtons . '
+                </div>
+
+            </div>';
         }
+
+        /*
+         * History section
+         */
+        $html .=
+            '<div class="cc-activity-history-header">
+
+            <div class="cc-activity-history-title">
+
+                <i class="bx bx-history"></i>
+
+                <span>تاریخچه گردش درخواست</span>
+
+                <span class="cc-activity-history-count">
+                    ' . $historyCount . ' مرحله
+                </span>
+
+            </div>
+
+            ' . $historyToggle . '
+
+        </div>
+
+        ' . $historyContent . '
+
+        ' . $emptyHistory . '
+
+            </div>
+
+        </div>';
+
         return $html;
     }
+
+
 
     /**
      * @throws Exception

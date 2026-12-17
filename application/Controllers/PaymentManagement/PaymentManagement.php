@@ -85,16 +85,17 @@ class PaymentManagement extends ControllerScheme
 
     public function viewIndex($id): void
     {
-        
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
-        //name this model
         view->setModel(PaymentManagementModel::query()->find($id));
+        $cartable = new Cartable(new PaymentManagementModel(),$id);
         view->ui([
             //'js/PaymentManagement/edit-PaymentManagement'
-        ], [], [
-            //var
+        ], [
+            'css/PaymentManagement/view-PaymentManagement'
+        ], [
+            'cartable'=>$cartable
         ])->display('PaymentManagement/view-PaymentManagement.tpl');
     }
 
@@ -159,10 +160,15 @@ class PaymentManagement extends ControllerScheme
                         ];
                         $add = PaymentManagementModel::query()->create($arrayFill);
                         if ($add) {
+                            $cartable = new Cartable(new PaymentManagementModel(), $add->id);
+                            $cartable->attachSchemaToCartable(1, [
+                                4 => 17
+                            ]);
+                            $cartable->submitCartable('ثبت چک');
                             Response::success([
                                 'paymentId' => $add->id,
                                 'amount' => $addCheque->cheque_amount,
-                                'contactId'=>$add->contact_id
+                                'contactId' => $add->contact_id
                             ], 'چک با موفقیت ثبت شد');
                         } else {
                             Response::error('خطا در ثبت چک');
@@ -186,31 +192,24 @@ class PaymentManagement extends ControllerScheme
                         $add->update([
                             'payment_documents' => json_encode($document)
                         ]);
+                        $cartable = new Cartable(new PaymentManagementModel(), $add->id);
+                        $cartable->attachSchemaToCartable(1);
+                        $cartable->submitCartable('ثبت واریزی');
                         Response::success([
                             'paymentId' => $add->id,
                             'amount' => $add->amount_paid,
-                            'contactId'=>$add->contact_id
+                            'contactId' => $add->contact_id
                         ], 'واریزی با موفقیت ثبت شد');
                     }
                     break;
             }
-
-
-            if ($requestId) {
-//                $cartable = new Cartable();
-//                $cartable->setDataModel(new PaymentManagementModel());
-//                $cartable->setRequestId($requestId);
-//                $cartable->attachSchemaToCartable(1);
-//                $cartable->submitCartable('تست');
-            }
-
         }
     }
 
     public function getPayments(): void
     {
         $contactId = $this->requestArray()['contactId'];
-        $get = $this->defaultModel::byPermission()->where('contact_id',$contactId)->get();
+        $get = $this->defaultModel::byPermission()->where('contact_id', $contactId)->get();
         $result = [];
         $getType = PaymentAllocationTypeModel::all();
         $allocation = new PaymentAllocation();
@@ -221,28 +220,26 @@ class PaymentManagement extends ControllerScheme
             ];
         }
         foreach ($get as $item) {
-            if ($item->payment_status == 1) {
-                if ($allocation->checkRemaining($item->id) > 0) {
-                    if ($item->payment_method_id != 1) {
-                        $bankData = $item->bankAccountData->bankData;
-                        $result['payment'][] = [
-                            'id' => $item->id,
-                            'bankName' => $bankData->bank_list_name,
-                            'branchName' => $item->bankAccountData->bank_branch_name,
-                            'paymentMethod' => $item->paymentMethodData->title,
-                            'referenceNo' => $item->reference_no,
-                        ];
-                    } else {
-                        $result['cheque'][] = [
-                            'id' => $item->id,
-                            'chequeNumber' => $item->chequeData->cheque_number
-                        ];
-                    }
+            if (($item->payment_status === 1) && $allocation->checkRemaining($item->id) > 0) {
+                if ($item->payment_method_id !== 1) {
+                    $bankData = $item->bankAccountData->bankData;
+                    $result['payment'][] = [
+                        'id' => $item->id,
+                        'bankName' => $bankData->bank_list_name,
+                        'branchName' => $item->bankAccountData->bank_branch_name,
+                        'paymentMethod' => $item->paymentMethodData->title,
+                        'referenceNo' => $item->reference_no,
+                    ];
+                } else {
+                    $result['cheque'][] = [
+                        'id' => $item->id,
+                        'chequeNumber' => $item->chequeData->cheque_number
+                    ];
                 }
             }
         }
         if (!empty($result)) {
-            echo json_encode($result, JSON_UNESCAPED_UNICODE);
+            echo json_encode($result, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
         }
     }
 
@@ -260,8 +257,7 @@ class PaymentManagement extends ControllerScheme
             ->select([
                 'id',
                 'allocation_title as title'
-            ])
-            ->get());
+            ])->get());
     }
 
 }

@@ -64,21 +64,21 @@ class ChequeManagement extends ControllerScheme
                 'title' => 'وصول شده',
                 'icon'=>'bx bx-check-circle',
                 'description' => 'مبلغ چک به حساب واریز شده است',
-                'checked' => ($checkStatus && $checkStatus->cheque_status == 'collected')
+                'checked' => ($checkStatus && $checkStatus->cheque_status === 'collected')
             ],
             [
                 'title' => 'برگشت خورده',
                 'value' => 'returned',
                 'icon'=>'bx bx-x-circle',
                 'description' => 'چک توسط بانک برگشت خورده است.',
-                'checked' => ($checkStatus && $checkStatus->cheque_status == 'returned')
+                'checked' => ($checkStatus && $checkStatus->cheque_status === 'returned')
             ],
             [
                 'title' => 'واگذار شده',
                 'value' => 'transferred',
                 'icon'=>'bx bx-transfer',
                 'description' => 'به شخص یا شرکت دیگری انتقال داده شده است.',
-                'checked' => ($checkStatus && $checkStatus->cheque_status == 'transferred')
+                'checked' => ($checkStatus && $checkStatus->cheque_status === 'transferred')
             ]
         ];
         view->setPageTitle(self::pluralName);

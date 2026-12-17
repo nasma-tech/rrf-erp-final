@@ -33,13 +33,16 @@ class PaymentManagementModel extends Model
         'payment_description',
         'payment_documents',
         'payment_status',
+        'cartable_definition_id',
         'cartable_circulation',
         'schema_work_group',
         'process_log',
         'process_status',
+        'change_schema_log',
         'user_id',
         'updated_at',
-        'deleted_at'
+        'deleted_at',
+
     ];
 
 
@@ -84,17 +87,17 @@ class PaymentManagementModel extends Model
 
     public function paymentAllocation(): HasMany
     {
-        return $this->hasMany(PaymentAllocationModel::class,'payment_management_id','id');
+        return $this->hasMany(PaymentAllocationModel::class, 'payment_management_id', 'id');
     }
 
     public function paymentdateDeposit(): Attribute
     {
-        return Attribute::make(get:fn()=>jdate("Y/m/d",$this->date_deposit));
+        return Attribute::make(get: fn() => jdate("Y/m/d", $this->date_deposit));
     }
 
     public function contact(): HasOne
     {
-        return $this->hasOne(CustomerContactInformationModel::class,'id','contact_id');
+        return $this->hasOne(CustomerContactInformationModel::class, 'id', 'contact_id');
     }
 
 
