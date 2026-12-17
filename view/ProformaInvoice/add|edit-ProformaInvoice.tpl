@@ -48,7 +48,7 @@
                             {$priceSuggestionData.contactData.first_name|default:$getData.contact.first_name}
                             {$priceSuggestionData.contactData.last_name|default:$getData.contact.last_name}
                         </strong>
-                        <input type="hidden" readonly value="{$getData.contact.national_code|default:''}" id="customerNationalCode">
+                        <input type="hidden" readonly value="{$priceSuggestionData.contactData.national_code|default:''}" id="customerNationalCode">
                     </div>
 
                 </div>

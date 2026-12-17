@@ -75,12 +75,12 @@ class CartableDefinition extends ControllerScheme
     public function getPermissionList(): void
     {
         $getAllStaff = RoleModel::all();
-        echo json_encode(array_map(function ($item) {
+        echo json_encode(array_map(static function ($item) {
             return [
                 'id' => $item['id'],
                 'titlePersian' => $item['title'],
                 'titleEnglish' => "-",
-                'users' => (function () use ($item) {
+                'users' => (static function () use ($item) {
                     $permissionId = $item['id'];
                     $query = UserModel::query();
 
@@ -100,14 +100,14 @@ class CartableDefinition extends ControllerScheme
                     return $output;
                 })()
             ];
-        }, $getAllStaff->toArray()));
+        }, $getAllStaff->toArray()), JSON_THROW_ON_ERROR);
     }
 
     public function add(): void
     {
         $data = $this->requestArray();
         if ($this->validateRequestsData()) {
-            $this->changeRequestValues('cartable_schema', json_encode(array_values($data['cartable_schema']), JSON_UNESCAPED_UNICODE));
+            $this->changeRequestValues('cartable_schema', json_encode(array_values($data['cartable_schema']), JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
             $namespace = "App\\Services\\{$data['service_address']}";
             $classPath = "App\\Services\\{$data['service_address']}\\{$data['service_address']}";
             $content = <<<PHP

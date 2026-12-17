@@ -455,6 +455,40 @@ class CustomerContactInformation extends ControllerScheme
         $this->successCallBack('/CustomerContactInformation/main');
     }
 
+    private function editContactInfo($id): void
+    {
+        csrf->csrfValidate();
+        $data = $this->requestArray();
+        $this->checkRequired([
+            'first_name' => 'نام',
+            'last_name' => 'نام خانوادگی',
+            'contact_group_id' => 'گروه تماس',
+            'contact_acquisition_source_id' => 'نحوه آشنایی',
+        ], $data);
+        try {
+            $get = CustomerContactInformationModel::query()->findOrFail($id);
+            $makeData = [
+                'first_name'=>$data['first_name'],
+                'last_name'=>$data['last_name'],
+                'contact_group_id'=>$data['contact_group_id'],
+                'contact_acquisition_source_id'=>$data['contact_acquisition_source_id'],
+                'national_code'=>$data['national_code'],
+                'state_id'=>$data['state_id'],
+                'city_id'=>$data['city_id'],
+                'postal_code'=>$data['postal_code'],
+                'realAddress'=>$data['realAddress'],
+            ];
+            $get->update($makeData);
+            $this->successCallBack('/CustomerContactInformation/main','ویرایش مشتری با موفقیت انجام شد');
+        }catch (\Exception $exception){
+            $this->failedCallBack("/CustomerContactInformation/contactDetail/$id",'خطا در بروزرسانی اطلاعات');
+        }
+    }
+    public function edit($id): void
+    {
+        $this->editContactInfo($id);
+    }
+
     public function contactsList(): void
     {
         $get = CustomerContactInformationModel::query()->where('user_id', userObject()->userId)->get();
