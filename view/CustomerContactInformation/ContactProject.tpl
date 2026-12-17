@@ -26,15 +26,6 @@
                         <option value="2" {(($getData.payment_type|default:'') == 2)?'selected':''}>اقساط</option>
                     </select>
                 </div>
-                <div class="col-md-4">
-                    <label for="purchase_type">نوع خرید</label>
-                    <select class="form-control select2" required="required" id="purchase_type"
-                            name="purchase_type" {($getData)?'disabled':''}>
-                        <option selected disabled>یک مورد را انتخاب کنید</option>
-                        <option value="1" {(($getData.purchase_type|default:'') == 1)?'selected':''}>نو</option>
-                        <option value="2" {(($getData.purchase_type|default:'') == 2)?'selected':''}>کارکرده</option>
-                    </select>
-                </div>
 
                 <div class="table-responsive mt-3">
                     <table class="table text-center">
@@ -79,13 +70,13 @@
                                 </td>
                                 <td class="border">
                                     <div class="dropup">
-        <span
-                class="bx bx-dots-vertical-rounded font-medium-3 dropdown-toggle nav-hide-arrow cursor-pointer"
-                data-toggle="dropdown"
-                aria-haspopup="true"
-                aria-expanded="false"
-                role="menu">
-        </span>
+                                            <span
+                                                    class="bx bx-dots-vertical-rounded font-medium-3 dropdown-toggle nav-hide-arrow cursor-pointer"
+                                                    data-toggle="dropdown"
+                                                    aria-haspopup="true"
+                                                    aria-expanded="false"
+                                                    role="menu">
+                                            </span>
 
                                         <div class="dropdown-menu">
                                             <a
@@ -94,7 +85,6 @@
                                                 <i class="bx bx-trash text-danger mr-1"></i>
                                                 حذف
                                             </a>
-
                                             <a
                                                     href="javascript:void(0)"
                                                     class="dropdown-item text-primary inquiryRequestRow">

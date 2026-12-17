@@ -7,11 +7,11 @@ use App\Models\CompaniesModel\CompaniesModel;
 
 class Companies extends ControllerScheme
 {
-    const string singleName = '';
-    const string pluralName = '';
+    const string singleName = 'شرکت';
+    const string pluralName = 'شرکت ها';
     protected string $defaultModel = CompaniesModel::class;
 
-    public function main()
+    public function main(): void
     {
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
@@ -31,35 +31,34 @@ class Companies extends ControllerScheme
         ],
             ['vendors/css/tables/datatable/datatables.min'],
             [
-                //vars
+                'list'=>CompaniesModel::query()->orderByDesc('id')->get()
             ])->display('Companies/Companies.tpl');
     }
 
-    public function addIndex()
+    public function addIndex(): void
     {
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
         view->ui([
-            //'js/Companies/add-Companies'
+            'js/Companies/addOrEditCompanies'
         ], [],
             [//vars
             ]
-        )->display('Companies/add-Companies.tpl');
+        )->display('Companies/addOrEditCompanies.tpl');
     }
 
-    public function editIndex($id)
+    public function editIndex($id): void
     {
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
-        //name this model
-        view->setModel();
+        view->setModel($this->defaultModel::query()->find($id));
         view->ui([
             //'js/Companies/edit-Companies'
         ], [], [
             //var
-        ])->display('Companies/edit-Companies.tpl');
+        ])->display('Companies/addOrEditCompanies.tpl');
     }
 
     public function findCompanies(): void
@@ -88,7 +87,7 @@ class Companies extends ControllerScheme
                 'data' => []
             ];
         }
-        echo json_encode($result,JSON_UNESCAPED_UNICODE);
+        echo json_encode($result, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
     }
 
     public function addCompanies(): void
@@ -125,6 +124,6 @@ class Companies extends ControllerScheme
             'companyName' => $companiesAdd->company_name,
             'nationalID' => $companiesAdd->national_ID,
             'message' => 'با موفقیت ثبت شد'
-        ], JSON_UNESCAPED_UNICODE);
+        ], JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
     }
 }

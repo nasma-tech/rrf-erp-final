@@ -177,9 +177,43 @@ class CustomerContactInformation extends ControllerScheme
         return $code;
     }
 
-    private function addContactInfo()
+    private function addContactInfo(
+        $contact_type,
+        $first_name,
+        $last_name,
+        $contact_group_id,
+        $contact_acquisition_source_id,
+        $national_code = null,
+        $state_id = null,
+        $city_id = null,
+        $realAddress = null,
+        $national_ID = null,
+        $economic_code = null,
+        $company_name = null,
+        $establishment_date = null,
+        $registration_number = null,
+        $address = null,
+        $postal_code = null
+    )
     {
-        $data = $this->requestArray();
+        $data = compact(
+            'contact_type',
+            'first_name',
+            'last_name',
+            'contact_group_id',
+            'contact_acquisition_source_id',
+            'national_code',
+            'state_id',
+            'city_id',
+            'realAddress',
+            'national_ID',
+            'economic_code',
+            'company_name',
+            'establishment_date',
+            'registration_number',
+            'address',
+            'postal_code'
+        );
         $this->checkRequired([
             'first_name' => 'نام',
             'last_name' => 'نام خانوادگی',
@@ -232,9 +266,8 @@ class CustomerContactInformation extends ControllerScheme
         }
     }
 
-    private function addContactPhonesAndSocialNetWorks($contactId): void
+    private function addContactPhonesAndSocialNetWorks($contactId, array $data): void
     {
-        $data = $this->requestArray('contactPhone', []);
         foreach ($data as $item) {
             $this->checkRequired([
                 'contact_phone_label_id' => 'عنوان تماس',
@@ -259,19 +292,28 @@ class CustomerContactInformation extends ControllerScheme
         return jdate('Y') . $contactId . ($contactProject + 1);
     }
 
-    private function addContactProject(int $contactId)
+    private function addContactProject(
+        int $contactId,
+            $payment_type,
+            $purchase_type,
+            $industry_type_id,
+            $projectRequest = null
+    )
     {
-        $data = $this->requestArray();
+        $data = compact(
+            'payment_type',
+            'purchase_type',
+            'industry_type_id',
+            'projectRequest'
+        );
         $this->checkRequired([
             'payment_type' => 'نوع پرداخت',
-            'purchase_type' => 'نوع خرید',
             'industry_type_id' => 'نوع صنعت',
         ], $data);
         $makeData = [
             'contact_id' => $contactId,
             'project_code' => $this->createProjectCode($contactId),
             'payment_type' => $data['payment_type'],
-            'purchase_type' => $data['purchase_type'],
             'industry_type_id' => $data['industry_type_id'],
             'user_id' => userObject()->userId,
         ];
@@ -280,7 +322,6 @@ class CustomerContactInformation extends ControllerScheme
         if (isset($data['projectRequest'])) {
             if ($addProject) {
                 $products = [];
-
                 foreach ($data['projectRequest'] as $item) {
                     $key = $item['product_id'] . '_' . $item['product_child_id'];
 
@@ -351,9 +392,18 @@ class CustomerContactInformation extends ControllerScheme
         }
     }
 
-    private function addFollowUp(int $contactProjectId): void
+    private function addFollowUp(
+        int $contactProjectId,
+            $FollowUp_action_id,
+            $next_followUp_date,
+            $followUp_description = null
+    ): void
     {
-        $data = $this->requestArray();
+        $data = compact(
+            'FollowUp_action_id',
+            'next_followUp_date',
+            'followUp_description'
+        );
         $this->checkRequired([
             'FollowUp_action_id' => 'عنوان پیگیری بعد'
         ], $data);
@@ -369,10 +419,39 @@ class CustomerContactInformation extends ControllerScheme
 
     public function add(): void
     {
-        $addContact = $this->addContactInfo();
-        $this->addContactPhonesAndSocialNetWorks($addContact);
-        $addContactProject = $this->addContactProject($addContact);
-        $this->addFollowUp($addContactProject);
+        $data = $this->requestArray();
+        $addContact = $this->addContactInfo(
+            contact_type: $data['contact_type'] ?? null,
+            first_name: $data['first_name'] ?? null,
+            last_name: $data['last_name'] ?? null,
+            contact_group_id: $data['contact_group_id'] ?? null,
+            contact_acquisition_source_id: $data['contact_acquisition_source_id'] ?? null,
+            national_code: $data['national_code'] ?? null,
+            state_id: $data['state_id'] ?? null,
+            city_id: $data['city_id'] ?? null,
+            realAddress: $data['realAddress'] ?? null,
+            national_ID: $data['national_ID'] ?? null,
+            economic_code: $data['economic_code'] ?? null,
+            company_name: $data['company_name'] ?? null,
+            establishment_date: $data['establishment_date'] ?? null,
+            registration_number: $data['registration_number'] ?? null,
+            address: $data['address'] ?? null,
+            postal_code: $data['postal_code'] ?? null
+        );
+        $this->addContactPhonesAndSocialNetWorks($addContact, $this->requestArray('contactPhone', []));
+        $addContactProject = $this->addContactProject(
+            contactId: $addContact,
+            payment_type: $data['payment_type'] ?? null,
+            purchase_type: $data['purchase_type'] ?? null,
+            industry_type_id: $data['industry_type_id'] ?? null,
+            projectRequest: $data['projectRequest'] ?? null
+        );
+        $this->addFollowUp(
+            contactProjectId: $addContactProject,
+            FollowUp_action_id: $data['FollowUp_action_id'] ?? null,
+            next_followUp_date: $data['next_followUp_date'] ?? null,
+            followUp_description: $data['followUp_description'] ?? null
+        );
         $this->successCallBack('/CustomerContactInformation/main');
     }
 
@@ -384,9 +463,9 @@ class CustomerContactInformation extends ControllerScheme
             $result[] = [
                 'id' => $item->id,
                 'fullName' => $item->contactFullName,
-                'nationalCode'=>$item->national_code
+                'nationalCode' => $item->national_code
             ];
         }
-        Response::success($result,'با موفقیت یافت شد');
+        Response::success($result, 'با موفقیت یافت شد');
     }
 }

@@ -356,6 +356,44 @@
 }
 
 /* =====================================================
+   INVOICE CHECKED STATE
+===================================================== */
+
+.cc-invoice-sample-content {
+    border: 1px solid #e5eaf0;
+    background: #f8fafc;
+    transition: all 0.25s ease;
+}
+
+/* وقتی چک‌باکس فعال شد */
+.cc-invoice-sample-content:has(.cc-invoice-sample-switch input:checked) {
+    background: #f0f9f2;
+    border-color: #b7dfc0;
+    box-shadow: 0 2px 8px rgba(34, 139, 75, 0.06);
+}
+
+/* آیکون */
+.cc-invoice-sample-content:has(.cc-invoice-sample-switch input:checked) .cc-invoice-sample-icon {
+    background: #dcf2e1;
+    color: #248447;
+}
+
+/* عنوان */
+.cc-invoice-sample-content:has(.cc-invoice-sample-switch input:checked) .cc-invoice-sample-info strong {
+    color: #247a40;
+}
+
+/* توضیحات */
+.cc-invoice-sample-content:has(.cc-invoice-sample-switch input:checked) .cc-invoice-sample-info span {
+    color: #659477;
+}
+
+/* سوییچ */
+.cc-invoice-sample-switch input:checked + label {
+    background: #299653;
+}
+
+/* =====================================================
    RESPONSIVE
 ===================================================== */
 
