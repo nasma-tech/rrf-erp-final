@@ -183,6 +183,7 @@ class ProformaInvoice extends ControllerScheme
 
         $makeProformaInvoiceData = [
             'sample_invoice' => $data['sample_invoice'] ?? 0,
+            'need_factor' => $data['need_factor'] ?? 0,
             'price_suggestion_id' => $data['price_suggestion_id'],
             'contact_id' => $data['contact_id'],
             'company_id' => !empty($data['customer_company_id']) ? $data['customer_company_id'] : null,
@@ -565,6 +566,7 @@ class ProformaInvoice extends ControllerScheme
                 }
                 $dayValidity = (int)($data['day_validity'] ?? 0);
                 $makeProformaInvoiceData = [
+                    'need_factor' => $data['need_factor'] ?? 0,
                     'company_id' => (empty($data['customer_company_id'])) ?: null,
                     'contact_project_followup_id' => $data['contact_project_followup_id'] ?? null,
                     'delivery_date' => $data['delivery_date'] ?? null,

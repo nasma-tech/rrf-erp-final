@@ -27,14 +27,231 @@ function var_print($value): void
     echo "</pre>";
 }
 
+
+//function dynamicRoute($router, string $controllerClass, ?array $customRoutes = null): void
+//{
+//    if (!class_exists($controllerClass)) {
+//        throw new Exception("Controller class '{$controllerClass}' not found.");
+//    }
+//
+//    $reflection = new ReflectionClass($controllerClass);
+//    $methods = $reflection->getMethods(ReflectionMethod::IS_PUBLIC);
+//
+//    $routes = [];
+//
+//    $excludedMethods = [
+//        '__construct',
+//        '__call',
+//        'getModel',
+//        'setModel',
+//        'jsonResponseSuccess',
+//        'jsonResponseFailed',
+//        'requestArray',
+//        'handleFileUpload',
+//        'changeRequestValues',
+//        'getModelInstance',
+//        'runMigrate',
+//        'validateCSRF'
+//    ];
+//
+//    /*
+//     * ثبت خودکار Route های کنترلر
+//     */
+//    foreach ($methods as $method) {
+//
+//        $methodName = $method->getName();
+//
+//        // متدهای متعلق به والد یا متدهای غیرقابل ثبت
+//        if (
+//            in_array($methodName, $excludedMethods, true) ||
+//            $method->isConstructor() ||
+//            $method->isDestructor() ||
+//            $method->isStatic()
+//        ) {
+//            continue;
+//        }
+//
+//        $httpMethod = match (true) {
+//            str_starts_with($methodName, 'main') => 'GET',
+//            str_starts_with($methodName, 'addIndex') => 'GET',
+//            str_starts_with($methodName, 'editIndex') => 'GET',
+//            str_starts_with($methodName, 'viewIndex') => 'GET',
+//
+//            str_starts_with($methodName, 'add') => 'POST',
+//            str_starts_with($methodName, 'edit') => 'POST',
+//            str_starts_with($methodName, 'delete') => 'POST',
+//
+//            default => null
+//        };
+//
+//        if ($httpMethod === null) {
+//            continue;
+//        }
+//
+//        $params = $method->getParameters();
+//
+//        $paramPattern = count($params) > 0
+//            ? str_repeat('/(\d+)', count($params))
+//            : '';
+//
+//        $routes[] = [
+//            'method' => $httpMethod,
+//            'path' => "/{$methodName}{$paramPattern}",
+//            'action' => $methodName,
+//            'public' => false,
+//            'custom' => false
+//        ];
+//
+//        if (str_starts_with($methodName, 'edit')) {
+//            $routes[] = [
+//                'method' => $httpMethod,
+//                'path' => "/editIndex/edit{$paramPattern}",
+//                'action' => $methodName,
+//                'public' => false,
+//                'custom' => false
+//            ];
+//        }
+//
+//        if (str_starts_with($methodName, 'delete')) {
+//            $routes[] = [
+//                'method' => $httpMethod,
+//                'path' => "/deleteIndex/delete{$paramPattern}",
+//                'action' => $methodName,
+//                'public' => false,
+//                'custom' => false
+//            ];
+//        }
+//    }
+//
+//    /*
+//     * Custom Routes
+//     *
+//     * مسیرهای اختصاصی بدون بررسی مجوز خودکار منو ثبت می‌شوند.
+//     * هیچ فیلد اضافی مانند public اجباری نیست.
+//     */
+//    if (is_array($customRoutes)) {
+//
+//        foreach ($customRoutes as $custom) {
+//
+//            if (
+//                !is_array($custom) ||
+//                empty($custom['method']) ||
+//                empty($custom['path']) ||
+//                empty($custom['action'])
+//            ) {
+//                continue;
+//            }
+//
+//            $routes[] = [
+//                'method' => strtoupper($custom['method']),
+//                'path' => $custom['path'],
+//                'action' => $custom['action'],
+//                'public' => true,
+//                'custom' => true
+//            ];
+//        }
+//    }
+//
+//    /*
+//     * ثبت و اجرای Route ها
+//     */
+//    foreach ($routes as $route) {
+//
+//        $router->match(
+//            $route['method'],
+//            $route['path'],
+//
+//            function (...$params) use ($controllerClass, $route) {
+//
+//                /*
+//                 * Custom Route مستقیماً اجرا می‌شود.
+//                 * هیچ بررسی مجوز منو روی آن انجام نمی‌شود.
+//                 */
+//                if (!($route['custom'] ?? false)) {
+//
+//                    $currentPath = strtolower(
+//                        rtrim(
+//                            parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?: '/',
+//                            '/'
+//                        )
+//                    );
+//
+//                    $segments = explode('/', trim($currentPath, '/'));
+//
+//                    $menuEnglishName = $segments[0] ?? '';
+//
+//                    $action = strtolower($route['action']);
+//
+//                    $freePermissionRoutes = [
+//                        '/dashboard/main',
+//                        '/auth/authentication'
+//                    ];
+//
+//                    $isFreePermissionRoute = in_array(
+//                        $currentPath,
+//                        $freePermissionRoutes,
+//                        true
+//                    );
+//
+//                    $permissionAction = match (true) {
+//                        str_starts_with($action, 'add') => 'create',
+//                        str_starts_with($action, 'edit') => 'edit',
+//                        str_starts_with($action, 'delete') => 'delete',
+//                        default => null
+//                    };
+//
+//                    if (!$isFreePermissionRoute) {
+//
+//                        $menu = MenuModel::query()
+//                            ->where('menu_english_name', $menuEnglishName)
+//                            ->first();
+//
+//                        if (!$menu) {
+//                            handleHttpErrorView::handle(403);
+//                        }
+//
+//                        $menuId = (int) $menu->id;
+//
+//                        if (!PermissionHelper::can('menu', $menuId)) {
+//                            handleHttpErrorView::handle(403);
+//                        }
+//
+//                        if ($permissionAction !== null &&!PermissionHelper::can($permissionAction, $menuId)) {
+//                            handleHttpErrorView::handle(403);
+//                        }
+//                    }
+//                }
+//
+//                /*
+//                 * اجرای کنترلر
+//                 */
+//                $controller = new $controllerClass();
+//
+//                if (!method_exists($controller, $route['action'])) {
+//                    handleHttpErrorView::handle(404);
+//                }
+//
+//                call_user_func_array(
+//                    [$controller, $route['action']],
+//                    $params
+//                );
+//            }
+//        );
+//    }
+//}
+
+
 function dynamicRoute($router, string $controllerClass, ?array $customRoutes = null): void
 {
     if (!class_exists($controllerClass)) {
         throw new Exception("Controller class '{$controllerClass}' not found.");
     }
+
     $reflection = new ReflectionClass($controllerClass);
     $methods = $reflection->getMethods(ReflectionMethod::IS_PUBLIC);
+
     $routes = [];
+
     $excludedMethods = [
         '__construct',
         '__call',
@@ -50,11 +267,22 @@ function dynamicRoute($router, string $controllerClass, ?array $customRoutes = n
         'validateCSRF'
     ];
 
+    /*
+     * ثبت خودکار Route های کنترلر
+     */
     foreach ($methods as $method) {
+
         $methodName = $method->getName();
-        if (in_array($methodName, $excludedMethods, true)) {
+
+        if (
+            in_array($methodName, $excludedMethods, true) ||
+            $method->isConstructor() ||
+            $method->isDestructor() ||
+            $method->isStatic()
+        ) {
             continue;
         }
+
         $httpMethod = match (true) {
             str_starts_with($methodName, 'main') => 'GET',
             str_starts_with($methodName, 'addIndex') => 'GET',
@@ -74,13 +302,16 @@ function dynamicRoute($router, string $controllerClass, ?array $customRoutes = n
 
         $params = $method->getParameters();
 
-        $paramPattern = count($params) > 0? str_repeat('/(\d+)', count($params)): '';
+        $paramPattern = count($params) > 0
+            ? str_repeat('/(\d+)', count($params))
+            : '';
 
         $routes[] = [
             'method' => $httpMethod,
             'path' => "/{$methodName}{$paramPattern}",
             'action' => $methodName,
-            'public' => false
+            'public' => false,
+            'custom' => false
         ];
 
         if (str_starts_with($methodName, 'edit')) {
@@ -88,7 +319,8 @@ function dynamicRoute($router, string $controllerClass, ?array $customRoutes = n
                 'method' => $httpMethod,
                 'path' => "/editIndex/edit{$paramPattern}",
                 'action' => $methodName,
-                'public' => false
+                'public' => false,
+                'custom' => false
             ];
         }
 
@@ -97,88 +329,130 @@ function dynamicRoute($router, string $controllerClass, ?array $customRoutes = n
                 'method' => $httpMethod,
                 'path' => "/deleteIndex/delete{$paramPattern}",
                 'action' => $methodName,
-                'public' => false
+                'public' => false,
+                'custom' => false
             ];
         }
     }
 
-    // مسیرهای اختصاصی
-    if (!empty($customRoutes)) {
+    /*
+     * Custom Routes
+     */
+    if (is_array($customRoutes)) {
+
         foreach ($customRoutes as $custom) {
+
+            if (
+                !is_array($custom) ||
+                empty($custom['method']) ||
+                empty($custom['path']) ||
+                empty($custom['action'])
+            ) {
+                continue;
+            }
+
             $routes[] = [
-                'method' => $custom['method'],
+                'method' => strtoupper($custom['method']),
                 'path' => $custom['path'],
                 'action' => $custom['action'],
-                'public' => $custom['public'] ?? false
+                'public' => true,
+                'custom' => true
             ];
         }
     }
 
+    /*
+     * ثبت و اجرای Route ها
+     */
     foreach ($routes as $route) {
+
         $router->match(
             $route['method'],
             $route['path'],
+
             function (...$params) use ($controllerClass, $route) {
-                $currentPath = strtolower(
-                    rtrim(
-                        parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH),
-                        '/'
-                    )
-                );
-                $segments = explode('/', trim($currentPath, '/'));
-                $menuEnglishName = $segments[0] ?? '';
-                $action = strtolower($route['action']);
-                $freePermissionRoutes = [
-                    '/dashboard/main',
-                    '/auth/authentication'
-                ];
-
-                $isFreePermissionRoute = in_array($currentPath,$freePermissionRoutes,true);
-
-                $permissionAction = match (true) {
-                    str_starts_with($action, 'add') => 'create',
-                    str_starts_with($action, 'edit') => 'edit',
-                    str_starts_with($action, 'delete') => 'delete',
-                    default => null
-                };
 
                 /*
-                 * درخواست AJAX خواندنی:
-                 * مانند دریافت استان، شهر، اطلاعات کمکی و لیست‌ها
-                 *
-                 * این درخواست‌ها مجوز مستقل منو نمی‌خواهند.
-                 * عملیات تغییردهنده همچنان محافظت می‌شوند.
+                 * Custom Route بدون بررسی مجوز منو
                  */
-                $isReadOnlyAjax = (isAjaxRequest() && $permissionAction === null );
+                if (!($route['custom'] ?? false)) {
 
-                /*
-                 * مسیرهای عمومی و AJAX خواندنی
-                 */
-                $isPublic = (($route['public'] ?? false) || $isFreePermissionRoute || $isReadOnlyAjax);
+                    $currentPath = strtolower(
+                        rtrim(
+                            parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?: '/',
+                            '/'
+                        )
+                    );
 
-                /*
-                 * بررسی مجوز برای سایر درخواست‌ها
-                 */
-                if (!$isPublic) {
-                    $menu = MenuModel::query()
-                        ->where('menu_english_name', $menuEnglishName)
-                        ->first();
-                    if (!$menu) {
-                        handleHttpErrorView::handle(403);
-                    }
-                    $menuId = (int) $menu->id;
+                    $segments = explode('/', trim($currentPath, '/'));
 
-                    // مجوز دسترسی به منو
-                    if (!PermissionHelper::can('menu', $menuId)) {
-                        handleHttpErrorView::handle(403);
-                    }
+                    $menuEnglishName = $segments[0] ?? '';
 
-                    // مجوز عملیات
-                    if (
-                        $permissionAction !== null
-                        && !PermissionHelper::can($permissionAction, $menuId)
-                    ) {
-                        handleHttpErrorView::handle(403);
+                    $action = strtolower($route['action']);
+
+                    $freePermissionRoutes = [
+                        '/dashboard/main',
+                        '/auth/authentication'
+                    ];
+
+                    $isFreePermissionRoute = in_array(
+                        $currentPath,
+                        $freePermissionRoutes,
+                        true
+                    );
+
+                    $permissionAction = match (true) {
+                        str_starts_with($action, 'add') => 'create',
+                        str_starts_with($action, 'edit') => 'edit',
+                        str_starts_with($action, 'delete') => 'delete',
+                        default => null
+                    };
+
+                    if (!$isFreePermissionRoute) {
+
+                        $menu = MenuModel::query()
+                            ->where('menu_english_name', $menuEnglishName)
+                            ->first();
+
+                        if (!$menu) {
+                            handleHttpErrorView::handle(403);
+                        }
+
+                        $menuId = (int) $menu->id;
+
+                        /*
+                         * بررسی دسترسی منو یا مجوز مستقیم عملیات
+                         */
+                        $hasMenuPermission = PermissionHelper::can(
+                            'menu',
+                            $menuId
+                        );
+
+                        $hasActionPermission = $permissionAction !== null
+                            && PermissionHelper::can(
+                                $permissionAction,
+                                $menuId
+                            );
+
+                        /*
+                         * اگر مجوز عملیات وجود دارد،
+                         * نداشتن مجوز منو مانع اجرای عملیات نمی‌شود.
+                         */
+                        if (!$hasMenuPermission && !$hasActionPermission) {
+                            handleHttpErrorView::handle(403);
+                        }
+
+                        /*
+                         * اگر مجوز منو وجود دارد ولی عملیات
+                         * نیازمند مجوز اختصاصی است، آن را بررسی کن.
+                         */
+                        if (
+                            $hasMenuPermission &&
+                            $permissionAction !== null &&
+                            !$hasActionPermission
+                        ) {
+                            handleHttpErrorView::handle(403);
+                        }
                     }
                 }
 
@@ -186,6 +460,10 @@ function dynamicRoute($router, string $controllerClass, ?array $customRoutes = n
                  * اجرای کنترلر
                  */
                 $controller = new $controllerClass();
+
+                if (!method_exists($controller, $route['action'])) {
+                    handleHttpErrorView::handle(404);
+                }
 
                 call_user_func_array(
                     [$controller, $route['action']],
@@ -195,8 +473,6 @@ function dynamicRoute($router, string $controllerClass, ?array $customRoutes = n
         );
     }
 }
-
-
 
 
 

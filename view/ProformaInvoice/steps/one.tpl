@@ -1,4 +1,3 @@
-
 <div class="card shadow stepsCard cc-invoice-step-card active"
      data-step="1"
      id="step_1"
@@ -96,7 +95,9 @@
                                    class="form-control"
                                    id="customer_company_title"
                                    readonly
-                                   value="{$customerCompany.national_ID|default:''} - {$customerCompany.company_name|default:''}"
+                                    {if $customerCompany|default:''}
+                                        value="{$customerCompany.national_ID|default:''} - {$customerCompany.company_name|default:''}"
+                                    {/if}
                                    placeholder="انتخاب نشده است">
                         </div>
 
@@ -144,35 +145,47 @@
                         {/for}
                     </select>
                 </div>
-
-                <!-- Sample Invoice -->
                 {if !$getData|default:''}
                     <div class="cc-invoice-sample-wrapper">
-
                         <div class="cc-invoice-sample-content">
-
                             <div class="cc-invoice-sample-icon">
                                 <i class="bx bx-package"></i>
                             </div>
-
                             <div class="cc-invoice-sample-info">
                                 <strong>ارسال نمونه</strong>
                                 <span>این پیش‌فاکتور مربوط به ارسال نمونه است</span>
                             </div>
-
                             <div class="cc-invoice-sample-switch">
                                 <input type="checkbox"
                                        value="1"
                                        class="custom-control-input"
                                        name="sample_invoice"
                                        id="sample_invoice">
-
                                 <label for="sample_invoice"></label>
                             </div>
-
                         </div>
                     </div>
                 {/if}
+                <div class="cc-invoice-sample-wrapper">
+                    <div class="cc-invoice-sample-content">
+                        <div class="cc-invoice-sample-icon">
+                            <i class="bx bxs-news"></i>
+                        </div>
+                        <div class="cc-invoice-sample-info">
+                            <strong>تمایل به صدور فاکتور</strong>
+                            <span>مشتری تمایل به دریافت و ثبت فاکتور دارد</span>
+                        </div>
+                        <div class="cc-invoice-sample-switch">
+                            <input type="checkbox"
+                                    {(($getData.need_factor|default:'' == 1)?'checked':'')}
+                                   value="1"
+                                   class="custom-control-input"
+                                   name="need_factor"
+                                   id="need_factor">
+                            <label for="need_factor"></label>
+                        </div>
+                    </div>
+                </div>
 
             </div>
         </div>

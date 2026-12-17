@@ -200,24 +200,25 @@ $(function () {
         showStep(steps[0]);
     }
 
+    const customerNationalCodeOrCompanyCheck = () => {
+        return $("#customerNationalCode").val() || $("#customer_company_title").val();
+    }
     // مرحله بعد
     $nextButton.on("click", function () {
-
+        if (!customerNationalCodeOrCompanyCheck()){
+            customAlert('warning','ابتدا شماره ملی یا شناسه ملی را وارد کنید')
+            return false;
+        }
         const currentStep = getActiveStep();
-
         let $step = $(`#step_${currentStep}`);
-
         if (!$step.formValidate()) {
             return;
         }
-
         const nextStep = steps[steps.indexOf(currentStep) + 1];
-
         if (nextStep !== undefined) {
             showStep(nextStep);
             summaryDataRead();
         }
-
     });
 
     // مرحله قبل
