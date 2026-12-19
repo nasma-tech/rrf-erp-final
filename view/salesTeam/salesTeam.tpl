@@ -37,7 +37,7 @@
                                             <td class="border">{$data->users->full_name}</td>
                                             <td class="border">
                                                 {$buttonHelper->customMainButton($data.id,[
-                                                    $buttonHelper->customButton('جزئیات','bxs-cog',"","",'viewDetail',[
+                                                    $buttonHelper->customButton('جزئیات','bxs-cog',"#","",'viewDetail',[
                                                         'data-id'=>$data['id'],
                                                         'data-label'=>{$data['label']}
                                                     ]),

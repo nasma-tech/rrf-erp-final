@@ -63,7 +63,7 @@
                                             </td>
                                             <td class="border">
                                                 {$buttonHelper->customMainButton($item.id,[
-                                                    $buttonHelper->customButton('پیگیری','bx-phone-call',"/CustomerContactInformation/contactDetail/{$item.id}")
+                                                $buttonHelper->customButton('پیگیری','bx-phone-call',"/CustomerContactInformation/contactDetail/{$item.id}")
                                                 ])}
                                             </td>
                                         </tr>

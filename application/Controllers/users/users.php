@@ -191,16 +191,17 @@ class users extends ControllerScheme
     {
         $get = UserModel::query()
             ->with([
-                'staffPermissionData'
+                'roleData'
             ])
             ->get();
-
+//        var_print($get->toArray());
+//        die();
         return array_map(function ($item) {
             return [
                 'id' => $item['id'],
                 'fullname' => $item['full_name'],
                 'avatar' => userHelper->getUserImage($item['id']),
-                'position' => (($item['staff_permission_data']) ? $item['staff_permission_data']['per_name'] : ' - '),
+                'position' => (($item['role_data']) ? $item['role_data']['title'] : ' - '),
             ];
         }, $get->toArray());
     }
