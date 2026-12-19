@@ -184,39 +184,101 @@ class ProformaInvoice extends ControllerScheme
         csrf->csrfValidate();
 
         $data = $this->requestArray();
+
         $this->checkRequired([
             'productList' => 'محصولات انتخاب نشده اند'
         ], $data);
 
+        $addProformaInvoice = $this->addMethod(
+            priceSuggestionId: $data['price_suggestion_id'],
+            contactId: $data['contact_id'],
+            contactProjectFollowupId: $data['contact_project_followup_id'],
+            deliveryDate: $data['delivery_date'],
+            brandId: $data['brand_id'],
+            countryId: $data['country_id'],
+            stateId: $data['state_id'],
+            cityId: $data['city_id'],
+            dayValidity: $data['day_validity'],
+            productList: $data['productList'],
+            paymentTerms: $data['payment_terms'],
+            bottomInvoiceText: $data['bottom_invoice_text'],
+            sampleInvoice: $data['sample_invoice'] ?? 0,
+            needFactor: $data['need_factor'] ?? 0,
+            companyId: !empty($data['customer_company_id']) ? $data['customer_company_id'] : null,
+            saleTeamId: $data['sale_team_id'] ?? null,
+            marketerId: $data['marketer_id'] ?? null,
+            marketerCommission: $data['marketer_commission'] ?? null,
+            chargesDeductionCheckBox: $data['chargesDeductionCheckBox'] ?? []
+        );
+
+        if ($addProformaInvoice) {
+            $this->successCallBack(
+                '/ProformaInvoice/main',
+                "پیشفاکتور با شماره {$addProformaInvoice->invoice_number} با موفقیت ثبت شد."
+            );
+        } else {
+            $this->failedCallBack(
+                "/ProformaInvoice/createProformaInvoice/{$data['price_suggestion_id']}",
+                'خطا در ثبت اطلاعات پیشفاکتور'
+            );
+        }
+    }
+
+    public function addMethod(
+        int|string            $priceSuggestionId,
+        int|string            $contactId,
+        int|string            $contactProjectFollowupId,
+        int|string|null       $deliveryDate,
+        int|string            $brandId,
+        int|string            $countryId,
+        int|string            $stateId,
+        int|string            $cityId,
+        int|string|null       $dayValidity,
+        array                 $productList,
+        string|null           $paymentTerms,
+        string|null           $bottomInvoiceText,
+        int|string            $sampleInvoice = 0,
+        int|string            $needFactor = 0,
+        int|string|null       $companyId = null,
+        int|string|null       $saleTeamId = null,
+        int|string|null       $marketerId = null,
+        int|float|string|null $marketerCommission = null,
+        array                 $chargesDeductionCheckBox = [],
+        int|string|null       $userId = null,
+        array|null            $temp_contract_data = null,
+        int|string|null       $created_at = null
+    ): ProformaInvoiceModel|false
+    {
+        if (is_null($userId)) {
+            $userId = userObject()->userId;
+        }
+
         $makeProformaInvoiceData = [
-            'sample_invoice' => $data['sample_invoice'] ?? 0,
-            'need_factor' => $data['need_factor'] ?? 0,
-            'price_suggestion_id' => $data['price_suggestion_id'],
-            'contact_id' => $data['contact_id'],
-            'company_id' => !empty($data['customer_company_id']) ? $data['customer_company_id'] : null,
-            'contact_project_followup_id' => $data['contact_project_followup_id'],
-            'delivery_date' => $data['delivery_date'],
-            'brand_id' => $data['brand_id'],
-            'sale_team_id' => $data['sale_team_id'] ?? null,
-            'country_id' => $data['country_id'],
-            'state_id' => $data['state_id'],
-            'city_id' => $data['city_id'],
-            'marketer_id' => $data['marketer_id'] ?? null,
-            'marketer_commission' => $data['marketer_commission'] ?? null,
-            'day_validity' => $data['day_validity'],
-            'day_validity_timestamp' => time() + ($data['day_validity'] * 86400),
-            'user_id' => userObject()->userId,
+            'sample_invoice' => $sampleInvoice,
+            'need_factor' => $needFactor,
+            'price_suggestion_id' => $priceSuggestionId,
+            'contact_id' => $contactId,
+            'company_id' => $companyId,
+            'contact_project_followup_id' => $contactProjectFollowupId,
+            'delivery_date' => $deliveryDate,
+            'brand_id' => $brandId,
+            'sale_team_id' => $saleTeamId,
+            'country_id' => $countryId,
+            'state_id' => $stateId,
+            'city_id' => $cityId,
+            'marketer_id' => $marketerId,
+            'marketer_commission' => $marketerCommission,
+            'day_validity' => $dayValidity,
+            'day_validity_timestamp' => time() + ($dayValidity * 86400),
+            'user_id' => $userId,
+            'old_contract_data' => json_encode($temp_contract_data, JSON_UNESCAPED_UNICODE),
+            'created_at' => $created_at
         ];
 
         $addProformaInvoice = ProformaInvoiceModel::query()->create($makeProformaInvoiceData);
 
         if (!$addProformaInvoice) {
-            $this->failedCallBack(
-                "/ProformaInvoice/createProformaInvoice/{$data['price_suggestion_id']}",
-                'خطا در ثبت پیشفاکتور'
-            );
-
-            return;
+            return false;
         }
 
         $addProformaInvoice->update([
@@ -230,7 +292,7 @@ class ProformaInvoice extends ControllerScheme
             ->first();
 
         $decodeChargesDeductions = json_decode(
-            $proformaInvoiceSettings->charges_deductions_order,
+            $proformaInvoiceSettings->charges_deductions_order ?? "[]",
             true
         );
 
@@ -245,7 +307,7 @@ class ProformaInvoice extends ControllerScheme
                 $chargesDeductionsInfo &&
                 in_array(
                     $chargesDeductionsInfo->identifier,
-                    $data['chargesDeductionCheckBox'] ?? []
+                    $chargesDeductionCheckBox
                 )
             ) {
                 $makeChargesDeductions[] = [
@@ -263,7 +325,7 @@ class ProformaInvoice extends ControllerScheme
         $invoice_net_sum = 0;
 
 
-        foreach ($data['productList'] as $item) {
+        foreach ($productList as $item) {
 
             /*
             |--------------------------------------------------------------------------
@@ -504,30 +566,21 @@ class ProformaInvoice extends ControllerScheme
 
             'invoice_sum_total' => $invoice_sum_total,
 
-            'payment_terms' => $data['payment_terms'],
+            'payment_terms' => $paymentTerms,
 
-            'bottom_invoice_text' => $data['bottom_invoice_text'],
+            'bottom_invoice_text' => $bottomInvoiceText,
         ];
 
         $addProformaInvoiceDetail = ProformaInvoiceDetailsModel::query()
             ->create($makeProformaInvoiceDetail);
 
         if ($addProformaInvoiceDetail) {
-
-            $this->successCallBack(
-                '/ProformaInvoice/main',
-                "پیشفاکتور با شماره {$addProformaInvoice->invoice_number} با موفقیت ثبت شد."
-            );
-
-        } else {
-
-            $this->failedCallBack(
-                "/ProformaInvoice/createProformaInvoice/{$data['price_suggestion_id']}",
-                'خطا در ثبت اطلاعات پیشفاکتور'
-            );
-
+            return $addProformaInvoice;
         }
+
+        return false;
     }
+
 
     private function invoiceLog($invoiceId): bool
     {
@@ -1748,7 +1801,7 @@ class ProformaInvoice extends ControllerScheme
                 ->select([
                     'id',
                     'invoice_number as invoiceNumber'
-                ])->where('contact_id',$contactId)->get()->toArray()
+                ])->where('contact_id', $contactId)->get()->toArray()
         );
     }
 
