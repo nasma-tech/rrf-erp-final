@@ -85,10 +85,15 @@ class PaymentManagement extends ControllerScheme
 
     public function viewIndex($id): void
     {
+        $getData = PaymentManagementModel::query()->find($id);
+        if ($getData->payment_method_id == 1){
+            //در صورتی که چک باشد به این صفحه ریدایرکت میشود
+            redirect("/ChequeManagement/viewIndex/$getData->cheque_management_id");
+        }
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
-        view->setModel(PaymentManagementModel::query()->find($id));
+        view->setModel($getData);
         $cartable = new Cartable(new PaymentManagementModel(),$id);
         view->ui([
             //'js/PaymentManagement/edit-PaymentManagement'

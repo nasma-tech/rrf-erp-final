@@ -36,7 +36,7 @@ class PaymentAllocation extends ControllerScheme
         ],
             ['vendors/css/tables/datatable/datatables.min'],
             [
-                'list'=>PaymentAllocationModel::query()->get()
+                'list' => PaymentAllocationModel::query()->get()
             ])->display('PaymentAllocation/PaymentAllocation.tpl');
     }
 
@@ -77,14 +77,14 @@ class PaymentAllocation extends ControllerScheme
         view->setModel($getData);
         view->ui([
             'js/PaymentAllocation/view-PaymentAllocation'
-        ], [], [
-            'getActivityLogView' => $cartable->getActivityLogView(),
+        ], [
+            'css/PaymentAllocation/view-PaymentAllocation'
+        ], [
+            'cartable' => $cartable,
         ])->display('PaymentAllocation/view-PaymentAllocation.tpl');
     }
 
-    /**
-     * @throws \Exception
-     */
+
     public function submitPaymentAllocation(): void
     {
         csrf->csrfValidate();
@@ -104,9 +104,9 @@ class PaymentAllocation extends ControllerScheme
                 'user_id' => userObject()->userId
             ]);
             if ($add) {
-//                $cartable = new Cartable(new PaymentAllocationModel(), $add->id);
-//                $cartable->attachSchemaToCartable(2);
-//                $cartable->submitCartable();
+                $cartable = new Cartable(new PaymentAllocationModel(), $add->id);
+                $cartable->attachSchemaToCartable(2);
+                $cartable->submitCartable();
 
                 echo json_encode([
                     'status' => true,
@@ -131,7 +131,7 @@ class PaymentAllocation extends ControllerScheme
 
     public function allocationPaymentInPaymentManagement(): void
     {
-        
+
         csrf->csrfValidate();
         $data = $this->requestArray();
         $this->checkRequired([

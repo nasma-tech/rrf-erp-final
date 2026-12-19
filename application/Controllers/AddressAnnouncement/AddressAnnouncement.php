@@ -5,6 +5,7 @@ namespace App\Controllers\AddressAnnouncement;
 use App\Controllers\scheme\ControllerScheme;
 use App\Models\AddressAnnouncementModel\AddressAnnouncementModel;
 use App\Models\ProductExitPartsModel\ProductExitPartsModel;
+use Packages\Cartable\Cartable;
 
 class AddressAnnouncement extends ControllerScheme
 {
@@ -69,9 +70,22 @@ class AddressAnnouncement extends ControllerScheme
         ])->display('AddressAnnouncement/edit-AddressAnnouncement.tpl');
     }
 
+    public function viewIndex($id): void
+    {
+        $cartable = new Cartable(new AddressAnnouncementModel(), $id);
+        view->setPageTitle(self::pluralName);
+        view->setSingleName(self::singleName);
+        view->setPluralName(self::pluralName);
+        view->setModel($this->defaultModel::query()->find($id));
+        view->ui([
+            //'js/AddressAnnouncement/edit-AddressAnnouncement'
+        ], [], [
+            'cartable'=>$cartable
+        ])->display('AddressAnnouncement/view-AddressAnnouncement.tpl');
+    }
+
     public function add(): void
     {
-        
         csrf->csrfValidate();
         $data = $this->requestArray();
         try {
@@ -96,6 +110,9 @@ class AddressAnnouncement extends ControllerScheme
                     'address_file' => fileHelper->fileUpload('AddressAnnouncement', 'address_file', $add->id)
                 ]);
             }
+            $cartable = new Cartable(new AddressAnnouncementModel(), $add->id);
+            $cartable->attachSchemaToCartable(3);
+            $cartable->submitCartable();
             $this->successCallBack("/ProformaInvoice/process/{$data['proforma_invoice_id']}", 'اعلام آدرس با موفقیت انجام شد');
         } catch (\Exception $exception) {
             $this->failedCallBack("/ProformaInvoice/process/{$data['proforma_invoice_id']}", 'اعلام آدرس با خطا مواجه شد');
