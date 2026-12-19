@@ -99,14 +99,13 @@ class ContactProjects extends ControllerScheme
         $customerContact = new CustomerContactInformation();
         $this->checkRequired([
             'payment_type' => 'نوع پرداخت',
-            'purchase_type' => 'نوع خرید',
             'industry_type_id' => 'نوع صنعت',
         ], $data);
         $makeData = [
             'contact_id' => $data['contact_id'],
             'project_code' => $customerContact->createProjectCode($data['contact_id']),
             'payment_type' => $data['payment_type'],
-            'purchase_type' => $data['purchase_type'],
+            'purchase_type' => $data['purchase_type'] ?? 1,
             'industry_type_id' => $data['industry_type_id'],
             'user_id' => userObject()->userId,
         ];
