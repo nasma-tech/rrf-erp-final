@@ -182,11 +182,19 @@ class PriceSuggestion extends ControllerScheme
         string               $description,
         array                $productList,
         int|string|null      $userId = null,
+        int|string|null      $timestamp = null,
+        string|null          $createdAt = null
 
     ): bool
     {
         if (is_null($userId)) {
             $userId = userObject()->userId;
+        }
+        if (is_null($timestamp)) {
+            $timestamp = time();
+        }
+        if (is_null($createdAt)) {
+            $createdAt = date('Y-m-d H:i:s');
         }
         $makeData = [
             'contact_id' => $contactProjectData->contactData->id,
@@ -200,8 +208,10 @@ class PriceSuggestion extends ControllerScheme
             'marketer_id' => $marketerId,
             'description' => $description,
             'day_validity' => $dayValidity,
-            'day_validity_timestamp' => time() + $dayValidity * 86400,
-            'user_id' => $userId
+            'day_validity_timestamp' => $timestamp + $dayValidity * 86400,
+            'user_id' => $userId,
+            'created_at' => $createdAt,
+            'updated_at' => $createdAt,
         ];
         $addPriceSuggestion = PriceSuggestionModel::query()->create($makeData);
         if ($addPriceSuggestion) {
@@ -228,6 +238,8 @@ class PriceSuggestion extends ControllerScheme
                     'discount_amount' => numberNormalizer->removePriceSeparator($item['discount_amount']),
                     'total_unit_price' => numberNormalizer->removePriceSeparator($item['unit_price_after_discount']),
                     'total_product_price' => numberNormalizer->removePriceSeparator($item['product_amount']) * (numberNormalizer->removePriceSeparator($item['unit_price_after_discount'])),
+                    'created_at' => $createdAt,
+                    'updated_at' => $createdAt,
                 ];
                 PriceSuggestionProductModel::query()->create($makeProduct);
             }
