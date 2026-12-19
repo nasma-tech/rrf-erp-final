@@ -458,6 +458,7 @@ class Products extends ControllerScheme
                             'id' => $child->id,
                             'label' => $child->label,
                             'unit_id' => $child->unit_id,
+                            'unit_label' => $child->measurementUnit?->label,
                             'convert_ratio' => $child->convert_ratio,
                         ];
                     })->values(),
