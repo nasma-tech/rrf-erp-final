@@ -215,10 +215,9 @@ $(function () {
     `;
 
         (product.children || []).forEach(child => {
-
             options += `
             <option value="${escapeHtml(child.id)}"
-                    data-unit-name="${escapeHtml(child.label)}"
+                    data-unit-name="${escapeHtml(child.unit_label)}"
                     data-ratio="${escapeHtml(child.convert_ratio)}">
                 ${escapeHtml(child.label)}
             </option>
