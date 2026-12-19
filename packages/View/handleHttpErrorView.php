@@ -2,6 +2,8 @@
 
 namespace Packages\View;
 
+use Throwable;
+use Whoops\Run;
 use JetBrains\PhpStorm\NoReturn;
 
 class handleHttpErrorView
@@ -14,15 +16,37 @@ class handleHttpErrorView
         500 => 'templates/500.tpl',
     ];
 
-    #[NoReturn]
-    public static function handle(int $code, array|string $errorText = []): void
+    private static ?Run $whoops = null;
+
+    public static function setWhoops(Run $whoops): void
     {
+        self::$whoops = $whoops;
+    }
+
+    #[NoReturn]
+    public static function handle(
+        int          $code,
+        array|string $errorText = [],
+        ?Throwable   $exception = null
+    ): void
+    {
+        if (($_ENV['APP_DEBUG'] ?? null) && self::$whoops !== null) {
+            if ($exception !== null) {
+                self::$whoops->handleException($exception);
+                exit;
+            }
+
+            throw new \RuntimeException(
+                is_array($errorText) ? json_encode($errorText) : $errorText,
+                $code
+            );
+        }
+
         $isAjax = !empty($_SERVER['HTTP_X_REQUESTED_WITH'])
             && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) === 'xmlhttprequest';
 
         if ($isAjax) {
             http_response_code($code);
-
             header('Content-Type: application/json; charset=utf-8');
 
             echo json_encode([

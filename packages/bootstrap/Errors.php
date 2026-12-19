@@ -5,6 +5,7 @@ use Whoops\Run;
 use Whoops\Handler\PrettyPageHandler;
 
 $whoops = new Run();
+handleHttpErrorView::setWhoops($whoops);
 $handler = new PrettyPageHandler();
 foreach (array_keys($_ENV) as $item) {
     $handler->blacklist('_ENV', $item);
