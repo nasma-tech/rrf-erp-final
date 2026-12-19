@@ -80,17 +80,37 @@ class SaleContracts extends ControllerScheme
 
     public function convertToContract(): void
     {
-        $invoiceId = $this->requestArray()['invoiceId'];
+        //need csrf
+        $needle = [
+            'invoiceId'
+        ];
+        if (validator->validateRequestsData($needle)) {
+            $invoiceId = $this->requestArray()['invoiceId'];
+            if ($this->convertToContractMethod($invoiceId))
+                echo 'convertSuccess';
+            else
+                echo 'convertFailed';
+        }
+    }
+
+    public function convertToContractMethod(
+        int         $invoiceId,
+        string|null $timestamp = null,
+        int|null    $userId = null
+    ): bool
+    {
+        if (is_null($timestamp)) {
+            $timestamp = time();
+        }
+        if (is_null($userId)) {
+            $userId = userObject()->userId;
+        }
         $makeData = [
             'proforma_invoice_id' => $invoiceId,
-            'convert_to_contract' => time(),
-            'user_id' => userObject()->userId,
+            'convert_to_contract' => $timestamp,
+            'user_id' => $userId,
         ];
-        $contract = SaleContractsModel::query()->create($makeData);
-        if ($contract)
-            echo 'convertSuccess';
-        else
-            echo 'convertFailed';
+        return SaleContractsModel::query()->create($makeData)->save();
     }
 
     public function closeContract(): void
@@ -112,20 +132,20 @@ class SaleContracts extends ControllerScheme
                             $row->productExitPartItem->exit_amount;
                     }
                 }
-                $discrepancyList=[];
+                $discrepancyList = [];
                 foreach ($products['contract'] as $productInvoiceId => $contractAmount) {
                     $allocationAmount = $products['exit'][$productInvoiceId] ?? 0;
                     if ((float)$contractAmount !== (float)$allocationAmount) {
                         $discrepancy = false;
                         $discrepancyList[] = [
-                            'productInvoiceId'=>$productInvoiceId,
-                            'contractAmount'=>$contractAmount,
-                            'exitAmount'=>$allocationAmount,
+                            'productInvoiceId' => $productInvoiceId,
+                            'contractAmount' => $contractAmount,
+                            'exitAmount' => $allocationAmount,
                         ];
                     }
                 }
             }
-            if (!$discrepancy){
+            if (!$discrepancy) {
                 Response::error('به دلیل بالانس نبودن مقدار قرارداد و خروج امکان بستن قرارداد وجود ندارد ابتدا موارد را چک کنید');
             }
             $makeData = [
