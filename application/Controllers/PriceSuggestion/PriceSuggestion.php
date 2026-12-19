@@ -179,7 +179,7 @@ class PriceSuggestion extends ControllerScheme
         int|string           $cityId,
         int|string|null      $marketerId,
         int|string|null      $dayValidity,
-        int|string           $description,
+        string               $description,
         array                $productList,
         int|string|null      $userId = null,
 
