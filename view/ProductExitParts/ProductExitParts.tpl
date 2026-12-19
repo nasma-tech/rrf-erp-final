@@ -179,31 +179,10 @@
                                                 {/if}
                                             </td>
                                             <td>
-                                                <div class="dropdown erp-table-dropdown">
-
-                                                    <button type="button"
-                                                            class="erp-action-trigger"
-                                                            data-toggle="dropdown"
-                                                            aria-haspopup="true"
-                                                            aria-expanded="false">
-                                                        <i class="bx bx-dots-vertical-rounded"></i>
-                                                    </button>
-
-                                                    <div class="dropdown-menu dropdown-menu-right erp-action-menu">
-                                                        <a class="dropdown-item" href="#">
-                                                            <i class="bx bx-show"></i>
-                                                            مشاهده جزئیات
-                                                        </a>
-                                                        <div class="dropdown-divider"></div>
-                                                        <a class="dropdown-item"
-                                                           target="_blank"
-                                                           href="/ProformaInvoice/process/{$item.proforma_invoice_id}">
-                                                            <i class="bx bx-git-branch"></i>
-                                                            مشاهده فرایند
-                                                        </a>
-
-                                                    </div>
-                                                </div>
+                                                {$buttonHelper->customMainButton($item.id,[
+                                                    $buttonHelper->customButton('جزئیات','bx-show','#'),
+                                                    $buttonHelper->customButton('فرایند','bx-git-branch',"/ProformaInvoice/process/{$item.proforma_invoice_id}")
+                                                ])}
                                             </td>
 
                                         </tr>
@@ -342,35 +321,11 @@
                                             </td>
 
                                             <td>
-                                                <div class="dropdown erp-table-dropdown">
-                                                    <button type="button"
-                                                            class="erp-action-trigger"
-                                                            data-toggle="dropdown"
-                                                            aria-haspopup="true"
-                                                            aria-expanded="false">
-                                                        <i class="bx bx-dots-vertical-rounded"></i>
-                                                    </button>
-
-                                                    <div class="dropdown-menu dropdown-menu-right erp-action-menu">
-
-                                                        <a class="dropdown-item" href="#">
-                                                            <i class="bx bx-show"></i>
-                                                            مشاهده جزئیات
-                                                        </a>
-
-                                                        <div class="dropdown-divider"></div>
-
-                                                        <a class="dropdown-item"
-                                                           target="_blank"
-                                                           href="/ProformaInvoice/process/{$item.proforma_invoice_id}">
-                                                            <i class="bx bx-git-branch"></i>
-                                                            مشاهده فرایند
-                                                        </a>
-
-                                                    </div>
-                                                </div>
+                                                {$buttonHelper->customMainButton($item.id,[
+                                                $buttonHelper->customButton('جزئیات','bx-show','#'),
+                                                $buttonHelper->customButton('فرایند','bx-git-branch',"/ProformaInvoice/process/{$item.proforma_invoice_id}")
+                                                ])}
                                             </td>
-
                                         </tr>
                                         {foreachelse}
                                         <tr>

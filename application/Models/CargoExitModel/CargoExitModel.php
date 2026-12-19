@@ -21,6 +21,12 @@ class CargoExitModel extends Model
     protected $fillable = [
         'address_announcement_id',
         'exit_status',
+        'cartable_definition_id',
+        'schema_work_group',
+        'cartable_circulation',
+        'process_status',
+        'process_log',
+        'change_schema_log',
         'user_id',
         'updated_at',
         'deleted_at'

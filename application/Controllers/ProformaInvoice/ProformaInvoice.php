@@ -1228,6 +1228,7 @@ class ProformaInvoice extends ControllerScheme
                 ),
                 [
                     'vendors/css/tables/datatable/datatables.min',
+                    'css/ProformaInvoice/sectionsProcess/salesProcess-sectionsProcess',
                     'css/ProformaInvoice/process/mainProcess',
                     'css/ProformaInvoice/process/summaryProcess',
                     'css/ProformaInvoice/process/financialProcess',

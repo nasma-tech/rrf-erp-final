@@ -182,34 +182,10 @@
                                                 {/if}
                                             </td>
                                             <td>
-                                                <div class="dropdown erp-table-dropdown">
-
-                                                    <button type="button"
-                                                            class="erp-action-trigger"
-                                                            data-toggle="dropdown"
-                                                            aria-haspopup="true"
-                                                            aria-expanded="false">
-                                                        <i class="bx bx-dots-vertical-rounded"></i>
-                                                    </button>
-
-                                                    <div class="dropdown-menu dropdown-menu-right erp-action-menu">
-
-                                                        <a class="dropdown-item" href="#">
-                                                            <i class="bx bx-show"></i>
-                                                            مشاهده جزئیات
-                                                        </a>
-
-                                                        <div class="dropdown-divider"></div>
-
-                                                        <a class="dropdown-item"
-                                                           target="_blank"
-                                                           href="/ProformaInvoice/process/{$item.proforma_invoice_id}">
-                                                            <i class="bx bx-git-branch"></i>
-                                                            مشاهده فرایند
-                                                        </a>
-
-                                                    </div>
-                                                </div>
+                                                {$buttonHelper->customMainButton($item.id,[
+                                                    $buttonHelper->customButton('جزئیات','bx-show','#'),
+                                                    $buttonHelper->customButton('فرایند','bx-git-branch',"/ProformaInvoice/process/{$item.proforma_invoice_id}")
+                                                ])}
                                             </td>
 
                                         </tr>
@@ -337,12 +313,12 @@
                                             </td>
 
                                             <td>
-                                                {if $item.exit_status == 0}
+                                                {if $item.status == 0}
                                                     <span class="erp-status-badge erp-status-warning">
                                                         <span class="erp-status-dot"></span>
                                                                                 در انتظار تایید
                                                     </span>
-                                                {elseif $item.exit_status == 1}
+                                                {elseif $item.status == 1}
                                                     <span class="erp-status-badge erp-status-success">
                                                         <span class="erp-status-dot"></span>
                                                                                 تایید شده
@@ -351,34 +327,10 @@
                                             </td>
 
                                             <td>
-                                                <div class="dropdown erp-table-dropdown">
-
-                                                    <button type="button"
-                                                            class="erp-action-trigger"
-                                                            data-toggle="dropdown"
-                                                            aria-haspopup="true"
-                                                            aria-expanded="false">
-                                                        <i class="bx bx-dots-vertical-rounded"></i>
-                                                    </button>
-
-                                                    <div class="dropdown-menu dropdown-menu-right erp-action-menu">
-
-                                                        <a class="dropdown-item" href="#">
-                                                            <i class="bx bx-show"></i>
-                                                            مشاهده جزئیات
-                                                        </a>
-
-                                                        <div class="dropdown-divider"></div>
-
-                                                        <a class="dropdown-item"
-                                                           target="_blank"
-                                                           href="/ProformaInvoice/process/{$item.productPartExit.proforma_invoice_id}">
-                                                            <i class="bx bx-git-branch"></i>
-                                                            مشاهده فرایند
-                                                        </a>
-
-                                                    </div>
-                                                </div>
+                                                {$buttonHelper->customMainButton($item.id,[
+                                                    $buttonHelper->customButton('جزئیات','bx-show',"/AddressAnnouncement/viewIndex/{$item.id}"),
+                                                    $buttonHelper->customButton('فرایند','bx-git-branch',"/ProformaInvoice/process/{$item.productPartExit.proforma_invoice_id}")
+                                                ])}
                                             </td>
 
                                         </tr>

@@ -8,7 +8,9 @@ use App\Models\ChequeManagementDestinationBankModel\ChequeManagementDestinationB
 use App\Models\ChequeManagementLogModel\ChequeManagementLogModel;
 use App\Models\ChequeManagementModel\ChequeManagementModel;
 use App\Models\ChequeManagementStatusModel\ChequeManagementStatusModel;
+use App\Models\PaymentManagementModel\PaymentManagementModel;
 use Illuminate\Support\Facades\DB;
+use Packages\Cartable\Cartable;
 
 class ChequeManagement extends ControllerScheme
 {
@@ -58,6 +60,7 @@ class ChequeManagement extends ControllerScheme
     public function viewIndex($id): void
     {
         $checkStatus = ChequeManagementStatusModel::query()->orderByDesc('id')->where('cheque_management_id', $id)->first();
+        $getData = $this->defaultModel::query()->find($id);
         $statusView = [
             [
                 'value' => 'collected',
@@ -81,15 +84,17 @@ class ChequeManagement extends ControllerScheme
                 'checked' => ($checkStatus && $checkStatus->cheque_status === 'transferred')
             ]
         ];
+        $cartable = new Cartable(new PaymentManagementModel(),$getData->paymentManagement->id);
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
-        view->setModel($this->defaultModel::query()->find($id));
+        view->setModel($getData);
         view->ui([
             'js/ChequeManagement/view-ChequeManagement'
         ], [
             'css/ChequeManagement/view-ChequeManagement'
         ], [
+            'cartable'=>$cartable,
             'statusData' => $checkStatus,
             'optionsStatus' => $statusView,
             'bankAccount' => BankAccountModel::query()->where('bank_status', 1)->get(),

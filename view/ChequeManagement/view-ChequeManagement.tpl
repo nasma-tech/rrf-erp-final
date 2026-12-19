@@ -14,7 +14,9 @@
                     </div>
                 </div>
             </div>
-
+            <div class="col-md-12" style="margin-top: 3px">
+                {$cartable->getActivityLogView()}
+            </div>
             <div class="col-lg-8">
 
                 {* Cheque Information *}

@@ -150,15 +150,12 @@ class CartableManagement extends ControllerScheme
             $getCartableCirculationLog = $cartable->getCartableCirculationLog();
 
             $lastLog = $getCartableCirculationLog['lastLog'] ?? [];
-
-            if ($lastLog['userId'] === userObject()->userId) {
-
+            if ($lastLog['userId'] == userObject()->userId) {
                 $status = match ($action) {
                     "approve" => boolval($cartable->confirmCartable($description)),
                     'reject' => boolval($cartable->unConfirmCartable($description)),
                     default => throw new \Exception('action not found'),
                 };
-
                 if ($status) {
                     $output = $this->successOutput('عملیات با موفقیت انجام شد');
                 }
