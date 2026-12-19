@@ -241,6 +241,9 @@ function var_print($value): void
 //}
 
 
+/**
+ * @throws Exception
+ */
 function dynamicRoute($router, string $controllerClass, ?array $customRoutes = null): void
 {
     if (!class_exists($controllerClass)) {
@@ -407,7 +410,6 @@ function dynamicRoute($router, string $controllerClass, ?array $customRoutes = n
                         str_starts_with($action, 'delete') => 'delete',
                         default => null
                     };
-
                     if (!$isFreePermissionRoute) {
 
                         $menu = MenuModel::query()
@@ -418,7 +420,7 @@ function dynamicRoute($router, string $controllerClass, ?array $customRoutes = n
                             handleHttpErrorView::handle(403);
                         }
 
-                        $menuId = (int) $menu->id;
+                        $menuId = (int)$menu->id;
 
                         /*
                          * بررسی دسترسی منو یا مجوز مستقیم عملیات
@@ -473,7 +475,6 @@ function dynamicRoute($router, string $controllerClass, ?array $customRoutes = n
         );
     }
 }
-
 
 
 function isAjaxRequest(): bool
