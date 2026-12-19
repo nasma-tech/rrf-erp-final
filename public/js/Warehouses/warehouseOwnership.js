@@ -15,9 +15,18 @@ $(function () {
     })
 
     $("#showDocument").on('click', function () {
+        let data = $(this).data('text')
+        let id = $(this).data('id')
+        if (data) {
+            Swal.fire({
+                width: '90vw', padding: '10px', html: `
+        <embed src="/Storage/owner_document/${id}/${data}" style="width:100%; height:80vh;">`,
+                confirmButtonText: "بستن", didClose: () => URL.revokeObjectURL(fileUrl)
+            });
+        }
         if (!validateDocument("#owner_document")) return;
         const file = $("#owner_document")[0].files[0];
-        if (!file) return;
+        if (!file && $data) return;
         const fileUrl = URL.createObjectURL(file);
         Swal.fire({
             width: '90vw', padding: '10px', html: `
