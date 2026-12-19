@@ -172,7 +172,6 @@
 
                 </div>
             </div>
-
         </div>
 
         {if $smarty.session.roleId|in_array:$allowShowDashboardRoles}
