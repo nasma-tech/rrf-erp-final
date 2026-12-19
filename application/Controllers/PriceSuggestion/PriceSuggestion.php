@@ -28,7 +28,7 @@ class PriceSuggestion extends ControllerScheme
     public function main(): void
     {
         $query = PriceSuggestionModel::query();
-        $query = dataVisibility()->apply($query,'PriceSuggestion','user_id')->get();
+        $query = dataVisibility()->apply($query, 'PriceSuggestion', 'user_id')->get();
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
@@ -47,7 +47,7 @@ class PriceSuggestion extends ControllerScheme
         ],
             ['vendors/css/tables/datatable/datatables.min'],
             [
-                'list'=>$query
+                'list' => $query
             ])->display('PriceSuggestion/PriceSuggestion.tpl');
     }
 
@@ -131,35 +131,84 @@ class PriceSuggestion extends ControllerScheme
     public function addPriceSuggestion($projectId, $followUpId): void
     {
         csrf->csrfValidate();
+
         $data = $this->requestArray();
+
         $this->checkRequired([
             'productList' => 'محصولات انتخاب نشده است',
         ], $data);
+
         $contactProjectData = ContactProjectsModel::query()
             ->with([
                 'contactData'
             ])->find($projectId);
+
+        if (!$contactProjectData || !$contactProjectData->contactData) {
+            $this->failedCallBack("/PriceSuggestion/createPriceSuggestion/{$projectId}/{$followUpId}", 'پروژه یا مخاطب موردنظر یافت نشد');
+            return;
+        }
+
+        $add = $this->addPriceSuggestionMethod(
+            contactProjectData: $contactProjectData,
+            followUpId: $followUpId,
+            brandId: $data['brand_id'] ?? null,
+            saleTeamId: $data['sale_team_id'] ?? null,
+            countryId: $data['country_id'],
+            stateId: $data['state_id'],
+            cityId: $data['city_id'],
+            marketerId: $data['marketer_id'] ?? null,
+            dayValidity: $data['day_validity'],
+            description: $data['description'] ?? '',
+            productList: $data['productList']
+        );
+
+        if ($add) {
+            $this->successCallBack("/ContactProjects/ContactProjectDetail/{$projectId}", 'پیشنهاد قیمت با موفقیت ثبت شد');
+        } else {
+            $this->failedCallBack("/PriceSuggestion/createPriceSuggestion/{$projectId}/{$followUpId}", 'خطا در ثبت پیشنهاد قیمت');
+        }
+    }
+
+    public function addPriceSuggestionMethod(
+        ContactProjectsModel $contactProjectData,
+        int|string           $followUpId,
+        int|string|null      $brandId,
+        int|string|null      $saleTeamId,
+        int|string           $countryId,
+        int|string           $stateId,
+        int|string           $cityId,
+        int|string|null      $marketerId,
+        int|string|null      $dayValidity,
+        int|string           $description,
+        array                $productList,
+        int|string|null      $userId = null,
+
+    ): bool
+    {
+        if (is_null($userId)) {
+            $userId = userObject()->userId;
+        }
         $makeData = [
             'contact_id' => $contactProjectData->contactData->id,
-            'contact_project_id' => $projectId,
+            'contact_project_id' => $contactProjectData->id,
             'contact_project_followup_id' => $followUpId,
-            'brand_id' => $data['brand_id'] ?? null,
-            'sale_team_id' => $data['sale_team_id'] ?? null,
-            'country_id' => $data['country_id'],
-            'state_id' => $data['state_id'],
-            'city_id' => $data['city_id'],
-            'marketer_id' => $data['marketer_id'] ?? null,
-            'description' => $data['description'],
-            'day_validity' => $data['day_validity'],
-            'day_validity_timestamp' => time() + $data['day_validity'] * 86400,
-            'user_id' => userObject()->userId
+            'brand_id' => $brandId,
+            'sale_team_id' => $saleTeamId,
+            'country_id' => $countryId,
+            'state_id' => $stateId,
+            'city_id' => $cityId,
+            'marketer_id' => $marketerId,
+            'description' => $description,
+            'day_validity' => $dayValidity,
+            'day_validity_timestamp' => time() + $dayValidity * 86400,
+            'user_id' => $userId
         ];
         $addPriceSuggestion = PriceSuggestionModel::query()->create($makeData);
         if ($addPriceSuggestion) {
             $addPriceSuggestion->update([
                 'price_suggestion_number' => $this->makePriceSuggestionNumber($addPriceSuggestion->id)
             ]);
-            foreach ($data['productList'] as $item) {
+            foreach ($productList as $item) {
                 $unitDiscount = 0;
                 if ($item['discount_type'] == 'percentage') {
                     $unitDiscount = (numberNormalizer->removePriceSeparator($item['discount_unit_amount']) * numberNormalizer->removePriceSeparator($item['product_unit_price']) / 100);
@@ -182,11 +231,9 @@ class PriceSuggestion extends ControllerScheme
                 ];
                 PriceSuggestionProductModel::query()->create($makeProduct);
             }
-            $this->successCallBack("/ContactProjects/ContactProjectDetail/{$projectId}", 'پیشنهاد قیمت با موفقیت ثبت شد');
-        } else {
-            $this->failedCallBack("/PriceSuggestion/createPriceSuggestion/{$projectId}/{$followUpId}", 'خطا در ثبت پیشنهاد قیمت');
+            return true;
         }
-
+        return false;
     }
 
 
