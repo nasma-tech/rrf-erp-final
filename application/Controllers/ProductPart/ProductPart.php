@@ -13,8 +13,17 @@ class ProductPart extends ControllerScheme
     const string pluralName = 'تخصیص پارت';
     protected string $defaultModel = ProductPartModel::class;
 
-    public function main()
+    public function main(): void
     {
+        $notAllocated = SaleContractsModel::query();
+        $notAllocated = dataVisibility()->apply($notAllocated, 'SaleContracts', 'user_id');
+        $notAllocated = $notAllocated->whereHas('proformaInvoice')
+            ->whereDoesntHave('proformaInvoice.productPart')
+            ->whereDoesntHave('contractStatus')
+            ->get();
+        $allocated = ProductPartModel::query();
+        $allocated = dataVisibility()->apply($allocated,'productParts','user_id');
+        $allocated = $allocated->get();
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
@@ -36,12 +45,8 @@ class ProductPart extends ControllerScheme
                 'css/ProductPart/ProductPart'
             ],
             [
-                'notAllocated'=>SaleContractsModel::query()
-                    ->whereHas('proformaInvoice')
-                    ->whereDoesntHave('proformaInvoice.productPart')
-                    ->whereDoesntHave('contractStatus')
-                    ->get(),
-                'allocated' => ProductPartModel::query()->get()
+                'notAllocated' => $notAllocated,
+                'allocated' => $allocated
             ])->display('ProductPart/ProductPart.tpl');
     }
 

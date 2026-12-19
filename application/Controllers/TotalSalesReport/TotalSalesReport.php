@@ -48,7 +48,8 @@ class TotalSalesReport extends ControllerScheme
     {
         $startDate = date("Y-m-d", dateTimeHelper->getFirstDayOfMonth($data['firstMonth'], $data['year']));
         $endDate = date("Y-m-d", dateTimeHelper->getLastDayOfMonth($data['secondMonth'], $data['year']));
-        $get = SaleContractsModel::query()
+        $get = SaleContractsModel::query();
+        $get = dataVisibility()->apply($get,'SaleContracts','user_id')
             ->whereHas('proformaInvoice', function ($query) {
                 $query->where('sample_invoice', 0);
             })

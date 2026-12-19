@@ -15,6 +15,8 @@ class Officialinvoices extends ControllerScheme
 
     public function main(): void
     {
+        $query = ProductExitPartItemsModel::query();
+        $query = dataVisibility()->apply($query,'ProductExitPartItems','user_id')->orderByDesc('id')->get();
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
@@ -33,7 +35,7 @@ class Officialinvoices extends ControllerScheme
         ],
             ['vendors/css/tables/datatable/datatables.min'],
             [
-                'exitPartItems'=>ProductExitPartItemsModel::query()->get()
+                'exitPartItems'=>$query
             ])->display('Officialinvoices/Officialinvoices.tpl');
     }
 }

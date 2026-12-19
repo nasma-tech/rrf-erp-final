@@ -585,16 +585,13 @@ class salesTeam extends ControllerScheme
 
     public function getTeamData(?int $teamId = null, bool $asArray = false)
     {
-        $query = salesTeamProductsModel::query();
-
+        $query = SalesTeamModel::query();
         if ($teamId) {
             $query->where('id', $teamId);
         }
-
         if ($asArray) {
             return $query->get()->toArray();
         }
-
         return $query->get();
     }
 
@@ -608,9 +605,9 @@ class salesTeam extends ControllerScheme
         }
 
         $getAllTeams = $this->getTeamData($teamId);
+        var_print($getAllTeams);
 
         foreach ($getAllTeams as $team) {
-
             $teamData = json_decode($team->team_data_json, true);
 
             if (empty($teamData) || !is_array($teamData)) {

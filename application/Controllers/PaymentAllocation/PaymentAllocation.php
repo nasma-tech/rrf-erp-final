@@ -17,6 +17,8 @@ class PaymentAllocation extends ControllerScheme
 
     public function main(): void
     {
+        $query = PaymentAllocationModel::query();
+        $query = dataVisibility()->apply($query,'PaymentAllocation','user_id')->orderByDesc('id')->get();
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
@@ -36,7 +38,7 @@ class PaymentAllocation extends ControllerScheme
         ],
             ['vendors/css/tables/datatable/datatables.min'],
             [
-                'list' => PaymentAllocationModel::query()->get()
+                'list' => $query
             ])->display('PaymentAllocation/PaymentAllocation.tpl');
     }
 

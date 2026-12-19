@@ -25,12 +25,13 @@ class PriceSuggestion extends ControllerScheme
     const string pluralName = 'پیشنهادات قیمت';
     protected string $defaultModel = PriceSuggestionModel::class;
 
-    public function main()
+    public function main(): void
     {
+        $query = PriceSuggestionModel::query();
+        $query = dataVisibility()->apply($query,'PriceSuggestion','user_id')->get();
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
-        view->setModel($this->defaultModel::all());
         view->ui([
             'vendors/js/tables/datatable/datatables.min',
             'vendors/js/tables/datatable/dataTables.bootstrap4.min',
@@ -46,7 +47,7 @@ class PriceSuggestion extends ControllerScheme
         ],
             ['vendors/css/tables/datatable/datatables.min'],
             [
-                //vars
+                'list'=>$query
             ])->display('PriceSuggestion/PriceSuggestion.tpl');
     }
 
