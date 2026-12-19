@@ -55,7 +55,8 @@ class CargoExit extends ControllerScheme
         view->ui([
             //'js/CargoExit/add-CargoExit'
         ], [],
-            [//vars
+            [
+                //vars
             ]
         )->display('CargoExit/add-CargoExit.tpl');
     }
@@ -66,12 +67,30 @@ class CargoExit extends ControllerScheme
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
         //name this model
-        view->setModel();
+        view->setModel(AddressAnnouncementModel::query()->find($id));
         view->ui([
-            //'js/CargoExit/edit-CargoExit'
-        ], [], [
+            'js/CargoExit/edit-CargoExit'
+        ], [
+            'css/ProformaInvoice/process/stepSix'
+        ], [
             //var
         ])->display('CargoExit/edit-CargoExit.tpl');
+    }
+
+    public function viewIndex($id): void
+    {
+        view->setPageTitle(self::pluralName);
+        view->setSingleName(self::singleName);
+        view->setPluralName(self::pluralName);
+        //name this model
+        view->setModel(CargoExitModel::query()->find($id));
+        view->ui([
+            'js/CargoExit/edit-CargoExit'
+        ], [
+            'css/ProformaInvoice/process/stepSix'
+        ], [
+            //var
+        ])->display('CargoExit/view-CargoExit.tpl');
     }
 
     public function add(): void
@@ -99,22 +118,20 @@ class CargoExit extends ControllerScheme
                         'two_right_digit_plate' => persianTextNormalizer->persianNumberToEnglish($item['plate']['two_right_digit_plate']) ?? '',
                     ];
                     $addCargoExitInfo = CargoExitCarInfoModel::query()->create($makeData);
-                    if ($addCargoExitInfo) {
-                        if (!empty($_FILES)) {
-                            $files = fileHelper->normalizeFilesArray('driverInfo', 'cargo_file');
-                            foreach ($files as $file) {
-                                $fileUpload = fileHelper->fileUploadByArray('cargoExit', $file, 'cargo_file', $addCargoExit->id);
-                                $addCargoExitInfo->update([
-                                    'cargo_file' => $fileUpload
-                                ]);
-                            }
+                    if ($addCargoExitInfo && !empty($_FILES)) {
+                        $files = fileHelper->normalizeFilesArray('driverInfo', 'cargo_file');
+                        foreach ($files as $file) {
+                            $fileUpload = fileHelper->fileUploadByArray('cargoExit', $file, 'cargo_file', $addCargoExit->id);
+                            $addCargoExitInfo->update([
+                                'cargo_file' => $fileUpload
+                            ]);
                         }
                     }
                 }
             }
-            $this->successCallBack("/ProformaInvoice/process/{$data['invoiceCargoExit']}", 'خروج بار با موفقیت ثبت شد');
+            $this->successCallBack("/CargoExit/main", 'خروج بار با موفقیت ثبت شد');
         } else {
-            $this->failedCallBack("/ProformaInvoice/process/{$data['invoiceCargoExit']}", 'خروج بار با خطا مواجه شد');
+            $this->failedCallBack("/CargoExit/editIndex/{$data['address_announcement_id']}", 'خروج بار با خطا مواجه شد');
         }
     }
 

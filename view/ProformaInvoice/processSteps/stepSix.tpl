@@ -46,7 +46,7 @@
             </div>
         </div>
     </form>
-    {foreach $item.addressAnnouncement.cargoExit.cargoExitInfo|default:[] as $row}
+    {foreach $getData.addressAnnouncement.cargoExit.cargoExitInfo|default:[] as $row}
         <div class="exit_main_info">
             <div class="card shadow border" style="margin-top: 3px">
                 <div class="card-header d-flex justify-content-between align-items-center">
