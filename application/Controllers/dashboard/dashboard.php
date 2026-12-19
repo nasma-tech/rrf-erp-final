@@ -29,7 +29,6 @@ class dashboard
      */
     public function main(): void
     {
-        
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
@@ -114,6 +113,7 @@ class dashboard
                 'englishTitle' => 'cartable',
                 'tabIcon' => 'bx-mail-send',
                 'isActive' => true,
+                'condition'=>true,
                 'tabHeaders' => [
                     'عنوان کارتابل',
                     'وضعیت',
@@ -123,11 +123,9 @@ class dashboard
                     'ساعت ارجاع',
                     'عملیات',
                 ],
-                'data' => call_user_func(function () use ($cartable) {
+                'data' => (function () use ($cartable) {
                     $cartables = $cartable->getAllCartableData();
-
                     $output = [];
-
                     foreach ($cartables as $cartableData) {
                         foreach ($cartableData['data'] as $cartableItem) {
                             $output[] = [
@@ -159,10 +157,65 @@ class dashboard
                             ];
                         }
                     }
-
-
                     return $output;
-                })
+                })()
+            ],
+            [
+                'persianTitle' => 'خروج بار',
+                'englishTitle' => 'exitCargoCartable',
+                'tabIcon' => 'bx-car',
+                'isActive' => false,
+                'condition'=>(function(){
+                    $roleIds =[8];
+                    if (in_array(userObject()->roleId,$roleIds)) {
+                        return true;
+                    }
+                    return false;
+                })(),
+                'tabHeaders' => [
+                    'عنوان کارتابل',
+                    'وضعیت',
+                    'درخواست دهنده',
+                    'تاریخ ارجاع',
+                    'ساعت ارجاع',
+                    'عملیات',
+                ],
+                'data' => (function () use ($cartable) {
+                    $cartables = $cartable->getAllCartableData();
+                    $output = [];
+//                    foreach ($cartables as $cartableData) {
+//                        foreach ($cartableData['data'] as $cartableItem) {
+//                            $output[] = [
+//                                'dateSend' => $cartableItem['dataCartable']['dateSend'],
+//                                'timeSend' => $cartableItem['dataCartable']['timeSend'],
+//                                'description' => $cartableItem['dataCartable']['description'],
+//                                'viewAddress' => preg_replace_callback(
+//                                    '/\{(\w+)\}/',
+//                                    fn($matches) => $cartableItem['dataCartable']['requestData'][$matches[1]] ?? $matches[0],
+//                                    $cartableData['definitionData']['view_address']
+//                                ),
+//                                'cartableData' => [
+//                                    'definitionId' => $cartableData['definitionData']['id'],
+//                                    'persianTitle' => $cartableData['definitionData']['form_persian_title'],
+//                                    'requestId' => $cartableItem['dataCartable']['requestId'],
+//                                ],
+//                                'statusData' => [
+//                                    'code' => $cartableItem['dataCartable']['statusCode'],
+//                                    'title' => $cartableItem['dataCartable']['statusName'],
+//                                ],
+//                                'senderData' => [
+//                                    'userId' => $cartableItem['dataCartable']['userSenderId'],
+//                                    'userFullName' => $cartableItem['dataCartable']['userSenderName'],
+//                                ],
+//                                'requesterData' => [
+//                                    'userId' => $cartableItem['dataCartable']['userRequestId'],
+//                                    'userFullName' => $cartableItem['dataCartable']['userRequestName'],
+//                                ],
+//                            ];
+//                        }
+//                    }
+                    return $output;
+                })()
             ]
         ];
         $contracts = SaleContractsModel::query()

@@ -63,27 +63,28 @@
                             <i class="bx bx-layer"></i>
                             <span>کارتابل و درخواست‌های من</span>
                         </div>
-
                         <ul class="nav nav-tabs cc-dashboard-tabs" role="tablist">
                             {foreach $tabData as $tabItem}
-                                <li class="nav-item">
-                                    <a class="nav-link {(($tabItem['isActive']) ? 'active' : '')}"
-                                       id="{$tabItem['englishTitle']}-tab"
-                                       data-toggle="tab"
-                                       href="#{$tabItem['englishTitle']}"
-                                       aria-controls="{$tabItem['englishTitle']}"
-                                       role="tab"
-                                       aria-selected="{(($tabItem['isActive']) ? 'true' : 'false')}">
+                                {if $tabItem['condition']}
+                                    <li class="nav-item">
+                                        <a class="nav-link {(($tabItem['isActive']) ? 'active' : '')}"
+                                           id="{$tabItem['englishTitle']}-tab"
+                                           data-toggle="tab"
+                                           href="#{$tabItem['englishTitle']}"
+                                           aria-controls="{$tabItem['englishTitle']}"
+                                           role="tab"
+                                           aria-selected="{(($tabItem['isActive']) ? 'true' : 'false')}">
 
-                                        <i class="bx {$tabItem['tabIcon']}"></i>
+                                            <i class="bx {$tabItem['tabIcon']}"></i>
 
-                                        <span>{$tabItem['persianTitle']}</span>
+                                            <span>{$tabItem['persianTitle']}</span>
 
-                                        <span class="cc-dashboard-tab-count">
+                                            <span class="cc-dashboard-tab-count">
                                                 {count($tabItem['data'])}
                                             </span>
-                                    </a>
-                                </li>
+                                        </a>
+                                    </li>
+                                {/if}
                             {/foreach}
                         </ul>
 
@@ -91,13 +92,12 @@
 
                     <div class="card-body p-0">
                         <div class="tab-content">
-
                             {foreach $tabData as $tabItem}
+                                {if $tabItem['condition']}
                                 <div class="tab-pane fade {(($tabItem['isActive']) ? 'show active' : '')}"
                                      id="{$tabItem['englishTitle']}"
                                      aria-labelledby="{$tabItem['englishTitle']}-tab"
                                      role="tabpanel">
-
                                     <div class="cc-dashboard-table-wrapper">
                                         <div class="table-responsive">
                                             <table class="table cc-dashboard-table">
@@ -165,8 +165,8 @@
                                     </div>
 
                                 </div>
+                                {/if}
                             {/foreach}
-
                         </div>
                     </div>
 

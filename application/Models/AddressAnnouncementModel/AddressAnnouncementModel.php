@@ -33,6 +33,12 @@ class AddressAnnouncementModel extends Model
         "address",
         "address_file",
         "status",
+        'cartable_definition_id',
+        'schema_work_group',
+        'cartable_circulation',
+        'process_status',
+        'process_log',
+        'change_schema_log',
         "user_id",
         "create_at",
         "updated_at",
@@ -43,10 +49,12 @@ class AddressAnnouncementModel extends Model
     {
         return $this->belongsTo(CountryModel::class, 'country_id');
     }
+
     public function stateData()
     {
         return $this->belongsTo(StateModel::class, 'state_id');
     }
+
     public function cityData(): BelongsTo
     {
         return $this->belongsTo(cityModel::class, 'city_id', 'id');
@@ -64,20 +72,21 @@ class AddressAnnouncementModel extends Model
 
     public function cargoExit(): HasOne
     {
-        return $this->hasOne(CargoExitModel::class,'address_announcement_id','id');
+        return $this->hasOne(CargoExitModel::class, 'address_announcement_id', 'id');
     }
 
     public function productPartExit(): HasOne
     {
-        return $this->hasOne(ProductExitPartsModel::class,'id','product_exit_part_id');
+        return $this->hasOne(ProductExitPartsModel::class, 'id', 'product_exit_part_id');
     }
 
     public function actionCreatedDate(): Attribute
     {
-        return Attribute::make(get:fn()=>jdate("Y/m/d",strtotime($this->created_at)));
+        return Attribute::make(get: fn() => jdate("Y/m/d", strtotime($this->created_at)));
     }
+
     public function actionCreatedTime(): Attribute
     {
-        return Attribute::make(get:fn()=>jdate("H:i",strtotime($this->created_at)));
+        return Attribute::make(get: fn() => jdate("H:i", strtotime($this->created_at)));
     }
 }

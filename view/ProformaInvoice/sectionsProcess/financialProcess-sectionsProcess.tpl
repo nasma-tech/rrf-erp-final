@@ -149,51 +149,50 @@
                     <table class="pd-payment-table">
                         <thead>
                         <tr>
-                            <th>نحوه پرداخت</th>
-                            <th>بانک</th>
-                            <th>شناسه واریز</th>
-                            <th>شماره چک</th>
-                            <th>تاریخ واریز</th>
-                            <th>مبلغ پرداختی</th>
-                            <th>توضیحات</th>
-                            <th>وضعیت پرداخت</th>
-                            <th>کاربر ثبت‌کننده</th>
+                            <th class="border">نحوه پرداخت</th>
+                            <th class="border">بانک</th>
+                            <th class="border">شناسه واریز</th>
+                            <th class="border">شماره چک</th>
+                            <th class="border">تاریخ تخصیص</th>
+                            <th class="border">مبلغ پرداختی</th>
+                            <th class="border">توضیحات</th>
+                            <th class="border">وضعیت پرداخت</th>
+                            <th class="border">کاربر ثبت‌کننده</th>
                         </tr>
                         </thead>
 
                         <tbody>
                         {foreach $invoicePaymentDetail as $data}
                             <tr>
-                                <td>
-                            <span class="pd-payment-method">
-                                {$data.payment.paymentMethodData.title|default:'-'}
-                            </span>
+                                <td class="border">
+                                    <span class="pd-payment-method">
+                                        {$data.payment.paymentMethodData.title|default:'-'}
+                                    </span>
                                 </td>
 
-                                <td>{$data.payment.bankAccountData.bank_branch_name|default:'-'}</td>
-
-                                <td>
-                            <span class="pd-payment-reference">
-                                {$data.payment.reference_no|default:'-'}
-                            </span>
+                                <td class="border">
+                                    {$data.payment.bankAccountData.bank_branch_name|default:'-'}</td>
+                                <td class="border">
+                                    <span class="pd-payment-reference">
+                                        {$data.payment.reference_no|default:'-'}
+                                    </span>
                                 </td>
 
-                                <td>{$data.payment.chequeData.cheque_number|default:'-'}</td>
-
-                                <td>
-                            <span class="pd-payment-date">
-                                {($data.payment.date_deposit)?jdate("Y/m/d",$data.payment.date_deposit):' - '}
-                            </span>
+                                <td class="border">
+                                    {$data.payment.chequeData.cheque_number|default:'-'}
                                 </td>
-
-                                <td>
-                            <span class="pd-payment-amount">
-                                {number_format($data.payment.amount_paid)|default:'-'}
-                                <small>ریال</small>
-                            </span>
+                                <td class="border">
+                                    <span class="pd-payment-date">
+                                        {$data.allocationDate}
+                                    </span>
                                 </td>
-
-                                <td>
+                                <td class="border">
+                                    <span class="pd-payment-amount">
+                                        {$data.payment_amount|default:0|number_format}
+                                        <small>ریال</small>
+                                    </span>
+                                </td>
+                                <td class="border">
                                     <button type="button"
                                             class="pd-payment-description-btn viewDescription"
                                             data-text="{$data.payment.payment_description|default:'-'}"
@@ -202,7 +201,7 @@
                                     </button>
                                 </td>
 
-                                <td>
+                                <td class="border">
                                     {if $data.status === 0}
                                         <span class="pd-payment-status pd-status-pending">
                                     <i class="bx bx-time-five"></i>
@@ -226,7 +225,7 @@
                                     {/if}
                                 </td>
 
-                                <td>
+                                <td class="border">
                                     <div class="pd-payment-user">
                                         <i class="bx bx-user-circle"></i>
                                         {$data.payment.userData.full_name|default:'-'}
@@ -235,7 +234,7 @@
                             </tr>
                             {foreachelse}
                             <tr>
-                                <td colspan="9">
+                                <td class="border" colspan="9">
                                     <div class="pd-payment-empty">
                                         <i class="bx bx-receipt"></i>
                                         <strong>پرداختی ثبت نشده است</strong>

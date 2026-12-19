@@ -20,7 +20,7 @@
                     <div class="card-content">
                         <div class="card-body">
                             {if $item.productExitPart.partDebt.debt_amount|default:''}
-                                {assign var='calculate' value=$item.productExitPart.partDebt.debt_amount - $item.productExitPart->debtCalculate()}
+                                {assign var='calculate' value=$item.productExitPart.total_sum_part - $item.productExitPart->debtCalculate()}
                                 {if $calculate > 0}
                                     <div class="part-debt-info">
                                         <i class="bx bx-error-circle"></i>
@@ -160,10 +160,12 @@
             </form>
         </div>
         {foreachelse}
-        <div class="erp-exit-address-empty">
-            <i class="bx bx-package"></i>
-            <strong>اطلاعاتی برای نمایش وجود ندارد</strong>
-            <span>تخصیص محصول انجام نشده است.</span>
+        <div class="col-md-12">
+            <div class="erp-exit-address-empty">
+                <i class="bx bx-package"></i>
+                <strong>اطلاعاتی برای نمایش وجود ندارد</strong>
+                <span>تخصیص محصول انجام نشده است.</span>
+            </div>
         </div>
     {/foreach}
 </div>

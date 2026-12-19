@@ -1,0 +1,122 @@
+/* =========================================
+   Wizard Content Modern ERP
+========================================= */
+
+.wizard-content-modern {
+    border: 0 !important;
+    padding: 5px 10px 20px !important;
+    margin: 0 !important;
+    min-width: 0;
+    background: transparent;
+}
+
+/* Section Divider */
+
+.wizard-content-modern .wizard-section-divider {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin: 8px 0 22px;
+    color: #142b49;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.wizard-content-modern .wizard-section-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #e8edf3;
+}
+
+.wizard-content-modern .wizard-section-icon {
+    width: 31px;
+    height: 31px;
+    min-width: 31px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: #edf2f8;
+    color: #142b49;
+    font-size: 17px;
+}
+
+/* Section Content */
+
+.wizard-content-modern .wizard-section-content {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Condition Alert */
+
+.wizard-content-modern .wizard-condition-modern {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 16px 18px;
+    margin: 8px 0 15px;
+    background: #fff8f8;
+    border: 1px solid #f1dddd;
+    border-right: 4px solid #dc5555;
+    border-radius: 9px;
+}
+
+.wizard-content-modern .wizard-condition-icon {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fdeaea;
+    border-radius: 9px;
+    color: #d34b4b;
+    font-size: 22px;
+}
+
+.wizard-content-modern .wizard-condition-content {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.wizard-content-modern .wizard-condition-content strong {
+    color: #a63d3d;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.wizard-content-modern .wizard-condition-content span {
+    color: #8d6262;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .wizard-content-modern {
+        padding: 5px 3px 15px !important;
+    }
+
+    .wizard-content-modern .wizard-section-divider {
+        margin-bottom: 16px;
+        font-size: 12px;
+    }
+
+    .wizard-content-modern .wizard-condition-modern {
+        padding: 12px;
+        gap: 9px;
+    }
+
+    .wizard-content-modern .wizard-condition-icon {
+        width: 35px;
+        height: 35px;
+        min-width: 35px;
+        font-size: 19px;
+    }
+
+}

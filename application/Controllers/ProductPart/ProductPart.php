@@ -15,7 +15,6 @@ class ProductPart extends ControllerScheme
 
     public function main()
     {
-        
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);

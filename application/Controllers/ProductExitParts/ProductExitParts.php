@@ -156,6 +156,7 @@ class ProductExitParts extends ControllerScheme
     }
 
 
+
     private function dynamicAllocationPaymentToPart($productExitPartId): array
     {
         $partExit = ProductExitPartsModel::query()
@@ -177,6 +178,22 @@ class ProductExitParts extends ControllerScheme
                 'is_settled' => true
             ];
         }
+        $debt = PartExitDebtModel::query()
+            ->where('product_exit_part_id', $partExit->id)
+            ->where('status', 'part')
+            ->lockForUpdate()
+            ->first();
+
+        if (!$debt) {
+            $debt = PartExitDebtModel::query()->create([
+                'product_exit_part_id' => $partExit->id,
+                'debt_amount' => $remainingDebt,
+                'user_id' => userObject()->userId
+            ]);
+        }
+
+        $debtId = $debt->id;
+
         $paymentAllocations = PaymentAllocationModel::query()
             ->where('invoice_id', $invoiceId)
             ->where('status', 1)
@@ -184,7 +201,7 @@ class ProductExitParts extends ControllerScheme
             ->orderBy('id', 'asc')
             ->lockForUpdate()
             ->get();
-        $debt = PartExitDebtModel::query()->where('product_exit_part_id', $partExit->id)->where('status', 'part')->first();
+
         $totalAllocatedNow = 0;
         $allocationDetails = [];
         foreach ($paymentAllocations as $paymentAllocation) {
@@ -195,23 +212,25 @@ class ProductExitParts extends ControllerScheme
                 ->where('payment_allocation_id', $paymentAllocation->id)
                 ->sum('amount');
             $totalPaymentAllocation = $paymentAllocation->payment_amount;
-            $remainingAllocation = max(0, $totalPaymentAllocation - $alreadyAllocated);
+            $remainingAllocation = max(
+                0,
+                $totalPaymentAllocation - $alreadyAllocated
+            );
             if ($remainingAllocation <= 0) {
                 continue;
             }
-            $allocationAmount = min(
-                $remainingAllocation,
-                $remainingDebt
-            );
+            $allocationAmount = min($remainingAllocation, $remainingDebt);
             $newAllocation = PaymentAllocationPartModel::query()->create([
                 'payment_allocation_id' => $paymentAllocation->id,
-                'product_exit_part_id' => $productExitPartId,
-                'debt_id' => (($debt->id) ?: null),
+                'product_exit_part_id' => $partExit->id,
+                'debt_id' => $debtId,
                 'amount' => $allocationAmount,
                 'user_id' => userObject()->userId
             ]);
+
             $remainingDebt -= $allocationAmount;
             $totalAllocatedNow += $allocationAmount;
+
             $allocationDetails[] = [
                 'payment_allocation_id' => $paymentAllocation->id,
                 'payment_allocation_amount' => $totalPaymentAllocation,
@@ -221,29 +240,25 @@ class ProductExitParts extends ControllerScheme
                 'payment_allocation_part_id' => $newAllocation->id
             ];
         }
-
-        if ($remainingDebt > 0) {
-            if (!$debt) {
-                $makeDebt = [
-                    'product_exit_part_id' => $partExit->id,
-                    'debt_amount' => $remainingDebt,
-                    'user_id' => userObject()->userId,
-                ];
-                PartExitDebtModel::query()->create($makeDebt);
-            }
-        }
+        $remainingDebt = max(0, $remainingDebt);
+        $debt->update([
+            'debt_amount' => $remainingDebt
+        ]);
         return [
             'success' => true,
-            'message' => ($remainingDebt <= 0 ? 'پارت خروج با موفقیت تسویه شد' : 'تخصیص انجام شد؛ اما مانده بدهی پارت هنوز تسویه نشده است'),
+            'message' => (
+            $remainingDebt <= 0 ? 'پارت خروج با موفقیت تسویه شد' : 'تخصیص انجام شد؛ اما مانده بدهی پارت هنوز تسویه نشده است'),
             'total_debt' => $totalDebt,
             'previous_allocated' => $allocatedToPart,
             'allocated_amount' => $totalAllocatedNow,
             'total_allocated' => $allocatedToPart + $totalAllocatedNow,
-            'remaining_debt' => max(0, $remainingDebt),
+            'remaining_debt' => $remainingDebt,
             'is_settled' => $remainingDebt <= 0,
+            'debt_id' => $debtId,
             'allocation_details' => $allocationDetails
         ];
     }
+
 
     public function exitPartsException(): void
     {
