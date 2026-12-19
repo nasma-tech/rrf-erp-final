@@ -84,10 +84,11 @@ class CustomerContactInformation extends ControllerScheme
 
     public function contactDetail($id = null): void
     {
+        //roles middleware needed
         try {
             $contactData = CustomerContactInformationModel::with([
                 'projectData'
-            ])->where('user_id', userObject()->userId)->findOrFail($id);
+            ])->findOrFail($id);
             view->setPageTitle(self::pluralName);
             view->setSingleName(self::singleName);
             view->setPluralName(self::pluralName);

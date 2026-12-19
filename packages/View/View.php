@@ -58,9 +58,9 @@ class View
         return $ui;
     }
 
-    private function assetVersion($file,$suffix): false|int
+    private function assetVersion($file, $suffix): false|int
     {
-        $path = __SOURCE__ .'public/'. $file.'.'.$suffix;
+        $path = __SOURCE__ . 'public/' . $file . '.' . $suffix;
         if (file_exists($path)) {
             return filemtime($path);
         }
@@ -92,7 +92,7 @@ class View
         $scripts = [];
         foreach ($paths as $scriptAddress) {
             $scriptAddress = trim($scriptAddress, '/');
-            $src = '/public/' . htmlspecialchars($scriptAddress, ENT_QUOTES, 'UTF-8') . '.js?v=' . $this->assetVersion($scriptAddress,'js');
+            $src = '/public/' . htmlspecialchars($scriptAddress, ENT_QUOTES, 'UTF-8') . '.js?v=' . $this->assetVersion($scriptAddress, 'js');
             $scripts[] = '<script src="' . $src . '"></script>';
         }
         return implode("\n", $scripts);
@@ -152,13 +152,12 @@ class View
     /**
      * @param mixed $Model
      */
-    public function setModel(mixed $Model): void
+    public function setModel(mixed $Model, bool $strickMode = true): void
     {
         $get = $Model;
-
         if ($get) {
             $this->Model = $get;
-        } else {
+        } elseif($strickMode) {
             header('location:/notAccess');
         }
     }
