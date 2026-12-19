@@ -3,6 +3,7 @@
 namespace App\Controllers\dashboard;
 
 use App\Controllers\CartableDefinition\CartableDefinition;
+use App\Controllers\salesTeam\salesTeam;
 use App\Models\AddressAnnouncementModel\AddressAnnouncementModel;
 use App\Models\ChequeManagementModel\ChequeManagementModel;
 use App\Models\ContactProjectsFollowUpModel\ContactProjectsFollowUpModel;
@@ -14,14 +15,18 @@ use App\Models\ProformaInvoiceDetailsModel\ProformaInvoiceDetailsModel;
 use App\Models\ProformaInvoiceModel\ProformaInvoiceModel;
 use App\Models\RoleModel\RoleModel;
 use App\Models\SaleContractsModel\SaleContractsModel;
+use App\Models\SalesTeamModel\SalesTeamModel;
 use App\Models\UserModel\UserModel;
+use Packages\DataVisibility\DataVisibility;
 use SmartyException;
 use Exception;
 
 class dashboard
 {
+
     const string singleName = 'داشبورد';
     const string pluralName = 'داشبورد';
+    public array $allowShowDashboardRoles = [0, 2];
 
     /**
      * @throws SmartyException
@@ -93,16 +98,16 @@ class dashboard
                     ->where('cheque_deposit_date', '<', strtotime('today'))->limit(3)->orderByDesc('id')->get(),
             ],
             'points' => [
-                'noAllocation'=>SaleContractsModel::query()
+                'noAllocation' => SaleContractsModel::query()
                     ->whereHas('proformaInvoice')
                     ->whereDoesntHave('proformaInvoice.productPart')
                     ->whereDoesntHave('contractStatus')
                     ->count(),
-                'watingExit'=> ProductPartModel::query()->whereDoesntHave('productExitPart')->count(),
-                'watingAddress'=>ProductExitPartsModel::query()
+                'watingExit' => ProductPartModel::query()->whereDoesntHave('productExitPart')->count(),
+                'watingAddress' => ProductExitPartsModel::query()
                     ->whereDoesntHave('addressAnnouncement')
                     ->count(),
-                'watingCargoExit'=>AddressAnnouncementModel::query()
+                'watingCargoExit' => AddressAnnouncementModel::query()
                     ->whereDoesntHave('cargoExit')
                     ->count()
             ]
@@ -113,7 +118,7 @@ class dashboard
                 'englishTitle' => 'cartable',
                 'tabIcon' => 'bx-mail-send',
                 'isActive' => true,
-                'condition'=>true,
+                'condition' => true,
                 'tabHeaders' => [
                     'عنوان کارتابل',
                     'وضعیت',
@@ -165,9 +170,9 @@ class dashboard
                 'englishTitle' => 'exitCargoCartable',
                 'tabIcon' => 'bx-car',
                 'isActive' => false,
-                'condition'=>(function(){
-                    $roleIds =[8];
-                    if (in_array(userObject()->roleId,$roleIds)) {
+                'condition' => (function () {
+                    $roleIds = [8];
+                    if (in_array(userObject()->roleId, $roleIds)) {
                         return true;
                     }
                     return false;
@@ -289,6 +294,7 @@ class dashboard
                 ],
                 'dashboardStats' => $dashboardStats,
                 'contracts' => $contracts,
+                'allowShowDashboardRoles' => $this->allowShowDashboardRoles
             ]
         )->display('dashboard/dashboard.tpl');
     }

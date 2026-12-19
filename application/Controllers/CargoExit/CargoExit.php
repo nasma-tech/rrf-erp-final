@@ -15,6 +15,12 @@ class CargoExit extends ControllerScheme
 
     public function main(): void
     {
+        $waitingExitList = AddressAnnouncementModel::query();
+        $waitingExitList = dataVisibility()->apply($waitingExitList,'AddressAnnouncement','user_id');
+        $waitingExitList = $waitingExitList->whereDoesntHave('cargoExit')->get();
+        $exitedList = CargoExitModel::query();
+        $exitedList = dataVisibility()->apply($exitedList,'CargoExit','user_id');
+        $exitedList = $exitedList->get();
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
@@ -36,10 +42,8 @@ class CargoExit extends ControllerScheme
                 'css/CargoExit/CargoExit'
             ],
             [
-                'waitingExitList' => AddressAnnouncementModel::query()
-                    ->whereDoesntHave('cargoExit')
-                    ->get(),
-                'exitedList' => CargoExitModel::query()->get(),
+                'waitingExitList' => $waitingExitList,
+                'exitedList' => $exitedList,
             ])->display('CargoExit/CargoExit.tpl');
     }
 

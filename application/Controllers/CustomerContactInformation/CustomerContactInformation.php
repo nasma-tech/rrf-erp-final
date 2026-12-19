@@ -31,6 +31,15 @@ class CustomerContactInformation extends ControllerScheme
 
     public function main(): void
     {
+        $query = CustomerContactInformationModel::query();
+        $query = dataVisibility()->apply(
+            $query,
+            'CustomerContactInformation',
+            'user_id'
+        );
+        $customerContacts = $query
+            ->orderByDesc('id')
+            ->get();
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
@@ -52,7 +61,7 @@ class CustomerContactInformation extends ControllerScheme
                 'css/CustomerContactInformation/CustomerContactInformation'
             ],
             [
-                'list' => CustomerContactInformationModel::query()->orderByDesc('id')->get()
+                'list' => $customerContacts
             ])->display('CustomerContactInformation/CustomerContactInformation.tpl');
     }
 

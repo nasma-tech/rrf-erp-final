@@ -43,6 +43,16 @@ class ProformaInvoice extends ControllerScheme
 
     public function main(): void
     {
+        $query = ProformaInvoiceModel::query();
+        $query = dataVisibility()->apply(
+            $query,
+            'ProformaInvoice',
+            'user_id'
+        );
+        $proformaInvoices = $query
+            ->orderByDesc('created_at')
+            ->withCount('paymentAllocation')
+            ->get();
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
@@ -61,10 +71,7 @@ class ProformaInvoice extends ControllerScheme
         ],
             ['vendors/css/tables/datatable/datatables.min'],
             [
-                'list' => ProformaInvoiceModel::query()
-                    ->orderByDesc('created_at')
-                    ->withCount('paymentAllocation')
-                    ->get()
+                'list' => $proformaInvoices
             ])->display('ProformaInvoice/ProformaInvoice.tpl');
     }
 

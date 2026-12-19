@@ -40,11 +40,11 @@
                                         {foreach $list as $key=>$item}
                                             <tr>
                                                 <td class="border">{$key+1}</td>
-                                                <td class="border">{$item.proformaInvoice.invoice_number}</td>
-                                                <td class="border">{$item.proformaInvoice.contact.contactFullName}</td>
-                                                <td class="border">{$numberNormalizer->floatNumberFormat($item.payment_amount)}</td>
-                                                <td class="border">{$item.allocationDate}</td>
-                                                <td class="border">{$item.userAllocation.full_name}</td>
+                                                <td class="border">{$item.proformaInvoice.invoice_number|default:'-'}</td>
+                                                <td class="border">{$item.proformaInvoice.contact.contactFullName|default:'-'}</td>
+                                                <td class="border">{$numberNormalizer->floatNumberFormat($item.payment_amount)|default:''}</td>
+                                                <td class="border">{$item.allocationDate|default:''}</td>
+                                                <td class="border">{$item.userAllocation.full_name|default:''}</td>
                                                 <td class="border">
                                                     {if $item.status == 0}
                                                         <div class="badge badge-light-warning w-100">در انتظار تایید</div>
