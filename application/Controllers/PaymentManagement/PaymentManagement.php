@@ -30,6 +30,8 @@ class PaymentManagement extends ControllerScheme
 
     public function main(): void
     {
+        $query = PaymentManagementModel::query();
+        $query = dataVisibility()->apply($query,'PaymentManagement','user_id')->orderByDesc('id')->get();
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
@@ -48,7 +50,7 @@ class PaymentManagement extends ControllerScheme
         ],
             ['vendors/css/tables/datatable/datatables.min'],
             [
-                'list' => $this->defaultModel::byPermission()->get()
+                'list' => $query
             ])->display('PaymentManagement/PaymentManagement.tpl');
     }
 

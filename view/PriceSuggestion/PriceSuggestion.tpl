@@ -41,7 +41,7 @@
                                     </tr>
                                     </thead>
                                     <tbody>
-                                    {foreach $getData as $item}
+                                    {foreach $list as $item}
                                         <tr>
                                             <td class="border">{counter}</td>
                                             <td class="border">{$item.price_suggestion_number}</td>

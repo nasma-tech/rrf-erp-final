@@ -15,6 +15,12 @@ class AddressAnnouncement extends ControllerScheme
 
     public function main(): void
     {
+        $unannouncedAddress = ProductExitPartsModel::query();
+        $unannouncedAddress = dataVisibility()->apply($unannouncedAddress, 'ProductExitParts', 'user_id');
+        $unannouncedAddress = $unannouncedAddress->whereDoesntHave('addressAnnouncement')->get();
+        $addressAnnounced = AddressAnnouncementModel::query();
+        $addressAnnounced = dataVisibility()->apply($addressAnnounced, 'AddressAnnouncement', 'user_id');
+        $addressAnnounced = $addressAnnounced->get();
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
@@ -36,10 +42,8 @@ class AddressAnnouncement extends ControllerScheme
                 'css/AddressAnnouncement/AddressAnnouncement'
             ],
             [
-                'unannouncedAddress' => ProductExitPartsModel::query()
-                    ->whereDoesntHave('addressAnnouncement')
-                    ->get(),
-                'addressAnnounced' => AddressAnnouncementModel::query()->get(),
+                'unannouncedAddress' => $unannouncedAddress,
+                'addressAnnounced' => $addressAnnounced,
             ])->display('AddressAnnouncement/AddressAnnouncement.tpl');
     }
 
@@ -80,7 +84,7 @@ class AddressAnnouncement extends ControllerScheme
         view->ui([
             //'js/AddressAnnouncement/edit-AddressAnnouncement'
         ], [], [
-            'cartable'=>$cartable
+            'cartable' => $cartable
         ])->display('AddressAnnouncement/view-AddressAnnouncement.tpl');
     }
 
@@ -124,13 +128,13 @@ class AddressAnnouncement extends ControllerScheme
         csrf->csrfValidate();
         $proforma_invoice_id = $this->requestArray()['proforma_invoice_id'];
         try {
-            AddressAnnouncementModel::query()->getConnection()->transaction(function () use ($id,$proforma_invoice_id) {
+            AddressAnnouncementModel::query()->getConnection()->transaction(function () use ($id, $proforma_invoice_id) {
                 $find = AddressAnnouncementModel::query()->find($id);
                 if (!$find->cargoExit) {
                     $find->delete();
-                    $this->successCallBack("/ProformaInvoice/process/{$proforma_invoice_id}",'ثبت اعلام آدرس با موفقیت انجام شد');
-                }else{
-                    $this->failedCallBack("/ProformaInvoice/process/{$proforma_invoice_id}",'به دلیل ثبت خروج بار امکان حذف وجود ندارد');
+                    $this->successCallBack("/ProformaInvoice/process/{$proforma_invoice_id}", 'ثبت اعلام آدرس با موفقیت انجام شد');
+                } else {
+                    $this->failedCallBack("/ProformaInvoice/process/{$proforma_invoice_id}", 'به دلیل ثبت خروج بار امکان حذف وجود ندارد');
                 }
             });
         } catch (\Exception $exception) {

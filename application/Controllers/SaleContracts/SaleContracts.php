@@ -16,6 +16,16 @@ class SaleContracts extends ControllerScheme
 
     public function main(): void
     {
+        $query = SaleContractsModel::query();
+        $query = dataVisibility()->apply(
+            $query,
+            'SaleContracts',
+            'user_id'
+        );
+        $saleContracts = $query
+            ->orderByDesc('created_at')
+            ->withCount('addendum')
+            ->get();
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
@@ -34,10 +44,7 @@ class SaleContracts extends ControllerScheme
         ],
             ['vendors/css/tables/datatable/datatables.min'],
             [
-                'list' => SaleContractsModel::query()
-                    ->orderByDesc('created_at')
-                    ->withCount('addendum')
-                    ->get()
+                'list' => $saleContracts
             ])->display('SaleContracts/SaleContracts.tpl');
     }
 

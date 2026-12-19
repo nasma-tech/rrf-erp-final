@@ -14,6 +14,8 @@ class ContactProjectsFollowUp extends ControllerScheme
 
     public function main(): void
     {
+        $query = ContactProjectsFollowUpModel::query();
+        $query = dataVisibility()->apply($query,'ContactProjectsFollowUp','user_id')->get();
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
@@ -32,7 +34,7 @@ class ContactProjectsFollowUp extends ControllerScheme
         ],
             ['vendors/css/tables/datatable/datatables.min'],
             [
-                'list'=>ContactProjectsFollowUpModel::query()->get()
+                'list'=>$query
             ])->display('ContactProjectsFollowUp/ContactProjectsFollowUp.tpl');
     }
 

@@ -3,8 +3,8 @@
 
 use Packages\View\Helpers\FlashMessageHelper;
 
-require 'Errors.php';
-
+require_once __DIR__ . '/Errors.php';
+require_once dirname(__DIR__) . '/DataVisibility/DataHelpers.php';
 
 // define
 define('APP_URL', $_SERVER['REQUEST_SCHEME'] . '://' . $_SERVER['HTTP_HOST']);
