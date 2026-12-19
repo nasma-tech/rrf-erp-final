@@ -417,7 +417,7 @@ function dynamicRoute($router, string $controllerClass, ?array $customRoutes = n
                             ->first();
 
                         if (!$menu) {
-                            handleHttpErrorView::handle(403);
+                            handleHttpErrorView::handle(403,"your account don't have any enough permission for this page");
                         }
 
                         $menuId = (int)$menu->id;
