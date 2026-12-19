@@ -22,7 +22,7 @@
     </div>
     <div class="col-md-3">
         <label for="warehouse_usage_id">کاربرد انبار</label>
-        <select name="warehouse_usage_id" required class="form-control select2" id="warehouse_usage_id">
+        <select name="warehouse_usage_id" class="form-control select2" id="warehouse_usage_id">
             <option disabled selected>لطفا یک مورد را انتخاب کنید</option>
             {foreach $warehouseUsageTypes As $data}
                 <option value="{$data['id']}">{$data['label']}</option>

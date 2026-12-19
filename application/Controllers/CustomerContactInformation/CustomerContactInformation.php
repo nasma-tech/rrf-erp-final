@@ -29,6 +29,9 @@ class CustomerContactInformation extends ControllerScheme
     const string pluralName = 'مخاطبین';
     protected string $defaultModel = CustomerContactInformationModel::class;
 
+    /**
+     * @throws \SmartyException
+     */
     public function main(): void
     {
         $query = CustomerContactInformationModel::query();
@@ -90,10 +93,11 @@ class CustomerContactInformation extends ControllerScheme
 
     public function contactDetail($id = null): void
     {
+        //roles middleware needed
         try {
             $contactData = CustomerContactInformationModel::with([
                 'projectData'
-            ])->where('user_id', userObject()->userId)->findOrFail($id);
+            ])->findOrFail($id);
             view->setPageTitle(self::pluralName);
             view->setSingleName(self::singleName);
             view->setPluralName(self::pluralName);
@@ -120,7 +124,7 @@ class CustomerContactInformation extends ControllerScheme
                 'socialNetWorksList' => SocialNetworksListModel::query()->get(),
             ])->display('CustomerContactInformation/contactDetail.tpl');
         } catch (\Exception $exception) {
-            handleHttpErrorView::handle(404, 'مشتری یافت نشد');
+            handleHttpErrorView::handle(404, 'مشتری یافت نشد', $exception);
         }
 
     }
@@ -477,22 +481,23 @@ class CustomerContactInformation extends ControllerScheme
         try {
             $get = CustomerContactInformationModel::query()->findOrFail($id);
             $makeData = [
-                'first_name'=>$data['first_name'],
-                'last_name'=>$data['last_name'],
-                'contact_group_id'=>$data['contact_group_id'],
-                'contact_acquisition_source_id'=>$data['contact_acquisition_source_id'],
-                'national_code'=>$data['national_code'],
-                'state_id'=>$data['state_id'],
-                'city_id'=>$data['city_id'],
-                'postal_code'=>$data['postal_code'],
-                'realAddress'=>$data['realAddress'],
+                'first_name' => $data['first_name'],
+                'last_name' => $data['last_name'],
+                'contact_group_id' => $data['contact_group_id'],
+                'contact_acquisition_source_id' => $data['contact_acquisition_source_id'],
+                'national_code' => $data['national_code'],
+                'state_id' => $data['state_id'],
+                'city_id' => $data['city_id'],
+                'postal_code' => $data['postal_code'],
+                'realAddress' => $data['realAddress'],
             ];
             $get->update($makeData);
-            $this->successCallBack('/CustomerContactInformation/main','ویرایش مشتری با موفقیت انجام شد');
-        }catch (\Exception $exception){
-            $this->failedCallBack("/CustomerContactInformation/contactDetail/$id",'خطا در بروزرسانی اطلاعات');
+            $this->successCallBack('/CustomerContactInformation/main', 'ویرایش مشتری با موفقیت انجام شد');
+        } catch (\Exception $exception) {
+            $this->failedCallBack("/CustomerContactInformation/contactDetail/$id", 'خطا در بروزرسانی اطلاعات');
         }
     }
+
     public function edit($id): void
     {
         $this->editContactInfo($id);

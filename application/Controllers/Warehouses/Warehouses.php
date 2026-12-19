@@ -122,7 +122,7 @@ class Warehouses extends ControllerScheme
             'ware_house_name',
             'warehouse_brand_ids',
             'warehouse_type_id',
-            'warehouse_usage_id',
+//            'warehouse_usage_id',
             'country_id',
             'state_id',
             'city_id',

@@ -32,7 +32,7 @@
                                     <td class="border">{(($item.payment_type == 1)?'نقد':'اقساط')}</td>
                                     <td class="border" dir="ltr">{jdate("Y/m/d H:i" , strtotime($item.created_at))}</td>
                                     <td class="border">{(($item.payment_type == 1)?'نو':'کارکرده')}</td>
-                                    <td class="border">{$item.industryTypeData.title}</td>
+                                    <td class="border">{$item.industryTypeData.title|default:'نامشخص'}</td>
                                     <td class="border">{$item.expertData.first_name|default:$item.userData.first_name} {$item.expertData.last_name|default:$item.userData.last_name}</td>
                                     <td class="border">
                                         {$buttonHelper->customMainButton($item.id,[

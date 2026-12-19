@@ -82,7 +82,7 @@
                         </div>
                         <div class="col-md-4 mt-2">
                             <label for="state_id">استان محل سکونت</label>
-                            <select class="form-control select2" required="required" id="state_id" name="state_id">
+                            <select class="form-control select2" id="state_id" name="state_id">
                                 <option selected disabled>یک استان را انتخاب کنید</option>
                                 {foreach $states as $item}
                                     <option value="{$item.id}"{(($contactData.state_id|default:'') == $item.id)?'selected':''}>{$item.title}</option>
@@ -91,7 +91,7 @@
                         </div>
                         <div class="col-md-4 mt-2">
                             <label for="city_id">شهر محل سکونت</label>
-                            <select class="form-control select2" required="required" id="city_id" name="city_id">
+                            <select class="form-control select2" id="city_id" name="city_id">
                                 {foreach $cities as $item}
                                     <option value="{$item.id}"{(($contactData.city_id) == $item.id)?'selected':''}>{$item.title}</option>
                                 {/foreach}
@@ -103,7 +103,7 @@
                                    value="{$contactData.postal_code}">
                         </div>
                         <div class="col-md-12 mt-2">
-                            <label for="">آدرس</label>
+                            <label for="realAddress">آدرس</label>
                             <textarea name="realAddress" id="realAddress" cols="30" rows="10" style="resize: none"
                                       class="form-control">{$contactData.address}</textarea>
                         </div>
@@ -118,7 +118,7 @@
                         </div>
                         <div class="col-md-4 mt-2">
                             <label for="company_name">عنوان شرکت</label>
-                            <input class="form-control" id="company_name" name="company_name">
+                            <input class="form-control" id="company_name" required name="company_name">
                         </div>
                         <div class="col-md-4 mt-2">
                             <label for="establishment_date">تاریخ تاسیس</label>
