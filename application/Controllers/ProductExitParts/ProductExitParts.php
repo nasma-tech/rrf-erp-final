@@ -23,6 +23,11 @@ class ProductExitParts extends ControllerScheme
 
     public function main(): void
     {
+        $exitNotallowedList = ProductPartModel::query();
+        $exitNotallowedList = dataVisibility()->apply($exitNotallowedList, 'productParts', 'user_id');
+        $exitNotallowedList = $exitNotallowedList->whereDoesntHave('productExitPart')->get();
+        $exitallowedList = ProductExitPartsModel::query();
+        $exitallowedList = dataVisibility()->apply($exitallowedList,'ProductExitParts','user_id');
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
@@ -43,8 +48,8 @@ class ProductExitParts extends ControllerScheme
                 'css/ProductExitParts/ProductExitParts'
             ],
             [
-                'exitNotallowedList' => ProductPartModel::query()->whereDoesntHave('productExitPart')->get(),
-                'exitallowedList' => ProductExitPartsModel::query()->get(),
+                'exitNotallowedList' => $exitNotallowedList,
+                'exitallowedList' => $exitallowedList,
             ])->display('ProductExitParts/ProductExitParts.tpl');
     }
 
@@ -154,7 +159,6 @@ class ProductExitParts extends ControllerScheme
         $action = $this->dynamicAllocationPaymentToPart($exitPartId);
         $this->successCallBack("/ProformaInvoice/process/{$data['proforma_invoice_id']}", $action['message']);
     }
-
 
 
     private function dynamicAllocationPaymentToPart($productExitPartId): array

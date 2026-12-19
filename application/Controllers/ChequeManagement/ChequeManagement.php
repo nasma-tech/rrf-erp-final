@@ -24,6 +24,8 @@ class ChequeManagement extends ControllerScheme
 
     public function main(): void
     {
+        $query = ChequeManagementModel::query();
+        $query = dataVisibility()->apply($query,'ChequeManagement','user_id')->orderByDesc('id')->get();
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
@@ -42,7 +44,7 @@ class ChequeManagement extends ControllerScheme
         ],
             ['vendors/css/tables/datatable/datatables.min'],
             array_merge([
-                'list' => ChequeManagementModel::query()->get()
+                'list' => $query
             ], $this->extraData)
         )->display('ChequeManagement/ChequeManagement.tpl');
     }

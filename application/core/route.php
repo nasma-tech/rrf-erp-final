@@ -899,3 +899,7 @@ $router->mount('/AddressAnnouncement', function () use ($router) {
 $router->mount('/PaymentAllocation', function () use ($router) {
     dynamicRoute($router, App\Controllers\PaymentAllocation\PaymentAllocation::class);
 });
+
+$router->mount('/RoleDataScopes', function () use ($router) {
+    dynamicRoute($router, App\Controllers\RoleDataScopes\RoleDataScopes::class);
+});

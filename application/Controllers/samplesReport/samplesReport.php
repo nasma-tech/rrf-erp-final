@@ -52,7 +52,8 @@ class samplesReport extends ControllerScheme
     {
         $startData = date("Y-m-d", dateTimeHelper->getFirstDayOfMonth($data['firstMonth'], $data['year']));
         $endDate = date("Y-m-d", dateTimeHelper->getLastDayOfMonth($data['secondMonth'], $data['year']));
-        $get = ProformaInvoiceModel::query()
+        $get = ProformaInvoiceModel::query();
+        $get = dataVisibility()->apply($get,'ProformaInvoice','user_id')
             ->whereHas('invoiceProduct')
             ->where('sample_invoice', 1)
             ->whereDate('created_at', '>=', $startData)

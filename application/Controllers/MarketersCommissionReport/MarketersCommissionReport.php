@@ -60,14 +60,17 @@ class MarketersCommissionReport extends ControllerScheme
         switch ($data['dataBy']) {
             case "priceSuggestion":
                 $get = PriceSuggestionModel::query();
+                $get = dataVisibility()->apply($get,'PriceSuggestion','user_id');
                 $marketerRelation = 'marketer';
                 break;
             case "invoice":
                 $get = ProformaInvoiceModel::query();
+                $get = dataVisibility()->apply($get,'ProformaInvoice','user_id');
                 $marketerRelation = 'marketer';
                 break;
             case "contract":
-                $get = SaleContractsModel::query()->with([
+                $get = SaleContractsModel::query();
+                $get = dataVisibility()->apply($get,'SaleContracts','user_id')->with([
                     'proformaInvoice.marketer'
                 ])->whereHas('proformaInvoice');
                 $marketerRelation = 'proformaInvoice.marketer';
