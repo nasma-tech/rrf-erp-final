@@ -72,7 +72,7 @@ $router->get('/notAccess', function () {
     handleHttpErrorView::handle(403);
 });
 $router->get('/Profile', function () {
-    view->ui([],[
+    view->ui([], [
         'css/profile/profile'
     ])->display('view/Profile/Profile.tpl');
 });
@@ -887,7 +887,7 @@ $router->mount('/CargoExit', function () use ($router) {
     dynamicRoute($router, App\Controllers\CargoExit\CargoExit::class);
 });
 $router->mount('/AddressAnnouncement', function () use ($router) {
-    dynamicRoute($router, App\Controllers\AddressAnnouncement\AddressAnnouncement::class,[
+    dynamicRoute($router, App\Controllers\AddressAnnouncement\AddressAnnouncement::class, [
         [
             'method' => 'POST',
             'path' => '/addressDelete/(\d+)',
