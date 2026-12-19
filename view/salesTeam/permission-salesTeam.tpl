@@ -38,7 +38,7 @@
                         </div>
                     </div>
                     <div class="permissions-workspace" id="permissionsWorkspace">
-                        <section class="permission-panel brands-panel">
+                        <section class="permission-panel card brands-panel">
                             <div class="permission-panel-header">
                                 <div class="permission-panel-header-row">
                                     <h6 class="permission-panel-title">
@@ -72,7 +72,7 @@
                                 </div>
                             </div>
                         </section>
-                        <section class="permission-panel products-panel" id="productsPanel">
+                        <section class="permission-panel products-panel card" id="productsPanel">
                             <div class="permission-panel-header">
                                 <div class="permission-panel-header-row">
                                     <h6 class="permission-panel-title">
@@ -117,7 +117,7 @@
                                 <span>در حال دریافت محصولات...</span>
                             </div>
                         </section>
-                        <section class="permission-panelselected-panel" id="selectedPanel">
+                        <section class="permission-panelselected-panel card" id="selectedPanel">
                             <div class="permission-panel-header">
                                 <div class="permission-panel-header-row">
                                     <h6 class="permission-panel-title">

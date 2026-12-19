@@ -44,7 +44,7 @@
                     <div class="card-body">
                         {$csrf->csrfTokenInput()}
                         <input type="hidden" id="jsonOutput" name="team_data_json">
-                        <button class="btn btn-sm btn-primary">ثبت تیم</button>
+                        <button class="btn btn-sm btn-primary addFormAjax">ثبت تیم</button>
                     </div>
                 </div>
             </div>

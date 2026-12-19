@@ -574,12 +574,11 @@
                     return;
                 }
 
-                const name = brand.name || brand.brand_persian_name || brand.brand_latin_name || '';
                 state.brands[id] = {
                     id: id,
-                    name: name,
-                    latinName: brand.brand_latin_name || '',
-                    logo: brand.brand_logo || brand.logo || ''
+                    name: brand.label || '',
+                    latinName: brand.company_name || '',
+                    logo_address: brand.logo_address || ''
                 };
             });
 
@@ -636,8 +635,8 @@
         brands.forEach(function (brand) {
             const selectedCount = getSelectedCountByBrand(brand.id);
             const active = state.activeBrandId === brand.id;
-            const logo = brand.logo ? `
-                <img src="/Storage/Brands/${brand.id}/${escapeAttribute(brand.logo)}" alt="${escapeAttribute(brand.name)}" 
+            const logo = brand.logo_address ? `
+                <img src="/Storage/brands/${escapeAttribute(brand.logo_address)}" alt="${escapeAttribute(brand.name)}" 
                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
 
                 <span class="brand-logo-placeholder" style="display:none">
