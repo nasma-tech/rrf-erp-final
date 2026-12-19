@@ -111,7 +111,7 @@ class PaymentAllocation extends ControllerScheme
                 echo json_encode([
                     'status' => true,
                     'message' => 'تخصیص با موفقیت انجام شد'
-                ], JSON_UNESCAPED_UNICODE);
+                ], JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
             }
         }
     }
@@ -131,27 +131,30 @@ class PaymentAllocation extends ControllerScheme
 
     public function allocationPaymentInPaymentManagement(): void
     {
-
         csrf->csrfValidate();
-        $data = $this->requestArray();
-        $this->checkRequired([
-            'allocation' => 'تخصیص داده نشده'
-        ], $data);
-        $makeData = [];
-        foreach ($data['allocation'] as $item) {
-            $makeData[] = [
-                'payment_management_id' => $data['paymentId'],
-                'payment_allocation_type_id' => $item['allocationType'],
-                'invoice_id' => $item['invoiceId'],
-                'payment_amount' => numberNormalizer->removePriceSeparator($item['paymentAmount']),
-                'user_id' => userObject()->userId
-            ];
-        }
-        $allocation = PaymentAllocationModel::query()->insert($makeData);
-        if ($allocation)
+        try {
+            $data = $this->requestArray();
+            $this->checkRequired([
+                'allocation' => 'تخصیص داده نشده'
+            ], $data);
+            $makeData = [];
+            foreach ($data['allocation'] as $item) {
+                $makeData[] = [
+                    'payment_management_id' => $data['paymentId'],
+                    'payment_allocation_type_id' => $item['allocationType'],
+                    'invoice_id' => $item['invoiceId'],
+                    'payment_amount' => numberNormalizer->removePriceSeparator($item['paymentAmount']),
+                    'user_id' => userObject()->userId
+                ];
+                $allocation = PaymentAllocationModel::query()->create($makeData);
+                $cartable = new Cartable(new PaymentAllocationModel(), $allocation->id);
+                $cartable->attachSchemaToCartable(2);
+                $cartable->submitCartable();
+            }
             Response::success(message: "تخصیص با موفقیت انجام شد");
-        else
+        } catch (\Exception $exception) {
             Response::error("تخصیص با خطا مواجه شد");
+        }
 
     }
 }
