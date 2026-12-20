@@ -33,7 +33,7 @@
                                         <td class="border">{counter}</td>
                                         <td class="border">{$data->title}</td>
                                         <td class="border">{$data->warehouseData->ware_house_name}</td>
-                                        <td class="border">{date("Y/m/d",strtotime($data['entry_datetime']))}</td>
+                                        <td class="border">{jdate("Y/m/d",strtotime($data['entry_datetime']))}</td>
                                         <td class="border">{$data->userData->full_name}</td>
                                         <td class="border">
                                             <div class="dropup">
