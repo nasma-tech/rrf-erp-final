@@ -205,12 +205,10 @@
 
                                             <td>
                                                 {$buttonHelper->customMainButton($item.id,[
-                                                $buttonHelper->customButton('جزئیات','bx-show','#'),
-                                                $buttonHelper->customButton('فرایند','bx-git-branch',"/ProformaInvoice/process/{$item.productPartExit.proforma_invoice_id}")
+                                                    $buttonHelper->customButton('ثبت اطلاعات','bx-show',"/CargoExit/editIndex/{$item.id}"),
+                                                    $buttonHelper->customButton('فرایند','bx-git-branch',"/ProformaInvoice/process/{$item.productPartExit.proforma_invoice_id}")
                                                 ])}
-
                                             </td>
-
                                         </tr>
                                         {foreachelse}
                                         <tr>
@@ -302,31 +300,30 @@
                                             </td>
 
                                             <td>
-                                    <span class="erp-table-secondary-text">
-                                        <i class="bx bx-user-circle"></i>
-                                        {$item.addressAnnouncement.productPartExit.proformaInvoice.expert.full_name}
-                                    </span>
+                                                <span class="erp-table-secondary-text">
+                                                    <i class="bx bx-user-circle"></i>
+                                                    {$item.addressAnnouncement.productPartExit.proformaInvoice.expert.full_name}
+                                                </span>
                                             </td>
 
                                             <td>
-                                    <span class="erp-table-date">
-                                        <i class="bx bx-calendar"></i>
-                                        {$item.addressAnnouncement.actionCreatedDate}
-                                    </span>
+                                                <span class="erp-table-date">
+                                                    <i class="bx bx-calendar"></i>
+                                                    {$item.addressAnnouncement.actionCreatedDate}
+                                                </span>
                                             </td>
 
                                             <td>
-                                    <span class="erp-table-time">
-                                        <i class="bx bx-time-five"></i>
-                                        {$item.addressAnnouncement.actionCreatedTime}
-                                    </span>
+                                                <span class="erp-table-time">
+                                                    <i class="bx bx-time-five"></i>
+                                                    {$item.addressAnnouncement.actionCreatedTime}
+                                                </span>
                                             </td>
-
                                             <td>
-                                    <span class="erp-table-date">
-                                        <i class="bx bx-calendar-check"></i>
-                                        {$item.actionCreatedDate}
-                                    </span>
+                                                <span class="erp-table-date">
+                                                    <i class="bx bx-calendar-check"></i>
+                                                    {$item.actionCreatedDate}
+                                                </span>
                                             </td>
 
                                             <td>
@@ -344,16 +341,15 @@
                                         </span>
                                                 {elseif $item.exit_status == 1}
                                                     <span class="erp-status-badge erp-status-success">
-                                            <span class="erp-status-dot"></span>
-                                            تایید شده
-                                        </span>
+                                                    <span class="erp-status-dot"></span>
+                                                        تایید شده
+                                                    </span>
                                                 {/if}
                                             </td>
-
                                             <td>
                                                 {$buttonHelper->customMainButton($item.id,[
-                                                $buttonHelper->customButton('جزئیات','bx-show','#'),
-                                                $buttonHelper->customButton('فرایند','bx-git-branch',"/ProformaInvoice/process/{$item.addressAnnouncement.productPartExit.proforma_invoice_id}")
+                                                    $buttonHelper->customButton('جزئیات','bx-show',"/CargoExit/viewIndex/{$item.id}"),
+                                                    $buttonHelper->customButton('فرایند','bx-git-branch',"/ProformaInvoice/process/{$item.addressAnnouncement.productPartExit.proforma_invoice_id}")
                                                 ])}
                                             </td>
 

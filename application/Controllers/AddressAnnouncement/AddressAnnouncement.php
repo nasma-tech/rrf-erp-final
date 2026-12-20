@@ -114,8 +114,13 @@ class AddressAnnouncement extends ControllerScheme
                     'address_file' => fileHelper->fileUpload('AddressAnnouncement', 'address_file', $add->id)
                 ]);
             }
+            //find wareHouse
+            $decode = json_decode($add->productPartExit->productParts->warehouse->team_data, true, 512, JSON_THROW_ON_ERROR);
+            $wareHouseUserId = array_first($decode)['userId'];
             $cartable = new Cartable(new AddressAnnouncementModel(), $add->id);
-            $cartable->attachSchemaToCartable(3);
+            $cartable->attachSchemaToCartable(3, [
+                8 => $wareHouseUserId
+            ]);
             $cartable->submitCartable();
             $this->successCallBack("/ProformaInvoice/process/{$data['proforma_invoice_id']}", 'اعلام آدرس با موفقیت انجام شد');
         } catch (\Exception $exception) {
