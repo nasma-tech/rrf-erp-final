@@ -12,6 +12,7 @@ use App\Models\ProductGradeModel\ProductGradeModel;
 use App\Models\ProductGroupModel\ProductGroupModel;
 use App\Models\ProductModel\ProductModel;
 use App\Models\ProductQualitiesModel\ProductQualitiesModel;
+use App\Models\SalesTeamProductsModel\SalesTeamProductsModel;
 use mysql_xdevapi\Exception;
 use Packages\Http\Response;
 
@@ -347,30 +348,31 @@ class Products extends ControllerScheme
     public function getProductDataFilterByBrand(): void
     {
         $brandId = $this->requestArray()['brandId'] ?? null;
-
-        if (!$brandId) {
+        $teamId = $this->requestArray()['teamId'] ?? null;
+        if (!$brandId && !$teamId) {
             echo json_encode([]);
             return;
         }
-
-        $products = ProductModel::query()
+        $products = SalesTeamProductsModel::query()
             ->with([
-                'measurementUnit',
-                'productChildren.measurementUnit',
+                'product.measurementUnit',
+                'product.productChildren.measurementUnit',
             ])
-            ->where('brand_id', $brandId)
+            ->where('team_id', $teamId)
+            ->whereRelation('product', 'brand_id', $brandId)
             ->get();
 
         $result = $products->map(function ($item) {
+            $product = $item->product;
             return [
-                'id' => $item->id,
-                'title' => $item->label,
-                'serialNumber' => $item->serial_number,
-                'unitPrice' => $item->sale_price,
-                'unitId' => $item->measurement_unit_id,
-                'unitName' => $item->measurementUnit?->label,
+                'id' => $product->id,
+                'title' => $product->label,
+                'serialNumber' => $product->serial_number,
+                'unitPrice' => $item->product_price ?? $product->sale_price,
+                'unitId' => $product->measurement_unit_id,
+                'unitName' => $product->measurementUnit?->label,
                 'productChildId' => null,
-                'children' => $item->productChildren->map(function ($child) {
+                'children' => $product->productChildren->map(function ($child) {
                     return [
                         'id' => $child->id,
                         'label' => $child->label,

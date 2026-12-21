@@ -586,13 +586,18 @@ class salesTeam extends ControllerScheme
     public function getTeamData(?int $teamId = null, bool $asArray = false)
     {
         $query = SalesTeamModel::query();
-        if ($teamId) {
+
+        if ($teamId !== null) {
             $query->where('id', $teamId);
         }
+
+        $result = $query->get();
+
         if ($asArray) {
-            return $query->get()->toArray();
+            return $result->toArray();
         }
-        return $query->get();
+
+        echo json_encode($result);
     }
 
     //*** دریافت اطلاعات تیم یک نفر در یک یا همه ی تیم ها *** //
@@ -951,5 +956,36 @@ class salesTeam extends ControllerScheme
         }
 
         $this->successCallBack('/salesTeam/main');
+    }
+
+    public function getSalesTeamPermissionBradsByteam($id)
+    {
+        $data = SalesTeamProductsModel::query()
+            ->where('team_id', $id)
+            ->with(['product.brand'])
+            ->get()
+            ->groupBy('product.brand_id')
+            ->toArray();
+//        dd($data);
+        $brands = [];
+        if (!empty($data)){
+        foreach (reset($data) as $item) {
+            $brands[] = $item['product']['brand'];
+        }
+        echo json_encode($brands);
+        }else{
+            echo json_encode([]);
+        }
+    }
+
+    public function getSalesTeamProductByBrands($teamId, $brandId)
+    {
+        return SalesTeamProductsModel::query()
+            ->where('team_id', $teamId)
+            ->whereHas('product', function ($query) use ($brandId) {
+                $query->where('brand_id', $brandId);
+            })
+            ->with(['product.brand'])
+            ->get();
     }
 }

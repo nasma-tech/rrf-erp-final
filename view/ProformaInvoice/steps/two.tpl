@@ -28,7 +28,7 @@
                             id="brand_id"
                             name="brand_id">
                         <option selected disabled>یک برند انتخاب کنید</option>
-                        {foreach $brands as $item}
+                        {foreach $brands  as $item}
                             <option value="{$item.id}"
                                     {($priceSuggestionData.brand_id|default:'' == $item.id)?'selected':''}
                                     {if $getData.brand_id|default:'' == $item.id}selected{/if}>
@@ -86,7 +86,7 @@
                                                 <select class="form-control select2 product_id"
                                                         data-selected-child="{$item.product_child_id|default:''}"
                                                         id="product_id_{$key+1}"
-                                                        name="productList[{$key+1}][product_id]">
+                                                        name="productList[{$key+1}][product_id]" disabled>
                                                     {foreach $products as $product}
                                                         <option value="{$product.id}"
                                                                 data-price="{$item.sale_price}"
