@@ -8,6 +8,7 @@ use App\Models\ProductChildModel\ProductChildModel;
 use App\Models\ProductGradeModel\ProductGradeModel;
 use App\Models\ProductGroupModel\ProductGroupModel;
 use App\Models\ProductQualitiesModel\ProductQualitiesModel;
+use App\Models\SalesTeamProductsModel\SalesTeamProductsModel;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -56,6 +57,10 @@ class ProductModel extends Model
             return $query;
         }
     }
+//    public function salesTeamProduct()
+//    {
+//        return $this->hasOne(SalesTeamProductsModel::class,  'product_id','product_id');
+//    }
 
     public function measurementUnit(): BelongsTo
     {
@@ -105,5 +110,4 @@ class ProductModel extends Model
     {
         return Attribute::make(get: fn() => $this->label . ' - ' . $this->serial_number);
     }
-
 }

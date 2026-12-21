@@ -61,7 +61,8 @@ $(function () {
     };
 
     const ensureProductsLoaded = (callback = null) => {
-        let brandId = $("#brand_id").val();
+        let brandId = $("#brand_id").val() ?? 0;
+        let teamId = $("#sale_team_id").val() ?? 0;
 
         if (!brandId) {
             if (callback) {
@@ -99,7 +100,8 @@ $(function () {
         $("#Products").getOptionsValue({
             urlAddress: "/Products/getProductDataFilterByBrand",
             dataSend: {
-                brandId
+                brandId,
+                teamId
             },
             callback: result => {
                 productsById = {};
