@@ -5,6 +5,7 @@ namespace App\Controllers\PaymentAllocation;
 use App\Controllers\scheme\ControllerScheme;
 use App\Models\PaymentAllocationModel\PaymentAllocationModel;
 use App\Models\PaymentManagementModel\PaymentManagementModel;
+use App\Models\ProformaInvoiceModel\ProformaInvoiceModel;
 use JetBrains\PhpStorm\NoReturn;
 use Packages\Cartable\Cartable;
 use Packages\Http\Response;
@@ -18,7 +19,7 @@ class PaymentAllocation extends ControllerScheme
     public function main(): void
     {
         $query = PaymentAllocationModel::query();
-        $query = dataVisibility()->apply($query,'PaymentAllocation','user_id')->orderByDesc('id')->get();
+        $query = dataVisibility()->apply($query, 'PaymentAllocation', 'user_id')->orderByDesc('id')->get();
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
@@ -87,6 +88,36 @@ class PaymentAllocation extends ControllerScheme
     }
 
 
+//    public function submitPaymentAllocation(): void
+//    {
+//        csrf->csrfValidate();
+//        $request = $this->requestArray();
+//        $paymentAmount = numberNormalizer->removePriceSeparator($request['payment_amount']);
+//        if ($paymentAmount > $this->checkRemaining($request['payment_management_id'])) {
+//            echo json_encode([
+//                'status' => false,
+//                'message' => 'مقدار واریزی بیشتر از حد مجاز'
+//            ], JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
+//        } else {
+//            $add = PaymentAllocationModel::query()->create([
+//                'payment_management_id' => $request['payment_management_id'],
+//                'payment_allocation_type_id' => $request['payment_allocation_type_id'],
+//                'invoice_id' => $request['invoiceId'],
+//                'payment_amount' => numberNormalizer->removePriceSeparator($request['payment_amount']),
+//                'user_id' => userObject()->userId
+//            ]);
+//            if ($add) {
+//                $cartable = new Cartable(new PaymentAllocationModel(), $add->id);
+//                $cartable->attachSchemaToCartable(2);
+//                $cartable->submitCartable();
+//
+//                echo json_encode([
+//                    'status' => true,
+//                    'message' => 'تخصیص با موفقیت انجام شد'
+//                ], JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
+//            }
+//        }
+//    }
     public function submitPaymentAllocation(): void
     {
         csrf->csrfValidate();
@@ -98,6 +129,13 @@ class PaymentAllocation extends ControllerScheme
                 'message' => 'مقدار واریزی بیشتر از حد مجاز'
             ], JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
         } else {
+            $invoiceData = ProformaInvoiceModel::query()->find($request['invoiceId'])->toArray();
+            $paymentManageMentData = paymentManagementModel::query()->find($request['payment_management_id']);
+            if ($paymentManageMentData) {
+                $paymentManageMentData->update([
+                    'contact_id' => $invoiceData['contact_id'],
+                ]);
+            }
             $add = PaymentAllocationModel::query()->create([
                 'payment_management_id' => $request['payment_management_id'],
                 'payment_allocation_type_id' => $request['payment_allocation_type_id'],
