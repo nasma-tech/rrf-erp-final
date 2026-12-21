@@ -3,7 +3,9 @@
 namespace App\Models\ExitWarehouseModel;
 
 use App\Models\ExitWarehousePackageModel\ExitWarehousePackageModel;
+use App\Models\MeasurementUnitModel\MeasurementUnitModel;
 use App\Models\ProductChildModel\ProductChildModel;
+use App\Models\ProductModel\ProductModel;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -43,6 +45,24 @@ class ExitWarehouseModel extends Model
         return $this->belongsTo(
             ProductChildModel::class,
             'product_child_id',
+            'id'
+        );
+    }
+
+    public function product(): BelongsTo
+    {
+        return $this->belongsTo(
+            ProductModel::class,
+            'product_id',
+            'id'
+        );
+    }
+
+    public function measurementUnit(): BelongsTo
+    {
+        return $this->belongsTo(
+            MeasurementUnitModel::class,
+            'unit_id',
             'id'
         );
     }

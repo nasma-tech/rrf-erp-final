@@ -14,11 +14,75 @@ class ExitWarehouse extends ControllerScheme
 
     protected string $defaultModel = ExitWarehouseModel::class;
 
+    public function main(): void
+    {
+        view->setPageTitle(self::pluralName);
+        view->setSingleName(self::singleName);
+        view->setPluralName(self::pluralName);
+
+        $list = ExitWarehousePackageModel::query()
+            ->with('warehouse')
+            ->withCount([
+                'exitWarehouseItems',
+                'exitWarehouseItems as completed_items_count' => function ($query) {
+                    $query->where('exit_status', true);
+                }
+            ])
+            ->orderByDesc('id')
+            ->get();
+
+        view->ui([
+            'vendors/js/tables/datatable/datatables.min',
+            'vendors/js/tables/datatable/dataTables.bootstrap4.min',
+            'vendors/js/tables/datatable/dataTables.buttons.min',
+            'vendors/js/tables/datatable/buttons.html5.min',
+            'vendors/js/tables/datatable/buttons.print.min',
+            'vendors/js/tables/datatable/buttons.bootstrap.min',
+            'vendors/js/tables/datatable/jszip.min',
+            'vendors/js/tables/datatable/pdfmake.min',
+            'vendors/js/tables/datatable/vfs_fonts',
+            'vendors/js/tables/datatable/buttons.colVis.min',
+        ],
+            ['vendors/css/tables/datatable/datatables.min'], [
+                'list' => $list
+            ])->display('ExitWarehouse/ExitWarehouse.tpl');
+    }
+
+    public function viewIndex($id): void
+    {
+        $packageData = ExitWarehousePackageModel::query()
+            ->with([
+                'warehouse',
+                'exitWarehouseItems' => function ($query) {
+                    $query->with([
+                        'product',
+                        'measurementUnit',
+                        'productChild.measurementUnit'
+                    ])->orderBy('id');
+                }
+            ])
+            ->findOrFail($id);
+
+        $totalItems = $packageData->exitWarehouseItems->count();
+        $completedItems = $packageData->exitWarehouseItems->where('exit_status', 1)->count();
+
+        view->setPageTitle(self::pluralName);
+        view->setSingleName(self::singleName);
+        view->setPluralName(self::pluralName);
+
+        view->ui([], [], [
+            'packageData' => $packageData,
+            'totalItems' => $totalItems,
+            'completedItems' => $completedItems,
+            'pendingItems' => $totalItems - $completedItems
+        ])->display('ExitWarehouse/view-ExitWarehouse.tpl');
+    }
+
     public function addExitPackage(
         int      $warehouseId,
         string   $title,
         int|null $partId = null
-    )
+    ): \Illuminate\Database\Eloquent\Model|ExitWarehousePackageModel
     {
         return ExitWarehousePackageModel::query()->create([
             'warehouse_id' => $warehouseId,
@@ -35,7 +99,7 @@ class ExitWarehouse extends ControllerScheme
         int|null         $productChildId = null,
         string|null      $exitDatetime = null,
         bool             $exitStatus = false
-    )
+    ): \Illuminate\Database\Eloquent\Model|false|ExitWarehouseModel
     {
         $product = ProductModel::query()
             ->with('productChildren')
