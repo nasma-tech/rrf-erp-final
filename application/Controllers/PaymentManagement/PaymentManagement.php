@@ -217,7 +217,7 @@ class PaymentManagement extends ControllerScheme
     {
         $contactId = $this->requestArray()['contactId'];
 //        $get = $this->defaultModel::byPermission()->where('contact_id', $contactId)->get();
-        $get = $this->defaultModel::byPermission()->where('contact_id', 0)->get();
+        $get = $this->defaultModel::query()->where('contact_id', 0)->get();
 //        var_print($get);
 //        die();
         $result = [];
