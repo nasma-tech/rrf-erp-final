@@ -166,6 +166,94 @@ $(function () {
         return Number($steps.filter(".active").data("step")) || steps[0];
     };
 
+    const loadTeamBrands = (teamId, selectedBrandId = null, isInitial = false) => {
+
+        const $brand = $("#brand_id");
+
+        if (!teamId) {
+            return;
+        }
+
+        teamBrandsRequest = $.ajax({
+            url: `/salesTeam/getSalesTeamPermissionBradsByteam/${teamId}`,
+            method: 'GET',
+            dataType: 'json',
+
+            success: result => {
+
+                // خروجی می‌تواند آرایه مستقیم یا آبجکت JSON باشد.
+                const brands = Array.isArray(result)
+                    ? result
+                    : (
+                        Array.isArray(result?.brands)
+                            ? result.brands
+                            : (
+                                Array.isArray(result?.data)
+                                    ? result.data
+                                    : []
+                            )
+                    );
+
+                const uniqueBrands = [];
+                const seenBrands = new Set();
+
+                brands.forEach(item => {
+
+                    if (!item.id || seenBrands.has(String(item.id))) {
+                        return;
+                    }
+
+                    seenBrands.add(String(item.id));
+                    uniqueBrands.push(item);
+                });
+
+                $brand.empty();
+
+                $brand.append(
+                    $('<option>', {
+                        value: '',
+                        text: 'یکی از برندها را انتخاب کنید',
+                        disabled: true,
+                        selected: true
+                    })
+                );
+
+                uniqueBrands.forEach(item => {
+
+                    $brand.append(
+                        $('<option>', {
+                            value: item.id,
+                            text: item.label
+                        })
+                    );
+
+                });
+
+                $brand.prop('disabled', false);
+
+                // در حالت ویرایش برند قبلی حفظ می‌شود.
+                if (
+                    selectedBrandId &&
+                    seenBrands.has(String(selectedBrandId))
+                ) {
+
+                    $brand
+                        .val(String(selectedBrandId))
+                        .trigger('change', [{
+                            preserveProducts: isInitial,
+                            preserveSelection: isInitial
+                        }]);
+
+                } else {
+
+                    $brand
+                        .val('')
+                        .trigger('change.select2');
+
+                }
+            }
+        });
+    };
     // نمایش مرحله موردنظر
     const showStep = step => {
 
@@ -247,4 +335,8 @@ $(function () {
 
     });
 
+    $("#sale_team_id").on('change',function () {
+        let id = $(this).val()
+        loadTeamBrands(id)
+    })
 });
