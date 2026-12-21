@@ -41,23 +41,28 @@
                                         </div>
                                     </div>
                                     <div class="col-md-3 mt-2">
-                                        <label for="">تیم فروش</label>
-                                        <select class="form-control select2" id="sale_team_id"
-                                                name="sale_team_id">
-                                            <option selected disabled>یک تیم را انتخاب کنید</option>
+                                        <label>تیم فروش</label>
+                                        <select class="form-control select2" id="sale_team_id" name="sale_team_id">
+                                            <option value="" selected disabled>یک تیم را انتخاب کنید</option>
                                             {foreach $saleTeams|default:[] as $item}
-                                                <option value="{$item.id}" {($getData.sale_team_id|default:null == $item.id)?'selected':''}>{$item.team_title}</option>
+                                                <option value="{$item.id}"
+                                                        {if $getData.sale_team_id|default:null == $item.id}selected{/if}>
+                                                    {$item.team_title}
+                                                </option>
                                             {/foreach}
                                         </select>
                                     </div>
+
                                     <div class="col-md-3 mt-2">
-                                        <label for="">برند</label>
-                                        <select class="form-control select2" id="brand_id" name="brand_id">
-                                            <option selected disabled>یک مورد را انتخاب کنید</option>
-                                            {foreach $brands as $item}
-                                                <option value="{$item.id}"
-                                                        {if $getData.brand_id|default:null == $item.id}selected{/if}>{$item.label}</option>
-                                            {/foreach}
+                                        <label>برند</label>
+                                        <select
+                                                class="form-control select2"
+                                                id="brand_id"
+                                                name="brand_id"
+                                                data-selected-brand="{$getData.brand_id|default:''}"
+                                                disabled
+                                        >
+                                            <option value="" selected disabled>ابتدا تیم فروش را انتخاب کنید</option>
                                         </select>
                                     </div>
                                     <div class="col-md-3 mt-2">
@@ -447,6 +452,7 @@
                                                         <input type="checkbox"
                                                                name="chargesDeductionCheckBox[{$item.identifier}]"
                                                                value="{$item.identifier}"
+                                                               data-summary-id="chargesDeductionSum_{$item.charges_deduction_id}"
                                                                class="custom-control-input chargesDeductionCheckBox"
                                                                data-merge="{$item.netSumMerge}"
                                                                data-coefficient="{$item.coefficient}"

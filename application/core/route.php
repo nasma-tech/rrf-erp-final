@@ -561,6 +561,11 @@ $router->mount('/salesTeam', function () use ($router) {
             'action' => 'permissionIndex'
         ],
         [
+            'method' => 'GET',
+            'path' => "/getSalesTeamPermissionBradsByteam/(\d+)",
+            'action' => 'getSalesTeamPermissionBradsByteam'
+        ],
+        [
             'method' => 'POST',
             'path' => "/getSalePermissionBrands",
             'action' => 'getSalePermissionBrands'

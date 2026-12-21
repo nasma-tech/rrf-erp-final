@@ -63,6 +63,7 @@ $(function () {
 
     const ensureProductsLoaded = (callback = null) => {
         let brandId = $("#brand_id").val() ?? 0;
+        let teamId = $("#sale_team_id").val() ?? 0;
 
         if (!brandId) {
             if (callback) {
@@ -100,7 +101,8 @@ $(function () {
         $("#Products").getOptionsValue({
             urlAddress: "/Products/getProductDataFilterByBrand",
             dataSend: {
-                brandId
+                brandId,
+                teamId
             },
             callback: result => {
                 productsById = {};
@@ -147,7 +149,7 @@ $(function () {
 
     const selectedChargesDeductions = $(".chargesDeductionCheckBox:checked")
         .map(function () {
-            return String($(this).attr('id').replace('chargesDeduction_', ''));
+            return String($(this).val());
         }).get();
 
     /*
@@ -368,8 +370,14 @@ $(function () {
     |--------------------------------------------------------------------------
     */
 
-    const sumAllRow = () => {
 
+    const isTrue = value => {
+        return ['1', 'true', 'yes', 'on'].includes(
+            String(value).toLowerCase()
+        );
+    };
+
+    const sumAllRow = () => {
         let result = {
             sumRow: 0,
             sumDiscount: 0,
@@ -377,68 +385,82 @@ $(function () {
             finalSum: 0
         };
 
+        // جمع محصولات و تخفیف‌ها
         $("#mainProduct tr").each(function () {
+            const $row = $(this);
 
-            let $row = $(this);
+            const amount = normalizePrice(
+                $row.find('.product_amount').val()
+            );
 
-            let sumRow =
-                normalizePrice($row.find('.product_amount').val()) *
-                normalizePrice($row.find('.product_unit_price').val());
+            const unitPrice = normalizePrice(
+                $row.find('.product_unit_price').val()
+            );
 
-            let discountAmount = normalizePrice(
+            const discount = normalizePrice(
                 $row.find('.discountAmount').val()
             );
 
-            result.sumRow += sumRow;
-            result.sumDiscount += discountAmount;
-
-
+            result.sumRow += amount * unitPrice;
+            result.sumDiscount += discount;
         });
 
-        result.netSumAllProduct = result.sumRow - result.sumDiscount;
+        result.netSumAllProduct =
+            result.sumRow - result.sumDiscount;
 
         let finalSum = result.netSumAllProduct;
 
-        $(".chargesDeductionCheckBox").each(function () {
+        // اعمال تک‌تک محاسبات انتخاب‌شده
+        $("#ChargesDeductionsList .chargesDeductionCheckBox").each(function () {
+            const $checkbox = $(this);
 
-            let $checkbox = $(this);
+            const coefficient = Number(
+                $checkbox.attr('data-coefficient')
+            ) || 1;
 
-            let coefficient = Number($checkbox.data('coefficient')) || 1;
-            let merge = String($checkbox.attr('data-merge')) === 'true';
-            let identifier = $checkbox.data('identifier');
+            const merge = isTrue(
+                $checkbox.attr('data-merge')
+            );
 
-            let percentageAmount = 0;
+            let calculationAmount = 0;
 
             if (this.checked) {
-
-                let baseAmount = merge
+                const baseAmount = merge
                     ? result.netSumAllProduct
                     : finalSum;
 
-                percentageAmount = baseAmount * (coefficient - 1);
+                calculationAmount =
+                    baseAmount * (coefficient - 1);
 
-                finalSum += percentageAmount;
-
+                finalSum += calculationAmount;
             }
 
-            $(`#${identifier}_tr`).text(
-                Math.round(percentageAmount).toLocaleString()
-            );
+            // شناسه مستقل برای نمایش نتیجه هر محاسبه
+            const summaryId = $checkbox.attr('data-summary-id');
 
+            if (summaryId) {
+                const summaryElement = document.getElementById(summaryId);
+
+                if (summaryElement) {
+                    $(summaryElement).text(
+                        Math.round(calculationAmount).toLocaleString()
+                    );
+                }
+            }
         });
 
         result.finalSum = finalSum;
 
         $("#sumAllProductRow").text(
-            result.sumRow.toLocaleString()
+            Math.round(result.sumRow).toLocaleString()
         );
 
         $("#sumAllDiscountRow").text(
-            result.sumDiscount.toLocaleString()
+            Math.round(result.sumDiscount).toLocaleString()
         );
 
         $("#netSumAllProductRow").text(
-            result.netSumAllProduct.toLocaleString()
+            Math.round(result.netSumAllProduct).toLocaleString()
         );
 
         $("#finalSum").text(
@@ -447,6 +469,14 @@ $(function () {
 
         return result;
     };
+
+// ثبت فقط یک رویداد برای تمام چک‌باکس‌ها
+    $("#ChargesDeductionsList")
+        .off('change.priceSuggestionCalculation', '.chargesDeductionCheckBox')
+        .on('change.priceSuggestionCalculation', '.chargesDeductionCheckBox', function () {
+            sumAllRow();
+        });
+
 
     $("#mainChargesDeductions").on('change', '.chargesDeductionCheckBox', function () {
         let sumSummary = sumAllRow();
@@ -667,12 +697,7 @@ $(function () {
     |--------------------------------------------------------------------------
     */
 
-    const makeSwitchBox = ({
-                               id,
-                               netSumMerge = false,
-                               coefficient,
-                               identifier
-                           }) => {
+    const makeSwitchBox = ({id, netSumMerge = false, coefficient, identifier     }) => {
         return `
             <div class="custom-control custom-switch custom-switch-success">
                 <input
@@ -1110,67 +1135,100 @@ $(function () {
     } else {
         sumAllRow();
     }
-    $("#brand_id").on('change', function () {
 
-        let brandId = $(this).val();
+    /*
+    |--------------------------------------------------------------------------
+    | Charges and deductions
+    |--------------------------------------------------------------------------
+    */
 
-        $("#finalSum").text('0');
+    let chargesDeductionsRequest = null;
 
-        const loadChargesDeductions = (brandId, isEdit = false) => {
-            $("#ChargesDeductionsList").empty();
-            $("#mainChargesDeductionsSumTr").empty();
-            $("#finalSum").text('0');
 
-            if (!brandId) return;
+    const loadChargesDeductions = (brandId, preserveSelection = false) => {
 
-            $.ajax({
-                url: `/PriceSuggestion/GetChargesDeductionsList/${brandId}`,
-                method: 'GET',
-                dataType: 'json',
+        if (chargesDeductionsRequest) {
+            chargesDeductionsRequest.abort();
+        }
 
-                success: result => {
-                    if (result == "searchFailed") {
-                        swal.fire({
-                            icon: 'warning',
-                            title: 'تنظیمات پیشنهاد قیمت پیدا نشد',
-                            confirmButtonText: 'بستن'
-                        });
+        $("#ChargesDeductionsList").empty();
+        $("#mainChargesDeductionsSumTr").empty();
 
+        if (!brandId) {
+            sumAllRow();
+            return;
+        }
+
+        chargesDeductionsRequest = $.ajax({
+            url: `/PriceSuggestion/GetChargesDeductionsList/${brandId}`,
+            method: 'GET',
+            dataType: 'json',
+
+            success: result => {
+
+                if (result === "searchFailed" || result?.success === false) {
+                    sumAllRow();
+
+                    swal.fire({
+                        icon: 'warning',
+                        title: 'تنظیمات پیشنهاد قیمت پیدا نشد',
+                        confirmButtonText: 'بستن'
+                    });
+
+                    return;
+                }
+
+                // خروجی فعلی API آرایه مستقیم است.
+                if (!Array.isArray(result)) {
+                    console.error('Invalid charges deductions response:', result);
+                    customAlert('error', 'ساختار اطلاعات محاسبات نامعتبر است');
+                    return;
+                }
+
+                let html = '';
+                let summaryHtml = '';
+
+                result.forEach(item => {
+
+                    const identifier = String(item.identifier || '');
+
+                    if (!identifier || !item.coefficient) {
                         return;
                     }
 
-                    let html = '';
-                    let summaryHtml = '';
+                    const summaryId = `chargesDeductionSum_${identifier}`;
 
-                    $.each(result, function (index, item) {
+                    const coefficient = Number(item.coefficient);
 
-                        let isChecked = isEdit
-                            ? selectedChargesDeductions.includes(String(item.charges_deduction_id))
-                            : true;
+                    const isChecked = preserveSelection
+                        ? selectedChargesDeductions.includes(identifier)
+                        : true;
 
-                        html += `
+                    html += `
                     <tr>
-                        <td class="align-middle">
-                            ${item.title}
+                        <td class="border align-middle">
+                            ${item.title || ''}
                         </td>
 
-                        <td class="align-middle">
+                        <td class="border align-middle">
                             <div class="custom-control custom-switch custom-switch-success">
+
                                 <input
                                     type="checkbox"
-                                    name="chargesDeductionCheckBox[${item.identifier}]"
-                                    value="${item.identifier}"
+                                    name="chargesDeductionCheckBox[${identifier}]"
+                                    value="${identifier}"
                                     class="custom-control-input chargesDeductionCheckBox"
-                                    data-merge="${item.netSumMerge}"
-                                    data-coefficient="${item.coefficient}"
-                                    data-identifier="${item.identifier}"
+                                    data-coefficient="${coefficient}"
+                                    data-identifier="${identifier}"
+                                    data-summary-id="${summaryId}"
+                                    data-merge="false"
                                     ${isChecked ? 'checked' : ''}
-                                    id="chargesDeduction_${item.charges_deduction_id}"
+                                    id="chargesDeduction_${identifier}"
                                 >
 
                                 <label
                                     class="custom-control-label"
-                                    for="chargesDeduction_${item.charges_deduction_id}"
+                                    for="chargesDeduction_${identifier}"
                                 >
                                     <span class="switch-icon-left">
                                         <i class="bx bx-check"></i>
@@ -1180,49 +1238,278 @@ $(function () {
                                         <i class="bx bx-x"></i>
                                     </span>
                                 </label>
+
                             </div>
                         </td>
                     </tr>
                 `;
 
-                        summaryHtml += `
+                    summaryHtml += `
                     <tr>
                         <td>${item.title}</td>
+
                         <td class="text-right">
-                            <span id="${item.identifier}_tr" dir="rtl">0</span>
+                            <span id="${summaryId}" dir="rtl">0</span>
                             <span> ریال</span>
                         </td>
                     </tr>
                 `;
-                    });
+                });
 
-                    $("#ChargesDeductionsList").html(html);
-                    $("#mainChargesDeductionsSumTr").html(summaryHtml);
+                $("#ChargesDeductionsList").html(html);
+                $("#mainChargesDeductionsSumTr").html(summaryHtml);
 
-                    sumAllRow();
+                sumAllRow();
+            },
+
+            error: (xhr, status) => {
+                if (status !== 'abort') {
+                    customAlert('error', 'خطا در دریافت محاسبات');
                 }
-            });
-        };
-
-        $("#brand_id").on('change', function () {
-            loadChargesDeductions($(this).val());
+            }
         });
+    };
 
-        if ($("#brand_id").val()) {
-            loadChargesDeductions(
-                $("#brand_id").val(),
-                Boolean(selectedChargesDeductions.length)
-            );
+
+    /*
+    |--------------------------------------------------------------------------
+    | Brand change
+    |--------------------------------------------------------------------------
+    */
+
+    $("#brand_id").off('change.priceSuggestionBrand');
+
+    $("#brand_id").on('change.priceSuggestionBrand', function (event, settings) {
+
+        const brandId = $(this).val();
+
+        settings = settings || {};
+
+        if (!brandId) {
+            return;
         }
 
+        // در انتخاب عادی برند، محصولات قبلی پاک می‌شوند.
+        if (!settings.preserveProducts) {
+            $("#mainProduct").empty();
+
+            mainProductCount = 1;
+
+            resetProductsCache();
+
+            countProductRow();
+        } else {
+            // در حالت ویرایش، ردیف‌های قبلی حفظ می‌شوند.
+            resetProductsCache();
+
+            if ($("#mainProduct tr").length) {
+                initializeExistingRows();
+            }
+        }
+
+        loadChargesDeductions(
+            brandId,
+            settings.preserveSelection === true
+        );
+
+        sumAllRow();
     });
 
-    $("#ChargesDeductionsList").on(
-        'change',
-        '.chargesDeductionCheckBox',
-        function () {
-            sumAllRow();
+    /*
+    |--------------------------------------------------------------------------
+    | Team brands
+    |--------------------------------------------------------------------------
+    */
+
+    let teamBrandsRequest = null;
+
+    const resetBrandSelect = (message = 'ابتدا تیم فروش را انتخاب کنید') => {
+
+        const $brand = $("#brand_id");
+
+        $brand
+            .empty()
+            .append(
+                $('<option>', {
+                    value: '',
+                    text: message,
+                    disabled: true,
+                    selected: true
+                })
+            )
+            .val('')
+            .prop('disabled', true)
+            .trigger('change.select2');
+    };
+
+    const loadTeamBrands = (teamId, selectedBrandId = null, isInitial = false) => {
+
+        if (teamBrandsRequest) {
+            teamBrandsRequest.abort();
         }
-    );
+
+        const $brand = $("#brand_id");
+
+        resetBrandSelect('در حال دریافت برندهای تیم...');
+
+        if (!teamId) {
+            return;
+        }
+
+        teamBrandsRequest = $.ajax({
+            url: `/salesTeam/getSalesTeamPermissionBradsByteam/${teamId}`,
+            method: 'GET',
+            dataType: 'json',
+
+            success: result => {
+
+                // خروجی می‌تواند آرایه مستقیم یا آبجکت JSON باشد.
+                const brands = Array.isArray(result)
+                    ? result
+                    : (
+                        Array.isArray(result?.brands)
+                            ? result.brands
+                            : (
+                                Array.isArray(result?.data)
+                                    ? result.data
+                                    : []
+                            )
+                    );
+
+                const uniqueBrands = [];
+                const seenBrands = new Set();
+
+                brands.forEach(item => {
+
+                    if (!item.id || seenBrands.has(String(item.id))) {
+                        return;
+                    }
+
+                    seenBrands.add(String(item.id));
+                    uniqueBrands.push(item);
+                });
+
+                if (!uniqueBrands.length) {
+                    resetBrandSelect('این تیم برند دارای محصولی ندارد');
+                    return;
+                }
+
+                $brand.empty();
+
+                $brand.append(
+                    $('<option>', {
+                        value: '',
+                        text: 'یکی از برندها را انتخاب کنید',
+                        disabled: true,
+                        selected: true
+                    })
+                );
+
+                uniqueBrands.forEach(item => {
+
+                    $brand.append(
+                        $('<option>', {
+                            value: item.id,
+                            text: item.label
+                        })
+                    );
+
+                });
+
+                $brand.prop('disabled', false);
+
+                // در حالت ویرایش برند قبلی حفظ می‌شود.
+                if (
+                    selectedBrandId &&
+                    seenBrands.has(String(selectedBrandId))
+                ) {
+
+                    $brand
+                        .val(String(selectedBrandId))
+                        .trigger('change', [{
+                            preserveProducts: isInitial,
+                            preserveSelection: isInitial
+                        }]);
+
+                } else {
+
+                    $brand
+                        .val('')
+                        .trigger('change.select2');
+
+                }
+            },
+
+            error: (xhr, status) => {
+
+                if (status !== 'abort') {
+
+                    resetBrandSelect('خطا در دریافت برندها');
+
+                    customAlert('error', 'دریافت برندهای تیم با خطا مواجه شد');
+                }
+            }
+        });
+    };
+
+    /*
+    |--------------------------------------------------------------------------
+    | Team change
+    |--------------------------------------------------------------------------
+    */
+
+    $("#sale_team_id").on('change', function () {
+
+        const teamId = $(this).val();
+
+        // پاک کردن اطلاعات مربوط به تیم و برند قبلی
+        $("#mainProduct").empty();
+
+        $("#ChargesDeductionsList").empty();
+        $("#mainChargesDeductionsSumTr").empty();
+
+        mainProductCount = 1;
+
+        resetProductsCache();
+
+        if (chargesDeductionsRequest) {
+            chargesDeductionsRequest.abort();
+        }
+
+        countProductRow();
+        sumAllRow();
+
+        resetBrandSelect();
+
+        if (!teamId) {
+            return;
+        }
+
+        loadTeamBrands(teamId);
+    });
+
+    /*
+    |--------------------------------------------------------------------------
+    | Page initialization
+    |--------------------------------------------------------------------------
+    */
+
+// در صفحه ویرایش، تیم و برند قبلی حفظ می‌شوند.
+    const initialTeamId = $("#sale_team_id").val();
+
+    const initialBrandId = $("#brand_id").attr('data-selected-brand');
+
+    if (initialTeamId) {
+
+        loadTeamBrands(
+            initialTeamId,
+            initialBrandId || null,
+            true
+        );
+
+    } else {
+
+        resetBrandSelect();
+    }
 
 });
