@@ -24,7 +24,7 @@
                                     <th class="border">#</th>
                                     <th class="border">عنوان برند</th>
                                     <th class="border">کاربر</th>
-                                    <th class="border">زمان ثبت </th>
+                                    <th class="border">زمان ثبت</th>
                                     <th class="border">آخرین بروزرسانی</th>
                                     <th class="border">عملیات</th>
                                 </tr>
@@ -34,7 +34,7 @@
                                     <tr>
                                         <td class="border">{counter}</td>
                                         <td class="border">{$item.brandData.label}</td>
-                                        <td class="border">{$item.userData.full_name}</td>
+                                        <td class="border">{$item.userData.full_name|default:"نامشخص"}</td>
                                         <td class="border">{jdate("Y/m/d",strtotime($item.created_at))}</td>
                                         <td class="border">{jdate("Y/m/d",strtotime($item.updated_at))}</td>
                                         <td class="border">
