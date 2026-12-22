@@ -28,6 +28,7 @@ class ProductExitParts extends ControllerScheme
         $exitNotallowedList = $exitNotallowedList->whereDoesntHave('productExitPart')->get();
         $exitallowedList = ProductExitPartsModel::query();
         $exitallowedList = dataVisibility()->apply($exitallowedList,'ProductExitParts','user_id');
+
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
@@ -49,7 +50,7 @@ class ProductExitParts extends ControllerScheme
             ],
             [
                 'exitNotallowedList' => $exitNotallowedList,
-                'exitallowedList' => $exitallowedList,
+                'exitallowedList' => $exitallowedList->get(),
             ])->display('ProductExitParts/ProductExitParts.tpl');
     }
 
