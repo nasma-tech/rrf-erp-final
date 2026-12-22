@@ -219,7 +219,6 @@ class PaymentManagement extends ControllerScheme
 //        $get = $this->defaultModel::byPermission()->where('contact_id', $contactId)->get();
         $get = $this->defaultModel::query()->where('contact_id', 0)->get();
 //        var_print($get);
-//        die();
         $result = [];
         $getType = PaymentAllocationTypeModel::all();
         $allocation = new PaymentAllocation();
@@ -230,7 +229,7 @@ class PaymentManagement extends ControllerScheme
             ];
         }
         foreach ($get as $item) {
-            if (($item->payment_status === 1) && $allocation->checkRemaining($item->id) > 0) {
+            if ($item->payment_status === 1){
                 if ($item->payment_method_id !== 1) {
                     $bankData = $item->bankAccountData?->bankData;
                     $result['payment'][] = [
@@ -248,6 +247,7 @@ class PaymentManagement extends ControllerScheme
                 }
             }
         }
+
         if (!empty($result)) {
             echo json_encode($result, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
         }

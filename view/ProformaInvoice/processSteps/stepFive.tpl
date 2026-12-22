@@ -24,8 +24,8 @@
                                 <i class="bx bx-map-pin"></i>
                             </div>
                             <div>
-                                <h4>اطلاعات آدرس بارگیری</h4>
-                                <span>ثبت و مدیریت محل بارگیری محصول</span>
+                                <h4>اطلاعات محل آدرس تخلیه بار</h4>
+                                <span>ثبت و مدیریت محل تخلیه بار محصول</span>
                             </div>
                         </div>
                         <div class="erp-exit-address-part">
@@ -51,7 +51,7 @@
                         {else}
                             <div class="erp-exit-address-notice">
                                 <i class="bx bx-info-circle"></i>
-                                <span>لطفاً اطلاعات محل بارگیری را تکمیل کنید.</span>
+                                <span>لطفاً اطلاعات محل تخلیه بار را تکمیل کنید.</span>
                             </div>
                         {/if}
                         <div class="erp-exit-address-grid">
@@ -132,14 +132,14 @@
                                 {/if}
                             </div>
                             <div class="erp-exit-address-field erp-exit-address-full">
-                                <label>آدرس دقیق محل بارگیری</label>
+                                <label>آدرس دقیق محل تخلیه بار</label>
                                 <textarea class="form-control address erp-exit-address-textarea"
                                           style="resize:none"
                                           required
                                           rows="4"
                                       {($item.addressAnnouncement|default:'')?'disabled':''}
                                       name="address"
-                                          placeholder="آدرس کامل محل بارگیری را وارد کنید...">{$item.addressAnnouncement.address|default:''}</textarea>
+                                          placeholder="آدرس کامل محل تخلیه بار را وارد کنید...">{$item.addressAnnouncement.address|default:''}</textarea>
                             </div>
                         </div>
                     </div>
