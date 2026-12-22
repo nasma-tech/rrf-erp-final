@@ -260,6 +260,22 @@
                 </div>
 
             </div>
+            {if $getData.sample_invoice}
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card pd-card pd-brand-card wizard-sample-alert">
+                            <div class="wizard-sample-alert-content">
+                                <div class="wizard-sample-alert-icon">
+                                    <i class="bx bx-file"></i>
+                                </div>
+                                <div class="wizard-sample-alert-text">
+                                    <h4>پیش‌فاکتور مدنظر سمپل است</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {/if}
             {* {if $getData->checkInvoiceValidity()} *}
             {if true}
 
