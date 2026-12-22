@@ -597,7 +597,7 @@ class salesTeam extends ControllerScheme
             return $result->toArray();
         }
 
-        echo json_encode($result);
+        return $result;
     }
 
     //*** دریافت اطلاعات تیم یک نفر در یک یا همه ی تیم ها *** //
@@ -610,7 +610,6 @@ class salesTeam extends ControllerScheme
         }
 
         $getAllTeams = $this->getTeamData($teamId);
-        var_print($getAllTeams);
 
         foreach ($getAllTeams as $team) {
             $teamData = json_decode($team->team_data_json, true);
@@ -968,12 +967,12 @@ class salesTeam extends ControllerScheme
             ->toArray();
 //        dd($data);
         $brands = [];
-        if (!empty($data)){
-        foreach (reset($data) as $item) {
-            $brands[] = $item['product']['brand'];
-        }
-        echo json_encode($brands);
-        }else{
+        if (!empty($data)) {
+            foreach (reset($data) as $item) {
+                $brands[] = $item['product']['brand'];
+            }
+            echo json_encode($brands);
+        } else {
             echo json_encode([]);
         }
     }

@@ -12,7 +12,7 @@ class ProformaInvoiceSettingsModel extends Model
     protected $table = 'ProformaInvoiceSettings';
     protected $primaryKey = 'id';
     public $timestamps = false;
-    
+
     use SoftDeletes;
 
     protected $fillable = [
@@ -30,8 +30,9 @@ class ProformaInvoiceSettingsModel extends Model
         'invoice_signature_src',
         'invoice_signature_name',
         'charges_deductions_order',
+        'user_id',
         'updated_at',
-        'deleted_at'
+        'deleted_at',
     ];
 
     public function brandData()
