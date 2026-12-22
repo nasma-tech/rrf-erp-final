@@ -3,6 +3,7 @@
 namespace App\Controllers\RoleDataScopes;
 
 use App\Controllers\scheme\ControllerScheme;
+use App\Models\MenuModel\MenuModel;
 use App\Models\RoleDataScopesModel\RoleDataScopesModel;
 use App\Models\RoleModel\RoleModel;
 
@@ -46,19 +47,27 @@ class RoleDataScopes extends ControllerScheme
             ])->display('RoleDataScopes/RoleDataScopes.tpl');
     }
 
-    public function addIndex(): void
+    private function tables(): array
     {
         $table = \Illuminate\Database\Capsule\Manager::select('SHOW TABLES');
         $tables = [];
         foreach ($table as $item) {
-            $tables[] = $item->Tables_in_RRF_FinalArasbOilERP_develop;
+            $tables[] = $item->Tables_in_RRF_FinalArasbOilERP_banana;
         }
+        return $tables;
+    }
+
+    public function addIndex(): void
+    {
+
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
         view->ui([
             'js/RoleDataScopes/add-RoleDataScopes'
-        ], [],
+        ], [
+            'css/RoleDataScopes/addAndEditRoleDataScopes'
+        ],
             [
                 'role' => RoleModel::query()
                     ->select([
@@ -66,7 +75,7 @@ class RoleDataScopes extends ControllerScheme
                         'title',
                     ])
                     ->get(),
-                'table' => $tables,
+                'table' => $this->tables(),
                 'surface' => $this->surface()
             ]
         )->display('RoleDataScopes/add-RoleDataScopes.tpl');
@@ -74,15 +83,23 @@ class RoleDataScopes extends ControllerScheme
 
     public function editIndex($id): void
     {
+        $_ENV['APP_DEBUG'] = 1;
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
         //name this model
-        view->setModel();
+        view->setModel($this->defaultModel::query()->find($id));
         view->ui([
-            //'js/RoleDataScopes/edit-RoleDataScopes'
-        ], [], [
-            //var
+        ], [
+            'css/RoleDataScopes/addAndEditRoleDataScopes'
+        ], [
+            'role' => RoleModel::query()
+                ->select([
+                    'id',
+                    'title',
+                ])->get(),
+            'table' =>  $this->tables(),
+            'surface' => $this->surface()
         ])->display('RoleDataScopes/edit-RoleDataScopes.tpl');
     }
 
