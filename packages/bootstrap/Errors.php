@@ -27,9 +27,9 @@ set_exception_handler(function (\Throwable $e) use ($whoops) {
     } catch (\Throwable $ignored) {
 
     }
-//    if ($_ENV['APP_DEBUG'] && in_array($userId, $usersShowError, true)) {
+    if ($_ENV['APP_DEBUG'] && in_array($userId, $usersShowError, true)) {
         $whoops->handleException($e);
-//        return;
-//    }
+        return;
+    }
     handleHttpErrorView::handle(500);
 });
