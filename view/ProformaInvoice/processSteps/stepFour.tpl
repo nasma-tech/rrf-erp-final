@@ -144,9 +144,9 @@
                             <div class="exit-registered">
                                 <i class="bx bx-check-circle"></i>
                                 در مورخ
-                                <code>{jdate("Y/m/d | H:i" ,strtotime($item.productExitPart.created_at))}</code>
+                                <code>{$item.productExitPart.actionCreatedDate}</code>
                                 توسط
-                                <code>{$item.expert.full_name}</code>
+                                <code>{$item.productExitPart.expert.full_name}</code>
                                 ثبت شده است.
                             </div>
                         {/if}
