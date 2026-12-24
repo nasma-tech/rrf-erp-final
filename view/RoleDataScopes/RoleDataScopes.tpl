@@ -22,7 +22,7 @@
                     <div class="card-content">
                         <div class="card-body">
                             <div class="table-responsive">
-                                <table class="table table-hover table-striped text-center" id="table"
+                                <table class="table table-hover table-striped tableDataShow text-center" id="table"
                                        style="background-color: #fff;border-radius: 5px;">
                                     <thead class="thead-dark">
                                     <tr>
