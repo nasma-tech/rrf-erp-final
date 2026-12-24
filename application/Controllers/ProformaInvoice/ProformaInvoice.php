@@ -691,24 +691,21 @@ class ProformaInvoice extends ControllerScheme
                 $invoice_net_sum = 0;
                 $savedProductIds = [];
                 foreach ($data['productList'] ?? [] as $item) {
-                    $productId = $item['productId'] ?? null;
+                    $productId = $item['product_id'] ?? null;
                     if (!$productId) {
                         throw new \RuntimeException(
                             'شناسه یکی از محصولات معتبر نیست.'
                         );
                     }
-                    $productInfo = ProductModel::query()->findOrFail($item['productId']);
+                    $productInfo = ProductModel::query()->findOrFail($item['product_id']);
                     $productChild = null;
                     if (!empty($item['product_child_id'])) {
                         $productChild = ProductChildModel::query()
                             ->where('id', $item['product_child_id'])
-                            ->where('product_id', $productInfo->id)
+                            ->where('product_id', $item['product_id'])
                             ->firstOrFail();
                     }
-
-                    $baseUnitPrice = $productChild
-                        ? $productChild->sale_price
-                        : $productInfo->sale_price;
+                    $baseUnitPrice = $productChild ? $productChild->sale_price : $productInfo->sale_price;
 
                     $unitId = $productInfo->measurement_unit_id;
 
@@ -780,7 +777,6 @@ class ProformaInvoice extends ControllerScheme
                                 'خطا در ویرایش محصول پیش‌فاکتور.'
                             );
                         }
-
                     } else {
 
                         $invoiceProduct = ProformaInvoiceProductsModel::query()
@@ -920,18 +916,7 @@ class ProformaInvoice extends ControllerScheme
             }
 
         } catch (\Throwable $e) {
-
-            error_log(
-                'ProformaInvoice Edit Error: ' .
-                $e->getMessage() .
-                ' | Line: ' . $e->getLine() .
-                ' | File: ' . $e->getFile()
-            );
-
-            $this->failedCallBack(
-                "/ProformaInvoice/editIndex/{$id}",
-                'خطا در ویرایش پیش‌فاکتور: ' . $e->getMessage()
-            );
+            $this->failedCallBack("/ProformaInvoice/editIndex/{$id}", 'خطا در ویرایش پیش‌فاکتور: ' . $e->getMessage());
         }
     }
 
