@@ -283,7 +283,7 @@
                         </thead>
                         <tbody>
                         {foreach $getData.exitProductData|default:[] as $item}
-                            {assign var='calculateExitList' value=$item.partDebt.debt_amount|default:0 - $item->debtCalculate()|default:0}
+                            {assign var='calculateExitList' value=$item.partDebt.debt_amount|default:0}
                             <tr>
                                 <td class="border">پارت - P{$item.product_part_id}</td>
                                 <td class="border">{$item.exitDate}</td>
