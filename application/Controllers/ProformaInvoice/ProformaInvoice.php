@@ -595,10 +595,10 @@ class ProformaInvoice extends ControllerScheme
             'user_id' => userObject()->userId,
         ];
         $addLog = ProformaInvoiceLogModel::query()->create($makeData);
-        if ($addLog)
+        if ($addLog) {
             return true;
-        else
-            return false;
+        }
+        return false;
     }
 
     public function edit($id): void
@@ -691,16 +691,14 @@ class ProformaInvoice extends ControllerScheme
                 $invoice_net_sum = 0;
                 $savedProductIds = [];
                 foreach ($data['productList'] ?? [] as $item) {
-                    $productId = $item['product_id'] ?? null;
+                    $productId = $item['productId'] ?? null;
                     if (!$productId) {
                         throw new \RuntimeException(
                             'شناسه یکی از محصولات معتبر نیست.'
                         );
                     }
-                    $productInfo = ProductModel::query()->findOrFail($item['product_id']);
-
+                    $productInfo = ProductModel::query()->findOrFail($item['productId']);
                     $productChild = null;
-
                     if (!empty($item['product_child_id'])) {
                         $productChild = ProductChildModel::query()
                             ->where('id', $item['product_child_id'])
