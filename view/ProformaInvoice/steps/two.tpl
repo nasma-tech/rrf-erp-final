@@ -101,7 +101,7 @@
                                                        value="{$item.id}"
                                                        type="hidden"
                                                        readonly
-                                                       name="productList[{$key+1}][productId]"/>
+                                                       name="productList[{$key+1}][product_id]"/>
                                             </td>
 
                                             <td class="border">
@@ -273,7 +273,7 @@
                                                            value="{$item.id}"
                                                            type="hidden"
                                                            readonly
-                                                           name="productList[{$key+1}][productId]"/>
+                                                           name="productList[{$key+1}][product_id]"/>
                                                 </td>
 
                                                 <td class="border">
