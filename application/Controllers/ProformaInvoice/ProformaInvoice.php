@@ -1716,7 +1716,10 @@ class ProformaInvoice extends ControllerScheme
                     'postal_code' => $brandData->postal_code,
                     'address' => $brandData->address,
                 ],
-
+                'conditions' => [
+                    'payment_terms' => $invoiceDetail['payment_terms'] ?? '',
+                    'bottom_invoice_text' => $invoiceDetail['bottom_invoice_text'] ?? '',
+                ],
                 'items' => $getInvoice->invoiceProduct->map(static function ($item) {
                     return [
                         'description' => $item->product->label,
@@ -1746,12 +1749,11 @@ class ProformaInvoice extends ControllerScheme
 
                 'payment_term' => textNormalizer->cleanEditorHtml(persianTextNormalizer->fullCheckPersianText($invoiceDetail->payment_terms)),
                 'bottom_invoice_text' => textNormalizer->cleanEditorHtml(persianTextNormalizer->fullCheckPersianText($invoiceDetail->bottom_invoice_text)),
-                'conditions' => [],
-
                 'applicant_name' => '',
                 'signature_path' => "Storage/InvoiceSettings/$settings->id/$settings->invoice_signature_src",
             ];
-
+//            var_print($data);
+//            die();
             $quotation = new \Packages\Quotation\QuotationGenerator($data, 'invoice_template');
 
             $template = $quotation->render();
