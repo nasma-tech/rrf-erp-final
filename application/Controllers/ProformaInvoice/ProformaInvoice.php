@@ -690,6 +690,7 @@ class ProformaInvoice extends ControllerScheme
                 $invoice_sum_discount = 0;
                 $invoice_net_sum = 0;
                 $savedProductIds = [];
+
                 foreach ($data['productList'] ?? [] as $item) {
                     $productId = $item['product_id'] ?? null;
                     if (!$productId) {
