@@ -52,7 +52,8 @@ class RoleDataScopes extends ControllerScheme
         $table = \Illuminate\Database\Capsule\Manager::select('SHOW TABLES');
         $tables = [];
         foreach ($table as $item) {
-            $tables[] = $item->Tables_in_RRF_FinalArasbOilERP_banana;
+//            $tables[] = $item->Tables_in_RRF_FinalArasbOilERP_banana;
+            $tables[] = $item->Tables_in_RRF_FinalArasbOilERP_develop;
         }
         return $tables;
     }
