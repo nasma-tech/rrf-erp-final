@@ -86,7 +86,7 @@
                                                 <select class="form-control select2 product_id"
                                                         data-selected-child="{$item.product_child_id|default:''}"
                                                         id="product_id_{$key+1}"
-                                                        name="productList[{$key+1}][product_id]" disabled>
+                                                        disabled>
                                                     {foreach $products as $product}
                                                         <option value="{$product.id}"
                                                                 data-price="{$item.sale_price}"
@@ -98,7 +98,7 @@
                                                 </select>
 
                                                 <input class="form-control"
-                                                       value="{$item.id}"
+                                                       value="{$item.product_id}"
                                                        type="hidden"
                                                        readonly
                                                        name="productList[{$key+1}][product_id]"/>
@@ -248,7 +248,6 @@
                                         {foreachelse}
 
                                         {foreach $priceSuggestionData.priceSuggestionProducts as $key=>$item}
-
                                             <tr>
                                                 <td class="border cc-invoice-row-number">
                                                     {$key+1}
