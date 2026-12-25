@@ -46,7 +46,7 @@
             </div>
         </div>
     </form>
-    {foreach $CarGoExitInfo|default:[] as $row}
+    {foreach $item.addressAnnouncement.cargoExit.cargoExitInfo|default:[] as $row}
         <div class="exit_main_info">
             <div class="card shadow border" style="margin-top: 3px">
                 <div class="card-header d-flex justify-content-between align-items-center">
@@ -174,25 +174,25 @@
 
                                     <div class="row g-2 justify-content-center">
 
-                                        <div class="col-md-6 text-center">
-                                            <button type="button" class="btn btn-sm btn-primary outboundConfirmFile"
-                                                    data-cargo_exit_id="{$row['cargo_exit_id']}"
-                                                    data-file_user_type="1"
-                                            >
-                                                <i class="bx bx-building-house"></i>
-                                                انباردار
-                                            </button>
-                                        </div>
+                                        <button type="button"
+                                                class="btn btn-sm btn-primary outboundConfirmFile"
+                                                data-cargo_exit_id="{$row.cargo_exit_id}"
+                                                data-cargo_exit_car_info_id="{$row.id}"
+                                                data-file_user_type="1">
 
-                                        <div class="col-md-6 text-center">
-                                            <button type="button" class="btn btn-sm btn-primary outboundConfirmFile"
-                                                    data-cargo_exit_id="{$row['cargo_exit_id']}"
-                                                    data-file_user_type="2"
-                                            >
-                                                <i class="bx bx-check"></i>
-                                                مشتری
-                                            </button>
-                                        </div>
+                                            <i class="bx bx-building-house"></i>
+                                            انباردار
+                                        </button>
+
+                                        <button type="button"
+                                                class="btn btn-sm btn-primary ml-1 outboundConfirmFile"
+                                                data-cargo_exit_id="{$row.cargo_exit_id}"
+                                                data-cargo_exit_car_info_id="{$row.id}"
+                                                data-file_user_type="2">
+
+                                            <i class="bx bx-check"></i>
+                                            مشتری
+                                        </button>
 
                                     </div>
                                 </div>

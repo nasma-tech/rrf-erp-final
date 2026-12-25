@@ -228,13 +228,84 @@ $(function () {
         })
     })
 
-    $(".outboundConfirmFile").on('click',function () {
-        let cargo_exit_id = $(this).data('cargo_exit_id')
-        let type = $(this).data('file_user_type')
+    $(document).on('click', '.outboundConfirmFile', function () {
+
+        let cargo_exit_id = $(this).attr('data-cargo_exit_id');
+        let cargo_exit_car_info_id = $(this).attr('data-cargo_exit_car_info_id');
+        let type = $(this).attr('data-file_user_type');
+
+        // باز کردن تب قبل از درخواست Ajax برای جلوگیری از Popup Blocker
+        let pdfWindow = window.open('', '_blank');
+
+        if (!pdfWindow) {
+            Swal.fire(
+                'توجه',
+                'لطفاً اجازه باز شدن پنجره جدید را در مرورگر فعال کنید.',
+                'warning'
+            );
+            return;
+        }
+
+        pdfWindow.document.write('در حال آماده‌سازی فایل PDF...');
+
         $.ajax({
-            url:"/ProformaInvoice/outboundConfirmFile",
-            type:"POST",
-            data:{cargo_exit_id:cargo_exit_id,type:type}
-        })
-    })
+            url: "/ProformaInvoice/outboundConfirmFile",
+            type: "POST",
+
+            data: {
+                cargo_exit_id: cargo_exit_id,
+                cargo_exit_car_info_id: cargo_exit_car_info_id,
+                type: type
+            },
+
+            // دریافت پاسخ به صورت فایل باینری
+            xhrFields: {
+                responseType: 'blob'
+            },
+
+            success: function (response, status, xhr) {
+
+                let contentType = xhr.getResponseHeader('Content-Type') || '';
+
+                if (!contentType.includes('application/pdf')) {
+                    pdfWindow.close();
+
+                    response.text().then(function (message) {
+                        Swal.fire('خطا', message || 'خطا در تولید فایل PDF', 'error');
+                    });
+
+                    return;
+                }
+
+                let pdfBlob = new Blob([response], {
+                    type: 'application/pdf'
+                });
+
+                let pdfUrl = URL.createObjectURL(pdfBlob);
+
+                // نمایش PDF در تب جدید
+                pdfWindow.location.href = pdfUrl;
+
+                // آزادسازی حافظه
+                setTimeout(function () {
+                    URL.revokeObjectURL(pdfUrl);
+                }, 60000);
+            },
+
+            error: function (xhr) {
+
+                pdfWindow.close();
+
+                let errorMessage = 'خطا در دریافت فایل PDF';
+
+                if (xhr.response instanceof Blob) {
+                    xhr.response.text().then(function (message) {
+                        Swal.fire('خطا', message || errorMessage, 'error');
+                    });
+                } else {
+                    Swal.fire('خطا', errorMessage, 'error');
+                }
+            }
+        });
+    });
 })
