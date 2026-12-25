@@ -46,7 +46,7 @@
             </div>
         </div>
     </form>
-    {foreach $getData.addressAnnouncement.cargoExit.cargoExitInfo|default:[] as $row}
+    {foreach $CarGoExitInfo|default:[] as $row}
         <div class="exit_main_info">
             <div class="card shadow border" style="margin-top: 3px">
                 <div class="card-header d-flex justify-content-between align-items-center">
@@ -164,6 +164,39 @@
                                         </div>
                                     </div>
                                 </div>
+
+                                <div class="col-md-12">
+                                    <div class="divider">
+                                        <div class="divider-text">
+                                            فایل حواله خروج از انبار
+                                        </div>
+                                    </div>
+
+                                    <div class="row g-2 justify-content-center">
+
+                                        <div class="col-md-6 text-center">
+                                            <button type="button" class="btn btn-sm btn-primary outboundConfirmFile"
+                                                    data-cargo_exit_id="{$row['cargo_exit_id']}"
+                                                    data-file_user_type="1"
+                                            >
+                                                <i class="bx bx-building-house"></i>
+                                                انباردار
+                                            </button>
+                                        </div>
+
+                                        <div class="col-md-6 text-center">
+                                            <button type="button" class="btn btn-sm btn-primary outboundConfirmFile"
+                                                    data-cargo_exit_id="{$row['cargo_exit_id']}"
+                                                    data-file_user_type="2"
+                                            >
+                                                <i class="bx bx-check"></i>
+                                                مشتری
+                                            </button>
+                                        </div>
+
+                                    </div>
+                                </div>
+
                             </div>
                             <div class="col-md-4 mt-2"></div>
                         </div>

@@ -10,6 +10,7 @@ use App\Controllers\WarehouseInventory\WarehouseInventory;
 use App\Models\AddendumSaleContractsModel\AddendumSaleContractsModel;
 use App\Models\AddressAnnouncementModel\AddressAnnouncementModel;
 use App\Models\brandsModel\brandsModel;
+use App\Models\CargoExitModel\CargoExitModel;
 use App\Models\ChargesDeductionsModel\ChargesDeductionsModel;
 use App\Models\CityModel\CityModel;
 use App\Models\CompaniesModel\CompaniesModel;
@@ -930,6 +931,9 @@ class ProformaInvoice extends ControllerScheme
                 'invoiceLog',
                 'contract',
                 'exitProductData',
+                'exitProductData.addressAnnouncement',
+                'exitProductData.addressAnnouncement.cargoExit',
+                'exitProductData.addressAnnouncement.cargoExit.cargoExitInfo',
             ])
             ->withCount('invoiceProduct')
             ->withCount('invoiceLog')
@@ -1115,7 +1119,10 @@ class ProformaInvoice extends ControllerScheme
                             'addressData' => ProductExitPartsModel::query()
                                 ->whereHas('addressAnnouncement')
                                 ->where('proforma_invoice_id', $invoiceId)
-                                ->get()
+                                ->get(),
+                            'CarGoExitInfo' => $getData->exitProductData
+                                ->flatMap(fn($item) => $item->addressAnnouncement?->cargoExit?->cargoExitInfo ?? [])
+                                ->values(),
                         ]
                     ],
                     [
@@ -1873,4 +1880,54 @@ class ProformaInvoice extends ControllerScheme
         echo json_encode($output, JSON_UNESCAPED_UNICODE);
     }
 
+    public function outboundConfirmFile()
+    {
+        $data = $this->requestArray();
+        $fileProformData = CargoExitModel::query()
+            ->with([
+                'cargoExitInfo',
+                'addressAnnouncement',
+                'addressAnnouncement.productPartExit',
+                'addressAnnouncement.productPartExit.proformaInvoice',
+                'addressAnnouncement.productPartExit.proformaInvoice.contact',
+                'addressAnnouncement.productPartExit.proformaInvoice.invoiceDetail',
+            ])
+            ->find($data['cargo_exit_id'])->toArray();
+
+        $customerName = $fileProformData['address_announcement']['product_part_exit']['proforma_invoice']['contact']['first_name'];
+        $customerName .= "";
+        $customerName .= $fileProformData['address_announcement']['product_part_exit']['proforma_invoice']['contact']['last_name'];
+        $invoiceNumber =  $fileProformData['address_announcement']['product_part_exit']['proforma_invoice']['invoice_number'];
+        $allSum = $fileProformData['address_announcement']['product_part_exit']['proforma_invoice']['invoice_detail']['invoice_sum_total'];
+        var_print($fileProformData);
+        die();
+        ob_start();
+
+        require 'ui/templates/Diana/SalesAndMarketing/advanceInvoices/processFiles/outbound_voucher.php';
+
+        $html = ob_get_clean();
+
+        $mpdf = new \Mpdf\Mpdf([
+            'mode' => 'utf-8',
+            'format' => 'A4',
+            'default_font' => 'xbriyaz',
+            'directionality' => 'rtl',
+            'autoScriptToLang' => true,
+            'autoLangToFont' => true,
+            'margin_top' => 10,
+            'margin_bottom' => 10,
+            'margin_left' => 10,
+            'margin_right' => 10,
+            'tempDir' => sys_get_temp_dir() . '/mpdf',
+        ]);
+
+        $mpdf->WriteHTML($html);
+
+        $mpdf->Output(
+            'outbound-voucher.pdf',
+            \Mpdf\Output\Destination::INLINE
+        );
+
+        exit;
+    }
 }

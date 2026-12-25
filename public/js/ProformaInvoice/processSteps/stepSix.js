@@ -228,5 +228,13 @@ $(function () {
         })
     })
 
-
+    $(".outboundConfirmFile").on('click',function () {
+        let cargo_exit_id = $(this).data('cargo_exit_id')
+        let type = $(this).data('file_user_type')
+        $.ajax({
+            url:"/ProformaInvoice/outboundConfirmFile",
+            type:"POST",
+            data:{cargo_exit_id:cargo_exit_id,type:type}
+        })
+    })
 })

@@ -285,6 +285,10 @@ $router->mount('/ProformaInvoice', function () use ($router) {
             'method' => 'POST',
             'path' => '/AddressAnnouncement(/\d+)',
             'action' => 'AddressAnnouncement'
+        ],[
+            'method' => 'POST',
+            'path' => '/outboundConfirmFile',
+            'action' => 'outboundConfirmFile'
         ],
         [
             'method' => 'POST',
