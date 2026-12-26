@@ -23,8 +23,7 @@
                                     <tbody>
                                     {foreach $item.productExitPartItems as $product}
                                         <tr>
-                                            <td class="border">{$product.productPartItem.invoiceProduct.product.label}
-                                                - {$product.productPartItem.invoiceProduct.product.serial_number}</td>
+                                            <td class="border">{$product.productPartItem.invoiceProduct.product.label|default:''} - {$product.productPartItem.invoiceProduct.product.serial_number|default:''}</td>
                                             <td class="border">{$product.exit_amount}</td>
                                         </tr>
                                     {/foreach}
