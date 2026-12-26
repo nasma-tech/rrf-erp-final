@@ -210,7 +210,6 @@
                                 {/if}
                                 <div class="table-responsive">
                                     <table class="table table-bordered table-hover text-center mb-0">
-
                                         <thead class="thead-dark">
                                         <tr>
                                             <th class="border">#</th>
@@ -220,38 +219,63 @@
                                             <th class="border">مقدار تخصیص</th>
                                         </tr>
                                         </thead>
-
                                         <tbody>
                                         {foreach $partItems as $productPartItem}
-                                            {$invoiceProduct = $productPartItem.invoiceProduct}
+                                            {$invoiceProduct = $productPartItem.invoiceProduct|default:null}
                                             <tr>
-                                                <td class="border">{$numberNormalizer->floatNumberFormat($productPartItem@index + 1)}</td>
-                                                <td class="border">{$saleProcessHelper->productSerialNumberBadge($invoiceProduct)}</td>
                                                 <td class="border">
-                                                    {if $invoiceProduct.product_child_id}
-                                                        <span class="badge badge-light-success">{$invoiceProduct.productChild.label|default:'بسته‌بندی نامشخص'|escape}</span>
-                                                    {else}
-                                                        <span class="badge badge-light-primary">{$invoiceProduct.product.measurementUnit.label|escape}</span>
-                                                    {/if}
+                                                    {$numberNormalizer->floatNumberFormat($productPartItem@index + 1)}
+                                                    {$invoiceProduct|var_dump}
                                                 </td>
-                                                <td class="border" dir="ltr">
-                                                    {if $invoiceProduct.product_child_id}
-                                                        {if $invoiceProduct.productChild}
-                                                            {$numberNormalizer->floatNumberFormat($invoiceProduct.productChild.convert_ratio)}
+
+                                                {if $invoiceProduct}
+
+                                                    <td class="border">
+                                                        {$saleProcessHelper->productSerialNumberBadge($invoiceProduct)}
+                                                    </td>
+
+                                                    <td class="border">
+                                                        {if $invoiceProduct.product_child_id}
+                                                            <span class="badge badge-light-success">
+                                                                {$invoiceProduct.productChild.label|default:'بسته‌بندی نامشخص'|escape}
+                                                            </span>
                                                         {else}
-                                                            -
+                                                            <span class="badge badge-light-primary">
+                                                                {$invoiceProduct.product.measurementUnit.label|escape}
+                                                            </span>
                                                         {/if}
-                                                    {else}
-                                                        {$numberNormalizer->floatNumberFormat(1)}
-                                                    {/if}
+                                                    </td>
+
+                                                    <td class="border" dir="ltr">
+                                                        {if $invoiceProduct.product_child_id}
+                                                            {if $invoiceProduct.productChild}
+                                                                {$numberNormalizer->floatNumberFormat($invoiceProduct.productChild.convert_ratio)}
+                                                            {else}
+                                                                -
+                                                            {/if}
+                                                        {else}
+                                                            {$numberNormalizer->floatNumberFormat(1)}
+                                                        {/if}
+                                                    </td>
+
+                                                {else}
+
+                                                    <td class="border text-muted" colspan="3">
+                                                        <span class="badge badge-light-warning">
+                                                            اطلاعات محصول در پیش‌فاکتور یافت نشد
+                                                        </span>
+                                                    </td>
+
+                                                {/if}
+                                                <td class="border font-weight-bold text-primary" dir="ltr">
+                                                    {$numberNormalizer->floatNumberFormat($productPartItem.amount)}
                                                 </td>
-                                                <td class="border font-weight-bold text-primary"
-                                                    dir="ltr">{$numberNormalizer->floatNumberFormat($productPartItem.amount)}</td>
                                             </tr>
+
                                             {foreachelse}
                                             <tr>
-                                                <td class="border text-muted" colspan="6">ردیف محصولی برای این پارت یافت
-                                                    نشد.
+                                                <td class="border text-muted" colspan="5">
+                                                    ردیف محصولی برای این پارت یافت نشد.
                                                 </td>
                                             </tr>
                                         {/foreach}

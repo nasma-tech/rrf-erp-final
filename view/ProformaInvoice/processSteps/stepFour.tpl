@@ -64,7 +64,7 @@
                                             <td style="display: none">
                                                 <input type="hidden" class="form-control finalUnitPrice" readonly
                                                        data-part="{$item.id}"
-                                                       value="{$partItem.invoiceProduct.total_unit_price}"
+                                                       value="{$partItem.invoiceProduct.total_unit_price|default:0}"
                                                        name="exitData[{$partItem.id}][total_unit_price]">
                                                 <input type="hidden" class="form-control allocationAmount" readonly
                                                        data-part="{$item.id}"
@@ -78,13 +78,13 @@
                                                            readonly>
                                                 {/foreach}
                                             </td>
-                                            <td class="border">{$partItem.invoiceProduct.product.serial_number}
-                                                - {$partItem.invoiceProduct.product.label}
+                                            <td class="border">{$partItem.invoiceProduct.product.serial_number|default:''}
+                                                - {$partItem.invoiceProduct.product.label|default:''}
                                             </td>
                                             <td class="border">{$numberNormalizer->floatNumberFormat($partItem.amount)}</td>
                                             <td class="border">{$saleProcessHelper->productUnitBadge($partItem.invoiceProduct)}</td>
                                             <td class="border">
-                                                {$numberNormalizer->floatNumberFormat($partItem.invoiceProduct.total_unit_price)}
+                                                {$numberNormalizer->floatNumberFormat($partItem.invoiceProduct.total_unit_price|default:0)}
                                             </td>
                                             <td class="border">
                                                 <input class="form-control" readonly type="hidden"
