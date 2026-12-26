@@ -42,10 +42,10 @@ class UserHelper
         }
         $check = UserModel::query()->find($userId);
         if ($check) {
-            if ($check->user_image_gif && file_exists('/Storage/users/' . $check->id . '/' . $check->user_image_gif)) {
-                return '/Storage/users/' . $check->id . '/' . $check->user_image_gif;
-            } elseif ($check->avatar && file_exists('/Storage/users/' . $check->id . '/' . $check->avatar)) {
-                return '/Storage/users/' . $check->id . '/' . $check->avatar;
+            if ($check->user_image_gif && file_exists('/Storage/Users/' . $check->id . '/' . $check->user_image_gif)) {
+                return '/Storage/Users/' . $check->id . '/' . $check->user_image_gif;
+            } elseif ($check->avatar && file_exists('/Storage/Users/' . $check->id . '/' . $check->avatar)) {
+                return '/Storage/Users/' . $check->id . '/' . $check->avatar;
             } else {
                 return match ($check->user_gender) {
                     "Mr" => "/Storage/DefaultImages/man.jpg",
