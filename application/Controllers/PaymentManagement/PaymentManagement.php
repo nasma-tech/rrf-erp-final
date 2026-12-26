@@ -217,10 +217,8 @@ class PaymentManagement extends ControllerScheme
     {
         $contactId = $this->requestArray()['contactId'];
         $get = PaymentManagementModel::query()
-            ->where(function ($query) use ($contactId) {
-                $query->where('contact_id', 0)
-                    ->orWhere('contact_id', $contactId);
-            })
+            ->where('contact_id', 0)
+            ->orWhere('contact_id', $contactId)
             ->get();
         $result = [];
         $getType = PaymentAllocationTypeModel::all();
@@ -231,10 +229,11 @@ class PaymentManagement extends ControllerScheme
                 'title' => $item->allocation_title
             ];
         }
+
         foreach ($get as $item) {
             if (($item->payment_status === 1) && $allocation->checkRemaining($item->id) > 0) {
-                if ($item->payment_method_id !== 1) {
-                    $bankData = $item->bankAccountData->bankData;
+                if ($item->payment_method_id != 1) {
+                    $bankData = $item?->bankAccountData?->bankData;
                     $result['payment'][] = [
                         'id' => $item->id,
                         'bankName' => $bankData->bank_list_name,
