@@ -937,7 +937,6 @@ class ProformaInvoice extends ControllerScheme
             ->withCount('invoiceProduct')
             ->withCount('invoiceLog')
             ->find($invoiceId);
-
         if ($getData) {
 
             $scripts = [
@@ -1063,9 +1062,14 @@ class ProformaInvoice extends ControllerScheme
                                     $hasCash = false;
                                     $hasCheque = false;
                                     foreach ($getData->paymentAllocation->where('status', 1) as $item) {
+                                        if ($item->payment){
+
                                         if (in_array($item->payment->payment_method_id, $creditSalesmethod)) {
                                             $hasCheque = true;
                                         } else {
+                                            $hasCash = true;
+                                        }
+                                        }else{
                                             $hasCash = true;
                                         }
                                     }
