@@ -567,7 +567,7 @@ $router->mount('/salesTeam', function () use ($router) {
         [
             'method' => 'GET',
             'path' => "/getSalesTeamPermissionBradsByteam/(\d+)",
-            'action' => 'getSalesTeamPermissionBradsByteam'
+            'action' => 'getSalesTeamPermissionBradsByteamr'
         ],
         [
             'method' => 'POST',

@@ -505,7 +505,9 @@ class CustomerContactInformation extends ControllerScheme
 
     public function contactsList(): void
     {
-        $get = CustomerContactInformationModel::query()->where('user_id', userObject()->userId)->get();
+//        $get = CustomerContactInformationModel::dataVisibility()->query()->get();
+        $get = CustomerContactInformationModel::query();
+        $get = dataVisibility()->apply($get,'Contacts','user_id')->get();
         $result = [];
         foreach ($get as $item) {
             $result[] = [
