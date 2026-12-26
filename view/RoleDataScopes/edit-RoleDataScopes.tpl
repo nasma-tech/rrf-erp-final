@@ -67,7 +67,6 @@
                                                         {/foreach}
                                                     </select>
                                                 </div>
-
                                                 <div class="col-lg-5 col-md-12 mb-2">
                                                     <label for="scope">
                                                         <i class="bx bx-lock-alt"></i>
@@ -77,7 +76,7 @@
                                                             id="scope"
                                                             name="scope">
                                                         {foreach $surface as $title=>$name}
-                                                            <option value="{$title}" {($getData.scope|default:'' == $name)?'selected':''}>{$name}</option>
+                                                            <option value="{$title}" {($getData.scope|default:'' == $title)?'selected':''}>{$name}</option>
                                                         {/foreach}
                                                     </select>
                                                 </div>
