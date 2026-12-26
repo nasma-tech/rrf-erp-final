@@ -14,7 +14,7 @@
                     <div class="cc-dashboard-profile-header"></div>
                     <div class="cc-dashboard-profile-body">
                         <div class="cc-dashboard-avatar">
-                            <img src="{$userHelper->getUserImage()}"
+                            <img src="{$userHelper->getUserImage($smarty.session.userId)}"
                                  alt="تصویر کاربر">
                         </div>
 
