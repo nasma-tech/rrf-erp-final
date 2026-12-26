@@ -75,13 +75,13 @@ class TotalSalesReport extends ControllerScheme
 
     public function makeResultReport($data): array
     {
-        $_ENV['APP_DEBUG'] = 1;
         $resultReport = $this->getReportMethod($data);
         $output = [];
         foreach ($resultReport as $item) {
             $userId = $item->proformaInvoice->user_id;
             if (!isset($output[$userId])) {
                 $output[$userId] = [
+                    'userImage'=>userHelper->getUserImage($userId),
                     'userId' => $userId,
                     'expertName' => $item->proformaInvoice->expert->full_name,
                     'contractCount' => 0,

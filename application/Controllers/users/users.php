@@ -150,7 +150,6 @@ class users extends ControllerScheme
 
     public function editIndex($id)
     {
-        $_ENV['APP_DEBUG'] = 1;
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
@@ -192,8 +191,6 @@ class users extends ControllerScheme
                 'roleData'
             ])
             ->get();
-//        var_print($get->toArray());
-//        die();
         return array_map(function ($item) {
             return [
                 'id' => $item['id'],
