@@ -181,31 +181,31 @@ $(function () {
 
             success: result => {
 
-                // خروجی می‌تواند آرایه مستقیم یا آبجکت JSON باشد.
+                // استخراج برندهای تیم انتخاب‌شده
                 const brands = Array.isArray(result)
                     ? result
                     : (
-                        Array.isArray(result?.brands)
-                            ? result.brands
+                        Array.isArray(result?.[String(teamId)])
+                            ? result[String(teamId)]
                             : (
-                                Array.isArray(result?.data)
-                                    ? result.data
+                                Array.isArray(result?.data?.[String(teamId)])
+                                    ? result.data[String(teamId)]
                                     : []
                             )
                     );
 
-                const uniqueBrands = [];
-                const seenBrands = new Set();
+                // حذف برندهای تکراری
+                const uniqueBrands = [
+                    ...new Map(
+                        brands
+                            .filter(item => item?.id)
+                            .map(item => [String(item.id), item])
+                    ).values()
+                ];
 
-                brands.forEach(item => {
-
-                    if (!item.id || seenBrands.has(String(item.id))) {
-                        return;
-                    }
-
-                    seenBrands.add(String(item.id));
-                    uniqueBrands.push(item);
-                });
+                const seenBrands = new Set(
+                    uniqueBrands.map(item => String(item.id))
+                );
 
                 $brand.empty();
 
@@ -219,14 +219,12 @@ $(function () {
                 );
 
                 uniqueBrands.forEach(item => {
-
                     $brand.append(
                         $('<option>', {
                             value: item.id,
                             text: item.label
                         })
                     );
-
                 });
 
                 $brand.prop('disabled', false);
@@ -236,20 +234,16 @@ $(function () {
                     selectedBrandId &&
                     seenBrands.has(String(selectedBrandId))
                 ) {
-
                     $brand
                         .val(String(selectedBrandId))
                         .trigger('change', [{
                             preserveProducts: isInitial,
                             preserveSelection: isInitial
                         }]);
-
                 } else {
-
                     $brand
                         .val('')
                         .trigger('change.select2');
-
                 }
             }
         });
