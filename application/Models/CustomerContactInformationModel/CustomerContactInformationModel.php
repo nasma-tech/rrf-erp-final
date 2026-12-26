@@ -53,11 +53,7 @@ class CustomerContactInformationModel extends Model
 
     public function projectData(): HasMany
     {
-        $query = $this->hasMany(ContactProjectsModel::class, 'contact_id', 'id');
-        if (userObject()->roleId != 0) {
-            $query->where('user_id', userObject()->userId);
-        }
-        return $query;
+        return $this->hasMany(ContactProjectsModel::class, 'contact_id', 'id');
     }
 
     public function stateDate(): HasOne
