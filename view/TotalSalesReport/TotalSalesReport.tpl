@@ -105,7 +105,7 @@
                                         {assign var='sumAllContractDebt' value=$sumAllContractDebt + $debtSum}
                                         <tr>
                                             <td class="border">
-                                                <img class="round" id="userImageRound" src="{$userHelper->getUserImage($item['userId'])}" alt="avatar" height="30" width="30">
+                                                <img class="round" id="userImageRound" src="{$item['userImage']}" alt="avatar" height="30" width="30">
                                             </td>
                                             <td class="border">
                                                 {$item['expertName']}
