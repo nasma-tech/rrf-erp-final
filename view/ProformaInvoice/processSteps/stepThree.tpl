@@ -222,10 +222,10 @@
                                         </thead>
 
                                         <tbody>
-                                        {foreach $partItems as $productPartItem}
+                                        {foreach $partItems as $key=>$productPartItem}
                                             {$invoiceProduct = $productPartItem.invoiceProduct}
                                             <tr>
-{*                                                <td class="border">{$numberNormalizer->floatNumberFormat($productPartItem@index + 1)}</td>*}
+                                                <td class="border">{$key+1}</td>
                                                 <td class="border">-</td>
                                                 <td class="border">{$saleProcessHelper->productSerialNumberBadge($invoiceProduct)}</td>
                                                 <td class="border">
