@@ -42,9 +42,9 @@ class UserHelper
         }
         $check = UserModel::query()->find($userId);
         if ($check) {
-            if ($check->user_image_gif && file_exists('/Storage/Users/' . $check->id . '/' . $check->user_image_gif)) {
+            if ($check->user_image_gif && file_exists(__SOURCE__.'Storage/Users/' . $check->id . '/' . $check->user_image_gif)) {
                 return '/Storage/Users/' . $check->id . '/' . $check->user_image_gif;
-            } elseif ($check->avatar && file_exists('/Storage/Users/' . $check->id . '/' . $check->avatar)) {
+            } elseif ($check->avatar && file_exists(__SOURCE__.'Storage/Users/' . $check->id . '/' . $check->avatar)) {
                 return '/Storage/Users/' . $check->id . '/' . $check->avatar;
             } else {
                 return match ($check->user_gender) {
