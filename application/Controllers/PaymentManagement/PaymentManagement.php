@@ -216,9 +216,10 @@ class PaymentManagement extends ControllerScheme
     public function getPayments(): void
     {
         $contactId = $this->requestArray()['contactId'];
-//        $get = $this->defaultModel::byPermission()->where('contact_id', $contactId)->get();
-        $get = $this->defaultModel::query()->where('contact_id', 0)->get();
-//        var_print($get);
+        $get = PaymentManagementModel::query()
+            ->where('contact_id', 0)
+            ->orWhere('contact_id', $contactId)
+            ->get();
         $result = [];
         $getType = PaymentAllocationTypeModel::all();
         $allocation = new PaymentAllocation();
