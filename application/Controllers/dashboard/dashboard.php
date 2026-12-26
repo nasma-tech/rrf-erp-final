@@ -26,7 +26,7 @@ class dashboard
 
     const string singleName = 'داشبورد';
     const string pluralName = 'داشبورد';
-    public array $allowShowDashboardRoles = [0, 2];
+    public array $allowShowDashboardRoles = [0, 2,9];
 
     /**
      * @throws SmartyException
