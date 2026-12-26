@@ -25,107 +25,107 @@
                 <div class="divider-text">تخصیص محصولات</div>
             </div>
             <div class="table-responsive">
-                <table class="table table-striped table-hover text-center">
+{*                <table class="table table-striped table-hover text-center">*}
 
-                    <thead class="thead-dark">
-                    <tr>
-                        <th class="border">#</th>
-                        <th class="border">نام محصول</th>
-                        <th class="border">بسته‌بندی</th>
-                        <th class="border">مقدار قرارداد</th>
-                        <th class="border">مقدار تخصیص داده شده</th>
-                        <th class="border">مانده قرارداد</th>
-                        <th class="border">موجودی قابل تخصیص</th>
-                        <th class="border">مقدار تخصیص</th>
-                        <th class="border">وضعیت</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    {foreach $getData.invoiceProduct as $item}
-                        {$allocationData = $getAllocationData[$item.id]|default:[]}
-                        {$productChildId = $item.product_child_id|default:0}
-                        {$contractAmount = $allocationData.contract_amount|default:0}
-                        {$reservedAmount = $allocationData.reserved_amount|default:0}
-                        {$remainingAmount = $allocationData.remaining_amount|default:0}
-                        {if $productChildId}
-                            {$unitName = $item.productChild.label|default:'بسته‌بندی نامشخص'}
-                        {else}
-                            {$unitName = $item.product.measurementUnit.label}
-                        {/if}
-                        {if $remainingAmount > 0}
-                            {$showAddPartButton = true}
-                        {/if}
-                        <tr>
-                            <td class="border">
-                                <div class="checkbox checkbox-primary">
-                                    <input class="allocationSelectInvoiceProduct"
-                                           data-id="{$item.id}"
-                                           type="checkbox"
-                                           id="allocationSelectInvoiceProduct_{$item.id}"
-                                           disabled>
-                                    <label for="allocationSelectInvoiceProduct_{$item.id}"></label>
-                                </div>
-                            </td>
-                            <td class="border">{$saleProcessHelper->productSerialNumberBadge($item)}</td>
-                            <td class="border">
-                                {if $productChildId}
-                                    <span class="badge badge-light-success">{$unitName|escape}</span>
-                                {else}
-                                    <span class="badge badge-light-primary">{$unitName|escape}</span>
-                                {/if}
-                            </td>
-                            <td class="border">
-                                <input class="form-control text-center" type="text" readonly
-                                       value="{$numberNormalizer->floatNumberFormat($contractAmount)}">
-                            </td>
-                            <td class="border">
-                                <input class="form-control text-center"
-                                       type="text"
-                                       id="allocationReservedAmountInput_{$item.id}"
-                                       readonly
-                                       value="{$numberNormalizer->floatNumberFormat($reservedAmount)}">
-                            </td>
-                            <td class="border">
-                                <input class="form-control text-center" type="text" readonly
-                                       value="{$numberNormalizer->floatNumberFormat($remainingAmount)}">
-                            </td>
-                            <td class="border">
-                                <input class="form-control text-center" type="text"
-                                       id="allocationAvailableAmountInput_{$item.id}" readonly value="0">
-                            </td>
-                            <td class="border">
-                                <input type="hidden"
-                                       name="allocation_data[{$item.id}][product_child_id]"
-                                       value="{$productChildId}">
+{*                    <thead class="thead-dark">*}
+{*                    <tr>*}
+{*                        <th class="border">#</th>*}
+{*                        <th class="border">نام محصول</th>*}
+{*                        <th class="border">بسته‌بندی</th>*}
+{*                        <th class="border">مقدار قرارداد</th>*}
+{*                        <th class="border">مقدار تخصیص داده شده</th>*}
+{*                        <th class="border">مانده قرارداد</th>*}
+{*                        <th class="border">موجودی قابل تخصیص</th>*}
+{*                        <th class="border">مقدار تخصیص</th>*}
+{*                        <th class="border">وضعیت</th>*}
+{*                    </tr>*}
+{*                    </thead>*}
+{*                    <tbody>*}
+{*                    {foreach $getData.invoiceProduct as $item}*}
+{*                        {$allocationData = $getAllocationData[$item.id]|default:[]}*}
+{*                        {$productChildId = $item.product_child_id|default:0}*}
+{*                        {$contractAmount = $allocationData.contract_amount|default:0}*}
+{*                        {$reservedAmount = $allocationData.reserved_amount|default:0}*}
+{*                        {$remainingAmount = $allocationData.remaining_amount|default:0}*}
+{*                        {if $productChildId}*}
+{*                            {$unitName = $item.productChild.label|default:'بسته‌بندی نامشخص'}*}
+{*                        {else}*}
+{*                            {$unitName = $item.product.measurementUnit.label}*}
+{*                        {/if}*}
+{*                        {if $remainingAmount > 0}*}
+{*                            {$showAddPartButton = true}*}
+{*                        {/if}*}
+{*                        <tr>*}
+{*                            <td class="border">*}
+{*                                <div class="checkbox checkbox-primary">*}
+{*                                    <input class="allocationSelectInvoiceProduct"*}
+{*                                           data-id="{$item.id}"*}
+{*                                           type="checkbox"*}
+{*                                           id="allocationSelectInvoiceProduct_{$item.id}"*}
+{*                                           disabled>*}
+{*                                    <label for="allocationSelectInvoiceProduct_{$item.id}"></label>*}
+{*                                </div>*}
+{*                            </td>*}
+{*                            <td class="border">{$saleProcessHelper->productSerialNumberBadge($item)}</td>*}
+{*                            <td class="border">*}
+{*                                {if $productChildId}*}
+{*                                    <span class="badge badge-light-success">{$unitName|escape}</span>*}
+{*                                {else}*}
+{*                                    <span class="badge badge-light-primary">{$unitName|escape}</span>*}
+{*                                {/if}*}
+{*                            </td>*}
+{*                            <td class="border">*}
+{*                                <input class="form-control text-center" type="text" readonly*}
+{*                                       value="{$numberNormalizer->floatNumberFormat($contractAmount)}">*}
+{*                            </td>*}
+{*                            <td class="border">*}
+{*                                <input class="form-control text-center"*}
+{*                                       type="text"*}
+{*                                       id="allocationReservedAmountInput_{$item.id}"*}
+{*                                       readonly*}
+{*                                       value="{$numberNormalizer->floatNumberFormat($reservedAmount)}">*}
+{*                            </td>*}
+{*                            <td class="border">*}
+{*                                <input class="form-control text-center" type="text" readonly*}
+{*                                       value="{$numberNormalizer->floatNumberFormat($remainingAmount)}">*}
+{*                            </td>*}
+{*                            <td class="border">*}
+{*                                <input class="form-control text-center" type="text"*}
+{*                                       id="allocationAvailableAmountInput_{$item.id}" readonly value="0">*}
+{*                            </td>*}
+{*                            <td class="border">*}
+{*                                <input type="hidden"*}
+{*                                       name="allocation_data[{$item.id}][product_child_id]"*}
+{*                                       value="{$productChildId}">*}
 
-                                <input class="form-control text-center allocationEnteredAmountInput"
-                                       type="text"
-                                       name="allocation_data[{$item.id}][amount]"
-                                       id="allocationEnteredAmountInput_{$item.id}"
-                                       data-id="{$item.id}"
-                                       data-product_id="{$item.product_id}"
-                                       data-product_child_id="{$productChildId}"
-                                       data-max="{$remainingAmount}"
-                                       placeholder="{$numberNormalizer->floatNumberFormat($remainingAmount)}"
-                                       required
-                                       disabled
-                                       value="">
-                            </td>
-                            <td class="border" id="allocationStatus_{$item.id}">
-                                {if $remainingAmount <= 0}
-                                    <span class="badge badge-light-success">تخصیص کامل</span>
-                                {else}
-                                    <span class="badge badge-light-secondary">در انتظار استعلام</span>
-                                {/if}
-                            </td>
-                        </tr>
-                        {foreachelse}
-                        <tr>
-                            <td class="border" colspan="9">محصولی یافت نشد !!!</td>
-                        </tr>
-                    {/foreach}
-                    </tbody>
-                </table>
+{*                                <input class="form-control text-center allocationEnteredAmountInput"*}
+{*                                       type="text"*}
+{*                                       name="allocation_data[{$item.id}][amount]"*}
+{*                                       id="allocationEnteredAmountInput_{$item.id}"*}
+{*                                       data-id="{$item.id}"*}
+{*                                       data-product_id="{$item.product_id}"*}
+{*                                       data-product_child_id="{$productChildId}"*}
+{*                                       data-max="{$remainingAmount}"*}
+{*                                       placeholder="{$numberNormalizer->floatNumberFormat($remainingAmount)}"*}
+{*                                       required*}
+{*                                       disabled*}
+{*                                       value="">*}
+{*                            </td>*}
+{*                            <td class="border" id="allocationStatus_{$item.id}">*}
+{*                                {if $remainingAmount <= 0}*}
+{*                                    <span class="badge badge-light-success">تخصیص کامل</span>*}
+{*                                {else}*}
+{*                                    <span class="badge badge-light-secondary">در انتظار استعلام</span>*}
+{*                                {/if}*}
+{*                            </td>*}
+{*                        </tr>*}
+{*                        {foreachelse}*}
+{*                        <tr>*}
+{*                            <td class="border" colspan="9">محصولی یافت نشد !!!</td>*}
+{*                        </tr>*}
+{*                    {/foreach}*}
+{*                    </tbody>*}
+{*                </table>*}
 
                 <button type="submit" class="btn btn-sm btn-success float-right" id="submitProductPart" disabled>
                     ثبت پارت
@@ -209,78 +209,54 @@
                                     </div>
                                 {/if}
                                 <div class="table-responsive">
-                                    <table class="table table-bordered table-hover text-center mb-0">
-                                        <thead class="thead-dark">
-                                        <tr>
-                                            <th class="border">#</th>
-                                            <th class="border">نام محصول</th>
-                                            <th class="border">بسته‌بندی</th>
-                                            <th class="border">ضریب بسته‌بندی</th>
-                                            <th class="border">مقدار تخصیص</th>
-                                        </tr>
-                                        </thead>
-                                        <tbody>
-                                        {foreach $partItems as $productPartItem}
-                                            {$invoiceProduct = $productPartItem.invoiceProduct|default:null}
-                                            <tr>
-                                                <td class="border">
-                                                    {$numberNormalizer->floatNumberFormat($productPartItem@index + 1)}
-                                                    {$invoiceProduct|var_dump}
-                                                </td>
+{*                                    <table class="table table-bordered table-hover text-center mb-0">*}
 
-                                                {if $invoiceProduct}
+{*                                        <thead class="thead-dark">*}
+{*                                        <tr>*}
+{*                                            <th class="border">#</th>*}
+{*                                            <th class="border">نام محصول</th>*}
+{*                                            <th class="border">بسته‌بندی</th>*}
+{*                                            <th class="border">ضریب بسته‌بندی</th>*}
+{*                                            <th class="border">مقدار تخصیص</th>*}
+{*                                        </tr>*}
+{*                                        </thead>*}
 
-                                                    <td class="border">
-                                                        {$saleProcessHelper->productSerialNumberBadge($invoiceProduct)}
-                                                    </td>
-
-                                                    <td class="border">
-                                                        {if $invoiceProduct.product_child_id}
-                                                            <span class="badge badge-light-success">
-                                                                {$invoiceProduct.productChild.label|default:'بسته‌بندی نامشخص'|escape}
-                                                            </span>
-                                                        {else}
-                                                            <span class="badge badge-light-primary">
-                                                                {$invoiceProduct.product.measurementUnit.label|escape}
-                                                            </span>
-                                                        {/if}
-                                                    </td>
-
-                                                    <td class="border" dir="ltr">
-                                                        {if $invoiceProduct.product_child_id}
-                                                            {if $invoiceProduct.productChild}
-                                                                {$numberNormalizer->floatNumberFormat($invoiceProduct.productChild.convert_ratio)}
-                                                            {else}
-                                                                -
-                                                            {/if}
-                                                        {else}
-                                                            {$numberNormalizer->floatNumberFormat(1)}
-                                                        {/if}
-                                                    </td>
-
-                                                {else}
-
-                                                    <td class="border text-muted" colspan="3">
-                                                        <span class="badge badge-light-warning">
-                                                            اطلاعات محصول در پیش‌فاکتور یافت نشد
-                                                        </span>
-                                                    </td>
-
-                                                {/if}
-                                                <td class="border font-weight-bold text-primary" dir="ltr">
-                                                    {$numberNormalizer->floatNumberFormat($productPartItem.amount)}
-                                                </td>
-                                            </tr>
-
-                                            {foreachelse}
-                                            <tr>
-                                                <td class="border text-muted" colspan="5">
-                                                    ردیف محصولی برای این پارت یافت نشد.
-                                                </td>
-                                            </tr>
-                                        {/foreach}
-                                        </tbody>
-                                    </table>
+{*                                        <tbody>*}
+{*                                        {foreach $partItems as $productPartItem}*}
+{*                                            {$invoiceProduct = $productPartItem.invoiceProduct}*}
+{*                                            <tr>*}
+{*                                                <td class="border">{$numberNormalizer->floatNumberFormat($productPartItem@index + 1)}</td>*}
+{*                                                <td class="border">{$saleProcessHelper->productSerialNumberBadge($invoiceProduct)}</td>*}
+{*                                                <td class="border">*}
+{*                                                    {if $invoiceProduct.product_child_id}*}
+{*                                                        <span class="badge badge-light-success">{$invoiceProduct.productChild.label|default:'بسته‌بندی نامشخص'|escape}</span>*}
+{*                                                    {else}*}
+{*                                                        <span class="badge badge-light-primary">{$invoiceProduct.product.measurementUnit.label|escape}</span>*}
+{*                                                    {/if}*}
+{*                                                </td>*}
+{*                                                <td class="border" dir="ltr">*}
+{*                                                    {if $invoiceProduct.product_child_id}*}
+{*                                                        {if $invoiceProduct.productChild}*}
+{*                                                            {$numberNormalizer->floatNumberFormat($invoiceProduct.productChild.convert_ratio)}*}
+{*                                                        {else}*}
+{*                                                            -*}
+{*                                                        {/if}*}
+{*                                                    {else}*}
+{*                                                        {$numberNormalizer->floatNumberFormat(1)}*}
+{*                                                    {/if}*}
+{*                                                </td>*}
+{*                                                <td class="border font-weight-bold text-primary"*}
+{*                                                    dir="ltr">{$numberNormalizer->floatNumberFormat($productPartItem.amount)}</td>*}
+{*                                            </tr>*}
+{*                                            {foreachelse}*}
+{*                                            <tr>*}
+{*                                                <td class="border text-muted" colspan="6">ردیف محصولی برای این پارت یافت*}
+{*                                                    نشد.*}
+{*                                                </td>*}
+{*                                            </tr>*}
+{*                                        {/foreach}*}
+{*                                        </tbody>*}
+{*                                    </table>*}
                                 </div>
                             </div>
                         </div>
