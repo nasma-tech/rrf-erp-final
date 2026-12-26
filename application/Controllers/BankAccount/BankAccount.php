@@ -113,7 +113,7 @@ class BankAccount extends ControllerScheme
 
     public function getAllBankAccountList(): void
     {
-        $get = BankAccountModel::query()->where('bank_status', '!=', 0)->where('bank_list_id', '!=', 0)->get()->toArray();
+        $get = BankAccountModel::query()->where('bank_status', 'Active')->where('bank_list_id', '!=', 0)->get()->toArray();
         echo json_encode(array_map(function ($item) {
             return [
                 'id' => $item['id'],
