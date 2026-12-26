@@ -332,4 +332,52 @@ class Warehouses extends ControllerScheme
 
         $this->successCallBack('/Warehouses/main');
     }
+
+    public function getUserWarehouses($userId): array
+    {
+        $warehouses = WarehousesModel::query()
+            ->get(['id', 'team_data']);
+
+        $warehouseIds = [];
+
+        $containsUser = function ($data) use (&$containsUser, $userId): bool {
+
+            if (is_string($data)) {
+                $decoded = json_decode($data, true);
+
+                if (json_last_error() === JSON_ERROR_NONE && is_array($decoded)) {
+                    $data = $decoded;
+                } else {
+                    return $data === (string) $userId;
+                }
+            }
+
+            if (is_object($data)) {
+                $data = (array) $data;
+            }
+
+            if (is_array($data)) {
+                foreach ($data as $key => $value) {
+
+                    if ((string) $key === (string) $userId) {
+                        return true;
+                    }
+
+                    if ($containsUser($value)) {
+                        return true;
+                    }
+                }
+
+                return false;
+            }
+            return is_scalar($data) && (string) $data === (string) $userId;
+        };
+        foreach ($warehouses as $warehouse) {
+
+            if ($containsUser($warehouse->team_data)) {
+                $warehouseIds[] = $warehouse->id;
+            }
+        }
+        return $warehouseIds;
+    }
 }
