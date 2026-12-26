@@ -10,6 +10,8 @@ use App\Controllers\WarehouseInventory\WarehouseInventory;
 use App\Models\AddendumSaleContractsModel\AddendumSaleContractsModel;
 use App\Models\AddressAnnouncementModel\AddressAnnouncementModel;
 use App\Models\brandsModel\brandsModel;
+use App\Models\CargoExitCarInfoModel\CargoExitCarInfoModel;
+use App\Models\CargoExitModel\CargoExitModel;
 use App\Models\ChargesDeductionsModel\ChargesDeductionsModel;
 use App\Models\CityModel\CityModel;
 use App\Models\CompaniesModel\CompaniesModel;
@@ -929,7 +931,8 @@ class ProformaInvoice extends ControllerScheme
                 'invoiceProduct',
                 'invoiceLog',
                 'contract',
-                'exitProductData',
+                'exitProductData.addressAnnouncement.cargoExit',
+                'exitProductData.addressAnnouncement.cargoExit.cargoExitInfo',
             ])
             ->withCount('invoiceProduct')
             ->withCount('invoiceLog')
@@ -1113,9 +1116,12 @@ class ProformaInvoice extends ControllerScheme
                             "ProductExitParts" => ProductExitPartsModel::query()->where('proforma_invoice_id', $invoiceId)->get(),
                             "exitProductData" => $getData->exitProductData ?? [],
                             'addressData' => ProductExitPartsModel::query()
+                                ->with([
+                                    'addressAnnouncement.cargoExit.cargoExitInfo',
+                                ])
                                 ->whereHas('addressAnnouncement')
                                 ->where('proforma_invoice_id', $invoiceId)
-                                ->get()
+                                ->get(),
                         ]
                     ],
                     [
@@ -1699,7 +1705,10 @@ class ProformaInvoice extends ControllerScheme
                     'postal_code' => $brandData->postal_code,
                     'address' => $brandData->address,
                 ],
-
+                'conditions' => [
+                    'payment_terms' => $invoiceDetail['payment_terms'] ?? '',
+                    'bottom_invoice_text' => $invoiceDetail['bottom_invoice_text'] ?? '',
+                ],
                 'items' => $getInvoice->invoiceProduct->map(static function ($item) {
                     return [
                         'description' => $item->product->label,
@@ -1729,12 +1738,11 @@ class ProformaInvoice extends ControllerScheme
 
                 'payment_term' => textNormalizer->cleanEditorHtml(persianTextNormalizer->fullCheckPersianText($invoiceDetail->payment_terms)),
                 'bottom_invoice_text' => textNormalizer->cleanEditorHtml(persianTextNormalizer->fullCheckPersianText($invoiceDetail->bottom_invoice_text)),
-                'conditions' => [],
-
                 'applicant_name' => '',
                 'signature_path' => "Storage/InvoiceSettings/$settings->id/$settings->invoice_signature_src",
             ];
-
+//            var_print($data);
+//            die();
             $quotation = new \Packages\Quotation\QuotationGenerator($data, 'invoice_template');
 
             $template = $quotation->render();
@@ -1871,4 +1879,293 @@ class ProformaInvoice extends ControllerScheme
         echo json_encode($output, JSON_UNESCAPED_UNICODE);
     }
 
+    public function outboundConfirmFile()
+    {
+        $data = $this->requestArray();
+
+        $cargoExitId = (int)($data['cargo_exit_id'] ?? 0);
+        $carInfoId = (int)($data['cargo_exit_car_info_id'] ?? 0);
+        $type = (string)($data['type'] ?? '');
+
+        if (
+            !$cargoExitId ||
+            !$carInfoId ||
+            !in_array($type, ['1', '2'], true)
+        ) {
+            throw new \InvalidArgumentException('اطلاعات ارسالی معتبر نیست.');
+        }
+
+        /*
+         * دریافت اطلاعات دقیق همین خودرو
+         * جلوگیری از ارسال شناسه پلاک متعلق به خروج بار دیگر
+         */
+        $carInfo = CargoExitCarInfoModel::query()
+            ->where('cargo_exit_id', $cargoExitId)
+            ->findOrFail($carInfoId);
+
+        /*
+         * اطلاعات خروج بار و روابط وابسته
+         */
+        $fileProformData = CargoExitModel::query()
+            ->with([
+                'addressAnnouncement.stateData',
+                'addressAnnouncement.cityData',
+                'addressAnnouncement.productPartExit.proformaInvoice.contact',
+                'addressAnnouncement.productPartExit.proformaInvoice.invoiceDetail',
+                'addressAnnouncement.productPartExit.productExitPartItems.productPartItem.invoiceProduct.product.measurementUnit',
+            ])
+            ->findOrFail($cargoExitId)
+            ->toArray();
+
+
+        /*
+         * اطلاعات اعلام آدرس و پارت
+         */
+        $addressAnnouncement = $fileProformData['address_announcement'] ?? [];
+
+        $productPart = $addressAnnouncement['product_part_exit'] ?? [];
+
+        $proformaInvoice = $productPart['proforma_invoice'] ?? [];
+
+        if (empty($productPart) || empty($proformaInvoice)) {
+            throw new \RuntimeException('اطلاعات پارت یا فاکتور یافت نشد.');
+        }
+
+
+        /*
+         * تابع استخراج نام از اطلاعات استان و شهر
+         */
+        $pickText = static function ($source, array $keys): string {
+
+            if (!is_array($source)) {
+                return '';
+            }
+
+            foreach ($keys as $key) {
+
+                if (isset($source[$key]) && $source[$key] !== '') {
+                    return trim((string)$source[$key]);
+                }
+            }
+
+            return '';
+        };
+
+
+        /*
+         * اطلاعات مشتری و فاکتور
+         */
+        $contact = $proformaInvoice['contact'] ?? [];
+
+        $customerName = trim(
+            ($contact['first_name'] ?? '') . ' ' .
+            ($contact['last_name'] ?? '')
+        );
+
+        $invoiceNumber = $proformaInvoice['invoice_number'] ?? '';
+
+        $invoiceId = $proformaInvoice['id'] ?? 0;
+
+        $allSum = (float)(
+            $proformaInvoice['invoice_detail']['invoice_sum_total'] ?? 0
+        );
+
+
+        /*
+         * شماره سند و تاریخ
+         */
+        $invoiceNumberText = $invoiceNumber;
+
+        $documentCode = 'VRO' . $invoiceNumberText . '_' . $invoiceId;
+
+        $outbandDate = time();
+
+
+        /*
+         * نوع حواله
+         * 1 = انباردار
+         * 2 = مشتری
+         */
+        $userType = $type === '1'
+            ? 'warehouseKeeper'
+            : 'customer';
+
+
+        /*
+         * مشخصات مقصد
+         */
+        $stateData = $addressAnnouncement['state_data'] ?? [];
+
+        $cityData = $addressAnnouncement['city_data'] ?? [];
+
+        $stateName = $pickText($stateData, [
+            'label',
+            'name',
+            'title',
+        ]);
+
+        $cityName = $pickText($cityData, [
+            'label',
+            'name',
+            'title',
+        ]);
+
+        $destinationAddress = $addressAnnouncement['address'] ?? '';
+
+        $Destination = [
+            'state' => $stateName,
+            'city' => $cityName,
+            'address' => $destinationAddress,
+        ];
+
+
+        /*
+         * مشخصات راننده و پلاک
+         * فقط اطلاعات همان رکورد انتخاب‌شده
+         */
+        $DriverName = $carInfo->driver_full_name ?? '';
+
+        $DriverNumber = $carInfo->driver_phone ?? '';
+
+        $driver_national_code = $carInfo->driver_national_id ?? '';
+
+        $carInfoData = $carInfo->toArray();
+
+
+        /*
+         * محصولات همان پارت
+         */
+        $products = [];
+
+        $partItems = $productPart['product_exit_part_items'] ?? [];
+
+        foreach ($partItems as $row) {
+
+            $product = $row['product_part_item']['invoice_product']['product'] ?? [];
+
+            $measurementUnit = $product['measurement_unit'] ?? [];
+
+            $productLabel = $product['label'] ?? '';
+
+            $serialNumber = $product['serial_number'] ?? '';
+
+            $productTitle = trim(
+                $productLabel .
+                (!empty($serialNumber) ? ' - ' . $serialNumber : '')
+            );
+
+            $unitName = $pickText($measurementUnit, [
+                'label',
+                'name',
+                'title',
+            ]);
+
+            $exitAmount = (float)($row['exit_amount'] ?? 0);
+
+            $products[] = [
+                'title' => $productTitle,
+                'allocation_amount' => $exitAmount,
+                'unite_name' => $unitName,
+            ];
+        }
+
+
+        /*
+         * جمع مقدار محصولات به تفکیک واحد
+         */
+        $totalsByUnit = [];
+
+        foreach ($products as $product) {
+
+            $unitName = $product['unite_name'] ?: 'بدون واحد';
+
+            if (!isset($totalsByUnit[$unitName])) {
+                $totalsByUnit[$unitName] = 0;
+            }
+
+            $totalsByUnit[$unitName] += $product['allocation_amount'];
+        }
+
+
+        /*
+         * قالب‌بندی اعداد
+         */
+        $fa = static function ($value): string {
+
+            return strtr((string)$value, [
+                '0' => '۰',
+                '1' => '۱',
+                '2' => '۲',
+                '3' => '۳',
+                '4' => '۴',
+                '5' => '۵',
+                '6' => '۶',
+                '7' => '۷',
+                '8' => '۸',
+                '9' => '۹',
+            ]);
+        };
+
+        $formatAmount = static function ($value): string {
+
+            $formatted = number_format((float)$value, 3, '.', ',');
+
+            return rtrim(rtrim($formatted, '0'), '.');
+        };
+
+
+        /*
+         * تولید HTML
+         */
+        ob_start();
+
+        require 'view/ProformaInvoice/processSteps/outbound_voucher.php';
+
+        $html = ob_get_clean();
+
+
+        /*
+         * ساخت مسیر موقت mPDF
+         */
+        $tempDir = sys_get_temp_dir() . '/mpdf';
+
+        if (!is_dir($tempDir)) {
+            mkdir($tempDir, 0775, true);
+        }
+
+
+        /*
+         * تولید PDF
+         */
+        $mpdf = new \Mpdf\Mpdf([
+            'mode' => 'utf-8',
+            'format' => 'A4',
+            'default_font' => 'xbriyaz',
+            'directionality' => 'rtl',
+            'autoScriptToLang' => true,
+            'autoLangToFont' => true,
+            'margin_top' => 10,
+            'margin_bottom' => 10,
+            'margin_left' => 10,
+            'margin_right' => 10,
+            'tempDir' => $tempDir,
+        ]);
+
+        $mpdf->SetTitle('حواله خروج - ' . $documentCode);
+
+        $mpdf->WriteHTML($html);
+
+
+        /*
+         * خروجی مستقل برای هر پلاک
+         */
+        $pdfName = 'outbound-voucher-car-' . $carInfo->id . '.pdf';
+
+        $mpdf->Output(
+            $pdfName,
+            \Mpdf\Output\Destination::INLINE
+        );
+
+        exit;
+    }
 }

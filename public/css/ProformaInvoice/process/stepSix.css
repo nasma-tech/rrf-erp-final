@@ -1,7 +1,30 @@
 
 /* =========================================
-   Iranian National Car Plate
-   Responsive + Editable
+   Modern Iranian Car Plate
+   CSS Variables + Responsive + Interactive
+========================================= */
+
+:root {
+    --plate-bg: #ffffff;
+    --plate-border: #242a35;
+    --plate-text: #111827;
+
+    --plate-blue: #123f91;
+    --plate-blue-light: #2563eb;
+
+    --plate-shadow:
+            0 12px 30px rgba(15, 23, 42, .12),
+            0 3px 8px rgba(15, 23, 42, .08);
+
+    --plate-radius: 12px;
+
+    --plate-transition: all .25s ease;
+
+    --plate-focus: rgba(37, 99, 235, .10);
+}
+
+/* =========================================
+   Wrapper
 ========================================= */
 
 .ir-plate-wrapper {
@@ -9,32 +32,50 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 20px 10px;
+
+    padding: 28px 12px;
+
     box-sizing: border-box;
 }
 
-/* Main Plate */
+/* =========================================
+   Main Plate
+========================================= */
 
 .ir-plate {
+    position: relative;
+
     width: 100%;
     max-width: 520px;
+
     aspect-ratio: 4.65 / 1;
 
     display: grid;
     grid-template-columns: 9% 68% 23%;
 
-    background: #fff;
-    border: 3px solid #111;
-    border-radius: 4px;
+    background: var(--plate-bg);
+
+    border: 2px solid var(--plate-border);
+    border-radius: var(--plate-radius);
+
     overflow: hidden;
 
     box-sizing: border-box;
     direction: ltr;
 
-    box-shadow: 0 3px 7px rgba(0, 0, 0, .15),
-    inset 0 0 3px rgba(0, 0, 0, .12);
+    box-shadow: var(--plate-shadow);
 
     container-type: inline-size;
+
+    transition: var(--plate-transition);
+}
+
+/* Hover Plate */
+
+.ir-plate:hover {
+    box-shadow:
+            0 16px 38px rgba(15, 23, 42, .16),
+            0 4px 10px rgba(15, 23, 42, .08);
 }
 
 /* =========================================
@@ -42,16 +83,24 @@
 ========================================= */
 
 .ir-plate-country {
-    background: #063d9b;
+    background: linear-gradient(
+            160deg,
+            #174fae,
+            #082f78
+    );
 
     display: flex;
     flex-direction: column;
+
     justify-content: space-between;
     align-items: center;
 
-    padding: 5% 3% 7%;
+    padding: 7% 5%;
+
     box-sizing: border-box;
 }
+
+/* Flag */
 
 .ir-plate-flag {
     width: 100%;
@@ -59,9 +108,14 @@
 
     display: flex;
     flex-direction: column;
+
     overflow: hidden;
 
+    border-radius: 2px;
+
     border: 1px solid rgba(255, 255, 255, .6);
+
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .2);
 }
 
 .ir-flag-green,
@@ -86,7 +140,9 @@
 .ir-flag-white i {
     width: 15%;
     height: 65%;
+
     background: #da251d;
+
     border-radius: 2px;
 }
 
@@ -94,16 +150,22 @@
     background: #da251d;
 }
 
+/* Country Text */
+
 .ir-plate-country-text {
     color: #fff;
+
     font-family: Arial, sans-serif;
 
     font-size: 3.2cqw;
-    font-weight: 700;
+    font-weight: 800;
+
     line-height: 1.05;
 
     text-align: center;
     white-space: nowrap;
+
+    text-shadow: 0 1px 2px rgba(0, 0, 0, .25);
 }
 
 /* =========================================
@@ -117,28 +179,40 @@
     align-items: center;
     justify-content: center;
 
-    background: #fff;
-    border-right: 2px solid #111;
+    background: linear-gradient(
+            180deg,
+            #ffffff,
+            #f8fafc
+    );
+
+    border-right: 2px solid var(--plate-border);
 
     overflow: hidden;
 }
+
+/* Number Layout */
 
 .ir-plate-number {
     width: 100%;
     height: 100%;
 
     display: grid;
+
     grid-template-columns: 23% 21% 56%;
 
     align-items: center;
     justify-items: center;
 
     direction: ltr;
-    padding: 0 2%;
+
+    padding: 0 3%;
+
     box-sizing: border-box;
 }
 
-/* Number Inputs */
+/* =========================================
+   Input Base
+========================================= */
 
 .ir-plate-input,
 .ir-plate-select,
@@ -151,28 +225,35 @@
 
     border: none !important;
     outline: none !important;
+
     background: transparent !important;
 
     box-shadow: none !important;
 
-    color: #080808;
+    color: var(--plate-text);
+
     font-family: B-Traffic, Tahoma, sans-serif;
 
     font-weight: 900;
-    text-align: center;
 
+    text-align: center;
     direction: ltr;
+
     appearance: none;
     -webkit-appearance: none;
 
     border-radius: 0 !important;
+
     box-sizing: border-box;
+
+    transition: var(--plate-transition);
 }
 
 /* First Two Digits */
 
 .ir-plate-first {
     font-size: 12.5cqw !important;
+
     letter-spacing: -2px;
     line-height: 1;
 }
@@ -181,8 +262,11 @@
 
 .ir-plate-select {
     font-size: 12.5cqw !important;
+
     line-height: 1;
+
     cursor: pointer;
+
     text-align: center;
     text-align-last: center;
 }
@@ -191,32 +275,39 @@
 
 .ir-plate-last {
     font-size: 12.5cqw !important;
+
     letter-spacing: -2px;
     line-height: 1;
 }
 
-/* Placeholder */
+/* =========================================
+   Placeholder
+========================================= */
 
 .ir-plate-input::placeholder,
 .ir-plate-city-code::placeholder {
-    color: #080808;
-    opacity: .9;
+    color: #111827;
+    opacity: .85;
 }
 
-/* Focus */
+/* =========================================
+   Interactive Focus
+========================================= */
 
 .ir-plate-input:focus,
 .ir-plate-select:focus,
 .ir-plate-city-code:focus {
-    background: rgba(0, 80, 180, .035) !important;
+    background: var(--plate-focus) !important;
 }
 
 /* Select Options */
 
 .ir-plate-select option {
     font-family: B-Traffic, Tahoma, sans-serif;
+
     font-size: 16px;
     font-weight: 600;
+
     color: #111;
     background: #fff;
 }
@@ -230,34 +321,49 @@
 
     display: flex;
     flex-direction: column;
+
     align-items: center;
     justify-content: center;
 
-    background: #fff;
+    background: linear-gradient(
+            180deg,
+            #ffffff,
+            #f3f5f8
+    );
+
     overflow: hidden;
 
     font-family: B-Traffic, Tahoma, sans-serif;
 }
 
+/* City Title */
+
 .ir-plate-city-title {
     position: absolute;
-    top: 3%;
+
+    top: 5%;
     left: 0;
 
     width: 100%;
 
-    color: #080808;
+    color: #111827;
+
     text-align: center;
 
     font-size: 4.5cqw;
     font-weight: 900;
+
     line-height: 1.2;
 }
+
+/* City Code */
 
 .ir-plate-city-code {
     width: 100%;
     height: 65%;
+
     font-size: 9.5cqw !important;
+
     font-weight: 900;
     line-height: 1;
 }
@@ -274,37 +380,115 @@
 
     background: radial-gradient(
             circle at 35% 35%,
-            #fff 0%,
-            #c9c9c9 35%,
-            #777 75%,
-            #ddd 100%
+            #ffffff 0%,
+            #d1d5db 35%,
+            #737b89 75%,
+            #e5e7eb 100%
     );
 
-    border: 1px solid #aaa;
+    border: 1px solid #9ca3af;
+
     border-radius: 50%;
 
-    box-shadow: 0 0 2px rgba(0, 0, 0, .3);
+    box-shadow:
+            0 1px 3px rgba(0, 0, 0, .35),
+            inset 0 1px 1px rgba(255, 255, 255, .8);
+
     z-index: 2;
 
     pointer-events: none;
 }
 
+/* Main Left Screw */
+
 .ir-screw-main-left {
     left: 2%;
     top: 50%;
+
     transform: translateY(-50%);
 }
+
+/* Main Right Screw */
 
 .ir-screw-main-right {
     right: 2%;
     top: 50%;
+
     transform: translateY(-50%);
 }
+
+/* City Screw */
 
 .ir-screw-city {
     left: 50%;
     top: 50%;
+
     transform: translate(-50%, -50%);
+}
+
+/* =========================================
+   Warehouse Document Buttons
+========================================= */
+
+.divider .btn {
+    position: relative;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 10px 20px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    color: #fff;
+
+    background: linear-gradient(
+            135deg,
+            #2563eb,
+            #123f91
+    );
+
+    border: 1px solid rgba(37, 99, 235, .25);
+
+    border-radius: 10px;
+
+    box-shadow:
+            0 4px 10px rgba(37, 99, 235, .15);
+
+    transition: var(--plate-transition);
+}
+
+.divider .btn:hover {
+    transform: translateY(-2px);
+
+    background: linear-gradient(
+            135deg,
+            #3b82f6,
+            #1d4ed8
+    );
+
+    box-shadow:
+            0 7px 16px rgba(37, 99, 235, .25);
+}
+
+.divider .btn:active {
+    transform: translateY(0) scale(.97);
+}
+
+.divider .btn i {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    font-size: 14px;
 }
 
 /* =========================================
@@ -314,22 +498,22 @@
 @media (max-width: 480px) {
 
     .ir-plate-wrapper {
-        padding: 12px 0;
+        padding: 16px 0;
     }
 
     .ir-plate {
         border-width: 2px;
-        border-radius: 6px;
+        border-radius: 8px;
     }
 
     .ir-plate-first,
     .ir-plate-last,
     .ir-plate-city-code {
-        font-size: 10cqw;
+        font-size: 10cqw !important;
     }
 
     .ir-plate-select {
-        font-size: 11cqw;
+        font-size: 11cqw !important;
     }
 
     .ir-plate-city-title {
@@ -342,7 +526,7 @@
 
     .ir-plate {
         border-width: 1.5px;
-        border-radius: 5px;
+        border-radius: 6px;
     }
 
 }

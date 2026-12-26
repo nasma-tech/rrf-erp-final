@@ -185,13 +185,18 @@ $quote = $quote ?? [];
             <?php endif; ?>
             <ul>
                 <?php foreach (($quote['conditions'] ?? []) as $condition): ?>
+                    <?php
+                    $condition = html_entity_decode($condition, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+                    $condition = strip_tags($condition);
+                    $condition = preg_replace('/\s+/u', ' ', $condition);
+                    ?>
                     <li>
-                        <span><?= $escape($condition) ?></span>
+                        <span><?= $escape(trim($condition)) ?></span>
                     </li>
+                    <br>
                 <?php endforeach; ?>
             </ul>
         </div>
-
         <!-- Signature Area -->
         <div class="d-flex align-items-center justify-content-center text-center mt-2 lh-1 quotation-signature">
 
