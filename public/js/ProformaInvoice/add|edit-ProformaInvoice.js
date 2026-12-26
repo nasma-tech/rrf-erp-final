@@ -293,10 +293,10 @@ $(function () {
     }
     // مرحله بعد
     $nextButton.on("click", function () {
-        // if (!customerNationalCodeOrCompanyCheck()){
-        //     customAlert('warning','ابتدا شماره ملی یا شناسه ملی را وارد کنید')
-        //     return false;
-        // }
+        if (!$("#need_factor").prop('checked') && !customerNationalCodeOrCompanyCheck()){
+            customAlert('warning','ابتدا شماره ملی یا شناسه ملی را وارد کنید')
+            return false;
+        }
         const currentStep = getActiveStep();
         let $step = $(`#step_${currentStep}`);
         if (!$step.formValidate()) {
