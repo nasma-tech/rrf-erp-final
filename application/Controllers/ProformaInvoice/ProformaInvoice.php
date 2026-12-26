@@ -694,30 +694,21 @@ class ProformaInvoice extends ControllerScheme
                 $invoice_net_sum = 0;
 
                 foreach ($data['productList'] ?? [] as $item) {
-
                     $productId = $item['product_id'] ?? null;
-
                     if (!$productId) {
                         throw new \RuntimeException(
                             'شناسه یکی از محصولات معتبر نیست.'
                         );
                     }
-
-                    $productInfo = ProductModel::query()
-                        ->findOrFail($productId);
-
+                    $productInfo = ProductModel::query()->findOrFail($productId);
                     $productChild = null;
-
                     if (!empty($item['product_child_id'])) {
                         $productChild = ProductChildModel::query()
                             ->where('id', $item['product_child_id'])
                             ->where('product_id', $productId)
                             ->firstOrFail();
                     }
-
-                    $baseUnitPrice = $productChild
-                        ? $productChild->sale_price
-                        : $productInfo->sale_price;
+                    $baseUnitPrice = $productChild ? $productChild->sale_price : $productInfo->sale_price;
 
                     $unitId = $productInfo->measurement_unit_id;
 
