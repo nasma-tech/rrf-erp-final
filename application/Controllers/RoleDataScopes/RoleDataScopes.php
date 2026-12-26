@@ -60,7 +60,6 @@ class RoleDataScopes extends ControllerScheme
 
     public function addIndex(): void
     {
-        $_ENV['APP_DEBUG'] = 1;
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
@@ -84,7 +83,6 @@ class RoleDataScopes extends ControllerScheme
 
     public function editIndex($id): void
     {
-        $_ENV['APP_DEBUG'] = 1;
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
@@ -99,7 +97,7 @@ class RoleDataScopes extends ControllerScheme
                     'id',
                     'title',
                 ])->get(),
-            'table' =>  $this->tables(),
+            'table' => $this->tables(),
             'surface' => $this->surface()
         ])->display('RoleDataScopes/edit-RoleDataScopes.tpl');
     }
@@ -112,7 +110,15 @@ class RoleDataScopes extends ControllerScheme
             'data' => 'لیست نمیتواند خالی باشد'
         ], $data);
         try {
-            RoleDataScopesModel::query()->insert($data['data']);
+            foreach ($data['data'] as $item) {
+                $get = RoleDataScopesModel::query()
+                    ->where('role_id', $item['role_id'])
+                    ->where('module_key', $item['module_key'])
+                    ->first();
+                if (!$get) {
+                    RoleDataScopesModel::query()->create($item);
+                }
+            }
             $this->successCallBack("/RoleDataScopes/addIndex");
         } catch (\Exception $exception) {
             $this->failedCallBack("/RoleDataScopes/addIndex", $exception->getMessage());
