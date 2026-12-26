@@ -217,8 +217,10 @@ class PaymentManagement extends ControllerScheme
     {
         $contactId = $this->requestArray()['contactId'];
         $get = PaymentManagementModel::query()
-            ->where('contact_id', 0)
-            ->orWhere('contact_id', $contactId)
+            ->where(function ($query) use ($contactId) {
+                $query->where('contact_id', 0)
+                    ->orWhere('contact_id', $contactId);
+            })
             ->get();
         $result = [];
         $getType = PaymentAllocationTypeModel::all();
