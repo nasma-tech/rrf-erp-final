@@ -216,9 +216,10 @@ class PaymentManagement extends ControllerScheme
     public function getPayments(): void
     {
         $contactId = $this->requestArray()['contactId'];
-//        $get = $this->defaultModel::byPermission()->where('contact_id', $contactId)->get();
-        $get = $this->defaultModel::query()->where('contact_id', 0)->get();
-//        var_print($get);
+        $get = PaymentManagementModel::query()
+            ->where('contact_id', 0)
+            ->orWhere('contact_id', $contactId)
+            ->get();
         $result = [];
         $getType = PaymentAllocationTypeModel::all();
         $allocation = new PaymentAllocation();
@@ -229,15 +230,15 @@ class PaymentManagement extends ControllerScheme
             ];
         }
         foreach ($get as $item) {
-            if ($item->payment_status === 1){
+            if (($item->payment_status === 1) && $allocation->checkRemaining($item->id) > 0) {
                 if ($item->payment_method_id !== 1) {
-                    $bankData = $item->bankAccountData?->bankData;
+                    $bankData = $item->bankAccountData->bankData;
                     $result['payment'][] = [
                         'id' => $item->id,
-                        'bankName' => $bankData?->bank_list_name,
-                        'branchName' => $item->bankAccountData?->bank_branch_name,
-                        'paymentMethod' => $item->paymentMethodData?->title,
-                        'referenceNo' => $item?->reference_no,
+                        'bankName' => $bankData->bank_list_name,
+                        'branchName' => $item->bankAccountData->bank_branch_name,
+                        'paymentMethod' => $item->paymentMethodData->title,
+                        'referenceNo' => $item->reference_no,
                     ];
                 } else {
                     $result['cheque'][] = [
@@ -247,47 +248,10 @@ class PaymentManagement extends ControllerScheme
                 }
             }
         }
-
         if (!empty($result)) {
             echo json_encode($result, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
         }
     }
-//    public function getPayments(): void
-//    {
-//        $contactId = $this->requestArray()['contactId'];
-//        $get = $this->defaultModel::byPermission()->where('contact_id', $contactId)->get();
-//        $result = [];
-//        $getType = PaymentAllocationTypeModel::all();
-//        $allocation = new PaymentAllocation();
-//        foreach ($getType as $item) {
-//            $result['allocationType'][] = [
-//                'id' => $item->id,
-//                'title' => $item->allocation_title
-//            ];
-//        }
-//        foreach ($get as $item) {
-//            if (($item->payment_status === 1) && $allocation->checkRemaining($item->id) > 0) {
-//                if ($item->payment_method_id !== 1) {
-//                    $bankData = $item->bankAccountData->bankData;
-//                    $result['payment'][] = [
-//                        'id' => $item->id,
-//                        'bankName' => $bankData->bank_list_name,
-//                        'branchName' => $item->bankAccountData->bank_branch_name,
-//                        'paymentMethod' => $item->paymentMethodData->title,
-//                        'referenceNo' => $item->reference_no,
-//                    ];
-//                } else {
-//                    $result['cheque'][] = [
-//                        'id' => $item->id,
-//                        'chequeNumber' => $item->chequeData->cheque_number
-//                    ];
-//                }
-//            }
-//        }
-//        if (!empty($result)) {
-//            echo json_encode($result, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
-//        }
-//    }
 
     public function getRemainingPayment(): void
     {
