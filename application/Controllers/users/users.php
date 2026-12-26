@@ -172,12 +172,12 @@ class users extends ControllerScheme
 
     public function edit($id)
     {
-//        $this->changeRequestValues('password', sha1(md5($this->requestArray()['password'])));
+        $this->changeRequestValues('password', sha1(md5($this->requestArray()['password'])));
         if (!empty($_FILES['user_img']['name'])) {
             $image = fileHelper->fileUpload('Users', 'user_img', $id);
             UserModel::query()->where(['id' => $id])->update(['avatar' => $image]);
         }
-//        return parent::edit($id);
+        return parent::edit($id);
     }
 
     public function getUsersForm(): void
