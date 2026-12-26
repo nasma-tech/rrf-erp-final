@@ -3,6 +3,7 @@
 namespace App\Controllers\CargoExit;
 
 use App\Controllers\scheme\ControllerScheme;
+use App\Controllers\Warehouses\Warehouses;
 use App\Models\AddressAnnouncementModel\AddressAnnouncementModel;
 use App\Models\CargoExitCarInfoModel\CargoExitCarInfoModel;
 use App\Models\CargoExitModel\CargoExitModel;
@@ -15,11 +16,62 @@ class CargoExit extends ControllerScheme
 
     public function main(): void
     {
+        $warehouse = new Warehouses();
+
+        $getUserWarehouses = $warehouse->getUserWarehouses(userObject()->userId);
+
         $waitingExitList = AddressAnnouncementModel::query();
-        $waitingExitList = dataVisibility()->apply($waitingExitList,'AddressAnnouncement','user_id');
-        $waitingExitList = $waitingExitList->whereDoesntHave('cargoExit')->get();
+
+        $waitingExitList = dataVisibility()->apply(
+            $waitingExitList,
+            'AddressAnnouncement',
+            'user_id'
+        );
+
+        if (userObject()->roleId != 0) {
+
+            $waitingExitList->whereHas('productPartExit.productParts', function ($query) use ($getUserWarehouses) {
+                $query->whereIn('warehouse_id', $getUserWarehouses);
+            });
+
+            $waitingExitList->with([
+                'productPartExit.productParts' => function ($query) use ($getUserWarehouses) {
+                    $query->whereIn('warehouse_id', $getUserWarehouses);
+                }
+            ]);
+
+        } else {
+            $waitingExitList->with('productPartExit.productParts');
+        }
+
+        $waitingExitList = $waitingExitList
+            ->whereDoesntHave('cargoExit')
+            ->get();
         $exitedList = CargoExitModel::query();
-        $exitedList = dataVisibility()->apply($exitedList,'CargoExit','user_id');
+
+        $exitedList = dataVisibility()->apply(
+            $exitedList,
+            'CargoExit',
+            'user_id'
+        );
+
+        if (userObject()->roleId != 0) {
+
+            $exitedList->whereHas(
+                'addressAnnouncement.productPartExit.productParts',
+                function ($query) use ($getUserWarehouses) {
+                    $query->whereIn('warehouse_id', $getUserWarehouses);
+                }
+            );
+            $exitedList->with([
+                'addressAnnouncement.productPartExit.productParts' => function ($query) use ($getUserWarehouses) {
+                    $query->whereIn('warehouse_id', $getUserWarehouses);
+                }
+            ]);
+        } else {
+            $exitedList->with('addressAnnouncement.productPartExit.productParts');
+        }
+
         $exitedList = $exitedList->get();
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
