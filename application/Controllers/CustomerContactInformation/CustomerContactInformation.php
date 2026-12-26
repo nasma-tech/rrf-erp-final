@@ -37,7 +37,7 @@ class CustomerContactInformation extends ControllerScheme
         $query = CustomerContactInformationModel::query();
         $query = dataVisibility()->apply(
             $query,
-            'CustomerContactInformation',
+            'Contacts',
             'user_id'
         );
         $customerContacts = $query
