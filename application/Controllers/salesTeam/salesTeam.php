@@ -959,22 +959,21 @@ class salesTeam extends ControllerScheme
 
     public function getSalesTeamPermissionBradsByteam($id)
     {
-        $data = SalesTeamProductsModel::query()
-            ->where('team_id', $id)
+        $brands = SalesTeamProductsModel::query()
             ->with(['product.brand'])
             ->get()
-            ->groupBy('product.brand_id')
-            ->toArray();
-//        dd($data);
-        $brands = [];
-        if (!empty($data)) {
-            foreach (reset($data) as $item) {
-                $brands[] = $item['product']['brand'];
-            }
-            echo json_encode($brands);
-        } else {
-            echo json_encode([]);
-        }
+            ->groupBy('team_id')
+            ->map(function ($teamProducts) {
+                return $teamProducts
+                    ->map(function ($item) {
+                        return $item->product?->brand;
+                    })
+                    ->filter()
+                    ->unique('id')
+                    ->values();
+            });
+
+        echo json_encode($brands) ;
     }
 
     public function getSalesTeamProductByBrands($teamId, $brandId)

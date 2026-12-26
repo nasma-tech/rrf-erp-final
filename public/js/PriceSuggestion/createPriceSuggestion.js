@@ -1363,31 +1363,33 @@ $(function () {
 
             success: result => {
 
-                // خروجی می‌تواند آرایه مستقیم یا آبجکت JSON باشد.
-                const brands = Array.isArray(result)
-                    ? result
-                    : (
-                        Array.isArray(result?.brands)
-                            ? result.brands
-                            : (
-                                Array.isArray(result?.data)
-                                    ? result.data
-                                    : []
-                            )
-                    );
+                // استخراج برندهای تیم انتخاب‌شده
+                let brands = [];
 
-                const uniqueBrands = [];
-                const seenBrands = new Set();
+                if (Array.isArray(result)) {
+                    brands = result;
+                } else if (Array.isArray(result?.[String(teamId)])) {
+                    brands = result[String(teamId)];
+                } else if (Array.isArray(result?.brands)) {
+                    brands = result.brands;
+                } else if (Array.isArray(result?.data?.[String(teamId)])) {
+                    brands = result.data[String(teamId)];
+                } else if (Array.isArray(result?.data)) {
+                    brands = result.data;
+                }
 
-                brands.forEach(item => {
+                // حذف برندهای تکراری
+                const uniqueBrands = [
+                    ...new Map(
+                        brands
+                            .filter(item => item?.id)
+                            .map(item => [String(item.id), item])
+                    ).values()
+                ];
 
-                    if (!item.id || seenBrands.has(String(item.id))) {
-                        return;
-                    }
-
-                    seenBrands.add(String(item.id));
-                    uniqueBrands.push(item);
-                });
+                const seenBrands = new Set(
+                    uniqueBrands.map(item => String(item.id))
+                );
 
                 if (!uniqueBrands.length) {
                     resetBrandSelect('این تیم برند دارای محصولی ندارد');
@@ -1406,14 +1408,12 @@ $(function () {
                 );
 
                 uniqueBrands.forEach(item => {
-
                     $brand.append(
                         $('<option>', {
                             value: item.id,
                             text: item.label
                         })
                     );
-
                 });
 
                 $brand.prop('disabled', false);
@@ -1423,27 +1423,22 @@ $(function () {
                     selectedBrandId &&
                     seenBrands.has(String(selectedBrandId))
                 ) {
-
                     $brand
                         .val(String(selectedBrandId))
                         .trigger('change', [{
                             preserveProducts: isInitial,
                             preserveSelection: isInitial
                         }]);
-
                 } else {
-
                     $brand
                         .val('')
                         .trigger('change.select2');
-
                 }
             },
 
             error: (xhr, status) => {
 
                 if (status !== 'abort') {
-
                     resetBrandSelect('خطا در دریافت برندها');
 
                     customAlert('error', 'دریافت برندهای تیم با خطا مواجه شد');
