@@ -150,12 +150,11 @@ class users extends ControllerScheme
 
     public function editIndex($id)
     {
+        $_ENV['APP_DEBUG'] = 1;
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
-        view->setModel(UserModel::query()
-            ->with(['userIdentities'])
-            ->find($id));
+        view->setModel(UserModel::query()->find($id));
         view->ui([
             'js/users/edit-users',
             'css/users/users.css'
@@ -173,13 +172,12 @@ class users extends ControllerScheme
 
     public function edit($id)
     {
-        $this->changeRequestValues('password', sha1(md5($this->requestArray()['password'])));
-
+//        $this->changeRequestValues('password', sha1(md5($this->requestArray()['password'])));
         if (!empty($_FILES['user_img']['name'])) {
             $image = fileHelper->fileUpload('Users', 'user_img', $id);
             UserModel::query()->where(['id' => $id])->update(['image_address' => $image]);
         }
-        return parent::edit($id);
+//        return parent::edit($id);
     }
 
     public function getUsersForm(): void

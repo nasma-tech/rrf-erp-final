@@ -7,7 +7,6 @@
         <div class="row">
             <div class="col-md-12">
                 <form action="/users/edit/{$getData->id}" method="post" enctype="multipart/form-data">
-
                     <div class="card shadow">
                         <div class="card-header">
                             <h4 class="card-title" style="float: right">ویرایش {$singleName}</h4>
@@ -83,35 +82,34 @@
                                                                         <input class="form-control"
                                                                                value="{$getData->first_name}"
                                                                                id="first_name"
-                                                                               name="first_name" required="required">
+                                                                               name="first_name" >
                                                                     </div>
                                                                     <div class="col-md-3 mt-1">
                                                                         <label for="last_name">نام خانوادگی</label>
                                                                         <input class="form-control"
                                                                                value="{$getData->last_name}"
                                                                                id="last_name"
-                                                                               name="last_name" required="required">
+                                                                               name="last_name" >
                                                                     </div>
                                                                     <div class="col-md-3 mt-1">
                                                                         <label for="national_code">کدملی</label>
                                                                         <input class="form-control"
                                                                                value="{$getData->national_code}"
-                                                                               id="national_code" name="national_code"
-                                                                               required="required">
+                                                                               id="national_code" name="national_code">
                                                                     </div>
                                                                     <div class="col-md-3 mt-1">
                                                                         <label for="mobile">شماره موبایل</label>
                                                                         <input class="form-control"
                                                                                value="{$getData->mobile}"
                                                                                id="mobile"
-                                                                               name="mobile" required="required">
+                                                                               name="mobile" >
                                                                     </div>
                                                                     <div class="col-md-3 mt-1">
                                                                         <label for="email">ایمیل</label>
                                                                         <input class="form-control" dir="ltr"
                                                                                value="{$getData->email}"
                                                                                id="email" name="email"
-                                                                               required="required">
+                                                                               >
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -128,7 +126,7 @@
                                                                 <label for="permission_id">دسترسی</label>
                                                                 <select class="form-control select2" id="permission_id"
                                                                         name="permission_id"
-                                                                        required="required">
+                                                                        >
                                                                     <option selected disabled>یک مورد را انتخاب کنید
                                                                     </option>
                                                                     <option value="0" {(($getData->permission_id == 0)?'selected':'')}>سوپر ادمین</option>
@@ -141,13 +139,13 @@
                                                                 <label for="username">نام کاربری</label>
                                                                 <input class="form-control"
                                                                        value="{$getData->username}" id="username"
-                                                                       name="username" required="required">
+                                                                       name="username" >
                                                             </div>
                                                             <div class="col-md-2 mt-1">
                                                                 <label for="password">رمزعبور</label>
                                                                 <input class="form-control" id="password"
                                                                        name="password"
-                                                                       required="required"
+                                                                       
                                                                 >
                                                             </div>
                                                         </div>
