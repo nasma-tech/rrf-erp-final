@@ -6,39 +6,47 @@ use App\Models\ProformaInvoiceProductsModel\ProformaInvoiceProductsModel;
 
 class SaleProcessHelper
 {
-    public function productUnitBadge(ProformaInvoiceProductsModel|int $invoiceProduct): string
+    public function productUnitBadge(ProformaInvoiceProductsModel|int|null $invoiceProduct): string
     {
-        if (gettype($invoiceProduct) == "integer") {
+        if (is_int($invoiceProduct)) {
             $invoiceProduct = ProformaInvoiceProductsModel::query()->find($invoiceProduct);
         }
 
-        if ($invoiceProduct) {
-            $getChild = $invoiceProduct->productChild;
-
-            if ($getChild) {
-                $output = '
-                    <span class="badge badge badge-light-success">' . $getChild->label . '</span>
-                ';
-            } else {
-                $output = '
-                    <span class="badge badge-light-primary">' . $invoiceProduct->unit()->label . '</span>
-                ';
-            }
+        if (!$invoiceProduct) {
+            return '';
         }
 
-        return $output ?? '';
+        $getChild = $invoiceProduct->productChild;
+
+        if ($getChild) {
+            return '
+            <span class="badge badge-light-success">'
+                . htmlspecialchars($getChild->label, ENT_QUOTES, 'UTF-8') .
+                '</span>
+        ';
+        }
+
+        $unit = $invoiceProduct->unit();
+
+        if (!$unit) {
+            return '';
+        }
+
+        return '
+        <span class="badge badge-light-primary">'
+            . htmlspecialchars($unit->label, ENT_QUOTES, 'UTF-8') .
+            '</span>
+    ';
     }
 
     public function productSerialNumberBadge(ProformaInvoiceProductsModel|int $invoiceProduct, bool $showLabel = true): string
     {
-        if (gettype($invoiceProduct) == "integer") {
+        if (is_int($invoiceProduct)) {
             $invoiceProduct = ProformaInvoiceProductsModel::query()->find($invoiceProduct);
         }
-
         if ($invoiceProduct) {
             $getProduct = $invoiceProduct->product;
             $getChild = $invoiceProduct->productChild;
-
             $labelText = "";
             if ($showLabel) {
                 $labelText = " - $getProduct->label";
