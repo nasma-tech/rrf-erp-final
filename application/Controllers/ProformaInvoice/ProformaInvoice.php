@@ -643,7 +643,6 @@ class ProformaInvoice extends ControllerScheme
                     'day_validity_timestamp' => time() + ($dayValidity * 86400),
                     'user_id' => userObject()->userId,
                 ];
-
                 if (!$find->update($makeProformaInvoiceData)) {
                     throw new \RuntimeException(
                         'خطا در ویرایش اطلاعات اصلی پیش‌فاکتور.'
@@ -652,7 +651,6 @@ class ProformaInvoice extends ControllerScheme
                 $proformaInvoiceSettings = ProformaInvoiceSettingsModel::query()
                     ->where('brand_id', $find->brand_id)
                     ->first();
-
                 $decodeChargesDeductions = json_decode(
                     $proformaInvoiceSettings->charges_deductions_order ?? '[]',
                     true
@@ -669,11 +667,13 @@ class ProformaInvoice extends ControllerScheme
                     if (!$chargesDeductionsInfo) {
                         continue;
                     }
+
                     if (in_array(
                         $chargesDeductionsInfo->identifier,
                         $chargesDeductionCheckBox,
                         true
                     )) {
+
                         $makeChargesDeductions[] = [
                             'netSumMerge' => filter_var(
                                 $item['netSumMerge'] ?? false,
@@ -687,67 +687,92 @@ class ProformaInvoice extends ControllerScheme
                     }
                 }
 
-                // محاسبه مبالغ محصولات
+                // محاسبه و ذخیره محصولات پیش‌فاکتور
+
                 $invoice_sum = 0;
                 $invoice_sum_discount = 0;
                 $invoice_net_sum = 0;
-                $savedProductIds = [];
 
                 foreach ($data['productList'] ?? [] as $item) {
+
                     $productId = $item['product_id'] ?? null;
+
                     if (!$productId) {
                         throw new \RuntimeException(
                             'شناسه یکی از محصولات معتبر نیست.'
                         );
                     }
-                    $productInfo = ProductModel::query()->findOrFail($item['product_id']);
+
+                    $productInfo = ProductModel::query()
+                        ->findOrFail($productId);
+
                     $productChild = null;
+
                     if (!empty($item['product_child_id'])) {
                         $productChild = ProductChildModel::query()
                             ->where('id', $item['product_child_id'])
-                            ->where('product_id', $item['product_id'])
+                            ->where('product_id', $productId)
                             ->firstOrFail();
                     }
-                    $baseUnitPrice = $productChild ? $productChild->sale_price : $productInfo->sale_price;
+
+                    $baseUnitPrice = $productChild
+                        ? $productChild->sale_price
+                        : $productInfo->sale_price;
 
                     $unitId = $productInfo->measurement_unit_id;
 
-                    $amount = $toNumber($item['product_amount'] ?? 0);
+                    $amount = $toNumber(
+                        $item['product_amount'] ?? 0
+                    );
 
                     if ($amount <= 0) {
                         throw new \RuntimeException(
                             'تعداد محصولات باید بیشتر از صفر باشد.'
                         );
                     }
+
                     $unitPrice = $toNumber(
                         $item['product_unit_price'] ?? 0
                     );
-                    $originalUnitPrice = $toNumber(
-                        $productInfo->sale_price
-                    );
+
                     $discountType = $item['discount_type'] ?? 'noDiscount';
+
                     $discountUnitAmount = $toNumber(
                         $item['discount_unit_amount'] ?? 0
                     );
+
                     $unitDiscount = 0;
+
                     if ($discountType === 'percentage') {
+
                         $unitDiscount = $unitPrice * $discountUnitAmount / 100;
+
                     } elseif ($discountType === 'cash') {
+
                         $unitDiscount = $discountUnitAmount;
+
                     } else {
+
                         $discountType = 'noDiscount';
                     }
+
                     $unitDiscount = min(
                         max($unitDiscount, 0),
                         $unitPrice
                     );
+
                     $unitPriceAfterDiscount = $unitPrice - $unitDiscount;
+
                     $sumUnitPrice = $unitPrice * $amount;
+
                     $discountAmount = $unitDiscount * $amount;
+
                     $totalProductPrice = $unitPriceAfterDiscount * $amount;
+
                     $invoice_sum += $sumUnitPrice;
                     $invoice_sum_discount += $discountAmount;
                     $invoice_net_sum += $totalProductPrice;
+
                     $productData = [
                         'proforma_invoice_id' => $find->id,
                         'product_id' => $productId,
@@ -764,60 +789,49 @@ class ProformaInvoice extends ControllerScheme
                         'total_unit_price' => $unitPriceAfterDiscount,
                         'total_product_price' => $totalProductPrice,
                     ];
-                    $existingProductId = $item['productId'] ?? null;
-                    if (!empty($existingProductId)) {
-                        $invoiceProduct = ProformaInvoiceProductsModel::query()
-                            ->where('id', $existingProductId)
-                            ->where('proforma_invoice_id', $find->id)
-                            ->first();
-                        if (!$invoiceProduct) {
-                            throw new \RuntimeException(
-                                'محصول ارسالی متعلق به این پیش‌فاکتور نیست.'
-                            );
-                        }
-                        if (!$invoiceProduct->update($productData)) {
+
+                    // جستجوی محصول موجود در همین پیش‌فاکتور
+                    $existingProductQuery = ProformaInvoiceProductsModel::query()
+                        ->where('proforma_invoice_id', $find->id)
+                        ->where('product_id', $productId);
+
+                    if ($productChild) {
+                        $existingProductQuery->where(
+                            'product_child_id',
+                            $productChild->id
+                        );
+
+                    } else {
+                        $existingProductQuery->whereNull(
+                            'product_child_id'
+                        );
+                    }
+
+                    $existingProduct = $existingProductQuery->first();
+
+                    if ($existingProduct) {
+                        if (!$existingProduct->update($productData)) {
                             throw new \RuntimeException(
                                 'خطا در ویرایش محصول پیش‌فاکتور.'
                             );
                         }
+
                     } else {
-
-                        $invoiceProduct = ProformaInvoiceProductsModel::query()
-                            ->create($productData);
-
-                        if (!$invoiceProduct) {
+                        $newProduct = ProformaInvoiceProductsModel::query()->create($productData);
+                        if (!$newProduct) {
                             throw new \RuntimeException(
                                 'خطا در ثبت محصول جدید.'
                             );
                         }
                     }
-
-                    $savedProductIds[] = $invoiceProduct->id;
                 }
-                $deletedProductsQuery = ProformaInvoiceProductsModel::query()
-                    ->where('proforma_invoice_id', $find->id);
-
-                if (!empty($savedProductIds)) {
-
-                    $deletedProductsQuery->whereNotIn(
-                        'id',
-                        $savedProductIds
-                    );
-                }
-
-                $deletedProductsQuery->delete();
+                // محاسبه عوارض و کسورات
                 $invoice_sum_tax_details = [];
                 $mergeToNetSum = 0;
                 foreach ($makeChargesDeductions as $row) {
-
                     if ($row['netSumMerge']) {
-
-                        $calculate = $invoice_net_sum * (
-                                $row['coefficient'] - 1
-                            );
-
+                        $calculate = $invoice_net_sum * ($row['coefficient'] - 1);
                         $mergeToNetSum += $calculate;
-
                         $invoice_sum_tax_details[] = [
                             'charges_deduction_id' => $row['charges_deduction_id'],
                             'calculate' => $calculate,
@@ -846,7 +860,9 @@ class ProformaInvoice extends ControllerScheme
                         ];
                     }
                 }
+
                 $invoice_sum_tax = $mergeToNetSum + $sumTaxAfterMerge;
+
                 $invoice_sum_total = $invoice_net_sum + $invoice_sum_tax;
                 $makeProformaInvoiceDetail = [
                     'expert_alias_name' => $data['expert_alias_name'] ?? null,
@@ -866,9 +882,11 @@ class ProformaInvoice extends ControllerScheme
                     'payment_terms' => $data['payment_terms'] ?? null,
                     'bottom_invoice_text' => $data['bottom_invoice_text'] ?? null,
                 ];
+
                 $editProformaInvoiceDetail = ProformaInvoiceDetailsModel::query()
                     ->where('proforma_invoice_id', $find->id)
                     ->first();
+
                 if ($editProformaInvoiceDetail) {
                     if (!$editProformaInvoiceDetail->update(
                         $makeProformaInvoiceDetail
@@ -877,6 +895,7 @@ class ProformaInvoice extends ControllerScheme
                             'خطا در ویرایش جزئیات پیش‌فاکتور.'
                         );
                     }
+
                 } else {
 
                     $makeProformaInvoiceDetail['proforma_invoice_id'] = $find->id;
@@ -890,16 +909,11 @@ class ProformaInvoice extends ControllerScheme
                         );
                     }
                 }
-
                 $connection->commit();
-
             } catch (\Throwable $e) {
-
                 $connection->rollBack();
-
                 throw $e;
             }
-
             if ($find->contract) {
                 $makeAddendumData = [
                     'sale_contract_id' => $find->contract->id,
@@ -907,19 +921,17 @@ class ProformaInvoice extends ControllerScheme
                     'user_id' => userObject()->userId,
                 ];
                 AddendumSaleContractsModel::query()->create($makeAddendumData);
-                $this->successCallBack(
-                    "/SaleContracts/saleContractDetail/{$find->contract->id}",
-                    'الحاقیه قراداد با موفقیت ثبت شد.'
+                $this->successCallBack("/SaleContracts/saleContractDetail/{$find->contract->id}",'الحاقیه قراداد با موفقیت ثبت شد.'
                 );
-            } else {
-                $this->successCallBack(
-                    "/ProformaInvoice/main",
-                    'پیش‌فاکتور با موفقیت ویرایش شد.'
-                );
-            }
 
+            } else {
+                $this->successCallBack("/ProformaInvoice/main",'پیش‌فاکتور با موفقیت ویرایش شد.');
+            }
         } catch (\Throwable $e) {
-            $this->failedCallBack("/ProformaInvoice/editIndex/{$id}", 'خطا در ویرایش پیش‌فاکتور: ' . $e->getMessage());
+            $this->failedCallBack(
+                "/ProformaInvoice/editIndex/{$id}",
+                'خطا در ویرایش پیش‌فاکتور: ' . $e->getMessage()
+            );
         }
     }
 
