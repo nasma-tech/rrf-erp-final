@@ -781,8 +781,11 @@ $(function () {
                 $('#payment_terms').joditEditor({
                     value: result.settings.payment_terms
                 });
+                $('#description').joditEditor({
+                    value: result.settings.payment_terms
+                });
 
-                $('#bottom_invoice_text').joditEditor({
+                $('#priceSuggestionConditions').joditEditor({
                     value: result.settings.bottom_invoice_text
                 });
 
