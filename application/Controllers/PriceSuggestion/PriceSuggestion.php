@@ -58,6 +58,9 @@ class PriceSuggestion extends ControllerScheme
                 'contactData'
             ])->find($projectId);
         $contactProjectFollowUpData = ContactProjectsFollowUpModel::query()->find($followUpId);
+        $saleTeam = new salesTeam();
+        $userSalesTeam = array_keys($saleTeam->getUserSaleTeams(userObject()->userId));
+        $saleTeam = SalesTeamModel::query()->whereIn('id',$userSalesTeam)->get();
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
@@ -70,7 +73,7 @@ class PriceSuggestion extends ControllerScheme
                 'brands' => brandsModel::query()->get(),
                 'countries' => CountryModel::query()->get(),
                 'states' => StateModel::query()->where('country_id', 102)->get(),
-                'saleTeams' => SalesTeamModel::query()->get(),
+                'saleTeams' => $saleTeam,
                 'marketers' => marketersModel::query()->get(),
             ]
         )->display('PriceSuggestion/add|edit-PriceSuggestion.tpl');
@@ -98,10 +101,13 @@ class PriceSuggestion extends ControllerScheme
                 'netSumMerge' => $item['netSumMerge'],
             ];
         }
+        $saleTeam = new salesTeam();
+        $userSalesTeam = array_keys($saleTeam->getUserSaleTeams(userObject()->userId));
+        $saleTeam = SalesTeamModel::query()->whereIn('id',$userSalesTeam)->get();
+
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
-        //name this model
         view->setModel($getData);
 
         view->ui([
@@ -116,7 +122,7 @@ class PriceSuggestion extends ControllerScheme
             'cities' => CityModel::query()->where('state_id', $getData->state_id)->get(),
             'products' => ProductModel::query()->where('brand_id', $getData->brand_id)->get(),
             'invoiceSettings' => $result,
-            'saleTeams' => SalesTeamModel::query()->get(),
+            'saleTeams' => $saleTeam,
             'marketers' => marketersModel::query()->get()
         ])->display('PriceSuggestion/add|edit-PriceSuggestion.tpl');
     }
@@ -131,23 +137,18 @@ class PriceSuggestion extends ControllerScheme
     public function addPriceSuggestion($projectId, $followUpId): void
     {
         csrf->csrfValidate();
-
         $data = $this->requestArray();
-
         $this->checkRequired([
             'productList' => 'محصولات انتخاب نشده است',
         ], $data);
-
         $contactProjectData = ContactProjectsModel::query()
             ->with([
                 'contactData'
             ])->find($projectId);
-
         if (!$contactProjectData || !$contactProjectData->contactData) {
             $this->failedCallBack("/PriceSuggestion/createPriceSuggestion/{$projectId}/{$followUpId}", 'پروژه یا مخاطب موردنظر یافت نشد');
             return;
         }
-
         $add = $this->addPriceSuggestionMethod(
             contactProjectData: $contactProjectData,
             followUpId: $followUpId,
@@ -161,7 +162,6 @@ class PriceSuggestion extends ControllerScheme
             description: $data['description'] ?? '',
             productList: $data['productList']
         );
-
         if ($add) {
             $this->successCallBack("/ContactProjects/ContactProjectDetail/{$projectId}", 'پیشنهاد قیمت با موفقیت ثبت شد');
         } else {
