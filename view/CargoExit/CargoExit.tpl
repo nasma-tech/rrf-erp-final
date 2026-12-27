@@ -123,8 +123,7 @@
                             </div>
 
                             <div class="table-responsive erp-dispatch-table-wrapper">
-                                <table class="table erp-dispatch-table text-center tableDataShow m-1">
-
+                                <table class="table erp-dispatch-table text-center m-1">
                                     <thead>
                                     <tr>
                                         <th class="erp-col-index">#</th>
@@ -138,34 +137,29 @@
                                         <th class="erp-col-actions">عملیات</th>
                                     </tr>
                                     </thead>
-
                                     <tbody>
                                     {foreach $waitingExitList as $key=>$item}
                                         <tr>
-
                                             <td>
-                                    <span class="erp-row-number">
-                                        {$key+1}
-                                    </span>
+                                                <span class="erp-row-number">
+                                                    {$key+1}
+                                                </span>
                                             </td>
-
                                             <td>
-                                    <span class="erp-contract-number">
-                                        <i class="bx bx-file"></i>
-                                        {$item.productPartExit.proformaInvoice.invoice_number}
-                                    </span>
+                                                <span class="erp-contract-number">
+                                                    <i class="bx bx-file"></i>
+                                                    {$item.productPartExit.proformaInvoice.invoice_number}
+                                                </span>
                                             </td>
-
                                             <td>
-                                    <span class="erp-table-primary-text">
-                                        {$item.productPartExit.proformaInvoice.contact.contactFullName}
-                                    </span>
+                                                <span class="erp-table-primary-text">
+                                                    {$item.productPartExit.proformaInvoice.contact.contactFullName}
+                                                </span>
                                             </td>
-
                                             <td>
-                                    <span class="erp-table-brand">
-                                        {$item.productPartExit.proformaInvoice.brand.label}
-                                    </span>
+                                                <span class="erp-table-brand">
+                                                    {$item.productPartExit.proformaInvoice.brand.label}
+                                                </span>
                                             </td>
 
                                             <td>
