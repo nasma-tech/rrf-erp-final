@@ -69,7 +69,7 @@ $(function () {
                     if (result.status == "exist") {
                         swal.fire({
                             icon: 'warning',
-                            title: `این شماره به نام ${result.contactFirstName} ${result.contactLastName}`
+                            title: `این شماره به نام ${result.contactFirstName ?? ""} ${result.contactLastName ?? ""}`
                         })
                         $(this).addClass('is-invalid').removeClass('is-valid')
                     }else if (result.status == "Nont_exist") {
