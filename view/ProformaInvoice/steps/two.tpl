@@ -562,13 +562,13 @@
                                     {if !$getData}
                                         {assign var="isChecked" value=$item.netSumMerge}
                                     {/if}
-
                                     {foreach $decodeChargesDeductions as $selectedItem}
                                         {if $selectedItem.charges_deduction_id == $item.charges_deduction_id}
                                             {assign var="isChecked" value=true}
                                             {break}
                                         {/if}
                                     {/foreach}
+
                                     <tr>
                                         <td>{$item.title}</td>
                                         <td>
@@ -580,7 +580,7 @@
                                                        data-merge="{$item.netSumMerge}"
                                                        data-coefficient="{$item.coefficient}"
                                                        data-identifier="{$item.identifier}"
-                                                       {if $isChecked}checked{/if}
+                                                       {if $isChecked || $item.charges_deduction_id == 1}checked{/if}
                                                        id="chargesDeduction_{$item.charges_deduction_id}">
 
                                                 <label class="custom-control-label"

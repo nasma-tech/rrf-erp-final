@@ -33,7 +33,7 @@
                             class="form-control cc-invoice-textarea"
                             id="payment_terms"
                             name="payment_terms"
-                            placeholder="شرایط پرداخت را وارد کنید...">{$invoiceDetail.payment_terms|default:''}</textarea>
+                            placeholder="شرایط پرداخت را وارد کنید...">{$invoiceDetail.payment_terms|default:$invoiceSetting->payment_terms|default:''}</textarea>
                 </div>
 
                 <!-- Bottom Invoice Text -->
@@ -52,7 +52,7 @@
                             class="form-control cc-invoice-textarea cc-invoice-textarea-large"
                             id="bottom_invoice_text"
                             name="bottom_invoice_text"
-                            placeholder="توضیحات تکمیلی پیش‌فاکتور را وارد کنید...">{$invoiceDetail.bottom_invoice_text|default:''}</textarea>
+                            placeholder="توضیحات تکمیلی پیش‌فاکتور را وارد کنید...">{$invoiceDetail.bottom_invoice_text|default:$invoiceSetting->bottom_invoice_text|default:''}</textarea>
                 </div>
 
             </div>

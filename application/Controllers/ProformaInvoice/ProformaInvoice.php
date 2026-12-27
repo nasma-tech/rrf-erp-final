@@ -113,6 +113,7 @@ class ProformaInvoice extends ControllerScheme
         ],
             [
                 'priceSuggestionData' => $getPriceSuggestionData,
+                'invoiceSetting' => $invoiceSetting,
                 'brands' => brandsModel::query()->get(),
                 'country' => CountryModel::query()->get(),
                 'state' => StateModel::query()->where('country_id', $getPriceSuggestionData->country_id)->get(),
