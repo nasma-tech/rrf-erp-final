@@ -123,7 +123,7 @@
                             </div>
 
                             <div class="table-responsive erp-dispatch-table-wrapper">
-                                <table class="table erp-dispatch-table text-center">
+                                <table class="table erp-dispatch-table text-center tableDataShow m-1">
 
                                     <thead>
                                     <tr>

@@ -153,9 +153,7 @@ class users extends ControllerScheme
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
-        view->setModel(UserModel::query()
-            ->with(['userIdentities'])
-            ->find($id));
+        view->setModel(UserModel::query()->find($id));
         view->ui([
             'js/users/edit-users',
             'css/users/users.css'
@@ -174,10 +172,9 @@ class users extends ControllerScheme
     public function edit($id)
     {
         $this->changeRequestValues('password', sha1(md5($this->requestArray()['password'])));
-
         if (!empty($_FILES['user_img']['name'])) {
             $image = fileHelper->fileUpload('Users', 'user_img', $id);
-            UserModel::query()->where(['id' => $id])->update(['image_address' => $image]);
+            UserModel::query()->where(['id' => $id])->update(['avatar' => $image]);
         }
         return parent::edit($id);
     }
@@ -194,8 +191,6 @@ class users extends ControllerScheme
                 'roleData'
             ])
             ->get();
-//        var_print($get->toArray());
-//        die();
         return array_map(function ($item) {
             return [
                 'id' => $item['id'],

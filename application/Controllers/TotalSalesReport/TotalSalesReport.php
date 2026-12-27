@@ -40,8 +40,8 @@ class TotalSalesReport extends ControllerScheme
             array_merge([
                 'saleTeam' => SalesTeamModel::query()->get(),
                 'year' => YearModel::query()->orderByDesc('id')->get()
-            ],$this->extraData)
-            )->display('TotalSalesReport/TotalSalesReport.tpl');
+            ], $this->extraData)
+        )->display('TotalSalesReport/TotalSalesReport.tpl');
     }
 
     public function getReportMethod($data): \Illuminate\Database\Eloquent\Collection
@@ -49,7 +49,7 @@ class TotalSalesReport extends ControllerScheme
         $startDate = date("Y-m-d", dateTimeHelper->getFirstDayOfMonth($data['firstMonth'], $data['year']));
         $endDate = date("Y-m-d", dateTimeHelper->getLastDayOfMonth($data['secondMonth'], $data['year']));
         $get = SaleContractsModel::query();
-        $get = dataVisibility()->apply($get,'SaleContracts','user_id')
+        $get = dataVisibility()->apply($get, 'SaleContracts', 'user_id')
             ->whereHas('proformaInvoice', function ($query) {
                 $query->where('sample_invoice', 0);
             })
@@ -58,11 +58,8 @@ class TotalSalesReport extends ControllerScheme
                 'proformaInvoice.invoiceDetail',
                 'proformaInvoice.brand',
                 'proformaInvoice.contact',
-                'proformaInvoice.paymentAllocation' => function ($query) {
-                    $query->where('status', 1)
-                        ->whereHas('payment', function ($paymentQuery) {
-                            $paymentQuery->whereNotNull('cheque_management_id')->where('cheque_management_id', '>', 0);
-                        });
+                'proformaInvoice.paymentAllocation'=> function ($query) {
+                    $query->where('status', 1);
                 },
                 'proformaInvoice.expert',
             ])
@@ -84,6 +81,7 @@ class TotalSalesReport extends ControllerScheme
             $userId = $item->proformaInvoice->user_id;
             if (!isset($output[$userId])) {
                 $output[$userId] = [
+                    'userImage'=>userHelper->getUserImage($userId),
                     'userId' => $userId,
                     'expertName' => $item->proformaInvoice->expert->full_name,
                     'contractCount' => 0,

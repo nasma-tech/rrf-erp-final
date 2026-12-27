@@ -105,12 +105,7 @@
                                         {assign var='sumAllContractDebt' value=$sumAllContractDebt + $debtSum}
                                         <tr>
                                             <td class="border">
-                                                <img class="round"
-                                                     id="userImageRound"
-                                                     src="{$userHelper->getUserImage($item['userId'])}"
-                                                     alt="avatar"
-                                                     height="30"
-                                                     width="30">
+                                                <img class="round" id="userImageRound" src="{$item['userImage']}" alt="avatar" height="30" width="30">
                                             </td>
                                             <td class="border">
                                                 {$item['expertName']}
@@ -123,7 +118,11 @@
                                             </td>
                                             <td class="border">{number_format($item.data|@array_column:'contractPrice'|@array_sum)}</td>
                                             <td class="border">{number_format($item.data|default:[]|@array_column:'paid'|@array_sum)}</td>
-                                            <td class="border">{number_format($item.data|@array_column:'contractPrice'|@array_sum - $item.data|default:[]|@array_column:'paid'|@array_sum)}</td>
+                                            {if $item.data|@array_column:'contractPrice'|@array_sum - $item.data|default:[]|@array_column:'paid'|@array_sum >= 0}
+                                                <td class="border">{number_format($item.data|@array_column:'contractPrice'|@array_sum - $item.data|default:[]|@array_column:'paid'|@array_sum)}</td>
+                                            {else}
+                                                <td class="border">0</td>
+                                            {/if}
                                         </tr>
                                         {foreachelse}
                                         <tr>

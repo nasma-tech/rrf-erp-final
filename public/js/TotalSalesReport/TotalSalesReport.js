@@ -53,7 +53,7 @@ $(function () {
         swal.fire({
             html: makeDetailTable(),
             width: '80%',
-            confirmButtonText:'بستن'
+            confirmButtonText: 'بستن'
         })
         let result = {
             sumAllContract: 0,
@@ -63,7 +63,7 @@ $(function () {
         $.each(decodeData, function (key, item) {
             result.sumAllContract += parseInt(item.contractPrice);
             result.sumAllPaid += parseInt(item.paid);
-            result.sumAllContractDebt += result.sumAllContract - result.sumAllPaid;
+            result.sumAllContractDebt += ((result.sumAllContract - result.sumAllPaid >= 0) ? result.sumAllContract - result.sumAllPaid : 0);
             $("#mainTbodyReport").append(`
                 <tr>
                     <td class="border">${key + 1}</td>
@@ -92,12 +92,13 @@ $(function () {
                         ${parseInt(item.paid).toLocaleString()}
                     </td>
                     <td class="border">
-                        ${(parseInt(item.contractPrice) - parseInt(item.paid)).toLocaleString()}
+                        ${((parseInt(item.contractPrice) - parseInt(item.paid) >= 0) ? (parseInt(item.contractPrice) - parseInt(item.paid)).toLocaleString() : 0)}
                     </td>
                 </tr>
             `)
         })
-        $.each(result,function (key,item) {
+        $.each(result, function (key, item) {
+            console.log(key)
             $(`#${key}`).text(item.toLocaleString())
         })
     })
