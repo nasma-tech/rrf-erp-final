@@ -1779,10 +1779,10 @@ class ProformaInvoice extends ControllerScheme
             $mpdf->SetProtection(
                 ['print'],
                 '',
-                'OWrVap6Uet2sgQ'
+                "$getInvoice->invoice_number_OWrVap6Uet6sgQ"
             );
 
-            $mpdf->Output('quotation.pdf', 'I');
+            $mpdf->Output("$getInvoice->invoice_number.pdf", 'I');
 
         }
     }
