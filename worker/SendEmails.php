@@ -9,7 +9,7 @@ require dirname(__DIR__) . '/vendor/autoload.php';
 $dotenv = Dotenv\Dotenv::createImmutable(dirname(__DIR__));
 $dotenv->load();
 
-require __DIR__ . '/../packages/Database/Eloquent.php';
+require_once dirname(__DIR__) . '/bin/bootstrap.php';
 
 $mongo = new MongoDB($_ENV['MONGODB_DATABASE']);
 
@@ -84,7 +84,8 @@ function send(
                 $item->mail_subject,
                 $item->mail_receiver_address,
                 $item->mail_body,
-                json_decode($item->mail_cc_address_data, true)
+                json_decode($item->mail_cc_address_data ?? '[]', true) ?: [],
+                json_decode($item->mail_attachment ?? '[]', true) ?: []
             );
 
             if ($send['status']) {
@@ -180,11 +181,22 @@ function send(
                 $cc = [];
             }
 
+            $attachments = $item->mail_attachment ?? [];
+
+            if (is_string($attachments)) {
+                $attachments = json_decode($attachments, true) ?: [];
+            } elseif (is_object($attachments)) {
+                $attachments = json_decode(json_encode($attachments), true) ?: [];
+            } elseif (!is_array($attachments)) {
+                $attachments = [];
+            }
+
             $send = $mailSender->sendEmail(
                 $item->mail_subject,
                 $item->mail_receiver_address,
                 $item->mail_body,
-                $cc
+                $cc,
+                $attachments
             );
 
             if ($send['status']) {
