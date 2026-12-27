@@ -213,7 +213,7 @@ $quote = $quote ?? [];
             <div class="quotation-signature-label">
                 <div class="mb-1">متقاضی</div>
 
-                <?php if (!empty($quote['signature_path'])): ?>
+                <?php if (!empty($quote['signature_path']) && file_exists(__SOURCE__ . $quote['signature_path'])): ?>
                     <img
                             src="<?= $escape($quote['signature_path']) ?>"
                             alt="signature"
