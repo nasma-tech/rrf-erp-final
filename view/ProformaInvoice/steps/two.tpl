@@ -1,4 +1,3 @@
-
 <div class="card shadow stepsCard cc-invoice-step-two"
      style="margin-top: 3px"
      data-step="2"
@@ -76,7 +75,6 @@
                                     <tbody id="mainProduct">
 
                                     {foreach $getDataProduct|default:$invoiceProduct as $key=>$item}
-
                                         <tr>
                                             <td class="border cc-invoice-row-number">
                                                 {$key+1}
@@ -244,7 +242,6 @@
                                                 </div>
                                             </td>
                                         </tr>
-
                                         {foreachelse}
 
                                         {foreach $priceSuggestionData.priceSuggestionProducts as $key=>$item}
@@ -269,7 +266,7 @@
                                                     </select>
 
                                                     <input class="form-control"
-                                                           value="{$item.id}"
+                                                           value="{$item.product_id}"
                                                            type="hidden"
                                                            readonly
                                                            name="productList[{$key+1}][product_id]"/>
@@ -413,7 +410,6 @@
                                                     </div>
                                                 </td>
                                             </tr>
-
                                         {/foreach}
 
                                     {/foreach}
@@ -511,7 +507,6 @@
                                             {/if}
                                         {/foreach}
                                     {/if}
-
                                     <tr>
                                         <td>{$item.title|default:''}</td>
                                         <td>
@@ -574,7 +569,6 @@
                                             {break}
                                         {/if}
                                     {/foreach}
-
                                     <tr>
                                         <td>{$item.title}</td>
                                         <td>
@@ -730,10 +724,10 @@
 
                                 <div class="input-group cc-invoice-delivery-group">
                                     <input class="form-control"
-                                           type="number"
+                                           type="text"
                                            id="delivery_date"
                                            name="delivery_date"
-                                           value="{$getData.delivery_date|default:''}">
+                                           value="{$getData.delivery_date|default:''}" required>
 
                                     <div class="input-group-append">
                                         <span class="input-group-text">روز</span>
