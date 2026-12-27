@@ -2,8 +2,10 @@
 
 namespace Packages\MailService;
 
-use PHPMailer\PHPMailer\Exception;
+use Packages\Services\Pdf\MpdfService;
 use PHPMailer\PHPMailer\PHPMailer;
+use Mpdf\Mpdf;
+use Mpdf\Output\Destination;
 
 date_default_timezone_set("Asia/Tehran");
 
@@ -34,22 +36,102 @@ class MailSender
     ): array
     {
         try {
+            $this->mailer->clearAllRecipients();
+            $this->mailer->clearAttachments();
+
             $this->mailer->setFrom($_ENV['MAIL_USERNAME'], $_ENV['MAIL_RECEIVER']);
             $this->mailer->addAddress($mailReceiverAddress, $mailReceiverAddress);
             $this->mailer->Subject = $mailSubject;
             $this->mailer->Body = $mailBody;
+            $this->mailer->AltBody = strip_tags($mailBody);
 
             foreach ($mailCcAddressData as $mailCcAddressDatum) {
                 $this->mailer->addCC($mailCcAddressDatum, $mailCcAddressDatum);
             }
 
-            $this->mailer->AltBody = strip_tags($mailBody);
+            foreach ($fileAddress as $fileData) {
+
+                $fileData = (array)$fileData;
+
+                switch ($fileData['type']) {
+
+                    case 'stringify':
+
+                        if (
+                            empty($fileData['tempPath']) ||
+                            !is_file($fileData['tempPath']) ||
+                            !is_readable($fileData['tempPath'])
+                        ) {
+                            throw new \RuntimeException('فایل موقت پیوست یافت نشد.');
+                        }
+
+                        $content = file_get_contents($fileData['tempPath']);
+
+                        if ($content === false) {
+                            throw new \RuntimeException('خطا در خواندن فایل پیوست.');
+                        }
+
+                        $filename = $fileData['name']
+                            ?? (($fileData['filename'] ?? 'attachment') . '.' . ($fileData['extension'] ?? 'html'));
+
+                        $mime = $fileData['mime']
+                            ?? 'application/' . ($fileData['extension'] ?? 'octet-stream');
+
+                        if ($mime === 'text/html') {
+                            $mpdfService = new MpdfService();
+                            $pdf = $mpdfService->makePdfObject([
+                                'mode' => 'utf-8',
+                                'format' => 'A4-L',
+                                'default_font' => 'xbzar',
+                                'default_font_size' => 10,
+                                'autoArabic' => true,
+                                'autoLangToFont' => false,
+                                'autoScriptToLang' => false,
+                            ]);
+
+                            $pdf->SetDirectionality('rtl');
+                            $pdf->WriteHTML($content);
+
+                            $content = $pdf->Output('', Destination::STRING_RETURN);
+
+                            $filename = pathinfo($filename, PATHINFO_FILENAME) . '.pdf';
+                            $mime = 'application/pdf';
+
+                            unset($pdf);
+                        }
+
+                        $this->mailer->addStringAttachment(
+                            $content,
+                            $filename,
+                            'base64',
+                            $mime
+                        );
+
+                        break;
+
+                    case 'file':
+
+                        $filename = $fileData['name']
+                            ?? (($fileData['filename'] ?? 'attachment') . '.' . ($fileData['extension'] ?? ''));
+
+                        $this->mailer->addAttachment(
+                            $fileData['storagePath'],
+                            $filename
+                        );
+
+                        break;
+
+                    default:
+                        throw new \InvalidArgumentException('نوع پیوست ایمیل معتبر نیست.');
+                }
+            }
 
             return [
                 'status' => $this->mailer->send()
             ];
 
-        } catch (Exception $e) {
+        } catch (\Throwable $e) {
+
             return [
                 'status' => false,
                 'errorCode' => $e->getCode(),
