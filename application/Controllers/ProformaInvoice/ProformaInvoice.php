@@ -5,6 +5,7 @@ namespace App\Controllers\ProformaInvoice;
 use App\Controllers\ExitWarehouse\ExitWarehouse;
 use App\Controllers\PackagingConversion\PackagingConversion;
 use App\Controllers\ProductPart\ProductPart;
+use App\Controllers\salesTeam\salesTeam;
 use App\Controllers\scheme\ControllerScheme;
 use App\Controllers\WarehouseInventory\WarehouseInventory;
 use App\Models\AddendumSaleContractsModel\AddendumSaleContractsModel;
@@ -95,6 +96,10 @@ class ProformaInvoice extends ControllerScheme
                 'netSumMerge' => $item['netSumMerge'],
             ];
         }
+
+        $saleTeam = new salesTeam();
+        $userSalesTeam = array_keys($saleTeam->getUserSaleTeams(userObject()->userId));
+        $saleTeam = SalesTeamModel::query()->whereIn('id',$userSalesTeam)->get();
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
@@ -117,7 +122,7 @@ class ProformaInvoice extends ControllerScheme
                 'country' => CountryModel::query()->get(),
                 'state' => StateModel::query()->where('country_id', $getPriceSuggestionData->country_id)->get(),
                 'cities' => CityModel::query()->where('state_id', $getPriceSuggestionData->state_id)->get(),
-                'salesTeam' => SalesTeamModel::query()->get(),
+                'salesTeam' => $saleTeam,
                 'marketers' => marketersModel::query()->get(),
                 'products' => ProductModel::query()->get(),
                 'invoiceSettings' => $result,
@@ -127,7 +132,9 @@ class ProformaInvoice extends ControllerScheme
 
     public function editIndex($id): void
     {
-        $_ENV['APP_DEBUG'] = 1;
+        $saleTeam = new salesTeam();
+        $userSalesTeam = array_keys($saleTeam->getUserSaleTeams(userObject()->userId));
+        $saleTeam = SalesTeamModel::query()->whereIn('id',$userSalesTeam)->get();
         $getData = ProformaInvoiceModel::query()->find($id);
         $getPriceSuggestionData = PriceSuggestionModel::query()->find($getData->price_suggestion_id);
         $invoiceSetting = ProformaInvoiceSettingsModel::query()->where('brand_id', $getData->brand_id)->first();
@@ -168,7 +175,7 @@ class ProformaInvoice extends ControllerScheme
             'invoiceProduct' => ProformaInvoiceProductsModel::query()->where('proforma_invoice_id', $id)->get(),
             'invoiceDetail' => ProformaInvoiceDetailsModel::query()->where('proforma_invoice_id', $id)->first(),
             'products' => ProductModel::query()->get(),
-            'salesTeam' => SalesTeamModel::query()->get(),
+            'salesTeam' => $saleTeam,
             'invoiceSettings' => $result,
             'customerCompany' => CompaniesModel::query()->find($getData->company_id),
             'marketers' => marketersModel::query()->get()
@@ -1671,9 +1678,7 @@ class ProformaInvoice extends ControllerScheme
      */
     public function ExportInvoice($invoiceId): void
     {
-
         $getInvoice = $this->defaultModel::query()->find($invoiceId);
-
         if ($getInvoice) {
             $companyData = $getInvoice->company;
             $contactData = $getInvoice->contact;
@@ -1743,8 +1748,7 @@ class ProformaInvoice extends ControllerScheme
                 'applicant_name' => '',
                 'signature_path' => "Storage/InvoiceSettings/$settings->id/$settings->invoice_signature_src",
             ];
-//            var_print($data);
-//            die();
+
             $quotation = new \Packages\Quotation\QuotationGenerator($data, 'invoice_template');
 
             $template = $quotation->render();
