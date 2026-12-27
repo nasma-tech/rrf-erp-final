@@ -127,6 +127,7 @@ class ProformaInvoice extends ControllerScheme
 
     public function editIndex($id): void
     {
+        $_ENV['APP_DEBUG'] = 1;
         $getData = ProformaInvoiceModel::query()->find($id);
         $getPriceSuggestionData = PriceSuggestionModel::query()->find($getData->price_suggestion_id);
         $invoiceSetting = ProformaInvoiceSettingsModel::query()->where('brand_id', $getData->brand_id)->first();
@@ -136,9 +137,9 @@ class ProformaInvoice extends ControllerScheme
             $chargesDeductions = ChargesDeductionsModel::query()->find($item['charges_deduction_id']);
             $result[] = [
                 'charges_deduction_id' => $item['charges_deduction_id'],
-                'title' => $chargesDeductions->title,
-                'identifier' => $chargesDeductions->identifier,
-                'coefficient' => $chargesDeductions->coefficient,
+                'title' => $chargesDeductions?->title,
+                'identifier' => $chargesDeductions?->identifier,
+                'coefficient' => $chargesDeductions?->coefficient,
                 'netSumMerge' => $item['netSumMerge'],
             ];
         }
@@ -247,8 +248,6 @@ class ProformaInvoice extends ControllerScheme
         int|float|string|null $marketerCommission = null,
         array                 $chargesDeductionCheckBox = [],
         int|string|null       $userId = null,
-        array|null            $temp_contract_data = null,
-        int|string|null       $created_at = null
     ): ProformaInvoiceModel|false
     {
         if (is_null($userId)) {
@@ -273,8 +272,6 @@ class ProformaInvoice extends ControllerScheme
             'day_validity' => $dayValidity,
             'day_validity_timestamp' => time() + ($dayValidity * 86400),
             'user_id' => $userId,
-            'old_contract_data' => json_encode($temp_contract_data, JSON_UNESCAPED_UNICODE),
-            'created_at' => $created_at
         ];
 
         $addProformaInvoice = ProformaInvoiceModel::query()->create($makeProformaInvoiceData);
@@ -629,7 +626,7 @@ class ProformaInvoice extends ControllerScheme
                 $dayValidity = (int)($data['day_validity'] ?? 0);
                 $makeProformaInvoiceData = [
                     'need_factor' => $data['need_factor'] ?? 0,
-                    'company_id' => (empty($data['customer_company_id'])) ?: null,
+                    'company_id' => $data['customer_company_id'] ?: null,
                     'contact_project_followup_id' => $data['contact_project_followup_id'] ?? null,
                     'delivery_date' => $data['delivery_date'] ?? null,
                     'brand_id' => $data['brand_id'],
@@ -641,7 +638,6 @@ class ProformaInvoice extends ControllerScheme
                     'marketer_commission' => $data['marketer_commission'] ?? null,
                     'day_validity' => $dayValidity,
                     'day_validity_timestamp' => time() + ($dayValidity * 86400),
-                    'user_id' => userObject()->userId,
                 ];
                 if (!$find->update($makeProformaInvoiceData)) {
                     throw new \RuntimeException(
@@ -912,11 +908,10 @@ class ProformaInvoice extends ControllerScheme
                     'user_id' => userObject()->userId,
                 ];
                 AddendumSaleContractsModel::query()->create($makeAddendumData);
-                $this->successCallBack("/SaleContracts/saleContractDetail/{$find->contract->id}",'الحاقیه قراداد با موفقیت ثبت شد.'
+                $this->successCallBack("/SaleContracts/saleContractDetail/{$find->contract->id}", 'الحاقیه قراداد با موفقیت ثبت شد.'
                 );
-
             } else {
-                $this->successCallBack("/ProformaInvoice/main",'پیش‌فاکتور با موفقیت ویرایش شد.');
+                $this->successCallBack("/ProformaInvoice/main", 'پیش‌فاکتور با موفقیت ویرایش شد.');
             }
         } catch (\Throwable $e) {
             $this->failedCallBack(
@@ -1065,14 +1060,14 @@ class ProformaInvoice extends ControllerScheme
                                     $hasCash = false;
                                     $hasCheque = false;
                                     foreach ($getData->paymentAllocation->where('status', 1) as $item) {
-                                        if ($item->payment){
+                                        if ($item->payment) {
 
-                                        if (in_array($item->payment->payment_method_id, $creditSalesmethod)) {
-                                            $hasCheque = true;
+                                            if (in_array($item->payment->payment_method_id, $creditSalesmethod)) {
+                                                $hasCheque = true;
+                                            } else {
+                                                $hasCash = true;
+                                            }
                                         } else {
-                                            $hasCash = true;
-                                        }
-                                        }else{
                                             $hasCash = true;
                                         }
                                     }
