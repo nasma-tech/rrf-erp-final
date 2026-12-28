@@ -191,22 +191,27 @@ class ProformaInvoice extends ControllerScheme
         return 'PI-' . jdate("Ymd") . $count . '-' . $id;
     }
 
-    private function checkDiscount(int $saleTeamId,int $sumDiscount,int $sumInvoice)
+    private function checkDiscount(int $saleTeamId, int $sumDiscount, int $sumInvoice): ?int
     {
-        if ($sumDiscount > 0){
-            $saleTeam = SalesTeamModel::query()->find($saleTeamId);
-            $percentDiscount = ($sumDiscount / $sumInvoice) * 100;
-            if ($saleTeam){
-                $policies = json_decode($saleTeam->discount_policy,true);
-                if (count($policies)){
-                    $matchedPolicy = collect($policies)->first(function ($policy) use ($discountPercent) {
-                        return $discountPercent >= $policy['from']
-                            && $discountPercent < $policy['to'];
-                    });
-                    $userId = $matchedPolicy['user'] ?? null;
-                }
-            }
+        if ($sumDiscount <= 0 || $sumInvoice <= 0) {
+            return null;
         }
+        $saleTeam = SalesTeamModel::query()->find($saleTeamId);
+        if (!$saleTeam) {
+            return null;
+        }
+        $percentDiscount = ($sumDiscount / $sumInvoice) * 100;
+        $policies = json_decode($saleTeam->discount_policy, true);
+        if (empty($policies)) {
+            return null;
+        }
+        $matchedPolicy = collect($policies)->first(function ($policy) use ($percentDiscount) {
+            return $percentDiscount >= $policy['from']
+                && $percentDiscount < $policy['to'];
+        });
+        return isset($matchedPolicy['user'])
+            ? (int)$matchedPolicy['user']
+            : null;
     }
 
     public function add(): void
@@ -592,10 +597,13 @@ class ProformaInvoice extends ControllerScheme
             ->create($makeProformaInvoiceDetail);
 
         if ($addProformaInvoiceDetail) {
-//            $this->checkDiscount($invoice_sum_discount,$invoice_sum);
+            if ($this->checkDiscount($saleTeamId, $invoice_sum_discount, $invoice_sum) > 0) {
+                $addProformaInvoice->update([
+                    'status' => 0
+                ]);
+            }
             return $addProformaInvoice;
         }
-
         return false;
     }
 
@@ -888,6 +896,11 @@ class ProformaInvoice extends ControllerScheme
                     'payment_terms' => $data['payment_terms'] ?? null,
                     'bottom_invoice_text' => $data['bottom_invoice_text'] ?? null,
                 ];
+                if ($this->checkDiscount($data['sale_team_id'], $invoice_sum_discount, $invoice_sum) > 0) {
+                    $find->update([
+                        'status' => 0
+                    ]);
+                }
 
                 $editProformaInvoiceDetail = ProformaInvoiceDetailsModel::query()
                     ->where('proforma_invoice_id', $find->id)
