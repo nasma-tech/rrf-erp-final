@@ -14,7 +14,7 @@ class Menu
 <div class="main-menu menu-fixed menu-light menu-accordion menu-shadow" data-scroll-to-active="true">
     <div class="navbar-header text-center mb-2">
         <a href="/dashboard/main">
-            <img style="height: 75%;margin-top: 2.5%" src=/Storage/brands/83deb7fba0898198edf9287c40f568ab.svg" alt="">
+            <img style="height: 75%;margin-top: 2.5%" src=/Storage/brands/1b320dfb9b0748df1885ddbf1f0a56c3.svg" alt="">
         </a>                
     </div>
     <div class="main-menu-content">
