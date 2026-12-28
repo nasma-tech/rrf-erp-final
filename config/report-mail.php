@@ -5,7 +5,7 @@ use Packages\ReportMail\WarehouseInventoryReport;
 return [
     'warehouse_inventory' => [
         'enabled' => true,
-        'time' => '15:39',
+        'time' => '16:35',
         'timezone' => 'Asia/Tehran',
         'receiver' => $_ENV['MAIL_CEO_MAIL_ADDRESS'] ?? '',
         'cc' => [
