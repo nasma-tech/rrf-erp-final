@@ -44,8 +44,8 @@ class ProformaInvoice extends ControllerScheme
 {
     const string singleName = 'پیشفاکتور';
     const string pluralName = 'پیشفاکتورها';
-
     protected string $defaultModel = ProformaInvoiceModel::class;
+    public array $whiteListRole = [0,2,9];
 
     public function main(): void
     {
@@ -1019,6 +1019,11 @@ class ProformaInvoice extends ControllerScheme
                             'condition' => $getData->contract,
                             'errorLabel' => 'warning',
                             'errorMessage' => "در انتظار تبدیل به قرارداد"
+                        ],
+                        [
+                            'condition' => (in_array(userObject()->roleId,$this->whiteListRole)),
+                            'errorLabel' => 'warning',
+                            'errorMessage' => "عدم دسترسی و نمایش"
                         ]
                     ]
                 ],
