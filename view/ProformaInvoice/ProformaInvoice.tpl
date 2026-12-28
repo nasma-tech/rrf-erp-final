@@ -77,10 +77,12 @@
                                                 -
                                             </td>
                                             <td class="border">
-                                                {$buttonHelper->mainButton($item.id,[
-                                                    $buttonHelper->customButton('خروجی pdf','bxs-file-pdf',"/ProformaInvoice/ExportInvoice/{$item.id}"),
-                                                    $buttonHelper->customButton('فرایند','bx-git-branch',"/ProformaInvoice/process/{$item.id}")
-                                                ])}
+                                                {if $item.status}
+                                                    {$buttonHelper->mainButton($item.id,[
+                                                        $buttonHelper->customButton('خروجی pdf','bxs-file-pdf',"/ProformaInvoice/ExportInvoice/{$item.id}"),
+                                                        $buttonHelper->customButton('فرایند','bx-git-branch',"/ProformaInvoice/process/{$item.id}")
+                                                    ])}
+                                                {/if}
                                             </td>
                                         </tr>
                                     {/foreach}
