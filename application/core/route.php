@@ -338,6 +338,11 @@ $router->mount('/Companies', function () use ($router) {
             'method' => 'GET',
             'path' => '/findCompanies',
             'action' => 'findCompanies'
+        ],
+        [
+            'method' => 'GET',
+            'path' => '/getCompanies',
+            'action' => 'getCompanies'
         ]
     ]);
 });

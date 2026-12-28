@@ -173,6 +173,56 @@
                                                 </tbody>
                                             </table>
                                         </div>
+                                        <div class="divider divider-left">
+                                            <div class="divider-text" style="font-size: 12px">شماره حساب ها</div>
+                                        </div>
+                                        <div class="table-responsive">
+                                            <table class="table text-center">
+                                                <thead class="thead-dark">
+                                                <tr>
+                                                    <th class="border">عنوان بانک</th>
+                                                    <th class="border">شماره حساب</th>
+                                                </tr>
+                                                </thead>
+                                                <tbody id="creditCardNumber">
+
+                                                {foreach json_decode($getData->creditCardNumber)|default:[] as $key => $item}
+                                                    <tr>
+                                                        <td class="border">
+                                                            <select name="creditCard[{counter}]bank_id" class="form-control select2">
+                                                                {foreach $Bank as $data}
+                                                                    <option value="{$data['id']}">{$data['title']}</option>
+                                                                {/foreach}
+                                                            </select>
+                                                        </td>
+
+                                                        <td class="border">
+                                                            <div class="input-group">
+                                                                <input type="text"
+                                                                       name="creditCard[{counter}]Number"
+                                                                       class="form-control creditCardNumber"
+                                                                       required
+                                                                       value="{$item->Number}">
+
+                                                                <div class="input-group-text bg-primary deleteCreditRow">
+                                                                    <i class="text-white bx bx-trash-alt"></i>
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                    {$creditCardCounter = {counter}}
+                                                {/foreach}
+                                                </tbody>
+                                                <input type="hidden" id="creditCardCounter" value="{$creditCardCounter|default:0}">
+                                                <tfoot>
+                                                <tr>
+                                                    <td colspan="2">
+                                                        <button type="button" class="btn btn-sm btn-primary w-100" id="addCreditRow"><i class="bx bx-plus"></i></button>
+                                                    </td>
+                                                </tr>
+                                                </tfoot>
+                                            </table>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
