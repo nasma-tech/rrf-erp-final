@@ -3,6 +3,7 @@
 namespace App\Controllers\SaleContracts;
 
 use App\Controllers\scheme\ControllerScheme;
+use App\Models\ProformaInvoiceModel\ProformaInvoiceModel;
 use App\Models\SaleContractsModel\SaleContractsModel;
 use App\Models\SaleContractsStatusModel\SaleContractsStatusModel;
 use Packages\Http\Response;
@@ -16,15 +17,20 @@ class SaleContracts extends ControllerScheme
 
     public function main(): void
     {
-        $query = SaleContractsModel::query();
-        $query = dataVisibility()->apply(
+        $query = ProformaInvoiceModel::query();
+        dataVisibility()->apply(
             $query,
-            'SaleContracts',
+            'ProformaInvoice',
             'user_id'
         );
-        $saleContracts = $query
+        $query = $query
+            ->whereHas('contract')
+            ->with([
+                'contract' => function ($query) {
+                    $query->withCount('addendum');
+                }
+            ])
             ->orderByDesc('created_at')
-            ->withCount('addendum')
             ->get();
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
@@ -40,11 +46,10 @@ class SaleContracts extends ControllerScheme
             'vendors/js/tables/datatable/pdfmake.min',
             'vendors/js/tables/datatable/vfs_fonts',
             'vendors/js/tables/datatable/buttons.colVis.min',
-            //'js/SaleContracts/SaleContracts'
         ],
             ['vendors/css/tables/datatable/datatables.min'],
             [
-                'list' => $saleContracts
+                'list' => $query
             ])->display('SaleContracts/SaleContracts.tpl');
     }
 
