@@ -2,6 +2,7 @@
 
 namespace App\Controllers\PriceSuggestion;
 
+use App\Controllers\salesTeam\salesTeam;
 use App\Controllers\scheme\ControllerScheme;
 use App\Models\brandsModel\brandsModel;
 use App\Models\ChargesDeductionsModel\ChargesDeductionsModel;
