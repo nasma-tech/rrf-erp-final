@@ -199,7 +199,7 @@
 
                                             <td>
                                                 {$buttonHelper->customMainButton($item.id,[
-                                                    $buttonHelper->customButton('ثبت اطلاعات','bx-show',"/CargoExit/editIndex/{$item.id}"),
+                                                    $buttonHelper->customButton('ثبت اطلاعات','bx-show',"/CargoExit/editIndex/{$item.id}")
                                                 ])}
                                             </td>
                                         </tr>
@@ -341,10 +341,9 @@
                                             </td>
                                             <td>
                                                 {$buttonHelper->customMainButton($item.id,[
-                                                    $buttonHelper->customButton('جزئیات','bx-show',"/CargoExit/viewIndex/{$item.id}"),
+                                                    $buttonHelper->customButton('جزئیات','bx-show',"/CargoExit/viewIndex/{$item.id}")
                                                 ])}
                                             </td>
-
                                         </tr>
                                         {foreachelse}
                                         <tr>
