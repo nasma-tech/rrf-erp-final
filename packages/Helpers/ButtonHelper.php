@@ -111,14 +111,14 @@ class ButtonHelper
                 </div>";
     }
 
-    public function customButton(string $label, string $bxIcon = '', string $link = '', string $id = '', string $calss = '', array $data = []): string
+    public function customButton(string $label, string $bxIcon = '', string $link = '', string $id = '', string $class = '', array $data = []): string
     {
         $attributes = '';
         foreach ($data as $key => $value) {
             $attributes .= htmlspecialchars($key, ENT_QUOTES, 'UTF-8') . '="' . htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8') . '" ';
         }
         return "
-        <a class='dropdown-item $calss'
+        <a class='dropdown-item $class'
            id='{$id}'
            href='{$link}'
            {$attributes}>
