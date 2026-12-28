@@ -45,7 +45,7 @@
                                         <tr>
                                             <td class="border">{counter}</td>
                                             <td class="border">
-                                                {if $item.status != 0}
+                                                {if $item.status == 0}
                                                     <div class="badge badge-warning">در انتظار تایید</div>
                                                 {elseif $item.status == 2}
                                                     <div class="badge badge-danger">عدم تایید</div>
