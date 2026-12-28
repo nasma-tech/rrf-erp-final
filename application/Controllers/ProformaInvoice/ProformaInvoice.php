@@ -53,7 +53,7 @@ class ProformaInvoice extends ControllerScheme
             'user_id'
         );
         $proformaInvoices = $query
-            ->orderByDesc('created_at')
+            ->orderByDesc('id')
             ->withCount('paymentAllocation')
             ->get();
         view->setPageTitle(self::pluralName);
