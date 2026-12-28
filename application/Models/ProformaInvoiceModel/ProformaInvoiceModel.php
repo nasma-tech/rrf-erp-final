@@ -52,6 +52,7 @@ class ProformaInvoiceModel extends Model
         'marketer_commission',
         'day_validity',
         'day_validity_timestamp',
+        'status',
         'user_id',
         'updated_at',
         'deleted_at'
