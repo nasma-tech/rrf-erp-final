@@ -643,6 +643,11 @@ $router->mount('/salesTeam', function () use ($router) {
             'method' => 'GET',
             'path' => "/addSalesTeamSetting/(\d+)",
             'action' => 'addSalesTeamSetting'
+        ],
+        [
+            'method' => 'POST',
+            'path' => "/discountPolicy",
+            'action' => 'discountPolicy'
         ]
     ]);
 });
