@@ -597,10 +597,13 @@ class ProformaInvoice extends ControllerScheme
             ->create($makeProformaInvoiceDetail);
 
         if ($addProformaInvoiceDetail) {
-            if ($this->checkDiscount($saleTeamId, $invoice_sum_discount, $invoice_sum) > 0) {
-                $addProformaInvoice->update([
-                    'status' => 0
-                ]);
+            $userInvoiceConfirmer = $this->checkDiscount($saleTeamId, $invoice_sum_discount, $invoice_sum);
+            if ($userInvoiceConfirmer > 0) {
+                if ($userInvoiceConfirmer != userObject()->userId){
+                    $addProformaInvoice->update([
+                        'status' => 0
+                    ]);
+                }
             }
             return $addProformaInvoice;
         }
@@ -896,10 +899,13 @@ class ProformaInvoice extends ControllerScheme
                     'payment_terms' => $data['payment_terms'] ?? null,
                     'bottom_invoice_text' => $data['bottom_invoice_text'] ?? null,
                 ];
-                if ($this->checkDiscount($data['sale_team_id'], $invoice_sum_discount, $invoice_sum) > 0) {
-                    $find->update([
-                        'status' => 0
-                    ]);
+                $userInvoiceConfirm = $this->checkDiscount($data['sale_team_id'], $invoice_sum_discount, $invoice_sum);
+                if ($userInvoiceConfirm > 0) {
+                    if ($userInvoiceConfirm != userObject()->userId){
+                        $find->update([
+                            'status' => 0
+                        ]);
+                    }
                 }
 
                 $editProformaInvoiceDetail = ProformaInvoiceDetailsModel::query()
