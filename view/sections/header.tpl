@@ -4,7 +4,7 @@
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0">
-    <title>ERP</title>
+    <title>{$pluralName|default:""} - {$appTitle}</title>
     <meta name="theme-color" content="#5A8DEE">
 
     <link rel="icon" type="image/x-icon" href="/public/images/ico/favicon.ico">
@@ -38,13 +38,12 @@
     <link rel="stylesheet" href="/public/vendors/css/oil-loader/oil-loader.css">
     <link rel="stylesheet" href="/public/css/permissionButtons/permissionButtons.css">
 
-{*    template styles*}
+    {*    template styles*}
     <link rel="stylesheet" href="/view/templates/templatesStyle.css">
 
     <script src="/public/vendors/js/vendors.min.js"></script>
     <script src="/public/vendors/libs/leaflet/leaflet.js"></script>
     <script src="/public/js/library/moment.min.js"></script>
-
 
 
     {if isset($cssPath)}

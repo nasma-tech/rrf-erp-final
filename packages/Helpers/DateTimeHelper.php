@@ -44,13 +44,13 @@ class DateTimeHelper
     }
 
     public
-    function getFirstDayOfYear(int $year = null): false|int
+    function getFirstDayOfYear(int|null $year = null): false|int
     {
         return jmktime(0, 0, 0, '01', '01', (($year) ?: jdate("Y")));
     }
 
     public
-    function getLastDayOfYear(int $year = null): int
+    function getLastDayOfYear(int|null $year = null): int
     {
         return jmktime(0, 0, 0, '01', '01', ((($year) ?: jdate("Y")) + 1)) - 1;
     }
@@ -71,7 +71,7 @@ class DateTimeHelper
     }
 
     public
-    function getFirstDayOfMonth(int $month = null, int $year = null): false|int
+    function getFirstDayOfMonth(int|null $month = null, int|null $year = null): false|int
     {
         if (!$month) {
             $month = jdate('m');
@@ -80,7 +80,7 @@ class DateTimeHelper
     }
 
     public
-    function getLastDayOfMonth(int $month = null, int $year = null, bool $returnExactTime = false): false|int
+    function getLastDayOfMonth(int|null $month = null, int|null $year = null, bool $returnExactTime = false): false|int
     {
         if (!$month) {
             $month = jdate('m');
