@@ -94,7 +94,7 @@
                                     <div class="cc-contract-header-meta">
                                         <div class="cc-contract-meta-item">
                                             <span>تاریخ قرارداد</span>
-                                            <strong>{jdate("Y/m/d",$getData.convert_to_contract)}</strong>
+                                            <strong>{$getData.actionCreatedDate}</strong>
                                         </div>
                                         {if $getData.contractStatus.status|default:'' == 'endContract'}
                                             <div class="cc-contract-meta-item">
@@ -213,7 +213,7 @@
                                                             <span>شماره پیش‌فاکتور</span><strong>{$getData.proformaInvoice.invoice_number}</strong>
                                                         </div>
                                                         <div>
-                                                            <span>تاریخ قرارداد</span><strong>{jdate("Y/m/d",$getData.convert_to_contract)}</strong>
+                                                            <span>تاریخ قرارداد</span><strong>{$getData.actionCreatedDate}</strong>
                                                         </div>
                                                         <div>
                                                             <span>تیم فروش</span><strong>{$getData.proformaInvoice.saleTeam.team_title}</strong>
@@ -327,7 +327,7 @@
                                                         </div>
 
                                                         <div class="cc-contract-addendum-meta">
-                                                            <span><i class="bx bx-calendar"></i>{jdate("Y/m/d",$getData.convert_to_contract)}</span>
+                                                            <span><i class="bx bx-calendar"></i>{$getData.actionCreatedDate}</span>
                                                             <span><i class="bx bx-user"></i> ثبت اولیه قرارداد توسط {$getData.expert.full_name}</span>
                                                         </div>
 
