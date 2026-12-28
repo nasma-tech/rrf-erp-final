@@ -348,18 +348,18 @@ class Warehouses extends ControllerScheme
                 if (json_last_error() === JSON_ERROR_NONE && is_array($decoded)) {
                     $data = $decoded;
                 } else {
-                    return $data === (string) $userId;
+                    return $data === (string)$userId;
                 }
             }
 
             if (is_object($data)) {
-                $data = (array) $data;
+                $data = (array)$data;
             }
 
             if (is_array($data)) {
                 foreach ($data as $key => $value) {
 
-                    if ((string) $key === (string) $userId) {
+                    if ((string)$key === (string)$userId) {
                         return true;
                     }
 
@@ -370,7 +370,7 @@ class Warehouses extends ControllerScheme
 
                 return false;
             }
-            return is_scalar($data) && (string) $data === (string) $userId;
+            return is_scalar($data) && (string)$data === (string)$userId;
         };
         foreach ($warehouses as $warehouse) {
 
@@ -379,5 +379,15 @@ class Warehouses extends ControllerScheme
             }
         }
         return $warehouseIds;
+    }
+
+    public function getBrandsByWarehousePerPersonId($userId)
+    {
+        $warehousesIds = array_values($this->getUserWarehouses($userId));
+        $brandsIds = WarehousesModel::query()
+            ->whereIn('id', $warehousesIds)
+            ->pluck('warehouse_brand_ids')
+            ->toArray();
+        return $brandsIds;
     }
 }
