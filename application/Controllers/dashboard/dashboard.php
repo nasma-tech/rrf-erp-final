@@ -3,6 +3,7 @@
 namespace App\Controllers\dashboard;
 
 use App\Controllers\CartableDefinition\CartableDefinition;
+use App\Controllers\ProformaInvoice\ProformaInvoice;
 use App\Controllers\salesTeam\salesTeam;
 use App\Models\AddressAnnouncementModel\AddressAnnouncementModel;
 use App\Models\ChequeManagementModel\ChequeManagementModel;
@@ -26,7 +27,7 @@ class dashboard
 
     const string singleName = 'داشبورد';
     const string pluralName = 'داشبورد';
-    public array $allowShowDashboardRoles = [0, 2,9];
+    public array $allowShowDashboardRoles = [0, 2, 9];
 
     /**
      * @throws SmartyException
@@ -34,6 +35,34 @@ class dashboard
      */
     public function main(): void
     {
+        $invoiceController = new ProformaInvoice();
+        $proformaInvoice = ProformaInvoiceModel::query()
+            ->where('status', 0)->get();
+        $invoiceList = [];
+        foreach ($proformaInvoice as $item) {
+            $getConfirmUsers = $invoiceController->checkDiscount($item->sale_team_id, $item->invoiceDetail->invoice_sum_discount, $item->invoiceDetail->invoice_sum);
+            $createdAt = $item->created_at;
+            $diff = time() - strtotime($createdAt);
+            if ($diff < 60) {
+                $timeAgo = 'همین الان';
+            } elseif ($diff < 3600) {
+                $timeAgo = floor($diff / 60) . ' دقیقه پیش';
+            } elseif ($diff < 86400) {
+                $timeAgo = floor($diff / 3600) . ' ساعت پیش';
+            } elseif ($diff < 604800) {
+                $timeAgo = floor($diff / 86400) . ' روز پیش';
+            } else {
+                $timeAgo = jdate('Y/m/d', strtotime($createdAt));
+            }
+
+            $invoiceList[$getConfirmUsers][] = [
+                'title' => 'درخواست تخفیف پیشفاکتور',
+                'invoiceId' => $item->id,
+                'description' => 'یک پیشفاکتور جدید توسط واحد فروش ثبت شده است.',
+                'url' => "/ProformaInvoice/process/$item->id",
+                'timeAgo' => $timeAgo
+            ];
+        }
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
@@ -280,6 +309,7 @@ class dashboard
                 'iranMap/cssMap/mapStyle',
                 'vendors/css/tables/datatable/datatables.min',
                 'vendors/css/charts/apexcharts4.min',
+                'css/topBar/topBar',
                 'css/dashboard/dashboard',
             ],
             [
@@ -294,7 +324,8 @@ class dashboard
                 ],
                 'dashboardStats' => $dashboardStats,
                 'contracts' => $contracts,
-                'allowShowDashboardRoles' => $this->allowShowDashboardRoles
+                'allowShowDashboardRoles' => $this->allowShowDashboardRoles,
+                'invoiceListNotification' => $invoiceList
             ]
         )->display('dashboard/dashboard.tpl');
     }

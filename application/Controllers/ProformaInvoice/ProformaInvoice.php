@@ -191,7 +191,7 @@ class ProformaInvoice extends ControllerScheme
         return 'PI-' . jdate("Ymd") . $count . '-' . $id;
     }
 
-    private function checkDiscount(int $saleTeamId, int $sumDiscount, int $sumInvoice): ?int
+    public function checkDiscount(int $saleTeamId, int $sumDiscount, int $sumInvoice): ?int
     {
         if ($sumDiscount <= 0 || $sumInvoice <= 0) {
             return null;
