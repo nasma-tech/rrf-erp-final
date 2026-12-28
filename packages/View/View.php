@@ -26,6 +26,7 @@ class View
         $ui->setCacheDir('ui/cache/');
         $ui->assign('app_url', APP_URL . '/');
         $ui->assign('_theme', APP_URL . '/public');
+        $ui->assign('appTitle', $_ENV['APP_TITLE'] ?? 'APP_TITLE');
         $ui->assign('pageTitle', $this->getPageTitle());
         $ui->assign('singleName', $this->getSingleName());
         $ui->assign('pluralName', $this->getPluralName());
@@ -157,7 +158,7 @@ class View
         $get = $Model;
         if ($get) {
             $this->Model = $get;
-        } elseif($strickMode) {
+        } elseif ($strickMode) {
             header('location:/notAccess');
         }
     }
