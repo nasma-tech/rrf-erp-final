@@ -319,6 +319,11 @@ $router->mount('/ProformaInvoice', function () use ($router) {
             'method' => 'POST',
             'path' => "/quickPackagingConversionForm",
             'action' => 'quickPackagingConversionForm'
+        ],
+        [
+            'method' => 'POST',
+            'path' => "/approveInvoice",
+            'action' => 'approveInvoice'
         ]
     ]);
 });
