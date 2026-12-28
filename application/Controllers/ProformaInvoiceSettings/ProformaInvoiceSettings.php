@@ -3,6 +3,7 @@
 namespace App\Controllers\ProformaInvoiceSettings;
 
 use App\Controllers\scheme\ControllerScheme;
+use App\Models\BankModel\BankModel;
 use App\Models\brandsModel\brandsModel;
 use App\Models\ChargesDeductionsModel\ChargesDeductionsModel;
 use App\Models\ProformaInvoiceSettings_logModel\ProformaInvoiceSettings_logModel;
@@ -68,6 +69,7 @@ class ProformaInvoiceSettings extends ControllerScheme
         ], [], [
             //var
             'brands' => brandsModel::query()->get(),
+            'Bank' => BankModel::query()->get(),
             'chargesDeductions' => ChargesDeductionsModel::query()->get()
         ])->display('ProformaInvoiceSettings/add|edit-ProformaInvoiceSettings.tpl');
     }
@@ -142,6 +144,7 @@ class ProformaInvoiceSettings extends ControllerScheme
             'brand_id' => $data['brand_id'],
             'charges_deductions_order' => json_encode($chargesDeductions, JSON_UNESCAPED_UNICODE),
             'top_invoice_text' => $data['top_invoice_text'],
+            'creditCardNumber' => $data['creditCard'],
             'bottom_invoice_text' => $data['bottom_invoice_text'],
             'payment_terms' => $data['payment_terms'],
             'custom_brand_name' => $data['custom_brand_name'],
@@ -169,7 +172,6 @@ class ProformaInvoiceSettings extends ControllerScheme
     public function edit($id): void
     {
         csrf->csrfValidate();
-
         $model = ProformaInvoiceSettingsModel::query()->findOrFail($id);
 
         $logData = $model->getAttributes();
@@ -196,6 +198,7 @@ class ProformaInvoiceSettings extends ControllerScheme
                 $chargesDeductions,
                 JSON_UNESCAPED_UNICODE
             ),
+            'creditCardNumber' => json_encode($data['creditCard'],JSON_UNESCAPED_UNICODE),
             'top_invoice_text' => $data['top_invoice_text'],
             'bottom_invoice_text' => $data['bottom_invoice_text'],
             'payment_terms' => $data['payment_terms'],
