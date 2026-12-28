@@ -15,6 +15,7 @@ class SalesTeamModel extends Model
     protected $fillable = [
         'company_id',
         'team_title',
+        'discount_policy',
         'Minimum_payment',
         'firstDiscountPolicy',
         'forceMaxDiscount',
