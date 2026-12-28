@@ -13,6 +13,8 @@ use App\Models\SalesTeamProductsModel\SalesTeamProductsModel;
 use App\Models\salesTeamGroupModel\salesTeamGroupModel;
 use App\Models\saleTeamGRoupSalesTeamModel\saleTeamGroupSalesTeamModel;
 use App\Models\UserModel\UserModel;
+use Matrix\Exception;
+use Packages\Http\Response;
 use Packages\Security\Csrf;
 
 require_once __SOURCE__ . 'application/Controllers/scheme/ControllerScheme.php';
@@ -973,7 +975,7 @@ class salesTeam extends ControllerScheme
                     ->values();
             });
 
-        echo json_encode($brands) ;
+        echo json_encode($brands);
     }
 
     public function getSalesTeamProductByBrands($teamId, $brandId)
@@ -985,5 +987,22 @@ class salesTeam extends ControllerScheme
             })
             ->with(['product.brand'])
             ->get();
+    }
+
+    public function discountPolicy(): void
+    {
+        $data = $this->requestArray();
+        $this->checkRequired([
+            'discountData' => 'اطلاعات تخفیف خالی است',
+        ], $data);
+        try {
+            $find = SalesTeamModel::query()->findOrFail($data['saleTeamId']);
+            $find->update([
+                'discount_policy' => json_encode($data['discountData'],JSON_NUMERIC_CHECK)
+            ]);
+            Response::success(message: 'سیاست تخفیف با موفقیت انجام شد');
+        } catch (Exception $exception) {
+            Response::error($exception);
+        }
     }
 }
