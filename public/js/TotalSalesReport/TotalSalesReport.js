@@ -48,58 +48,111 @@ $(function () {
         </div>
       `
     }
+
     $(".showDataContract").on('click', function () {
-        let decodeData = $(this).data('row');
-        swal.fire({
-            html: makeDetailTable(),
-            width: '80%',
-            confirmButtonText: 'بستن'
-        })
+
+        let decodeData = $(this).data('row') || [];
+
+        // تبدیل مقادیر به عدد
+        const toNumber = (value) => {
+            let number = Number(String(value ?? 0).replace(/,/g, ''));
+            return Number.isFinite(number) ? number : 0;
+        };
+
+        // فرمت اعداد
+        const formatNumber = (value) => {
+            return value.toLocaleString('en-US');
+        };
+
         let result = {
             sumAllContract: 0,
             sumAllPaid: 0,
             sumAllContractDebt: 0,
         };
+
+        let tableRows = [];
+
         $.each(decodeData, function (key, item) {
-            result.sumAllContract += parseInt(item.contractPrice);
-            result.sumAllPaid += parseInt(item.paid);
-            result.sumAllContractDebt += ((result.sumAllContract - result.sumAllPaid >= 0) ? result.sumAllContract - result.sumAllPaid : 0);
-            $("#mainTbodyReport").append(`
-                <tr>
-                    <td class="border">${key + 1}</td>
-                    <td class="border">
-                        <a target="_blank" href="/ProformaInvoice/process/${item.invoiceId}">${item.invoiceNumber}</a>
-                    </td>
-                    <td class="border">
-                        ${item.invoiceDate}
-                    </td>
-                    <td class="border">
-                        ${item.contractDate}
-                    </td>
-                    <td class="border">
-                        ${item.brand}
-                    </td>
-                    <td class="border">
-                        ${item.customer}
-                    </td>
-                    <td class="border">
-                        ${((item.customerCompany != null) ? item.customerCompany : ' - ')}
-                    </td>
-                    <td class="border">
-                        ${parseInt(item.contractPrice).toLocaleString()}
-                    </td>
-                    <td class="border">
-                        ${parseInt(item.paid).toLocaleString()}
-                    </td>
-                    <td class="border">
-                        ${((parseInt(item.contractPrice) - parseInt(item.paid) >= 0) ? (parseInt(item.contractPrice) - parseInt(item.paid)).toLocaleString() : 0)}
-                    </td>
-                </tr>
-            `)
-        })
-        $.each(result, function (key, item) {
-            console.log(key)
-            $(`#${key}`).text(item.toLocaleString())
-        })
-    })
+
+            let contractPrice = toNumber(item.contractPrice);
+            let paid = toNumber(item.paid);
+
+            let contractDebt = Math.max(contractPrice - paid, 0);
+
+            result.sumAllContract += contractPrice;
+            result.sumAllPaid += paid;
+            result.sumAllContractDebt += contractDebt;
+
+            let tr = $('<tr>');
+
+            tr.append(
+                $('<td>').addClass('border').text(key + 1)
+            );
+
+            let invoiceLink = $('<a>', {
+                href: `/ProformaInvoice/process/${encodeURIComponent(item.invoiceId)}`,
+                target: '_blank',
+                rel: 'noopener noreferrer'
+            }).text(item.invoiceNumber ?? '-');
+
+            tr.append(
+                $('<td>').addClass('border').append(invoiceLink)
+            );
+
+            tr.append(
+                $('<td>').addClass('border').text(item.invoiceDate ?? '-')
+            );
+
+            tr.append(
+                $('<td>').addClass('border').text(item.contractDate ?? '-')
+            );
+
+            tr.append(
+                $('<td>').addClass('border').text(item.brand ?? '-')
+            );
+
+            tr.append(
+                $('<td>').addClass('border').text(item.customer ?? '-')
+            );
+
+            tr.append(
+                $('<td>').addClass('border').text(item.customerCompany ?? '-')
+            );
+
+            tr.append(
+                $('<td>').addClass('border').text(formatNumber(contractPrice))
+            );
+
+            tr.append(
+                $('<td>').addClass('border').text(formatNumber(paid))
+            );
+
+            tr.append(
+                $('<td>').addClass('border').text(formatNumber(contractDebt))
+            );
+
+            tableRows.push(tr);
+        });
+
+        Swal.fire({
+            html: makeDetailTable(),
+            width: '80%',
+            confirmButtonText: 'بستن',
+
+            didOpen: function () {
+
+                // پاک کردن اطلاعات قبلی
+                $("#mainTbodyReport").empty();
+
+                // اضافه کردن ردیف‌ها
+                $("#mainTbodyReport").append(tableRows);
+
+                // نمایش مجموع‌ها
+                $.each(result, function (key, value) {
+                    $(`#${key}`).text(formatNumber(value));
+                });
+            }
+        });
+
+    });
 })

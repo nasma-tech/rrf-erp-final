@@ -53,8 +53,10 @@
                                     <div class="col-md-3">
                                         <label>تیم</label>
                                         <select class="form-control select2" id="saleTeam" name="saleTeam">
-                                            <option selected value="allTeam">همه</option>
-                                            {foreach $saleTeam as $item}
+                                            {if count($saleTeam) > 1}
+                                                <option selected value="allTeam">همه</option>
+                                            {/if}
+                                            {foreach $saleTeam|default:[] as $item}
                                                 <option value="{$item.id}" {($saleTeamSelect|default:'' == $item.id)?'selected':''}>{$item.team_title}</option>
                                             {/foreach}
                                         </select>
