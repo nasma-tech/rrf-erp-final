@@ -24,6 +24,7 @@ use App\Models\PriceSuggestionModel\PriceSuggestionModel;
 use App\Models\ProductChildModel\ProductChildModel;
 use App\Models\ProductExitPartsModel\ProductExitPartsModel;
 use App\Models\ProductModel\ProductModel;
+use App\Models\ProformaInvoiceApproveLogModel\ProformaInvoiceApproveLogModel;
 use App\Models\ProformaInvoiceDetailsModel\ProformaInvoiceDetailsModel;
 use App\Models\ProformaInvoiceLogModel\ProformaInvoiceLogModel;
 use App\Models\ProformaInvoiceModel\ProformaInvoiceModel;
@@ -32,9 +33,11 @@ use App\Models\ProformaInvoiceSettingsModel\ProformaInvoiceSettingsModel;
 use App\Models\SalesTeamModel\SalesTeamModel;
 use App\Models\StateModel\StateModel;
 use App\Models\WarehousesModel\WarehousesModel;
+use Matrix\Exception;
 use Mpdf\MpdfException;
 use Packages\Helpers\SaleProcessHelper;
 use Packages\Http\Response;
+use Packages\View\handleHttpErrorView;
 use const Dom\VALIDATION_ERR;
 
 class ProformaInvoice extends ControllerScheme
@@ -599,7 +602,7 @@ class ProformaInvoice extends ControllerScheme
         if ($addProformaInvoiceDetail) {
             $userInvoiceConfirmer = $this->checkDiscount($saleTeamId, $invoice_sum_discount, $invoice_sum);
             if ($userInvoiceConfirmer > 0) {
-                if ($userInvoiceConfirmer != userObject()->userId){
+                if ($userInvoiceConfirmer != userObject()->userId) {
                     $addProformaInvoice->update([
                         'status' => 0
                     ]);
@@ -901,7 +904,7 @@ class ProformaInvoice extends ControllerScheme
                 ];
                 $userInvoiceConfirm = $this->checkDiscount($data['sale_team_id'], $invoice_sum_discount, $invoice_sum);
                 if ($userInvoiceConfirm > 0) {
-                    if ($userInvoiceConfirm != userObject()->userId){
+                    if ($userInvoiceConfirm != userObject()->userId) {
                         $find->update([
                             'status' => 0
                         ]);
@@ -973,8 +976,8 @@ class ProformaInvoice extends ControllerScheme
             ->withCount('invoiceProduct')
             ->withCount('invoiceLog')
             ->find($invoiceId);
-        if ($getData) {
-
+        $getConfirmUser = $this->checkDiscount($getData->sale_team_id, $getData->invoiceDetail->invoice_sum_discount, $getData->invoiceDetail->invoice_sum);
+        if ($getData && ($getData->status == 1 || userObject()->userId == $getConfirmUser)) {
             $scripts = [
                 'vendors/js/tables/datatable/datatables.min',
                 'vendors/js/tables/datatable/dataTables.bootstrap4.min',
@@ -989,9 +992,7 @@ class ProformaInvoice extends ControllerScheme
                 'vendors/js/charts/apexcharts4.min',
                 'js/ProformaInvoice/process-ProformaInvoice',
             ];
-
             //*********************** steps configs ***********************//
-
             $stepsConfig = [
                 [
                     'title' => 'خلاصه پیش فاکتور',
@@ -1064,7 +1065,6 @@ class ProformaInvoice extends ControllerScheme
                     ]
                 ],
             ];
-
             //*********************** steps configs ***********************//
             //*********************** sections configs ***********************//
             $sectionsConfig = [
@@ -1201,11 +1201,8 @@ class ProformaInvoice extends ControllerScheme
             $sectionsScripts = array_map(function ($data) {
                 return array_column($data, 'scriptFile');
             }, $sectionsConfig);
-
             //*********************** sections configs ***********************//
-
             //*********************** options configs ***********************//
-
             $optionsConfig = [
                 //[
                 //    "name" => ..., //englishName
@@ -1296,7 +1293,6 @@ class ProformaInvoice extends ControllerScheme
                     })()
                 ]
             ];
-
             //*********************** options configs ***********************//
             view->setPageTitle("فرآیند فروش");
             view->setSingleName("فرآیند فروش");
@@ -1347,7 +1343,7 @@ class ProformaInvoice extends ControllerScheme
                 )
             )->display('ProformaInvoice/process-ProformaInvoice.tpl');
         } else {
-            header('location: /notAccess');
+            handleHttpErrorView::handle(403, 'پیشفاکتور در انتظار تایید');
         }
     }
 
@@ -2204,5 +2200,24 @@ class ProformaInvoice extends ControllerScheme
         );
 
         exit;
+    }
+
+    public function approveInvoice(): void
+    {
+        $data = $this->requestArray();
+        try {
+            $find = ProformaInvoiceModel::query()->findOrFail($data['invoiceId']);
+            $find->update([
+                'status' => $data['confirm']
+            ]);
+            ProformaInvoiceApproveLogModel::query()->create([
+                'proforma_invoice_id' => $data['invoiceId'],
+                'status' => $data['confirm'],
+                'user_id' => userObject()->userId,
+            ]);
+            Response::success(message: 'عملیات با موفقیت انجام شد');
+        } catch (Exception $exception) {
+            Response::error('خطا در اجرای عملیات');
+        }
     }
 }
