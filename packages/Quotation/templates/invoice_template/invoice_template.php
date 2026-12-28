@@ -170,19 +170,6 @@ $quote = $quote ?? [];
 
     <div>
         <div class="quotation-conditions">
-            <?php if ($quote['payment_term']): ?>
-                <h4 class="pr-2">شرایط پرداخت</h4>
-                <div class="mr-1">
-                    <?= $quote['payment_term'] ?>
-                </div>
-            <?php endif; ?>
-
-            <?php if ($quote['bottom_invoice_text']): ?>
-                <h4 class="pr-2">توضیحات پیش فاکتور</h4>
-                <div class="mr-1">
-                    <?= $quote['bottom_invoice_text'] ?>
-                </div>
-            <?php endif; ?>
             <ul>
                 <?php foreach (($quote['conditions'] ?? []) as $condition): ?>
                     <?php
@@ -197,6 +184,27 @@ $quote = $quote ?? [];
                 <?php endforeach; ?>
             </ul>
         </div>
+        <!-- Credit Cards -->
+        <?php if (!empty($quote['credit_cards'])): ?>
+            <table class="invoice-table quotation-customer-table">
+                <tr>
+                    <th class="quotation-table-heading" colspan="2">
+                        اطلاعات حساب‌های بانکی
+                    </th>
+                </tr>
+
+                <?php foreach ($quote['credit_cards'] as $card): ?>
+                    <tr>
+                        <td>
+                            <?= $escape($card['bank'] ?? '') ?>
+                        </td>
+                        <td>
+                            <?= $escape($card['number'] ?? '') ?>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
+            </table>
+        <?php endif; ?>
         <!-- Signature Area -->
         <div class="d-flex align-items-center justify-content-center text-center mt-2 lh-1 quotation-signature">
 

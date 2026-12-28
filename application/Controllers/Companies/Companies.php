@@ -126,4 +126,17 @@ class Companies extends ControllerScheme
             'message' => 'با موفقیت ثبت شد'
         ], JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
     }
+
+    public function getCompanies()
+    {
+        $data = companiesModel::all()->toArray();
+        $result = [];
+        $result = array_map(function ($item){
+            return [
+                'id' => $item['id'],
+                'company_name' => $item['company_name'],
+            ];
+        }, $data);
+        echo json_encode($result, JSON_THROW_ON_ERROR);
+    }
 }

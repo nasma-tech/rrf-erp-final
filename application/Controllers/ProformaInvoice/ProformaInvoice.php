@@ -10,6 +10,7 @@ use App\Controllers\scheme\ControllerScheme;
 use App\Controllers\WarehouseInventory\WarehouseInventory;
 use App\Models\AddendumSaleContractsModel\AddendumSaleContractsModel;
 use App\Models\AddressAnnouncementModel\AddressAnnouncementModel;
+use App\Models\BankModel\BankModel;
 use App\Models\brandsModel\brandsModel;
 use App\Models\CargoExitCarInfoModel\CargoExitCarInfoModel;
 use App\Models\CargoExitModel\CargoExitModel;
@@ -1718,7 +1719,13 @@ class ProformaInvoice extends ControllerScheme
             $chargesDeductions = json_decode($invoiceDetail->charges_deductions, true);
             $invoiceSumTaxDetails = json_decode($invoiceDetail->invoice_sum_tax_details, true);
             $invoiceTaxes = collect($invoiceSumTaxDetails)->keyBy('charges_deduction_id');
-
+            $creditDatas = [];
+            foreach (json_decode($settings->creditCardNumber, true) as $key => $value) {
+                array_push($creditDatas, [
+                    'bank' => BankModel::query()->find($value['bank_id'])?->title ?? '',
+                    'number' => implode('-', str_split($value['Number'], 4)),
+                ]);
+            }
             $data = [
                 'title' => 'پیش فاکتور',
                 'number' => $getInvoice->invoice_number,
@@ -1754,6 +1761,7 @@ class ProformaInvoice extends ControllerScheme
                 })->all(),
 
                 'total' => round($invoiceDetail->invoice_sum_total),
+                'credit_cards' => $creditDatas,
                 'deductions' => collect($chargesDeductions)
                     ->map(static function ($item) use ($invoiceTaxes) {
                         $invoiceTax = $invoiceTaxes->get($item['charges_deduction_id']);
