@@ -98,24 +98,16 @@ class SaleContracts extends ControllerScheme
         }
     }
 
-    public function convertToContractMethod(
-        int         $invoiceId,
-        string|null $timestamp = null,
-        int|null    $userId = null
-    ): bool
+    public function convertToContractMethod(int $invoiceId,int|null $userId = null): bool
     {
-        if (is_null($timestamp)) {
-            $timestamp = time();
-        }
         if (is_null($userId)) {
             $userId = userObject()->userId;
         }
         $makeData = [
             'proforma_invoice_id' => $invoiceId,
-            'convert_to_contract' => $timestamp,
             'user_id' => $userId,
         ];
-        return SaleContractsModel::query()->create($makeData)->save();
+        return SaleContractsModel::query()->create($makeData);
     }
 
     public function closeContract(): void

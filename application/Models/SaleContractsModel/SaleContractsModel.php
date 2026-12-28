@@ -25,7 +25,6 @@ class SaleContractsModel extends Model
 
     protected $fillable = [
         'proforma_invoice_id',
-        'convert_to_contract',
         'user_id',
         'updated_at',
         'deleted_at'
