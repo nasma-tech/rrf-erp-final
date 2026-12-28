@@ -139,70 +139,72 @@
                                     </thead>
                                     <tbody>
                                     {foreach $waitingExitList as $key=>$item}
-                                        <tr>
-                                            <td>
+                                        {if in_array($item.productPartExit.proformaInvoice.sale_team_id,$visibleDataWareHouse)}
+                                            <tr>
+                                                <td>
                                                 <span class="erp-row-number">
                                                     {$key+1}
                                                 </span>
-                                            </td>
-                                            <td>
+                                                </td>
+                                                <td>
                                                 <span class="erp-contract-number">
                                                     <i class="bx bx-file"></i>
                                                     {$item.productPartExit.proformaInvoice.invoice_number}
                                                 </span>
-                                            </td>
-                                            <td>
+                                                </td>
+                                                <td>
                                                 <span class="erp-table-primary-text">
                                                     {$item.productPartExit.proformaInvoice.contact.contactFullName}
                                                 </span>
-                                            </td>
-                                            <td>
+                                                </td>
+                                                <td>
                                                 <span class="erp-table-brand">
                                                     {$item.productPartExit.proformaInvoice.brand.label}
                                                 </span>
-                                            </td>
+                                                </td>
 
-                                            <td>
+                                                <td>
                                     <span class="erp-table-secondary-text">
                                         <i class="bx bx-user-circle"></i>
                                         {$item.productPartExit.proformaInvoice.expert.full_name}
                                     </span>
-                                            </td>
+                                                </td>
 
-                                            <td>
+                                                <td>
                                     <span class="erp-table-date">
                                         <i class="bx bx-calendar"></i>
                                         {$item.actionCreatedDate}
                                     </span>
-                                            </td>
+                                                </td>
 
-                                            <td>
+                                                <td>
                                     <span class="erp-table-time">
                                         <i class="bx bx-time-five"></i>
                                         {$item.actionCreatedTime}
                                     </span>
-                                            </td>
+                                                </td>
 
-                                            <td>
-                                                {if $item.status == 0}
-                                                    <span class="erp-status-badge erp-status-warning">
+                                                <td>
+                                                    {if $item.status == 0}
+                                                        <span class="erp-status-badge erp-status-warning">
                                             <span class="erp-status-dot"></span>
                                             در انتظار تایید
                                         </span>
-                                                {elseif $item.status == 1}
-                                                    <span class="erp-status-badge erp-status-success">
+                                                    {elseif $item.status == 1}
+                                                        <span class="erp-status-badge erp-status-success">
                                             <span class="erp-status-dot"></span>
                                             تایید شده
                                         </span>
-                                                {/if}
-                                            </td>
+                                                    {/if}
+                                                </td>
 
-                                            <td>
-                                                {$buttonHelper->customMainButton($item.id,[
+                                                <td>
+                                                    {$buttonHelper->customMainButton($item.id,[
                                                     $buttonHelper->customButton('ثبت اطلاعات','bx-show',"/CargoExit/editIndex/{$item.id}")
-                                                ])}
-                                            </td>
-                                        </tr>
+                                                    ])}
+                                                </td>
+                                            </tr>
+                                        {/if}
                                         {foreachelse}
                                         <tr>
                                             <td colspan="9">
@@ -265,86 +267,88 @@
 
                                     <tbody>
                                     {foreach $exitedList as $key=>$item}
-                                        <tr>
+                                        {if in_array($item.addressAnnouncement.productPartExit.proformaInvoice.sale_team_id,$visibleDataWareHouse)}
+                                            <tr>
 
-                                            <td>
-                                    <span class="erp-row-number">
-                                        {$key+1}
-                                    </span>
-                                            </td>
+                                                <td>
+                                                <span class="erp-row-number">
+                                                    {$key+1}
+                                                </span>
+                                                </td>
 
-                                            <td>
-                                    <span class="erp-contract-number">
-                                        <i class="bx bx-file"></i>
-                                        {$item.addressAnnouncement.productPartExit.proformaInvoice.invoice_number}
-                                    </span>
-                                            </td>
+                                                <td>
+                                                <span class="erp-contract-number">
+                                                    <i class="bx bx-file"></i>
+                                                    {$item.addressAnnouncement.productPartExit.proformaInvoice.invoice_number}
+                                                </span>
+                                                </td>
 
-                                            <td>
-                                    <span class="erp-table-primary-text">
-                                        {$item.addressAnnouncement.productPartExit.proformaInvoice.contact.contactFullName}
-                                    </span>
-                                            </td>
+                                                <td>
+                                                <span class="erp-table-primary-text">
+                                                    {$item.addressAnnouncement.productPartExit.proformaInvoice.contact.contactFullName}
+                                                </span>
+                                                </td>
 
-                                            <td>
-                                    <span class="erp-table-brand">
-                                        {$item.addressAnnouncement.productPartExit.proformaInvoice.brand.label}
-                                    </span>
-                                            </td>
+                                                <td>
+                                                <span class="erp-table-brand">
+                                                    {$item.addressAnnouncement.productPartExit.proformaInvoice.brand.label}
+                                                </span>
+                                                </td>
 
-                                            <td>
+                                                <td>
                                                 <span class="erp-table-secondary-text">
                                                     <i class="bx bx-user-circle"></i>
                                                     {$item.addressAnnouncement.productPartExit.proformaInvoice.expert.full_name}
                                                 </span>
-                                            </td>
+                                                </td>
 
-                                            <td>
+                                                <td>
                                                 <span class="erp-table-date">
                                                     <i class="bx bx-calendar"></i>
                                                     {$item.addressAnnouncement.actionCreatedDate}
                                                 </span>
-                                            </td>
+                                                </td>
 
-                                            <td>
+                                                <td>
                                                 <span class="erp-table-time">
                                                     <i class="bx bx-time-five"></i>
                                                     {$item.addressAnnouncement.actionCreatedTime}
                                                 </span>
-                                            </td>
-                                            <td>
+                                                </td>
+                                                <td>
                                                 <span class="erp-table-date">
                                                     <i class="bx bx-calendar-check"></i>
                                                     {$item.actionCreatedDate}
                                                 </span>
-                                            </td>
+                                                </td>
 
-                                            <td>
+                                                <td>
                                     <span class="erp-table-time">
                                         <i class="bx bx-time-five"></i>
                                         {$item.actionCreatedTime}
                                     </span>
-                                            </td>
+                                                </td>
 
-                                            <td>
-                                                {if $item.exit_status == 0}
-                                                    <span class="erp-status-badge erp-status-warning">
+                                                <td>
+                                                    {if $item.exit_status == 0}
+                                                        <span class="erp-status-badge erp-status-warning">
                                             <span class="erp-status-dot"></span>
                                             در انتظار تایید
                                         </span>
-                                                {elseif $item.exit_status == 1}
-                                                    <span class="erp-status-badge erp-status-success">
+                                                    {elseif $item.exit_status == 1}
+                                                        <span class="erp-status-badge erp-status-success">
                                                     <span class="erp-status-dot"></span>
                                                         تایید شده
                                                     </span>
-                                                {/if}
-                                            </td>
-                                            <td>
-                                                {$buttonHelper->customMainButton($item.id,[
+                                                    {/if}
+                                                </td>
+                                                <td>
+                                                    {$buttonHelper->customMainButton($item.id,[
                                                     $buttonHelper->customButton('جزئیات','bx-show',"/CargoExit/viewIndex/{$item.id}")
-                                                ])}
-                                            </td>
-                                        </tr>
+                                                    ])}
+                                                </td>
+                                            </tr>
+                                        {/if}
                                         {foreachelse}
                                         <tr>
                                             <td colspan="11">
