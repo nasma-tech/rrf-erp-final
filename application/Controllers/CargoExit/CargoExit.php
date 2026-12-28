@@ -2,6 +2,7 @@
 
 namespace App\Controllers\CargoExit;
 
+use App\Controllers\salesTeam\salesTeam;
 use App\Controllers\scheme\ControllerScheme;
 use App\Controllers\Warehouses\Warehouses;
 use App\Models\AddressAnnouncementModel\AddressAnnouncementModel;
@@ -17,11 +18,8 @@ class CargoExit extends ControllerScheme
     public function main(): void
     {
         $warehouse = new Warehouses();
-
         $getUserWarehouses = $warehouse->getUserWarehouses(userObject()->userId);
-
         $waitingExitList = AddressAnnouncementModel::query();
-
         $waitingExitList = dataVisibility()->apply(
             $waitingExitList,
             'AddressAnnouncement',
@@ -29,34 +27,31 @@ class CargoExit extends ControllerScheme
         );
 
         if (userObject()->roleId != 0) {
-
             $waitingExitList->whereHas('productPartExit.productParts', function ($query) use ($getUserWarehouses) {
                 $query->whereIn('warehouse_id', $getUserWarehouses);
             });
-
             $waitingExitList->with([
                 'productPartExit.productParts' => function ($query) use ($getUserWarehouses) {
                     $query->whereIn('warehouse_id', $getUserWarehouses);
                 }
             ]);
-
         } else {
             $waitingExitList->with('productPartExit.productParts');
         }
-
         $waitingExitList = $waitingExitList
             ->whereDoesntHave('cargoExit')
             ->get();
-        $exitedList = CargoExitModel::query();
 
+        $team = new salesTeam();
+        $visibleDataWareHouse = array_keys($team->getUserSaleTeams(userObject()->userId));
+
+        $exitedList = CargoExitModel::query();
         $exitedList = dataVisibility()->apply(
             $exitedList,
             'CargoExit',
             'user_id'
         );
-
         if (userObject()->roleId != 0) {
-
             $exitedList->whereHas(
                 'addressAnnouncement.productPartExit.productParts',
                 function ($query) use ($getUserWarehouses) {
@@ -73,6 +68,9 @@ class CargoExit extends ControllerScheme
         }
 
         $exitedList = $exitedList->get();
+
+
+
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
@@ -87,7 +85,6 @@ class CargoExit extends ControllerScheme
             'vendors/js/tables/datatable/pdfmake.min',
             'vendors/js/tables/datatable/vfs_fonts',
             'vendors/js/tables/datatable/buttons.colVis.min',
-            //'js/CargoExit/CargoExit'
         ],
             [
                 'vendors/css/tables/datatable/datatables.min',
@@ -96,6 +93,7 @@ class CargoExit extends ControllerScheme
             [
                 'waitingExitList' => $waitingExitList,
                 'exitedList' => $exitedList,
+                'visibleDataWareHouse' => $visibleDataWareHouse,
             ])->display('CargoExit/CargoExit.tpl');
     }
 
