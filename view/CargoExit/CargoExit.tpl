@@ -200,7 +200,6 @@
                                             <td>
                                                 {$buttonHelper->customMainButton($item.id,[
                                                     $buttonHelper->customButton('ثبت اطلاعات','bx-show',"/CargoExit/editIndex/{$item.id}"),
-                                                    $buttonHelper->customButton('فرایند','bx-git-branch',"/ProformaInvoice/process/{$item.productPartExit.proforma_invoice_id}")
                                                 ])}
                                             </td>
                                         </tr>
@@ -343,7 +342,6 @@
                                             <td>
                                                 {$buttonHelper->customMainButton($item.id,[
                                                     $buttonHelper->customButton('جزئیات','bx-show',"/CargoExit/viewIndex/{$item.id}"),
-                                                    $buttonHelper->customButton('فرایند','bx-git-branch',"/ProformaInvoice/process/{$item.addressAnnouncement.productPartExit.proforma_invoice_id}")
                                                 ])}
                                             </td>
 
