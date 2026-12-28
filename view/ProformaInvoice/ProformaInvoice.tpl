@@ -21,7 +21,7 @@
                                 tableDataShow text-center"
                                        style="background-color: #fff;border-radius: 5px;">
                                     <thead class="thead-dark">
-                                        <tr>
+                                    <tr>
                                         <th class="border">#</th>
                                         <th class="border">شماره پیشفاکتور</th>
                                         <th class="border">تاریخ صدور</th>
@@ -44,7 +44,15 @@
                                     {foreach $list as $item}
                                         <tr>
                                             <td class="border">{counter}</td>
-                                            <td class="border">{$item.invoice_number}</td>
+                                            <td class="border">
+                                                {if $item.status != 0}
+                                                    <div class="badge badge-warning">در انتظار تایید</div>
+                                                {elseif $item.status == 2}
+                                                    <div class="badge badge-danger">عدم تایید</div>
+                                                {else}
+                                                    {$item.invoice_number}
+                                                {/if}
+                                            </td>
                                             <td class="border">{jdate("Y/m/d",strtotime($item.created_at))}</td>
                                             <td class="border">{jdate("H:i",strtotime($item.created_at))}</td>
                                             <td class="border">{(strtotime($item.updated_at) != strtotime($item.created_at))?jdate("Y/m/d",strtotime($item.updated_at)):' - '}</td>
@@ -79,8 +87,8 @@
                                             <td class="border">
                                                 {if $item.status}
                                                     {$buttonHelper->mainButton($item.id,[
-                                                        $buttonHelper->customButton('خروجی pdf','bxs-file-pdf',"/ProformaInvoice/ExportInvoice/{$item.id}"),
-                                                        $buttonHelper->customButton('فرایند','bx-git-branch',"/ProformaInvoice/process/{$item.id}")
+                                                    $buttonHelper->customButton('خروجی pdf','bxs-file-pdf',"/ProformaInvoice/ExportInvoice/{$item.id}"),
+                                                    $buttonHelper->customButton('فرایند','bx-git-branch',"/ProformaInvoice/process/{$item.id}")
                                                     ])}
                                                 {/if}
                                             </td>
