@@ -230,6 +230,7 @@ $(function () {
 
     $(document).on('click', '.outboundConfirmFile', function () {
 
+        let addressdata = $(this).data('addressdata')
         let cargo_exit_id = $(this).attr('data-cargo_exit_id');
         let cargo_exit_car_info_id = $(this).attr('data-cargo_exit_car_info_id');
         let type = $(this).attr('data-file_user_type');
@@ -255,7 +256,8 @@ $(function () {
             data: {
                 cargo_exit_id: cargo_exit_id,
                 cargo_exit_car_info_id: cargo_exit_car_info_id,
-                type: type
+                type: type,
+                addressData: addressdata
             },
 
             // دریافت پاسخ به صورت فایل باینری
@@ -307,5 +309,159 @@ $(function () {
                 }
             }
         });
+    });
+    let documentCounter = 1;
+
+    $(document).on('click', '.appendExitRow', function () {
+        let tbody = $(this).closest('table').find('.exitDocument');
+
+        let index = documentCounter++;
+
+        let html = `
+        <tr class="text-center">
+            <td class="border">
+                <input type="text" class="form-control"
+                       name="exitDocument[${index}][title]" required>
+            </td>
+
+            <td class="border">
+                <input type="text" class="form-control"
+                       name="exitDocument[${index}][description]">
+            </td>
+
+            <td class="border">
+                <input type="file" class="form-control partDocumentFile"
+                       name="exitDocument[${index}][file]" required>
+            </td>
+
+            <td class="border">
+                <button class="btn btn-sm btn-light-warning removeDocumentRow"
+                        type="button">
+                    <i class="bx bx-trash-alt"></i>
+                </button>
+            </td>
+        </tr>
+    `;
+
+        tbody.append(html);
+    });
+
+    $(document).on('click', '.removeDocumentRow', function () {
+        let tbody = $(this).closest('table').find('.exitDocument');
+        let rowCounter = tbody.find('tr').length;
+
+        if (rowCounter >= 2) {
+            $(this).closest('tr').remove();
+        } else {
+            customAlert('warning', 'آخرین مستند امکان حذف ندارد', 3000);
+        }
+    });
+    $(document).on('click', '.showPartDocumentFile', function () {
+        let file = $(this).closest('.input-group').find('.partDocumentFile')[0].files[0];
+
+        if (!file) {
+            Swal.fire({
+                icon: 'warning',
+                title: 'فایل خالی است',
+                text: 'لطفاً ابتدا فایل را انتخاب کنید',
+                confirmButtonText: "بستن"
+            });
+            return;
+        }
+
+        let url = URL.createObjectURL(file);
+
+        Swal.fire({
+            title: 'نمایش فایل',
+            width: '80%',
+            html: `
+        <iframe src="${url}" style="width: 100%; height: 75vh; border: none;"></iframe>
+    `,
+            showCloseButton: true,
+            confirmButtonText: 'بستن',
+            customClass: {
+                popup: 'file-preview-popup'
+            }
+        });
+    });
+    validateDocument(".partDocumentFile")
+    $(document).on('click', '.insertPartDocument', function () {
+        let form = $(this).closest('form');
+        let formData = new FormData(form[0]);
+        let id = $(this).data('id');
+
+        $.ajax({
+            url: `/ProformaInvoice/addExitDocument/${id}`,
+            method: "POST",
+            data: formData,
+            contentType: false,
+            processData: false,
+            cache: false,
+
+            success: function (response) {
+                if (response == "addSuccess") {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'مستندات با موفقیت ثبت شد',
+                        confirmButtonText: 'تایید'
+                    }).then(() => {
+                        window.location.reload()
+                    });
+                } else {
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'مستندات با موفقیت به ثبت نشد',
+                        confirmButtonText: 'تایید'
+                    }).then(() => {
+                        window.location.reload()
+                    });
+                }
+            },
+
+            error: function (xhr) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'خطا در ثبت مستندات',
+                    text: xhr.responseJSON?.message || 'خطایی رخ داده است',
+                    confirmButtonText: 'تایید'
+                });
+            }
+        });
+    });
+    $(document).on('click', '.showPartDocumen', function () {
+        let input = $(this).closest('.input-group').find('.partDocumentFile')[0];
+
+        let file = input.files[0];
+        let existingFile = $(input).data('existing-file');
+
+        if (file) {
+            let url = URL.createObjectURL(file);
+
+            Swal.fire({
+                title: 'نمایش فایل انتخاب شده',
+                width: '80%',
+                html: `<iframe src="${url}" style="width: 100%; height: 75vh; border: none;"></iframe>`,
+                showCloseButton: true,
+                confirmButtonText: 'بستن'
+            });
+
+        } else if (existingFile) {
+
+            Swal.fire({
+                title: 'نمایش مستند ثبت شده',
+                width: '80%',
+                html: `<iframe src="${existingFile}" style="width: 100%; height: 75vh; border: none;"></iframe>`,
+                showCloseButton: true,
+                confirmButtonText: 'بستن'
+            });
+
+        } else {
+            Swal.fire({
+                icon: 'warning',
+                title: 'فایلی وجود ندارد',
+                text: 'ابتدا یک فایل انتخاب کنید',
+                confirmButtonText: 'بستن'
+            });
+        }
     });
 })

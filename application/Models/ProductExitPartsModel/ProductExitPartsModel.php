@@ -30,6 +30,7 @@ class ProductExitPartsModel extends Model
         'product_part_id',
         'total_sum_part',
         'status',
+        'document',
         'user_id',
         'updated_at',
         'deleted_at'

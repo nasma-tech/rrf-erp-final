@@ -32,7 +32,141 @@
                                         </tr>
                                     {/foreach}
                                     </tbody>
+                                    <tfoot>
+                                    <tr>
+                                        <td class="border" colspan="4">
+                                            <div>
+
+                                                <span>صدور حواله خروج:</span>
+
+                                                <div class="dropdown erp-action-menu" dir="rtl">
+
+                                                    <button type="button"
+                                                            class="erp-action-trigger"
+                                                            data-toggle="dropdown"
+                                                            aria-haspopup="true"
+                                                            aria-expanded="false"
+                                                            aria-label="عملیات">
+                                                        <i class="bx bx-dots-vertical-rounded"></i>
+                                                    </button>
+
+                                                    <div class="dropdown-menu dropdown-menu-right erp-action-dropdown">
+
+                                                        <a class="dropdown-item outboundConfirmFile"
+                                                           href="javascript:void(0)"
+                                                           data-file_user_type="1"
+                                                           data-addressdata="{$item.id}">
+                                                            <i class="bx bx-building-house"></i>
+                                                            <span>حواله انباردار</span>
+                                                        </a>
+
+                                                        <a class="dropdown-item outboundConfirmFile"
+                                                           href="javascript:void(0)"
+                                                           data-file_user_type="2"
+                                                           data-addressdata="{$item.id}">
+                                                            <i class="bx bx-user"></i>
+                                                            <span>پکینگ لیست مشتری</span>
+                                                        </a>
+
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    </tfoot>
                                 </table>
+                            </div>
+                            <div class="divider divider-text">
+                                مستندات
+                            </div>
+                            <div class="table table-responsive">
+                                <form action="#" class="documentForm" method="POST" enctype="multipart/form-data">
+                                    <table class="table">
+                                        <thead class="thead-dark">
+                                        <tr class="text-center">
+                                            <th class="border">عنوان</th>
+                                            <th class="border">توضیحات</th>
+                                            <th class="border">مستند</th>
+                                            <th class="border">عملیات</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody class="exitDocument">
+                                        {foreach json_decode($item['document']|default:"[]") as $key => $data}
+                                            <tr class="text-center">
+                                                <td class="border">
+                                                    <input type="text" class="form-control"
+                                                           value="{$data->title}"
+                                                           name="exitDocument[{$key}][title]" required>
+                                                </td>
+
+                                                <td class="border">
+                                                    <input type="text" class="form-control"
+                                                           value="{$data->description}"
+                                                           name="exitDocument[{$key}][description]">
+                                                </td>
+
+                                                <td class="border">
+                                                    <div class="input-group">
+                                                        <input type="file"
+                                                               class="form-control partDocumentFile"
+                                                               name="exitDocument[{$key}][file]"
+                                                               data-existing-file="/Storage/ProductExitPartsDocument/{$item.id}/{$data->file}">
+                                                        <div class="input-group-text showPartDocumen">
+                                                            <i class="bx bx-show"></i>
+                                                        </div>
+                                                    </div>
+                                                </td>
+
+                                                <td class="border">
+                                                    <button class="btn btn-sm btn-light-warning removeDocumentRow"
+                                                            type="button">
+                                                        <i class="bx bx-trash-alt"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            {foreachelse}
+                                            <tr class="text-center">
+                                                <td class="border">
+                                                    <input type="text" class="form-control"
+                                                           name="exitDocument[0][title]" required>
+                                                </td>
+
+                                                <td class="border">
+                                                    <input type="text" class="form-control"
+                                                           name="exitDocument[0][description]">
+                                                </td>
+
+                                                <td class="border">
+                                                    <input type="file" class="form-control partDocumentFile"
+                                                           name="exitDocument[0][file]" required>
+                                                </td>
+
+                                                <td class="border">
+                                                    <button class="btn btn-sm btn-light-warning removeDocumentRow"
+                                                            type="button">
+                                                        <i class="bx bx-trash-alt"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        {/foreach}
+                                        </tbody>
+                                        <tfoot>
+                                        <tr>
+                                            <td colspan="4">
+                                                <button type="button"
+                                                        class="btn btn-sm btn-primary w-100 appendExitRow"><i
+                                                            class="bx bx-plus"></i></button>
+                                            </td>
+                                        </tr>
+                                        </tfoot>
+                                    </table>
+                                    <input type="hidden" name="PartDocumentId" value="{$item.id}">
+                                    <button class="btn btn-sm btn-light-secondary float-right insertPartDocument"
+                                            type="button" data-id="{$item.id}">
+                                        ثبت مستند
+                                    </button>
+                                </form>
                             </div>
                         </div>
                         <div class="col-md-12 exit_main_info" id="exit_main_info_{$item.id}"></div>
