@@ -2274,8 +2274,34 @@ class ProformaInvoice extends ControllerScheme
 
     public function addExitDocument()
     {
-        $data = $this->requestArray();
-        var_print($data);
-        die();
+        $files = fileHelper->normalizeFilesArray('exitDocument','file');
+        $data = $this->requestArray()['exitDocument'];
+        $finalData = [];
+
+        foreach ($data as $key => $item) {
+            $fileName = 'tempExitDocument';
+
+            $_FILES[$fileName] = $files[$key]['file'];
+
+            $finalData[] = [
+                'title' => $item['title'],
+                'description' => $item['description'],
+                'file' => fileHelper->fileUpload(
+                    'ProductExitPartsDocument',
+                    $fileName,
+                    $this->requestArray()['PartDocumentId']
+                )
+            ];
+        }
+
+        unset($_FILES['tempExitDocument']);
+        $ProductExitParts = ProductExitPartsModel::query()->where('id',$this->requestArray()['PartDocumentId'])->update([
+            'document' => $finalData,
+        ]);
+        if($ProductExitParts){
+            echo "addSuccess";
+        }else{
+            echo "addFailed";
+        }
     }
 }

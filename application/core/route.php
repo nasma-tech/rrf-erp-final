@@ -283,6 +283,11 @@ $router->mount('/ProformaInvoice', function () use ($router) {
         ],
         [
             'method' => 'POST',
+            'path' => '/addExitDocument(/\d+)',
+            'action' => 'addExitDocument'
+        ],
+        [
+            'method' => 'POST',
             'path' => '/AddressAnnouncement(/\d+)',
             'action' => 'AddressAnnouncement'
         ],[
