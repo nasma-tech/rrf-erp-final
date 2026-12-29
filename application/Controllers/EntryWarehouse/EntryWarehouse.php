@@ -17,9 +17,7 @@ class EntryWarehouse extends ControllerScheme
 
     public function main()
     {
-        $warehouse = new Warehouses();
-        $warehouses = array_values($warehouse->getUserWarehouses(userObject()->userId));
-        $getData = EntryWarehousePackageModel::query()->orderBy('id')->whereIn('warehouse_id',$warehouses)->get();
+        $getData = EntryWarehousePackageModel::query()->orderBy('id')->get();
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
