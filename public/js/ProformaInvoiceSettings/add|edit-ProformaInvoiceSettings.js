@@ -29,54 +29,60 @@ $(function () {
     $("#payment_terms").joditEditor()
     $(".creditCardNumber").numberInput()
     let creditCounter = $("#creditCardCounter").val()
-    $("#addCreditRow").on('click', function () {
-        $.ajax({
-            url: "/BankAccount/getAllBankAccountList",
-            method: "GET",
-            dataType: "json",
-            success: result => {
-                let companiesOption = [
-                    `<option value="" disabled selected>یکی از موارد رو انتخاب کنید</option>`
-                ];
-                result.forEach(item => {
-                    companiesOption.push(
-                        `<option value="${item.id}">${item.branchName}</option>`
-                    );
-                });
-                let html = `
-    <tr>
-        <td class="border">
-            <select name="creditCard[${creditCounter}][bank_id]" class="form-control select2" required>
-                ${companiesOption.join('')}
-            </select>
-        </td>
-        <td class="border">
-            <div class="input-group">
-                <input type="text"
-                       name="creditCard[${creditCounter}][Number]"
-                       class="form-control creditCardNumber"
-                       required>
-
-                <div class="input-group-text bg-primary deleteCreditRow">
-                    <i class="text-white bx bx-trash-alt"></i>
-                </div>
-            </div>
-        </td>
-    </tr>
-`;
-
-                $("#creditCardNumber").append(html);
-                creditCounter++;
-                $(".creditCardNumber").numberInput()
-            },
-            error: () => {
-                swal.fire({
-                    icon: "error",
-                    title: "شرکتی یافت نشد"
-                });
-            }
-        });
-    });
+//     $("#addCreditRow").on('click', function () {
+//         $.ajax({
+//             url: "/BankAccount/getAllBankAccountList",
+//             method: "GET",
+//             dataType: "json",
+//             success: result => {
+//                 let companiesOption = [
+//                     `<option value="" disabled selected>یکی از موارد رو انتخاب کنید</option>`
+//                 ];
+//                 result.forEach(item => {
+//                     companiesOption.push(
+//                         `<option value="${item.id}">${item.branchName}</option>`
+//                     );
+//                 });
+//                 let html = `
+//     <tr>
+//         <td class="border">
+//             <select name="creditCard[${creditCounter}][bank_id]" class="form-control select2" required>
+//                 ${companiesOption.join('')}
+//             </select>
+//         </td>
+//         <td class="border">
+//                 <div class="custom-control custom-switch custom-switch-success">
+//                         <input type="checkbox"
+//                                class="custom-control-input chargesDeductionCheckBox"
+//                                checked>
+//
+//                         <label class="custom-control-label">
+//                 <span class="switch-icon-left">
+//                     <i class="bx bx-check"></i>
+//                 </span>
+//                             <span class="switch-icon-right">
+//                     <i class="bx bx-x"></i>
+//                 </span>
+//                         </label>
+//                     </div>
+//
+//             </div>
+//         </td>
+//     </tr>
+// `;
+//
+//                 $("#creditCardNumber").append(html);
+//                 creditCounter++;
+//                 $(".creditCardNumber").numberInput()
+//             },
+//             error: () => {
+//                 swal.fire({
+//                     icon: "error",
+//                     title: "شرکتی یافت نشد"
+//                 });
+//             }
+//         });
+//     });
     $("#creditCardNumber").on('click', '.deleteCreditRow', function () {
         let counter = $("#creditCardNumber tr").length;
         if (counter <= 1) {

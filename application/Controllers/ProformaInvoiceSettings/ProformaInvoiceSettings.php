@@ -3,6 +3,7 @@
 namespace App\Controllers\ProformaInvoiceSettings;
 
 use App\Controllers\scheme\ControllerScheme;
+use App\Models\BankAccountModel\BankAccountModel;
 use App\Models\BankModel\BankModel;
 use App\Models\brandsModel\brandsModel;
 use App\Models\ChargesDeductionsModel\ChargesDeductionsModel;
@@ -70,7 +71,8 @@ class ProformaInvoiceSettings extends ControllerScheme
             //var
             'brands' => brandsModel::query()->get(),
             'Bank' => BankModel::query()->get(),
-            'chargesDeductions' => ChargesDeductionsModel::query()->get()
+            'chargesDeductions' => ChargesDeductionsModel::query()->get(),
+            'bankList' => BankAccountModel::all(),
         ])->display('ProformaInvoiceSettings/add|edit-ProformaInvoiceSettings.tpl');
     }
 
@@ -182,10 +184,17 @@ class ProformaInvoiceSettings extends ControllerScheme
         ProformaInvoiceSettings_logModel::query()->create($logData);
 
         $data = $this->requestArray();
+        $bankAccount = [];
+        foreach ($data['bankAccount'] as $key => $item){
+            if ($item['activeOrDeActive'] == 1){
+                array_push($bankAccount, $key);
+            }
+        }
 
         $chargesDeductions = [];
 
         foreach ($data['chargesDeductions'] ?? [] as $key => $item) {
+
             $chargesDeductions[] = [
                 'charges_deduction_id' => $key,
                 'netSumMerge' => isset($item['netSumMerge']),
@@ -198,7 +207,7 @@ class ProformaInvoiceSettings extends ControllerScheme
                 $chargesDeductions,
                 JSON_UNESCAPED_UNICODE
             ),
-            'creditCardNumber' => json_encode($data['creditCard'],JSON_UNESCAPED_UNICODE),
+            'creditCardNumber' => json_encode($bankAccount),
             'top_invoice_text' => $data['top_invoice_text'],
             'bottom_invoice_text' => $data['bottom_invoice_text'],
             'payment_terms' => $data['payment_terms'],

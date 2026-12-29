@@ -184,22 +184,27 @@ $quote = $quote ?? [];
                 <?php endforeach; ?>
             </ul>
         </div>
+
         <!-- Credit Cards -->
         <?php if (!empty($quote['credit_cards'])): ?>
             <table class="invoice-table quotation-customer-table">
+
                 <tr>
-                    <th class="quotation-table-heading" colspan="2">
-                        اطلاعات حساب‌های بانکی
-                    </th>
+                    <th class="quotation-table-heading">عنوان بانک</th>
+                    <th class="quotation-table-heading">شماره شیا</th>
+                    <th class="quotation-table-heading">شماره حساب</th>
                 </tr>
 
                 <?php foreach ($quote['credit_cards'] as $card): ?>
                     <tr>
                         <td>
-                            <?= $escape($card['bank'] ?? '') ?>
+                            <?= $escape($card['bank_branch_name'] ?? '') ?>
                         </td>
                         <td>
-                            <?= $escape($card['number'] ?? '') ?>
+                            <?= $escape($card['sheba_num'] ?? '') ?>
+                        </td>
+                        <td>
+                            <?= $escape($card['bank_card_number'] ?? '') ?>
                         </td>
                     </tr>
                 <?php endforeach; ?>
