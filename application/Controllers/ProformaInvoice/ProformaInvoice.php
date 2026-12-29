@@ -1739,7 +1739,7 @@ class ProformaInvoice extends ControllerScheme
                 array_push($creditDatas, [
                     'bank_branch_name' => $bankAccountData->bank_branch_name,
                     'sheba_num' => $bankAccountData->bank_sheba_number,
-                    'bank_card_number' => $bankAccountData->bank_card_number,
+                    'bank_card_number' => $bankAccountData->bank_account_number,
                 ]);
             }
 

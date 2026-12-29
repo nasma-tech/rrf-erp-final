@@ -191,7 +191,7 @@ $quote = $quote ?? [];
 
                 <tr>
                     <th class="quotation-table-heading">عنوان بانک</th>
-                    <th class="quotation-table-heading">شماره شیا</th>
+                    <th class="quotation-table-heading">شماره شبا</th>
                     <th class="quotation-table-heading">شماره حساب</th>
                 </tr>
 
