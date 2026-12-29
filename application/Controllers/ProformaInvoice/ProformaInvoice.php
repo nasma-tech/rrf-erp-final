@@ -10,6 +10,7 @@ use App\Controllers\scheme\ControllerScheme;
 use App\Controllers\WarehouseInventory\WarehouseInventory;
 use App\Models\AddendumSaleContractsModel\AddendumSaleContractsModel;
 use App\Models\AddressAnnouncementModel\AddressAnnouncementModel;
+use App\Models\BankAccountModel\BankAccountModel;
 use App\Models\BankModel\BankModel;
 use App\Models\brandsModel\brandsModel;
 use App\Models\CargoExitCarInfoModel\CargoExitCarInfoModel;
@@ -77,7 +78,7 @@ class ProformaInvoice extends ControllerScheme
         ],
             ['vendors/css/tables/datatable/datatables.min'],
             [
-                'list' => $proformaInvoices
+                'list' => $proformaInvoices,
             ])->display('ProformaInvoice/ProformaInvoice.tpl');
     }
 
@@ -192,7 +193,7 @@ class ProformaInvoice extends ControllerScheme
             'salesTeam' => $saleTeam,
             'invoiceSettings' => $result,
             'customerCompany' => CompaniesModel::query()->find($getData->company_id),
-            'marketers' => marketersModel::query()->get()
+            'marketers' => marketersModel::query()->get(),
         ])->display('ProformaInvoice/add|edit-ProformaInvoice.tpl');
     }
 
@@ -1733,12 +1734,15 @@ class ProformaInvoice extends ControllerScheme
             $invoiceSumTaxDetails = json_decode($invoiceDetail->invoice_sum_tax_details, true);
             $invoiceTaxes = collect($invoiceSumTaxDetails)->keyBy('charges_deduction_id');
             $creditDatas = [];
-            foreach (json_decode($settings->creditCardNumber, true) as $key => $value) {
+            foreach (json_decode($settings->creditCardNumber, true) as $key) {
+                $bankAccountData = BankAccountModel::query()->find($key);
                 array_push($creditDatas, [
-                    'bank' => BankModel::query()->find($value['bank_id'])?->title ?? '',
-                    'number' => implode('-', str_split($value['Number'], 4)),
+                    'bank_branch_name' => $bankAccountData->bank_branch_name,
+                    'sheba_num' => $bankAccountData->bank_sheba_number,
+                    'bank_card_number' => $bankAccountData->bank_card_number,
                 ]);
             }
+
             $data = [
                 'title' => 'پیش فاکتور',
                 'number' => $getInvoice->invoice_number,
@@ -1939,44 +1943,84 @@ class ProformaInvoice extends ControllerScheme
 
         $cargoExitId = (int)($data['cargo_exit_id'] ?? 0);
         $carInfoId = (int)($data['cargo_exit_car_info_id'] ?? 0);
+        $addressData = (int)($data['addressData'] ?? 0);
         $type = (string)($data['type'] ?? '');
 
-        if (
-            !$cargoExitId ||
-            !$carInfoId ||
-            !in_array($type, ['1', '2'], true)
-        ) {
+        if (!in_array($type, ['1', '2'], true)) {
+            throw new \InvalidArgumentException('نوع حواله معتبر نیست.');
+        }
+
+        /*
+         * تعیین نوع درخواست
+         * حالت ۱: حواله با اطلاعات خودرو
+         * حالت ۲: حواله با شناسه تعریف آدرس
+         */
+        $manualMode = (
+            $addressData > 0 &&
+            !$cargoExitId &&
+            !$carInfoId
+        );
+
+        $normalMode = (
+            $cargoExitId > 0 &&
+            $carInfoId > 0
+        );
+
+        if (!$manualMode && !$normalMode) {
             throw new \InvalidArgumentException('اطلاعات ارسالی معتبر نیست.');
         }
 
         /*
-         * دریافت اطلاعات دقیق همین خودرو
-         * جلوگیری از ارسال شناسه پلاک متعلق به خروج بار دیگر
+         * دریافت اطلاعات خودرو و آدرس
          */
-        $carInfo = CargoExitCarInfoModel::query()
-            ->where('cargo_exit_id', $cargoExitId)
-            ->findOrFail($carInfoId);
+        if ($normalMode) {
+
+            $carInfo = CargoExitCarInfoModel::query()
+                ->where('cargo_exit_id', $cargoExitId)
+                ->findOrFail($carInfoId);
+
+            $fileProformData = CargoExitModel::query()
+                ->with([
+                    'addressAnnouncement.stateData',
+                    'addressAnnouncement.cityData',
+                    'addressAnnouncement.productPartExit.proformaInvoice.contact',
+                    'addressAnnouncement.productPartExit.proformaInvoice.invoiceDetail',
+                    'addressAnnouncement.productPartExit.productExitPartItems.productPartItem.invoiceProduct.product.measurementUnit',
+                ])
+                ->findOrFail($cargoExitId)
+                ->toArray();
+
+            $addressAnnouncement = $fileProformData['address_announcement'] ?? [];
+
+            $carInfoData = $carInfo->toArray();
+
+        } else {
+
+            /*
+             * حالت دستی:
+             * دریافت اطلاعات از روی شناسه تعریف آدرس
+             *
+             * فرض بر این است که addressData شناسه رکورد
+             * مدل AddressAnnouncementModel است.
+             */
+            $addressAnnouncement = AddressAnnouncementModel::query()
+                ->with([
+                    'stateData',
+                    'cityData',
+                    'productPartExit.proformaInvoice.contact',
+                    'productPartExit.proformaInvoice.invoiceDetail',
+                    'productPartExit.productExitPartItems.productPartItem.invoiceProduct.product.measurementUnit',
+                ])
+                ->findOrFail($addressData)
+                ->toArray();
+
+            // در حالت دستی اطلاعات خودرو نداریم.
+            $carInfoData = [];
+        }
 
         /*
-         * اطلاعات خروج بار و روابط وابسته
+         * اطلاعات آدرس و پارت
          */
-        $fileProformData = CargoExitModel::query()
-            ->with([
-                'addressAnnouncement.stateData',
-                'addressAnnouncement.cityData',
-                'addressAnnouncement.productPartExit.proformaInvoice.contact',
-                'addressAnnouncement.productPartExit.proformaInvoice.invoiceDetail',
-                'addressAnnouncement.productPartExit.productExitPartItems.productPartItem.invoiceProduct.product.measurementUnit',
-            ])
-            ->findOrFail($cargoExitId)
-            ->toArray();
-
-
-        /*
-         * اطلاعات اعلام آدرس و پارت
-         */
-        $addressAnnouncement = $fileProformData['address_announcement'] ?? [];
-
         $productPart = $addressAnnouncement['product_part_exit'] ?? [];
 
         $proformaInvoice = $productPart['proforma_invoice'] ?? [];
@@ -1984,8 +2028,6 @@ class ProformaInvoice extends ControllerScheme
         if (empty($productPart) || empty($proformaInvoice)) {
             throw new \RuntimeException('اطلاعات پارت یا فاکتور یافت نشد.');
         }
-
-
         /*
          * تابع استخراج نام از اطلاعات استان و شهر
          */
@@ -2071,26 +2113,10 @@ class ProformaInvoice extends ControllerScheme
             'city' => $cityName,
             'address' => $destinationAddress,
         ];
-
-
-        /*
-         * مشخصات راننده و پلاک
-         * فقط اطلاعات همان رکورد انتخاب‌شده
-         */
-        $DriverName = $carInfo->driver_full_name ?? '';
-
-        $DriverNumber = $carInfo->driver_phone ?? '';
-
-        $driver_national_code = $carInfo->driver_national_id ?? '';
-
-        $carInfoData = $carInfo->toArray();
-
-
-        /*
-         * محصولات همان پارت
-         */
+        $DriverName = $carInfoData['driver_full_name'] ?? '';
+        $DriverNumber = $carInfoData['driver_phone'] ?? '';
+        $driver_national_code = $carInfoData['driver_national_id'] ?? '';
         $products = [];
-
         $partItems = $productPart['product_exit_part_items'] ?? [];
 
         foreach ($partItems as $row) {
@@ -2213,7 +2239,11 @@ class ProformaInvoice extends ControllerScheme
         /*
          * خروجی مستقل برای هر پلاک
          */
-        $pdfName = 'outbound-voucher-car-' . $carInfo->id . '.pdf';
+        if ($manualMode) {
+            $pdfName = 'outbound-voucher-address-' . $addressData . '.pdf';
+        } else {
+            $pdfName = 'outbound-voucher-car-' . $carInfo->id . '.pdf';
+        }
 
         $mpdf->Output(
             $pdfName,
@@ -2240,5 +2270,12 @@ class ProformaInvoice extends ControllerScheme
         } catch (Exception $exception) {
             Response::error('خطا در اجرای عملیات');
         }
+    }
+
+    public function addExitDocument()
+    {
+        $data = $this->requestArray();
+        var_print($data);
+        die();
     }
 }
