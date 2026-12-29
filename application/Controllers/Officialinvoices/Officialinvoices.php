@@ -13,10 +13,16 @@ class Officialinvoices extends ControllerScheme
     const string pluralName = 'فاکتورهای رسمی';
     protected string $defaultModel = OfficialinvoicesModel::class;
 
+    public function test($label)
+    {
+        preg_match('/(\d+(?:\.\d+)?)L\b/i', $label, $matches);
+        return $matches[1] ?? null;
+    }
+
     public function main(): void
     {
-        $query = ProductExitPartItemsModel::query();
-        $query = dataVisibility()->apply($query,'ProductExitPartItems','user_id')->orderByDesc('id')->get();
+        $_ENV['APP_DEBUG'] = 1;
+        $query = ProductExitPartsModel::query()->get();
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
@@ -31,11 +37,12 @@ class Officialinvoices extends ControllerScheme
             'vendors/js/tables/datatable/pdfmake.min',
             'vendors/js/tables/datatable/vfs_fonts',
             'vendors/js/tables/datatable/buttons.colVis.min',
-            //'js/Officialinvoices/Officialinvoices'
+            'js/Officialinvoices/Officialinvoices'
         ],
             ['vendors/css/tables/datatable/datatables.min'],
             [
-                'exitPartItems'=>$query
+                'list'=>$query,
+//                'exitPartItems'=>$query
             ])->display('Officialinvoices/Officialinvoices.tpl');
     }
 }
