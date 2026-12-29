@@ -2,142 +2,189 @@ $(function () {
 
     const driverInfoForm = (driverInfoCounter) => {
         return `
-            <div class="card shadow border" style="margin-top: 3px">
-                <div class="card-header d-flex justify-content-between align-items-center">
-                     <h6 class="card-title">اطلاعات راننده</h6>
-                     <i class="bx bx-trash text-danger font-medium-3 cursor-pointer removeRowButton"></i>
-                </div>
-                <div class="card-content border-top">
-                    <div class="card-body">
-                        <div class="row">
-                            <div class="col-md-3 mt-2">
-                                <label>نام و نام خانوادگی راننده</label>
-                                <input class="form-control" id="" name="driverInfo[${driverInfoCounter}][driver_full_name]">
-                            </div>
-                            <div class="col-md-3 mt-2">
-                                <label>شماره تماس راننده</label>
-                                <input class="form-control" id="driver_phone_${driverInfoCounter}" name="driverInfo[${driverInfoCounter}][driver_phone]">
-                            </div>
-                            <div class="col-md-3 mt-2">
-                                <label>کدملی راننده</label>
-                                <input class="form-control driver_national_id" id="driver_national_id_${driverInfoCounter}" name="driverInfo[${driverInfoCounter}][driver_national_id]">
-                            </div>
-                            <div class="col-md-3 mt-2">
-                                <label>بارنامه</label>
-                                <input type="file" class="form-control" id="" name="driverInfo[${driverInfoCounter}][cargo_file]">
-                            </div>
-                            <div class="col-md-4 mt-2"></div>
-                            <div class="col-md-4 mt-2">
-                                <div class="ir-plate-wrapper">
-    <div class="ir-plate">
-        <div class="ir-plate-country">
-            <div class="ir-plate-flag">
-                <span class="ir-flag-green"></span>
-                <span class="ir-flag-white">
-                    <i></i>
-                </span>
-                <span class="ir-flag-red"></span>
-            </div>
-            <div class="ir-plate-country-text">
-                I.R.<br>
-                IRAN
+            <div class="card erp-driver-card">
+
+    <div class="erp-driver-header">
+        <div class="erp-driver-header-title">
+            <span class="erp-driver-icon">
+                <i class="bx bx-user"></i>
+            </span>
+            <div>
+                <h6>اطلاعات راننده</h6>
+                <small>مشخصات راننده و اطلاعات خودروی حمل</small>
             </div>
         </div>
-        <div class="ir-plate-main">
-            <div class="ir-plate-number">
-                <input
-                    type="text"
-                    class="ir-plate-input ir-plate-first"
-                    maxlength="2"
-                    inputmode="numeric"
-                    placeholder="--"
-                    autocomplete="off"
-                    name="driverInfo[${driverInfoCounter}][plate][two_left_digit_plate]"
-                    aria-label="دو رقم اول پلاک"
-                >
 
-                <!-- حرف پلاک -->
-                <select class="ir-plate-select" aria-label="حرف پلاک" name="driverInfo[${driverInfoCounter}][plate][license_plate_letter]">
-                    <option value="" selected disabled>-</option>
-                    <option value="ا">ا</option>
-                    <option value="آ">آ</option>
-                    <option value="ب">ب</option>
-                    <option value="پ">پ</option>
-                    <option value="ت">ت</option>
-                    <option value="ث">ث</option>
-                    <option value="ج">ج</option>
-                    <option value="چ">چ</option>
-                    <option value="ح">ح</option>
-                    <option value="خ">خ</option>
-                    <option value="د">د</option>
-                    <option value="ذ">ذ</option>
-                    <option value="ر">ر</option>
-                    <option value="ز">ز</option>
-                    <option value="ژ">ژ</option>
-                    <option value="س">س</option>
-                    <option value="ش">ش</option>
-                    <option value="ص">ص</option>
-                    <option value="ض">ض</option>
-                    <option value="ط">ط</option>
-                    <option value="ظ">ظ</option>
-                    <option value="ع">ع</option>
-                    <option value="غ">غ</option>
-                    <option value="ف">ف</option>
-                    <option value="ق">ق</option>
-                    <option value="ک">ک</option>
-                    <option value="گ">گ</option>
-                    <option value="ل">ل</option>
-                    <option value="م">م</option>
-                    <option value="ن">ن</option>
-                    <option value="و">و</option>
-                    <option value="ه">ه</option>
-                    <option value="ی">ی</option>
-                </select>
-
-                <!-- سه رقم آخر -->
-                <input
-                    type="text"
-                    class="ir-plate-input ir-plate-last"
-                    maxlength="3"
-                    inputmode="numeric"
-                    placeholder="---"
-                    autocomplete="off"
-                    name="driverInfo[${driverInfoCounter}][plate][three_digit_plate]"
-                    aria-label="سه رقم آخر پلاک"
-                >
-
-            </div>
-
-            <span class="ir-plate-screw ir-screw-main-left"></span>
-            <span class="ir-plate-screw ir-screw-main-right"></span>
-
-        </div>
-
-        <!-- کد شهر -->
-        <div class="ir-plate-city">
-            <div class="ir-plate-city-title">
-                ایران
-            </div>
-            <input
-                type="text"
-                class="ir-plate-city-code"
-                maxlength="2"
-                inputmode="numeric"
-                placeholder="--"
-                autocomplete="off"
-                name="driverInfo[${driverInfoCounter}][plate][two_right_digit_plate]"
-                aria-label="کد شهر"
-            >
-            <span class="ir-plate-screw ir-screw-city"></span>
-        </div>
+        <button type="button" class="erp-driver-remove removeRowButton" title="حذف اطلاعات راننده">
+            <i class="bx bx-trash"></i>
+            <span>حذف راننده</span>
+        </button>
     </div>
-</div>
+
+    <div class="card-body">
+
+        <div class="erp-driver-section-title">
+            <i class="bx bx-id-card"></i>
+            مشخصات راننده
+        </div>
+
+        <div class="row">
+
+            <div class="col-md-3 col-sm-6 mt-2">
+                <label class="erp-field-label">نام و نام خانوادگی راننده</label>
+                <input type="text"
+                       class="form-control erp-driver-input"
+                       name="driverInfo[${driverInfoCounter}][driver_full_name]"
+                       placeholder="نام راننده را وارد کنید">
+            </div>
+
+            <div class="col-md-3 col-sm-6 mt-2">
+                <label class="erp-field-label">شماره تماس راننده</label>
+                <input type="text"
+                       class="form-control erp-driver-input"
+                       id="driver_phone_${driverInfoCounter}"
+                       name="driverInfo[${driverInfoCounter}][driver_phone]"
+                       placeholder="09xxxxxxxxx">
+            </div>
+
+            <div class="col-md-3 col-sm-6 mt-2">
+                <label class="erp-field-label">کد ملی راننده</label>
+                <input type="text"
+                       class="form-control erp-driver-input driver_national_id"
+                       id="driver_national_id_${driverInfoCounter}"
+                       name="driverInfo[${driverInfoCounter}][driver_national_id]"
+                       placeholder="کد ملی ۱۰ رقمی">
+            </div>
+
+            <div class="col-md-3 col-sm-6 mt-2">
+                <label class="erp-field-label">بارنامه</label>
+                <input type="file"
+                       class="form-control erp-driver-input erp-file-input"
+                       name="driverInfo[${driverInfoCounter}][cargo_file]">
+            </div>
+
+        </div>
+
+        <div class="erp-driver-vehicle-section">
+
+            <div class="erp-driver-section-title">
+                <i class="bx bx-car"></i>
+                مشخصات پلاک خودرو
+            </div>
+
+            <div class="erp-plate-container">
+
+                <div class="ir-plate-wrapper">
+                    <div class="ir-plate">
+                        <div class="ir-plate-country">
+                            <div class="ir-plate-flag">
+                                <span class="ir-flag-green"></span>
+                                <span class="ir-flag-white">
+                                    <i></i>
+                                </span>
+                                <span class="ir-flag-red"></span>
                             </div>
-                            <div class="col-md-4 mt-2"></div>
+                            <div class="ir-plate-country-text">
+                                I.R.<br>
+                                IRAN
+                            </div>
+                        </div>
+
+                        <div class="ir-plate-main">
+                            <div class="ir-plate-number">
+                                <input
+                                    type="text"
+                                    class="ir-plate-input ir-plate-first"
+                                    maxlength="2"
+                                    inputmode="numeric"
+                                    placeholder="--"
+                                    autocomplete="off"
+                                    name="driverInfo[${driverInfoCounter}][plate][two_left_digit_plate]"
+                                    aria-label="دو رقم اول پلاک"
+                                >
+
+                                <select class="ir-plate-select" aria-label="حرف پلاک" name="driverInfo[${driverInfoCounter}][plate][license_plate_letter]">
+                                    <option value="" selected disabled>-</option>
+                                    <option value="ا">ا</option>
+                                    <option value="آ">آ</option>
+                                    <option value="ب">ب</option>
+                                    <option value="پ">پ</option>
+                                    <option value="ت">ت</option>
+                                    <option value="ث">ث</option>
+                                    <option value="ج">ج</option>
+                                    <option value="چ">چ</option>
+                                    <option value="ح">ح</option>
+                                    <option value="خ">خ</option>
+                                    <option value="د">د</option>
+                                    <option value="ذ">ذ</option>
+                                    <option value="ر">ر</option>
+                                    <option value="ز">ز</option>
+                                    <option value="ژ">ژ</option>
+                                    <option value="س">س</option>
+                                    <option value="ش">ش</option>
+                                    <option value="ص">ص</option>
+                                    <option value="ض">ض</option>
+                                    <option value="ط">ط</option>
+                                    <option value="ظ">ظ</option>
+                                    <option value="ع">ع</option>
+                                    <option value="غ">غ</option>
+                                    <option value="ف">ف</option>
+                                    <option value="ق">ق</option>
+                                    <option value="ک">ک</option>
+                                    <option value="گ">گ</option>
+                                    <option value="ل">ل</option>
+                                    <option value="م">م</option>
+                                    <option value="ن">ن</option>
+                                    <option value="و">و</option>
+                                    <option value="ه">ه</option>
+                                    <option value="ی">ی</option>
+                                </select>
+
+                                <input
+                                    type="text"
+                                    class="ir-plate-input ir-plate-last"
+                                    maxlength="3"
+                                    inputmode="numeric"
+                                    placeholder="---"
+                                    autocomplete="off"
+                                    name="driverInfo[${driverInfoCounter}][plate][three_digit_plate]"
+                                    aria-label="سه رقم آخر پلاک"
+                                >
+                            </div>
+
+                            <span class="ir-plate-screw ir-screw-main-left"></span>
+                            <span class="ir-plate-screw ir-screw-main-right"></span>
+                        </div>
+
+                        <div class="ir-plate-city">
+                            <div class="ir-plate-city-title">
+                                ایران
+                            </div>
+                            <input
+                                type="text"
+                                class="ir-plate-city-code"
+                                maxlength="2"
+                                inputmode="numeric"
+                                placeholder="--"
+                                autocomplete="off"
+                                name="driverInfo[${driverInfoCounter}][plate][two_right_digit_plate]"
+                                aria-label="کد شهر"
+                            >
+                            <span class="ir-plate-screw ir-screw-city"></span>
                         </div>
                     </div>
                 </div>
+
+                <div class="erp-plate-caption">
+                    <i class="bx bx-info-circle"></i>
+                    شماره پلاک خودرو را مطابق کارت خودرو وارد کنید.
+                </div>
+
             </div>
+        </div>
+
+    </div>
+</div>
         `
     }
 
