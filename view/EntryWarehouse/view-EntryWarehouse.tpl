@@ -7,7 +7,8 @@
             <div class="col-md-12">
                 <div class="card">
                     <div class="card-header">
-                        <h4 class="card-title"><code> {$packageData->title} - {$packageData->warehouseData->ware_house_name} </code></h4>
+                        <h4 class="card-title"><code> {$packageData->title}
+                                - {$packageData->warehouseData->ware_house_name} </code></h4>
                         <div class="heading-elements">
                             {$buttonHelper->reloadAndBackButton()}
                             {$csrf->csrfTokenInput()}
@@ -32,9 +33,9 @@
                                     <tr id="row_{$item['id']}">
                                         <td class="border">{counter}</td>
                                         <td class="border">{$item->productData->serial_number}</td>
-                                        <td class="border">{$item->productData->label}</td>
+                                        <td class="border">{$saleProcessHelper->productSerialNumberBadge($item->id,App\Models\EntryWarehouseModel\EntryWarehouseModel::class)}</td>
                                         <td class="border">{$numberNormalizer->floatNumberFormat($item['amount'])}</td>
-                                        <td class="border">{$item->productData->measurementUnit->label}</td>
+                                        <td class="border">{$saleProcessHelper->productUnitBadge($item->id,App\Models\EntryWarehouseModel\EntryWarehouseModel::class)}</td>
                                         <td class="border">
                                             <button class="btn btn-icon rounded-circle editRow btn-light-warning"
                                                     data-amount="{$item['amount']}"
