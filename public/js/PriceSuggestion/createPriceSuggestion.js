@@ -731,68 +731,77 @@ $(function () {
     |--------------------------------------------------------------------------
     */
 
-    $("#brand_id").change(function () {
-        let brandId = $(this).val();
+    $("#brand_id")
+        .off('change.proformaSettings')
+        .on('change.proformaSettings', function (event, settings = {}) {
 
-        $("#mainProduct, #mainChargesDeductions").empty();
-        $("#mainChargesDeductionsSumTr").empty();
+            const brandId = $(this).val();
 
-        mainProductCount = 1;
+            if (!brandId) {
+                return;
+            }
 
-        resetProductsCache();
-        sumAllRow();
+            if (!settings.preserveProducts) {
+                $("#mainProduct").empty();
 
-        $.ajax({
-            url: '/ProformaInvoiceSettings/getProformaInvoiceSettings',
-            data: {
-                brandId
-            },
-            dataType: 'json',
-            success: result => {
+                mainProductCount = 1;
 
-                $.each(result.chargesDeduction, function (key, item) {
-                    $("#mainChargesDeductions").append(`
+                resetProductsCache();
+                countProductRow();
+            }
+
+            $("#mainChargesDeductions").empty();
+            $("#mainChargesDeductionsSumTr").empty();
+
+            $.ajax({
+                url: '/ProformaInvoiceSettings/getProformaInvoiceSettings',
+                method: 'GET',
+                data: { brandId },
+                dataType: 'json',
+
+                success: result => {
+                    $.each(result.chargesDeduction || [], function (key, item) {
+                        $("#mainChargesDeductions").append(`
                         <tr>
                             <td class="border">${item.title}</td>
-
                             <td class="border">
                                 ${makeSwitchBox({
-                        id: item.id,
-                        coefficient: item.coefficient,
-                        netSumMerge: item.netSumMerge,
-                        identifier: item.identifier
-                    })}
+                            id: item.id,
+                            coefficient: item.coefficient,
+                            netSumMerge: item.netSumMerge,
+                            identifier: item.identifier
+                        })}
                             </td>
                         </tr>
                     `);
 
-                    $("#mainChargesDeductionsSumTr").append(`
+                        $("#mainChargesDeductionsSumTr").append(`
                         <tr>
                             <td>${item.title}</td>
-
                             <td class="text-right">
                                 <span id="${item.identifier}_tr" dir="rtl">0</span>
                                 <span> ریال</span>
                             </td>
                         </tr>
                     `);
-                });
+                    });
 
-                $('#payment_terms').joditEditor({
-                    value: result.settings.payment_terms
-                });
-                $('#description').joditEditor({
-                    value: result.settings.payment_terms
-                });
+                    $('#payment_terms').joditEditor({
+                        value: result.settings?.payment_terms || ''
+                    });
 
-                $('#priceSuggestionConditions').joditEditor({
-                    value: result.settings.bottom_invoice_text
-                });
+                    $('#description').joditEditor({
+                        value: result.settings?.payment_terms || ''
+                    });
 
-                sumAllRow();
-            }
+                    $('#priceSuggestionConditions').joditEditor({
+                        value: result.settings?.bottom_invoice_text || ''
+                    });
+
+                    sumAllRow();
+                }
+            });
         });
-    });
 
 
     /*
@@ -1273,50 +1282,44 @@ $(function () {
         });
     };
 
-
     /*
     |--------------------------------------------------------------------------
     | Brand change
     |--------------------------------------------------------------------------
     */
-
     $("#brand_id").off('change.priceSuggestionBrand');
 
-    $("#brand_id").on('change.priceSuggestionBrand', function (event, settings) {
+    $("#brand_id")
+        .off('change.priceSuggestionBrand')
+        .on('change.priceSuggestionBrand', function (event, settings = {}) {
 
-        const brandId = $(this).val();
+            const brandId = $(this).val();
 
-        settings = settings || {};
-
-        if (!brandId) {
-            return;
-        }
-
-        // در انتخاب عادی برند، محصولات قبلی پاک می‌شوند.
-        if (!settings.preserveProducts) {
-            $("#mainProduct").empty();
-
-            mainProductCount = 1;
-
-            resetProductsCache();
-
-            countProductRow();
-        } else {
-            // در حالت ویرایش، ردیف‌های قبلی حفظ می‌شوند.
-            resetProductsCache();
-
-            if ($("#mainProduct tr").length) {
-                initializeExistingRows();
+            if (!brandId) {
+                return;
             }
-        }
 
-        loadChargesDeductions(
-            brandId,
-            settings.preserveSelection === true
-        );
+            const preserveProducts = settings.preserveProducts === true;
+            const preserveSelection = settings.preserveSelection === true;
 
-        sumAllRow();
-    });
+            if (!preserveProducts) {
+                $("#mainProduct").empty();
+                mainProductCount = 1;
+
+                resetProductsCache();
+                countProductRow();
+            } else {
+                resetProductsCache();
+
+                if ($("#mainProduct tr").length) {
+                    initializeExistingRows();
+                }
+            }
+
+            loadChargesDeductions(brandId, preserveSelection);
+
+            sumAllRow();
+        });
 
     /*
     |--------------------------------------------------------------------------
@@ -1326,8 +1329,9 @@ $(function () {
 
     let teamBrandsRequest = null;
 
-    const resetBrandSelect = (message = 'ابتدا تیم فروش را انتخاب کنید') => {
-
+    const resetBrandSelect = (
+        message = 'ابتدا تیم فروش را انتخاب کنید'
+    ) => {
         const $brand = $("#brand_id");
 
         $brand
@@ -1345,13 +1349,30 @@ $(function () {
             .trigger('change.select2');
     };
 
-    const loadTeamBrands = (teamId, selectedBrandId = null, isInitial = false) => {
-
+    const loadTeamBrands = (
+        teamId,
+        selectedBrandId = null,
+        isInitial = false
+    ) => {
         if (teamBrandsRequest) {
             teamBrandsRequest.abort();
+            teamBrandsRequest = null;
         }
 
         const $brand = $("#brand_id");
+
+        const hasExistingProducts = $("#mainProduct tr").length > 0;
+
+        const preserveProducts = (
+            isInitial &&
+            Boolean(selectedBrandId) &&
+            hasExistingProducts
+        );
+
+        const preserveSelection = (
+            isInitial &&
+            Boolean(selectedBrandId)
+        );
 
         resetBrandSelect('در حال دریافت برندهای تیم...');
 
@@ -1359,14 +1380,14 @@ $(function () {
             return;
         }
 
-        teamBrandsRequest = $.ajax({
+        let request;
+
+        request = $.ajax({
             url: `/salesTeam/getSalesTeamPermissionBradsByteam/${teamId}`,
             method: 'GET',
             dataType: 'json',
 
             success: result => {
-
-                // استخراج برندهای تیم انتخاب‌شده
                 let brands = [];
 
                 if (Array.isArray(result)) {
@@ -1381,7 +1402,6 @@ $(function () {
                     brands = result.data;
                 }
 
-                // حذف برندهای تکراری
                 const uniqueBrands = [
                     ...new Map(
                         brands
@@ -1421,7 +1441,6 @@ $(function () {
 
                 $brand.prop('disabled', false);
 
-                // در حالت ویرایش برند قبلی حفظ می‌شود.
                 if (
                     selectedBrandId &&
                     seenBrands.has(String(selectedBrandId))
@@ -1429,25 +1448,38 @@ $(function () {
                     $brand
                         .val(String(selectedBrandId))
                         .trigger('change', [{
-                            preserveProducts: isInitial,
-                            preserveSelection: isInitial
+                            preserveProducts,
+                            preserveSelection
                         }]);
                 } else {
                     $brand
                         .val('')
                         .trigger('change.select2');
+
+                    if (selectedBrandId) {
+                        console.warn(
+                            'برند ذخیره‌شده در لیست برندهای تیم وجود ندارد:',
+                            selectedBrandId
+                        );
+                    }
                 }
             },
 
             error: (xhr, status) => {
-
                 if (status !== 'abort') {
                     resetBrandSelect('خطا در دریافت برندها');
-
                     customAlert('error', 'دریافت برندهای تیم با خطا مواجه شد');
+                }
+            },
+
+            complete: () => {
+                if (teamBrandsRequest === request) {
+                    teamBrandsRequest = null;
                 }
             }
         });
+
+        teamBrandsRequest = request;
     };
 
     /*
@@ -1456,35 +1488,38 @@ $(function () {
     |--------------------------------------------------------------------------
     */
 
-    $("#sale_team_id").on('change', function () {
+    $("#sale_team_id")
+        .off('change.teamBrands')
+        .on('change.teamBrands', function () {
 
-        const teamId = $(this).val();
+            const teamId = $(this).val();
 
-        // پاک کردن اطلاعات مربوط به تیم و برند قبلی
-        $("#mainProduct").empty();
+            $("#mainProduct").empty();
 
-        $("#ChargesDeductionsList").empty();
-        $("#mainChargesDeductionsSumTr").empty();
+            $("#mainChargesDeductions").empty();
+            $("#ChargesDeductionsList").empty();
+            $("#mainChargesDeductionsSumTr").empty();
 
-        mainProductCount = 1;
+            mainProductCount = 1;
 
-        resetProductsCache();
+            resetProductsCache();
 
-        if (chargesDeductionsRequest) {
-            chargesDeductionsRequest.abort();
-        }
+            if (chargesDeductionsRequest) {
+                chargesDeductionsRequest.abort();
+                chargesDeductionsRequest = null;
+            }
 
-        countProductRow();
-        sumAllRow();
+            countProductRow();
+            sumAllRow();
 
-        resetBrandSelect();
+            resetBrandSelect();
 
-        if (!teamId) {
-            return;
-        }
+            if (!teamId) {
+                return;
+            }
 
-        loadTeamBrands(teamId);
-    });
+            loadTeamBrands(teamId);
+        });
 
     /*
     |--------------------------------------------------------------------------
@@ -1495,19 +1530,20 @@ $(function () {
 // در صفحه ویرایش، تیم و برند قبلی حفظ می‌شوند.
     const initialTeamId = $("#sale_team_id").val();
 
-    const initialBrandId = $("#brand_id").attr('data-selected-brand');
+    const initialBrandId =
+        $("#brand_id").attr('data-selected-brand') || null;
 
     if (initialTeamId) {
-
         loadTeamBrands(
             initialTeamId,
-            initialBrandId || null,
+            initialBrandId,
             true
         );
-
     } else {
-
         resetBrandSelect();
     }
+
+    countProductRow();
+    sumAllRow();
 
 });
