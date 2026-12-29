@@ -91,7 +91,7 @@
                     </div>
 
                     <div class="card-body p-0">
-                        <div class="tab-content">
+                        <div class="tab-content" style="height: 400px;overflow-y: auto">
                             {foreach $tabData as $tabItem}
                                 {if $tabItem['condition']}
                                 <div class="tab-pane fade {(($tabItem['isActive']) ? 'show active' : '')}"
