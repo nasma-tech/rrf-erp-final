@@ -105,7 +105,9 @@
 
         // Tooltip Initialization
         $('[data-toggle="tooltip"]').tooltip({
-            container: "body"
+            container: "body",
+            trigger: 'hover',
+            boundary: 'window'
         });
 
         // Tooltip For Horizontal Layout - Bookmark Icons
@@ -560,7 +562,7 @@
                 }
             });
         }
-        
+
         if (window.innerWidth < 992) {
             $('.main-menu').removeClass('expanded open');
         } else {

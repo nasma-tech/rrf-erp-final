@@ -8,6 +8,8 @@ use App\Models\EntryWarehouseModel\EntryWarehouseModel;
 use App\Models\EntryWarehousePackageModel\EntryWarehousePackageModel;
 use App\Models\ProductModel\ProductModel;
 use App\Models\WarehousesModel\WarehousesModel;
+use Packages\DataVisibility\DataVisibility;
+use Packages\Helpers\SaleProcessHelper;
 
 class EntryWarehouse extends ControllerScheme
 {
@@ -17,9 +19,10 @@ class EntryWarehouse extends ControllerScheme
 
     public function main()
     {
-        $warehouse = new Warehouses();
-        $warehouses = array_values($warehouse->getUserWarehouses(userObject()->userId));
-        $getData = EntryWarehousePackageModel::query()->orderBy('id')->whereIn('warehouse_id',$warehouses)->get();
+//        $getData = EntryWarehousePackageModel::query()->orderBy('id')->get();
+        $getData = EntryWarehousePackageModel::query();
+
+        $getData = \dataVisibility()->apply($getData, 'entryWarehouse', 'user_id')->orderBy('id')->get();
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
@@ -228,7 +231,8 @@ class EntryWarehouse extends ControllerScheme
             'js/EntryWarehouse/view-EntryWarehouse',
         ], [],
             [
-                'packageData' => EntryWarehousePackageModel::query()->where('id', $id)->first()
+                'packageData' => EntryWarehousePackageModel::query()->where('id', $id)->first(),
+                'saleProcessHelper' => new SaleProcessHelper()
             ]
         )->display('EntryWarehouse/view-EntryWarehouse.tpl');
     }

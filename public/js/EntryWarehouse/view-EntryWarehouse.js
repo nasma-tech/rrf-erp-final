@@ -17,7 +17,7 @@ $(function () {
                            
                             <div class="col-md-12 mt-1">
                                 <label for="description">توضیحات</label>
-                                <textarea class="form-control" name="description" id="description" rows="5"></textarea>
+                                <textarea style="resize: none" class="form-control" name="description" id="description" rows="5"></textarea>
                             </div>
                         </div>
                     </form>

@@ -6,6 +6,7 @@
                 <tr>
                     <th class="border">#</th>
                     <th class="border">نام محصول</th>
+                    <th class="border">کد محصول</th>
                     <th class="border">مقدار</th>
                     <th class="border">واحد</th>
                     <th class="border">قیمت واحد</th>
@@ -20,9 +21,10 @@
                     {$productChild = $item->productChild}
                     <tr>
                         <td class="border">{$item.id}</td>
-                        <td class="border">{$saleProcessHelper->productSerialNumberBadge($item)}</td>
+                        <td class="border">{$saleProcessHelper->productLabelBadge($item.id)}</td>
+                        <td class="border">{$saleProcessHelper->productSerialNumberBadge($item.id)}</td>
                         <td class="border">{$numberNormalizer->floatNumberFormat($item.amount)}</td>
-                        <td class="border">{$saleProcessHelper->productUnitBadge($item)}</td>
+                        <td class="border">{$saleProcessHelper->productUnitBadge($item.id)}</td>
                         <td class="border">{$numberNormalizer->floatNumberFormat($item.unit_price_edit)}</td>
                         <td class="border">{$numberNormalizer->floatNumberFormat($item.discount_unit_amount_cash)}</td>
                         <td class="border">{$numberNormalizer->floatNumberFormat($item.discount_amount)}</td>
@@ -31,7 +33,7 @@
                     </tr>
                     {foreachelse}
                     <tr>
-                        <td class="border" colspan="9">محصولی یافت نشد !!!</td>
+                        <td class="border" colspan="10">محصولی یافت نشد !!!</td>
                     </tr>
                 {/foreach}
                 </tbody>

@@ -3,6 +3,7 @@
 namespace App\Models\EntryWarehouseModel;
 
 use App\Models\EntryWarehousePackageModel\EntryWarehousePackageModel;
+use App\Models\MeasurementUnitModel\MeasurementUnitModel;
 use App\Models\ProductChildModel\ProductChildModel;
 use App\Models\ProductModel\ProductModel;
 use Illuminate\Database\Eloquent\Model;
@@ -47,5 +48,14 @@ class EntryWarehouseModel extends Model
             'product_child_id',
             'id'
         );
+    }
+
+    public function unit(): ?MeasurementUnitModel
+    {
+        if ($this->product_child_id) {
+            return $this->productChild?->measurementUnit;
+        }
+
+        return $this->productData?->measurementUnit;
     }
 }

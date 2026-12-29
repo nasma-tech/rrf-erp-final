@@ -121,7 +121,7 @@ class CargoExit extends ControllerScheme
         view->ui([
             'js/CargoExit/edit-CargoExit'
         ], [
-            'css/ProformaInvoice/process/stepSix'
+            'css/CargoExit/edit-CargoExit'
         ], [
             //var
         ])->display('CargoExit/edit-CargoExit.tpl');

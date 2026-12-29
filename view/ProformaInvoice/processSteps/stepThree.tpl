@@ -26,12 +26,12 @@
             </div>
             <div class="table-responsive">
                 <table class="table table-striped table-hover text-center">
-
                     <thead class="thead-dark">
                     <tr>
                         <th class="border">#</th>
                         <th class="border">نام محصول</th>
-                        <th class="border">بسته‌بندی</th>
+                        <th class="border">کد محصول</th>
+                        <th class="border">واحد</th>
                         <th class="border">مقدار قرارداد</th>
                         <th class="border">مقدار تخصیص داده شده</th>
                         <th class="border">مانده قرارداد</th>
@@ -66,14 +66,9 @@
                                     <label for="allocationSelectInvoiceProduct_{$item.id}"></label>
                                 </div>
                             </td>
-                            <td class="border">{$saleProcessHelper->productSerialNumberBadge($item)}</td>
-                            <td class="border">
-                                {if $productChildId}
-                                    <span class="badge badge-light-success">{$unitName|escape}</span>
-                                {else}
-                                    <span class="badge badge-light-primary">{$unitName|escape}</span>
-                                {/if}
-                            </td>
+                            <td class="border">{$saleProcessHelper->productLabelBadge($item.id)}</td>
+                            <td class="border">{$saleProcessHelper->productSerialNumberBadge($item.id)}</td>
+                            <td class="border">{$saleProcessHelper->productUnitBadge($item.id)}</td>
                             <td class="border">
                                 <input class="form-control text-center" type="text" readonly
                                        value="{$numberNormalizer->floatNumberFormat($contractAmount)}">
@@ -215,7 +210,8 @@
                                         <tr>
                                             <th class="border">#</th>
                                             <th class="border">نام محصول</th>
-                                            <th class="border">بسته‌بندی</th>
+                                            <th class="border">کد محصول</th>
+                                            <th class="border">واحد</th>
                                             <th class="border">ضریب بسته‌بندی</th>
                                             <th class="border">مقدار تخصیص</th>
                                         </tr>
@@ -226,15 +222,9 @@
                                             {$invoiceProduct = $productPartItem.invoiceProduct}
                                             <tr>
                                                 <td class="border">{$key+1}</td>
-                                                <td class="border">-</td>
-                                                <td class="border">{$saleProcessHelper->productSerialNumberBadge($invoiceProduct)}</td>
-                                                <td class="border">
-                                                    {if $invoiceProduct.product_child_id}
-                                                        <span class="badge badge-light-success">{$invoiceProduct.productChild.label|default:'بسته‌بندی نامشخص'|escape}</span>
-                                                    {else}
-                                                        <span class="badge badge-light-primary">{$invoiceProduct.product.measurementUnit.label|escape}</span>
-                                                    {/if}
-                                                </td>
+                                                <td class="border">{$saleProcessHelper->productLabelBadge($invoiceProduct.id)}</td>
+                                                <td class="border">{$saleProcessHelper->productSerialNumberBadge($invoiceProduct.id)}</td>
+                                                <td class="border">{$saleProcessHelper->productUnitBadge($invoiceProduct.id)}</td>
                                                 <td class="border" dir="ltr">
                                                     {if $invoiceProduct.product_child_id}
                                                         {if $invoiceProduct.productChild}
