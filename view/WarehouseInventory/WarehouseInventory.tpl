@@ -201,9 +201,9 @@
                                         <th rowspan="2" class="border">#</th>
                                         <th rowspan="2" class="border">انبار</th>
                                         <th rowspan="2" class="border">کد محصول</th>
-                                        <th rowspan="2" class="border">محصول</th>
-                                        <th rowspan="2" class="border">بسته‌بندی</th>
-                                        <th rowspan="2" class="border">ضریب</th>
+                                        <th rowspan="2" class="border">عنوان محصول</th>
+                                        <th rowspan="2" class="border">واحد</th>
+{*                                        <th rowspan="2" class="border">ضریب</th>*}
                                         <th colspan="3" class="text-success border">گردش ورود</th>
                                         <th colspan="3" class="text-danger border">گردش خروج</th>
                                         <th rowspan="2" class="border">موجودی فیزیکی</th>
@@ -234,27 +234,37 @@
                                                 {$item.warehouse_name|escape}
                                             </td>
                                             <td>
-                                                <span class="badge badge-light-info">{$item.serial_number|escape}</span>
+                                                {if $item.product_child_id}
+                                                    <span class="badge badge-light-success">{$item.serial_number|escape}</span>
+                                                {else}
+                                                    <span class="badge badge-light-primary">{$item.serial_number|escape}</span>
+                                                {/if}
                                             </td>
                                             <td>
-                                                <span class="badge badge-light-primary">
-                                                    {$item.product_label|escape}
-                                                </span>
+                                                {if $item.product_child_id}
+                                                    <span class="badge badge-light-success">
+                                                        {$item.product_label|escape}
+                                                    </span>
+                                                {else}
+                                                    <span class="badge badge-light-primary">
+                                                        {$item.product_label|escape}
+                                                    </span>
+                                                {/if}
                                             </td>
                                             <td class="text-center">
                                                 {if $item.product_child_id}
                                                     <span class="badge badge-light-success">
-                                                        {$item.packaging_label|escape}
+                                                        {$item.packaging_label|escape} {$item.convert_ratio} عددی
                                                     </span>
                                                 {else}
                                                     <span class="badge badge-light-primary">
-                                                        {$item.packaging_label|escape} (واحد اصلی)
+                                                        {$item.packaging_label|escape}
                                                     </span>
                                                 {/if}
                                             </td>
-                                            <td class="text-center" data-order="{$item.convert_ratio}">
-                                                {$numberNormalizer->floatNumberFormat($item.convert_ratio)}
-                                            </td>
+{*                                            <td class="text-center" data-order="{$item.convert_ratio}">*}
+{*                                                {$numberNormalizer->floatNumberFormat($item.convert_ratio)}*}
+{*                                            </td>*}
                                             <td class="text-center"
                                                 data-order="{$item.real_entry}">
                                                 {$numberNormalizer->floatNumberFormat($item.real_entry)}
