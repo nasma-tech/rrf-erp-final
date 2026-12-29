@@ -84,7 +84,7 @@
                             </div>
                             <div class="cc-convert-text">
                                 <h6>به قرارداد تبدیل شده است</h6>
-                                <p>در تاریخ <code>{$getData.actionCreatedDate}</code> توسط <code>{$getData.contract.expert.full_name}</code> به قرارداد تبدیل شده است</p>
+                                <p>در تاریخ <code>{$getData.contract.actionCreatedDate}</code> توسط <code>{$getData.contract.expert.full_name}</code> به قرارداد تبدیل شده است</p>
                             </div>
                         </div>
                     </div>
