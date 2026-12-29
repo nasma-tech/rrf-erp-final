@@ -46,7 +46,7 @@ class ProformaInvoice extends ControllerScheme
     const string singleName = 'پیشفاکتور';
     const string pluralName = 'پیشفاکتورها';
     protected string $defaultModel = ProformaInvoiceModel::class;
-    public array $whiteListRole = [0,2,9];
+    public array $whiteListRole = [0, 2, 9];
 
     public function main(): void
     {
@@ -59,7 +59,6 @@ class ProformaInvoice extends ControllerScheme
         $proformaInvoices = $query
             ->orderByDesc('id')
             ->withCount('paymentAllocation')
-//            ->where('id',19)
             ->get();
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
@@ -104,7 +103,12 @@ class ProformaInvoice extends ControllerScheme
 
         $saleTeam = new salesTeam();
         $userSalesTeam = array_keys($saleTeam->getUserSaleTeams(userObject()->userId));
-        $saleTeam = SalesTeamModel::query()->whereIn('id', $userSalesTeam)->get();
+        $saleTeam = SalesTeamModel::query();
+        if (userObject()->roleId != 0) {
+            $saleTeam = $saleTeam->whereIn('id', $userSalesTeam)->get();
+        } else {
+            $saleTeam = $saleTeam->get();
+        }
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
@@ -140,7 +144,12 @@ class ProformaInvoice extends ControllerScheme
     {
         $saleTeam = new salesTeam();
         $userSalesTeam = array_keys($saleTeam->getUserSaleTeams(userObject()->userId));
-        $saleTeam = SalesTeamModel::query()->whereIn('id', $userSalesTeam)->get();
+        $saleTeam = SalesTeamModel::query();
+        if (userObject()->roleId != 0) {
+            $saleTeam = $saleTeam->whereIn('id', $userSalesTeam)->get();
+        } else {
+            $saleTeam = $saleTeam->get();
+        }
         $getData = ProformaInvoiceModel::query()->find($id);
         $getPriceSuggestionData = PriceSuggestionModel::query()->find($getData->price_suggestion_id);
         $invoiceSetting = ProformaInvoiceSettingsModel::query()->where('brand_id', $getData->brand_id)->first();
@@ -1022,7 +1031,7 @@ class ProformaInvoice extends ControllerScheme
                             'errorMessage' => "در انتظار تبدیل به قرارداد"
                         ],
                         [
-                            'condition' => (in_array(userObject()->roleId,$this->whiteListRole)),
+                            'condition' => (in_array(userObject()->roleId, $this->whiteListRole)),
                             'errorLabel' => 'warning',
                             'errorMessage' => "عدم دسترسی و نمایش"
                         ]
