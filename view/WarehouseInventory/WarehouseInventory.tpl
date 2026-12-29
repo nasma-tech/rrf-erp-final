@@ -234,13 +234,14 @@
                                                 {$item.warehouse_name|escape}
                                             </td>
                                             <td>
-                                                {$item.serial_number|escape}
+                                                <span class="badge badge-light-info">{$item.serial_number|escape}</span>
                                             </td>
                                             <td>
-                                                {$item.product_label|escape}
+                                                <span class="badge badge-light-primary">
+                                                    {$item.product_label|escape}
+                                                </span>
                                             </td>
                                             <td class="text-center">
-
                                                 {if $item.product_child_id}
                                                     <span class="badge badge-light-success">
                                                         {$item.packaging_label|escape}
@@ -250,7 +251,6 @@
                                                         {$item.packaging_label|escape} (واحد اصلی)
                                                     </span>
                                                 {/if}
-
                                             </td>
                                             <td class="text-center" data-order="{$item.convert_ratio}">
                                                 {$numberNormalizer->floatNumberFormat($item.convert_ratio)}

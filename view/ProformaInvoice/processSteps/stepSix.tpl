@@ -16,15 +16,19 @@
                                 <table class="table table-hover table-striped text-center">
                                     <thead class="thead-dark">
                                     <tr>
-                                        <th class="border">محصول</th>
+                                        <th class="border">نام محصول</th>
+                                        <th class="border">کد محصول</th>
                                         <th class="border">مقدار</th>
+                                        <th class="border">واحد</th>
                                     </tr>
                                     </thead>
                                     <tbody>
                                     {foreach $item.productExitPartItems as $product}
                                         <tr>
-                                            <td class="border">{$product.productPartItem.invoiceProduct.product.label|default:''} - {$product.productPartItem.invoiceProduct.product.serial_number|default:''}</td>
+                                            <td class="border">{$saleProcessHelper->productLabelBadge($product.productPartItem.invoiceProduct.id)}</td>
+                                            <td class="border">{$saleProcessHelper->productSerialNumberBadge($product.productPartItem.invoiceProduct.id)}</td>
                                             <td class="border">{$product.exit_amount}</td>
+                                            <td class="border">{$saleProcessHelper->productUnitBadge($product.productPartItem.invoiceProduct.id)}</td>
                                         </tr>
                                     {/foreach}
                                     </tbody>

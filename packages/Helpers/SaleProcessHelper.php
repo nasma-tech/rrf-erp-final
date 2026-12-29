@@ -3,14 +3,18 @@
 namespace Packages\Helpers;
 
 use App\Models\ProformaInvoiceProductsModel\ProformaInvoiceProductsModel;
+use Illuminate\Database\Eloquent\Model;
 
 class SaleProcessHelper
 {
-    public function productUnitBadge(ProformaInvoiceProductsModel|int|null $invoiceProduct): string
+    public function productUnitBadge(
+        int     $invoiceProduct,
+        ?string $model = null
+    ): string
     {
-        if (is_int($invoiceProduct)) {
-            $invoiceProduct = ProformaInvoiceProductsModel::query()->find($invoiceProduct);
-        }
+        $model = ($model ?? ProformaInvoiceProductsModel::class)::query();
+
+        $invoiceProduct = $model->find($invoiceProduct);
 
         if (!$invoiceProduct) {
             return '';
@@ -18,51 +22,76 @@ class SaleProcessHelper
 
         $getChild = $invoiceProduct->productChild;
 
-        if ($getChild) {
-            return '
-            <span class="badge badge-light-success">'
-                . htmlspecialchars($getChild->label, ENT_QUOTES, 'UTF-8') .
-                '</span>
-        ';
-        }
-
         $unit = $invoiceProduct->unit();
+
+        if ($getChild) {
+            return '<span class="badge badge-light-success">'
+                . htmlspecialchars("{$getChild->measurementUnit->label} {$getChild->convert_ratio} عددی", ENT_QUOTES, 'UTF-8')
+                . '</span>';
+        }
 
         if (!$unit) {
             return '';
         }
 
-        return '
-        <span class="badge badge-light-primary">'
-            . htmlspecialchars($unit->label, ENT_QUOTES, 'UTF-8') .
-            '</span>
-    ';
+        return '<span class="badge badge-light-primary">'
+            . htmlspecialchars($unit->label, ENT_QUOTES, 'UTF-8')
+            . '</span>';
     }
 
-    public function productSerialNumberBadge(ProformaInvoiceProductsModel|int $invoiceProduct, bool $showLabel = true): string
+    public function productSerialNumberBadge(
+        int     $invoiceProduct,
+        ?string $model = null
+    ): string
     {
-        if (is_int($invoiceProduct)) {
-            $invoiceProduct = ProformaInvoiceProductsModel::query()->find($invoiceProduct);
-        }
+        $model = ($model ?? ProformaInvoiceProductsModel::class)::query();
+
+        $invoiceProduct = $model->find($invoiceProduct);
+
         if ($invoiceProduct) {
             $getProduct = $invoiceProduct->product;
             $getChild = $invoiceProduct->productChild;
-            $labelText = "";
-            if ($showLabel) {
-                $labelText = " - $getProduct->label";
-            }
+
             if ($getChild) {
                 $output = '
-                    <span class="badge badge badge-light-success" data-toggle="tooltip" data-original-title="' . $getChild->label . '">' . $getChild->serial_number . $labelText . ' <small style="vertical-align: top">?</small></span>
+                    <span class="badge badge badge-light-success">' . $getChild->serial_number . '</span>
                 ';
             } else {
                 $output = '
-                    <span class="badge badge-light-primary">' . $getProduct->serial_number . $labelText . '</span>
+                    <span class="badge badge-light-primary">' . $getProduct->serial_number . '</span>
                 ';
             }
         }
 
         return $output ?? '';
     }
+
+    public function productLabelBadge(
+        int     $invoiceProduct,
+        ?string $model = null
+    ): string
+    {
+        $model = ($model ?? ProformaInvoiceProductsModel::class)::query();
+
+        $invoiceProduct = $model->find($invoiceProduct);
+
+        if ($invoiceProduct) {
+            $getProduct = $invoiceProduct->product;
+            $getChild = $invoiceProduct->productChild;
+
+            if ($getChild) {
+                $output = '
+                    <span class="badge badge badge-light-success">' . $getChild->label . '</span>
+                ';
+            } else {
+                $output = '
+                    <span class="badge badge-light-primary">' . $getProduct->label . '</span>
+                ';
+            }
+        }
+
+        return $output ?? '';
+    }
+
 
 }
