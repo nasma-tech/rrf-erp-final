@@ -614,14 +614,20 @@ class WarehouseInventory extends ControllerScheme
                         continue;
                     }
 
+                    $productChild = $item['product_child_id']
+                        ? ProductChildModel::withTrashed()
+                            ->with('measurementUnit:id,label')
+                            ->find($item['product_child_id'])
+                        : null;
+
                     $output[] = [
                         'warehouse_id' => $warehouse->id,
                         'warehouse_name' => $warehouse->ware_house_name,
                         'product_id' => $product->id,
-                        'product_label' => $product->label,
-                        'serial_number' => $product->serial_number,
+                        'product_label' => $this->getProductTitle($product, $productChild),
+                        'serial_number' => $this->getProductCode($product, $productChild),
                         'product_child_id' => $item['product_child_id'],
-                        'packaging_label' => $item['label'],
+                        'packaging_label' => $this->getProductUnit($product, $productChild),
                         'convert_ratio' => $item['convert_ratio'],
                         'real_entry' => $item['real_entry'],
                         'conversion_entry' => $item['conversion_entry'],
@@ -725,7 +731,6 @@ class WarehouseInventory extends ControllerScheme
     }
 
     //************** ajax endpoints **************//
-
 
     private function getProductUnit(
         ProductModel       $product,
