@@ -233,7 +233,7 @@ class CustomerContactInformation extends ControllerScheme
             'last_name' => $data['last_name'],
             'contact_group_id' => $data['contact_group_id'],
             'contact_acquisition_source_id' => $data['contact_acquisition_source_id'],
-            'contact_code' => $this->generateCustomerCode()
+            'contact_code' => $this->generateCustomerCode(),
         ];
         if ($data['contact_type'] == 1) {
             $this->checkRequired([
@@ -262,6 +262,7 @@ class CustomerContactInformation extends ControllerScheme
                 'registration_number' => $data['registration_number'],
                 'address' => $data['address'],
                 'postal_code' => $data['postal_code'],
+                'user_id' => userObject()->userId
             ];
             $mergeData = array_merge($subscriberData, $dataForm);
             $addContact = CustomerContactInformationModel::query()->create($mergeData);
@@ -501,7 +502,7 @@ class CustomerContactInformation extends ControllerScheme
     {
 //        $get = CustomerContactInformationModel::dataVisibility()->query()->get();
         $get = CustomerContactInformationModel::query();
-        $get = dataVisibility()->apply($get,'Contacts','user_id')->get();
+        $get = dataVisibility()->apply($get, 'Contacts', 'user_id')->get();
         $result = [];
         foreach ($get as $item) {
             $result[] = [
