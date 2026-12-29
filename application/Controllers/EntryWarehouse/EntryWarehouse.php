@@ -8,6 +8,7 @@ use App\Models\EntryWarehouseModel\EntryWarehouseModel;
 use App\Models\EntryWarehousePackageModel\EntryWarehousePackageModel;
 use App\Models\ProductModel\ProductModel;
 use App\Models\WarehousesModel\WarehousesModel;
+use Packages\DataVisibility\DataVisibility;
 
 class EntryWarehouse extends ControllerScheme
 {
@@ -17,7 +18,10 @@ class EntryWarehouse extends ControllerScheme
 
     public function main()
     {
-        $getData = EntryWarehousePackageModel::query()->orderBy('id')->get();
+//        $getData = EntryWarehousePackageModel::query()->orderBy('id')->get();
+        $getData = EntryWarehousePackageModel::query();
+
+        $getData = \dataVisibility()->apply($getData, 'entryWarehouse', 'user_id')->orderBy('id')->get();
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
