@@ -267,7 +267,7 @@
 
                                     <tbody>
                                     {foreach $exitedList as $key=>$item}
-                                        {if in_array($item.addressAnnouncement.productPartExit.proformaInvoice.sale_team_id,$visibleDataWareHouse) || $.smarty.session.roleId == 0}
+                                        {if in_array($item.addressAnnouncement.productPartExit.proformaInvoice.sale_team_id,$visibleDataWareHouse) || $smarty.session.roleId == 0}
                                             <tr>
 
                                                 <td>
