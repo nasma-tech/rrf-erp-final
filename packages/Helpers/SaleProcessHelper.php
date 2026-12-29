@@ -9,7 +9,8 @@ class SaleProcessHelper
 {
     public function productUnitBadge(
         int     $invoiceProduct,
-        ?string $model = null
+        ?string $model = null,
+        bool    $justReturnValue = false
     ): string
     {
         $model = ($model ?? ProformaInvoiceProductsModel::class)::query();
@@ -23,6 +24,10 @@ class SaleProcessHelper
         $getChild = $invoiceProduct->productChild;
 
         $unit = $invoiceProduct->unit();
+
+        if ($justReturnValue) {
+            return (($getChild) ? "{$getChild->measurementUnit->label} {$getChild->convert_ratio} عددی" : $unit->label);
+        }
 
         if ($getChild) {
             return '<span class="badge badge-light-success">'
@@ -41,7 +46,8 @@ class SaleProcessHelper
 
     public function productSerialNumberBadge(
         int     $invoiceProduct,
-        ?string $model = null
+        ?string $model = null,
+        string  $productRelationName = "product"
     ): string
     {
         $model = ($model ?? ProformaInvoiceProductsModel::class)::query();
@@ -49,7 +55,7 @@ class SaleProcessHelper
         $invoiceProduct = $model->find($invoiceProduct);
 
         if ($invoiceProduct) {
-            $getProduct = $invoiceProduct->product;
+            $getProduct = $invoiceProduct->$productRelationName;
             $getChild = $invoiceProduct->productChild;
 
             if ($getChild) {
@@ -68,7 +74,9 @@ class SaleProcessHelper
 
     public function productLabelBadge(
         int     $invoiceProduct,
-        ?string $model = null
+        ?string $model = null,
+        string  $productRelationName = "product",
+        bool    $justReturnValue = false
     ): string
     {
         $model = ($model ?? ProformaInvoiceProductsModel::class)::query();
@@ -76,18 +84,23 @@ class SaleProcessHelper
         $invoiceProduct = $model->find($invoiceProduct);
 
         if ($invoiceProduct) {
-            $getProduct = $invoiceProduct->product;
+            $getProduct = $invoiceProduct->$productRelationName;
             $getChild = $invoiceProduct->productChild;
 
-            if ($getChild) {
-                $output = '
+            if ($justReturnValue) {
+                $output = (($getChild) ? $getChild->label : $getProduct->label);
+            } else {
+                if ($getChild) {
+                    $output = '
                     <span class="badge badge badge-light-success">' . $getChild->label . '</span>
                 ';
-            } else {
-                $output = '
+                } else {
+                    $output = '
                     <span class="badge badge-light-primary">' . $getProduct->label . '</span>
                 ';
+                }
             }
+
         }
 
         return $output ?? '';

@@ -21,8 +21,8 @@
                                 <thead class="thead-dark">
                                 <tr>
                                     <th class="border">#</th>
+                                    <th class="border">عنوان محصول</th>
                                     <th class="border">کد محصول</th>
-                                    <th class="border">عنوان</th>
                                     <th class="border">مقدار</th>
                                     <th class="border">واحد</th>
                                     <th class="border">عملیات</th>
@@ -32,14 +32,14 @@
                                 {foreach $getData as $item}
                                     <tr id="row_{$item['id']}">
                                         <td class="border">{counter}</td>
-                                        <td class="border">{$item->productData->serial_number}</td>
-                                        <td class="border">{$saleProcessHelper->productSerialNumberBadge($item->id,App\Models\EntryWarehouseModel\EntryWarehouseModel::class)}</td>
+                                        <td class="border">{$saleProcessHelper->productLabelBadge($item->id,App\Models\EntryWarehouseModel\EntryWarehouseModel::class,"productData")}</td>
+                                        <td class="border">{$saleProcessHelper->productSerialNumberBadge($item->id,App\Models\EntryWarehouseModel\EntryWarehouseModel::class,"productData")}</td>
                                         <td class="border">{$numberNormalizer->floatNumberFormat($item['amount'])}</td>
                                         <td class="border">{$saleProcessHelper->productUnitBadge($item->id,App\Models\EntryWarehouseModel\EntryWarehouseModel::class)}</td>
                                         <td class="border">
                                             <button class="btn btn-icon rounded-circle editRow btn-light-warning"
                                                     data-amount="{$item['amount']}"
-                                                    data-unit_title="{$item->productData->measurementUnit->label}"
+                                                    data-unit_title="{$saleProcessHelper->productUnitBadge($item->id,App\Models\EntryWarehouseModel\EntryWarehouseModel::class,"productData",true)}"
                                                     data-product_id="{$item['product_id']}"
                                                     data-id="{$item['id']}">
                                                 <i class="bx bx-edit"></i>
