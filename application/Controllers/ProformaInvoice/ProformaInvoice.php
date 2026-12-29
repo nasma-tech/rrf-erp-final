@@ -57,7 +57,6 @@ class ProformaInvoice extends ControllerScheme
             'user_id'
         );
         $proformaInvoices = $query
-            ->orderByDesc('id')
             ->withCount('paymentAllocation')
             ->get();
         view->setPageTitle(self::pluralName);
@@ -88,7 +87,7 @@ class ProformaInvoice extends ControllerScheme
         $invoiceSetting = ProformaInvoiceSettingsModel::query()
             ->where('brand_id', $getPriceSuggestionData->brand_id)
             ->first();
-        $decodeInvoiceSetting = json_decode($invoiceSetting->charges_deductions_order, true);
+        $decodeInvoiceSetting = ((isset($invoiceSetting->charges_deductions_order))?json_decode($invoiceSetting->charges_deductions_order, true):[]);
         $result = [];
         foreach ($decodeInvoiceSetting as $item) {
             $chargesDeductions = ChargesDeductionsModel::query()->find($item['charges_deduction_id']);
