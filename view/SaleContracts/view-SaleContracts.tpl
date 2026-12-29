@@ -371,9 +371,9 @@
                                                     {foreach $getData.proformaInvoice.invoiceProduct as $key=>$item}
                                                         <tr>
                                                             <td class="border">{$key+1}</td>
-                                                            <td class="border">{$saleProcessHelper->productSerialNumberBadge($item)}</td>
+                                                            <td class="border">{$saleProcessHelper->productSerialNumberBadge($item.id)}</td>
                                                             <td class="border">{$numberNormalizer->floatNumberFormat($item.amount)}</td>
-                                                            <td class="border">{$saleProcessHelper->productUnitBadge($item)}</td>
+                                                            <td class="border">{$saleProcessHelper->productUnitBadge($item.id)}</td>
                                                             <td class="border">{$numberNormalizer->floatNumberFormat($item.unit_price)}</td>
                                                             <td class="border">{$numberNormalizer->floatNumberFormat($item.discount_amount)}</td>
                                                             <td class="border">{$numberNormalizer->floatNumberFormat($item.sum_unit_price)}</td>

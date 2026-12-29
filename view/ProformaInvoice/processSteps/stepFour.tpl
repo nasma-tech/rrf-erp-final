@@ -44,10 +44,11 @@
                                 <table class="table table-striped table-hover text-center">
                                     <thead class="thead-dark">
                                     <tr>
-                                        <th class="border" colspan="5">پارت - P {$item.id}</th>
+                                        <th class="border" colspan="6">پارت - P {$item.id}</th>
                                     </tr>
                                     <tr>
-                                        <th class="border">محصول</th>
+                                        <th class="border">نام محصول</th>
+                                        <th class="border">کد محصول</th>
                                         <th class="border">مقدار اولیه</th>
                                         <th class="border">واحد</th>
                                         <th class="border">
@@ -78,11 +79,14 @@
                                                            readonly>
                                                 {/foreach}
                                             </td>
-                                            <td class="border">{$partItem.invoiceProduct.product.serial_number|default:''}
-                                                - {$partItem.invoiceProduct.product.label|default:''}
+                                            <td class="border">
+                                                {$saleProcessHelper->productLabelBadge($partItem.invoiceProduct.id)}
+                                            </td>
+                                            <td class="border">
+                                                {$saleProcessHelper->productSerialNumberBadge($partItem.invoiceProduct.id)}
                                             </td>
                                             <td class="border">{$numberNormalizer->floatNumberFormat($partItem.amount)}</td>
-                                            <td class="border">{$saleProcessHelper->productUnitBadge($partItem.invoiceProduct)}</td>
+                                            <td class="border">{$saleProcessHelper->productUnitBadge($partItem.invoiceProduct.id)}</td>
                                             <td class="border">
                                                 {$numberNormalizer->floatNumberFormat($partItem.invoiceProduct.total_unit_price|default:0)}
                                             </td>
@@ -104,7 +108,7 @@
                                     <tfoot class="thead-dark">
                                     <tr>
                                         <th class="border" colspan="2">جمع</th>
-                                        <th class="border" colspan="2"
+                                        <th class="border" colspan="3"
                                             id="sumPart_{$item.id}">0
                                         </th>
                                         <th class="border">ریال</th>
@@ -115,7 +119,7 @@
                                                 class="border">{$chargesDeductions['title']} {($chargesDeductions['coefficient']-1) * 100}
                                                 %
                                             </th>
-                                            <th colspan="2" class="border"
+                                            <th colspan="3" class="border"
                                                 id="sumResult_{$chargesDeductions['identifier']}_{$item.id}">0
                                             </th>
                                             <th class="border">ریال</th>
@@ -123,7 +127,7 @@
                                     {/foreach}
                                     <tr>
                                         <th class="border" colspan="2">جمع پارت</th>
-                                        <th class="border" colspan="2"
+                                        <th class="border" colspan="3"
                                             id="exitSumPart_{$item.id}">0
                                         </th>
                                         <th class="border">ریال</th>

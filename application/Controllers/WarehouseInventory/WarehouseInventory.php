@@ -9,6 +9,7 @@ use App\Models\ExitWarehouseModel\ExitWarehouseModel;
 use App\Models\PackagingConversionModel\PackagingConversionModel;
 use App\Models\ProductModel\ProductModel;
 use App\Models\WarehousesModel\WarehousesModel;
+use App\Models\ProductChildModel\ProductChildModel;
 use InvalidArgumentException;
 
 class WarehouseInventory extends ControllerScheme
@@ -89,10 +90,12 @@ class WarehouseInventory extends ControllerScheme
                 'productChildren' => function ($query) {
                     $query
                         ->withTrashed()
+                        ->with('measurementUnit:id,label')
                         ->select([
                             'id',
                             'product_id',
                             'label',
+                            'serial_number',
                             'unit_id',
                             'convert_ratio'
                         ]);
@@ -412,13 +415,19 @@ class WarehouseInventory extends ControllerScheme
         $product = ProductModel::query()
             ->with([
                 'measurementUnit:id,label',
-                'productChildren' => fn($query) => $query->select([
-                    'id',
-                    'product_id',
-                    'label',
-                    'unit_id',
-                    'convert_ratio',
-                ]),
+                'productChildren' => function ($query) {
+                    $query
+                        ->withTrashed()
+                        ->with('measurementUnit:id,label')
+                        ->select([
+                            'id',
+                            'product_id',
+                            'label',
+                            'serial_number',
+                            'unit_id',
+                            'convert_ratio'
+                        ]);
+                }
             ])
             ->find($productId);
 
@@ -717,4 +726,34 @@ class WarehouseInventory extends ControllerScheme
 
     //************** ajax endpoints **************//
 
+
+    private function getProductUnit(
+        ProductModel       $product,
+        ?ProductChildModel $productChild = null
+    ): ?string
+    {
+        return $productChild
+            ? $productChild->measurementUnit?->label
+            : $product->measurementUnit?->label;
+    }
+
+    private function getProductTitle(
+        ProductModel       $product,
+        ?ProductChildModel $productChild = null
+    ): ?string
+    {
+        return $productChild
+            ? $productChild->label
+            : $product->label;
+    }
+
+    private function getProductCode(
+        ProductModel       $product,
+        ?ProductChildModel $productChild = null
+    ): ?string
+    {
+        return $productChild
+            ? $productChild->serial_number
+            : $product->serial_number;
+    }
 }

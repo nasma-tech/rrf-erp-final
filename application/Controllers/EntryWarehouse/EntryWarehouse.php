@@ -9,6 +9,7 @@ use App\Models\EntryWarehousePackageModel\EntryWarehousePackageModel;
 use App\Models\ProductModel\ProductModel;
 use App\Models\WarehousesModel\WarehousesModel;
 use Packages\DataVisibility\DataVisibility;
+use Packages\Helpers\SaleProcessHelper;
 
 class EntryWarehouse extends ControllerScheme
 {
@@ -230,7 +231,8 @@ class EntryWarehouse extends ControllerScheme
             'js/EntryWarehouse/view-EntryWarehouse',
         ], [],
             [
-                'packageData' => EntryWarehousePackageModel::query()->where('id', $id)->first()
+                'packageData' => EntryWarehousePackageModel::query()->where('id', $id)->first(),
+                'saleProcessHelper' => new SaleProcessHelper()
             ]
         )->display('EntryWarehouse/view-EntryWarehouse.tpl');
     }
