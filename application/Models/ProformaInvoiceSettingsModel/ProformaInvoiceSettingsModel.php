@@ -30,6 +30,7 @@ class ProformaInvoiceSettingsModel extends Model
         'invoice_signature_src',
         'invoice_signature_name',
         'charges_deductions_order',
+        'creditCardNumber',
         'user_id',
         'updated_at',
         'deleted_at',

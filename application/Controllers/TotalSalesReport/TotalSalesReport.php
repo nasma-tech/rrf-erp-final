@@ -2,6 +2,7 @@
 
 namespace App\Controllers\TotalSalesReport;
 
+use App\Controllers\salesTeam\salesTeam;
 use App\Controllers\scheme\ControllerScheme;
 use App\Models\SaleContractsModel\SaleContractsModel;
 use App\Models\SalesTeamModel\SalesTeamModel;
@@ -17,6 +18,13 @@ class TotalSalesReport extends ControllerScheme
 
     public function main(): void
     {
+        $saleTeam = new salesTeam();
+        $userSalesTeam = array_keys($saleTeam->getUserSaleTeams(userObject()->userId));
+        $saleTeam = SalesTeamModel::query();
+        if (userObject()->roleId != 0) {
+            $saleTeam = $saleTeam->whereIn('id', $userSalesTeam);
+        }
+        $saleTeam = $saleTeam->get();
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
@@ -38,7 +46,7 @@ class TotalSalesReport extends ControllerScheme
                 'css/TotalSalesReport/TotalSalesReport'
             ],
             array_merge([
-                'saleTeam' => SalesTeamModel::query()->get(),
+                'saleTeam' => $saleTeam,
                 'year' => YearModel::query()->orderByDesc('id')->get()
             ], $this->extraData)
         )->display('TotalSalesReport/TotalSalesReport.tpl');
@@ -58,7 +66,7 @@ class TotalSalesReport extends ControllerScheme
                 'proformaInvoice.invoiceDetail',
                 'proformaInvoice.brand',
                 'proformaInvoice.contact',
-                'proformaInvoice.paymentAllocation'=> function ($query) {
+                'proformaInvoice.paymentAllocation' => function ($query) {
                     $query->where('status', 1);
                 },
                 'proformaInvoice.expert',
@@ -81,7 +89,7 @@ class TotalSalesReport extends ControllerScheme
             $userId = $item->proformaInvoice->user_id;
             if (!isset($output[$userId])) {
                 $output[$userId] = [
-                    'userImage'=>userHelper->getUserImage($userId),
+                    'userImage' => userHelper->getUserImage($userId),
                     'userId' => $userId,
                     'expertName' => $item->proformaInvoice->expert->full_name,
                     'contractCount' => 0,

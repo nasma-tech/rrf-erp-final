@@ -3,6 +3,7 @@
 namespace App\Controllers\EntryWarehouse;
 
 use App\Controllers\scheme\ControllerScheme;
+use App\Controllers\Warehouses\Warehouses;
 use App\Models\EntryWarehouseModel\EntryWarehouseModel;
 use App\Models\EntryWarehousePackageModel\EntryWarehousePackageModel;
 use App\Models\ProductModel\ProductModel;
@@ -16,10 +17,13 @@ class EntryWarehouse extends ControllerScheme
 
     public function main()
     {
+        $warehouse = new Warehouses();
+        $warehouses = array_values($warehouse->getUserWarehouses(userObject()->userId));
+        $getData = EntryWarehousePackageModel::query()->orderBy('id')->whereIn('warehouse_id',$warehouses)->get();
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
-        view->setModel(EntryWarehousePackageModel::query()->orderBy('id')->get());
+        view->setModel($getData);
         view->ui([
             'vendors/js/tables/datatable/datatables.min',
             'vendors/js/tables/datatable/dataTables.bootstrap4.min',

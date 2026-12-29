@@ -319,6 +319,11 @@ $router->mount('/ProformaInvoice', function () use ($router) {
             'method' => 'POST',
             'path' => "/quickPackagingConversionForm",
             'action' => 'quickPackagingConversionForm'
+        ],
+        [
+            'method' => 'POST',
+            'path' => "/approveInvoice",
+            'action' => 'approveInvoice'
         ]
     ]);
 });
@@ -333,6 +338,11 @@ $router->mount('/Companies', function () use ($router) {
             'method' => 'GET',
             'path' => '/findCompanies',
             'action' => 'findCompanies'
+        ],
+        [
+            'method' => 'GET',
+            'path' => '/getCompanies',
+            'action' => 'getCompanies'
         ]
     ]);
 });
@@ -643,6 +653,11 @@ $router->mount('/salesTeam', function () use ($router) {
             'method' => 'GET',
             'path' => "/addSalesTeamSetting/(\d+)",
             'action' => 'addSalesTeamSetting'
+        ],
+        [
+            'method' => 'POST',
+            'path' => "/discountPolicy",
+            'action' => 'discountPolicy'
         ]
     ]);
 });

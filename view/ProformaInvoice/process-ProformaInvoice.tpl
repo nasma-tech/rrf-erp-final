@@ -2,12 +2,95 @@
 {include 'sections/top-bar.tpl'}
 {include 'sections/side-menu.tpl'}
 
+<style>
+    /* Notification Action Panel */
+    .erp-notification-actions {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 13px 12px;
+        margin: 12px 10px 8px;
+        background: #f3f6fa;
+        border: 1px solid #e6ebf2;
+        border-radius: 12px;
+        box-shadow: inset 0 1px 2px rgba(20, 43, 73, .025);
+    }
 
+    .erp-notification-actions .erp-notification-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        flex: 1;
+        min-width: 0;
+        height: 38px;
+        padding: 0 10px;
+        border-radius: 9px;
+        font-family: inherit;
+        font-size: 11px;
+        font-weight: 800;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: all .2s ease;
+    }
+
+    /* Approve */
+    .erp-notification-btn-approve {
+        color: #fff;
+        background: linear-gradient(135deg, #20a464, #13834c);
+        border: 1px solid #13834c;
+        box-shadow: 0 3px 8px rgba(25, 150, 88, .18);
+    }
+
+    .erp-notification-btn-approve:hover {
+        background: linear-gradient(135deg, #168b55, #0d7040);
+        box-shadow: 0 5px 12px rgba(25, 150, 88, .25);
+        transform: translateY(-1px);
+    }
+
+    /* Reject */
+    .erp-notification-btn-reject {
+        color: #fff;
+        background: linear-gradient(135deg, #ed6470, #d94355);
+        border: 1px solid #d94355;
+        box-shadow: 0 3px 8px rgba(217, 67, 85, .16);
+    }
+
+    .erp-notification-btn-reject:hover {
+        background: linear-gradient(135deg, #dc4c5c, #c83245);
+        box-shadow: 0 5px 12px rgba(217, 67, 85, .24);
+        transform: translateY(-1px);
+    }
+
+    .erp-notification-actions .erp-notification-btn i {
+        font-size: 17px;
+    }
+
+    .erp-notification-actions .erp-notification-btn:focus {
+        outline: none;
+    }
+
+    .erp-notification-actions .erp-notification-btn:active {
+        transform: scale(.97);
+    }
+
+    @media (max-width: 480px) {
+        .erp-notification-actions {
+            gap: 7px;
+            padding: 10px 8px;
+            margin: 10px 7px;
+        }
+
+        .erp-notification-actions .erp-notification-btn {
+            font-size: 10px;
+            height: 36px;
+        }
+    }
+</style>
 <div class="app-content content proforma-detail">
     <div class="content-wrapper">
-
         {$flashMessageHelper->formCallBack()}
-
         <!-- PAGE HEADER -->
         <div class="card pd-page-header">
             <div class="pd-header-content">
@@ -86,6 +169,19 @@
                 </div>
             </div>
         </div>
+        {if $getData.status == 0}
+            <div class="erp-notification-actions">
+                <button type="button" data-confirm="1" data-invoice="{$getData.id}" class="erp-notification-btn erp-notification-btn-approve approveInvoiceButton">
+                    <i class="bx bx-check-circle"></i>
+                    تایید پیشفاکتور
+                </button>
+
+                <button type="button" data-confirm="2" data-invoice="{$getData.id}" class="erp-notification-btn erp-notification-btn-reject approveInvoiceButton">
+                    <i class="bx bx-x-circle"></i>
+                    عدم تایید پیشفاکتور
+                </button>
+            </div>
+        {/if}
         {if $getData.contract.contractStatus.status|default:'' == 'cancelContract'}
             <!-- CANCELLED CONTRACT -->
             <div class="card pd-card">
@@ -384,9 +480,7 @@
                     </div>
                 </div>
             {/if}
-
         {/if}
-
     </div>
 </div>
 <script src="/public/vendors/js/extensions/jquery.steps.min.js"></script>

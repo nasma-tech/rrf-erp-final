@@ -2,6 +2,7 @@
 
 namespace App\Controllers\PriceSuggestion;
 
+use App\Controllers\salesTeam\salesTeam;
 use App\Controllers\scheme\ControllerScheme;
 use App\Models\brandsModel\brandsModel;
 use App\Models\ChargesDeductionsModel\ChargesDeductionsModel;
@@ -60,7 +61,12 @@ class PriceSuggestion extends ControllerScheme
         $contactProjectFollowUpData = ContactProjectsFollowUpModel::query()->find($followUpId);
         $saleTeam = new salesTeam();
         $userSalesTeam = array_keys($saleTeam->getUserSaleTeams(userObject()->userId));
-        $saleTeam = SalesTeamModel::query()->whereIn('id',$userSalesTeam)->get();
+        $saleTeam = SalesTeamModel::query();
+        if (userObject()->roleId != 0) {
+            $saleTeam = $saleTeam->whereIn('id', $userSalesTeam)->get();
+        } else {
+            $saleTeam = $saleTeam->get();
+        }
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
@@ -103,8 +109,12 @@ class PriceSuggestion extends ControllerScheme
         }
         $saleTeam = new salesTeam();
         $userSalesTeam = array_keys($saleTeam->getUserSaleTeams(userObject()->userId));
-        $saleTeam = SalesTeamModel::query()->whereIn('id',$userSalesTeam)->get();
-
+        $saleTeam = SalesTeamModel::query();
+        if (userObject()->roleId != 0) {
+            $saleTeam = $saleTeam->whereIn('id', $userSalesTeam)->get();
+        } else {
+            $saleTeam = $saleTeam->get();
+        }
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);

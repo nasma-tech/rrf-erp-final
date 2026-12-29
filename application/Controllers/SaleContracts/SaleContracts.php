@@ -3,6 +3,7 @@
 namespace App\Controllers\SaleContracts;
 
 use App\Controllers\scheme\ControllerScheme;
+use App\Models\ProformaInvoiceModel\ProformaInvoiceModel;
 use App\Models\SaleContractsModel\SaleContractsModel;
 use App\Models\SaleContractsStatusModel\SaleContractsStatusModel;
 use Packages\Http\Response;
@@ -16,15 +17,20 @@ class SaleContracts extends ControllerScheme
 
     public function main(): void
     {
-        $query = SaleContractsModel::query();
-        $query = dataVisibility()->apply(
+        $query = ProformaInvoiceModel::query();
+        dataVisibility()->apply(
             $query,
-            'SaleContracts',
+            'ProformaInvoice',
             'user_id'
         );
-        $saleContracts = $query
+        $query = $query
+            ->whereHas('contract')
+            ->with([
+                'contract' => function ($query) {
+                    $query->withCount('addendum');
+                }
+            ])
             ->orderByDesc('created_at')
-            ->withCount('addendum')
             ->get();
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
@@ -40,11 +46,10 @@ class SaleContracts extends ControllerScheme
             'vendors/js/tables/datatable/pdfmake.min',
             'vendors/js/tables/datatable/vfs_fonts',
             'vendors/js/tables/datatable/buttons.colVis.min',
-            //'js/SaleContracts/SaleContracts'
         ],
             ['vendors/css/tables/datatable/datatables.min'],
             [
-                'list' => $saleContracts
+                'list' => $query
             ])->display('SaleContracts/SaleContracts.tpl');
     }
 
@@ -93,24 +98,16 @@ class SaleContracts extends ControllerScheme
         }
     }
 
-    public function convertToContractMethod(
-        int         $invoiceId,
-        string|null $timestamp = null,
-        int|null    $userId = null
-    ): bool
+    public function convertToContractMethod(int $invoiceId,int|null $userId = null): bool
     {
-        if (is_null($timestamp)) {
-            $timestamp = time();
-        }
         if (is_null($userId)) {
             $userId = userObject()->userId;
         }
         $makeData = [
             'proforma_invoice_id' => $invoiceId,
-            'convert_to_contract' => $timestamp,
             'user_id' => $userId,
         ];
-        return SaleContractsModel::query()->create($makeData)->save();
+        return SaleContractsModel::query()->create($makeData);
     }
 
     public function closeContract(): void

@@ -33,7 +33,6 @@ $(function () {
                         ? result.data
                         : [];
 
-                
 
                 let rows = data.map((item, index) => `
                     <tr class="text-center">
@@ -43,6 +42,9 @@ $(function () {
                         <td>${escapeHtml(item.created_at)}</td>
                         <td>${escapeHtml(item.updated_at)}</td>
                         <td>
+                            <a class="btn btn-sm btn-secondary discountPolicy" data-team="${item.salesTeam_id}">
+                                <i class="bx bxs-discount text-white"></i>
+                            </a>
                             <a class="btn btn-sm btn-warning"
                                 href="/salesTeam/editIndex/${item.salesTeam_id}">
                                 <i class="bx bx-edit-alt text-white"></i>
@@ -227,6 +229,115 @@ $(function () {
             }
         });
     });
+
+    $(document).on('click', '.discountPolicy', function () {
+        let saleTeamId = $(this).data('team');
+        $(".modal").modal('hide');
+        const mainForm = () => {
+            return `
+            <form id="mainDiscountForm">
+                <div class="card shadow">
+                <div class="card-content">
+                    <div class="card-body" style="height: 400px;overflow-y: auto">
+                        <div class="table-responsive">
+                            <table class="table table-striped table-hover">
+                                <thead class="thead-dark">
+                                    <tr>
+                                        <th class="border" colspan="5">سایتگذاری</th>
+                                        <th class="border">عملیات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="mainDiscountPolicy"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </form>
+          `
+        }
+        const policyBody = (counter) => {
+            $.ajax({
+                url: '/users/getUsersForm',
+                dataType: 'json',
+                success: result => {
+                    $.each(result, function (key, item) {
+                        $(`#userSelect_${counter}`).append(`<option value="${item.id}">${item.fullname}</option>`).select2({
+                            width: '100%'
+                        })
+                    })
+                }
+            })
+            return `
+                <tr class="countRow_${counter}">
+                    <td class="border">از</td>
+                    <td class="border">
+                        <div class="input-group">
+                            <input class="form-control" maxlength="3" name="discountData[${counter}][from]">
+                            <div class="input-group-append">
+                                <span class="input-group-text">%</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="border">تا</td>
+                    <td class="border">
+                        <div class="input-group">
+                            <input class="form-control" maxlength="3" name="discountData[${counter}][to]">
+                            <div class="input-group-append">
+                                <span class="input-group-text">%</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="border">
+                        <select class="form-control" id="userSelect_${counter}" name="discountData[${counter}][user]"></select>
+                    </td>
+                    <td class="border">
+                        <button class="btn btn-sm btn-danger w-100 removeRowButton">
+                            <i class="bx bx-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `
+        }
+        swal.fire({
+            title: '<h5>سیاست گذاری تخفیف</h5><br>',
+            html: mainForm(),
+            width: '80%',
+            showDenyButton: true,
+            denyButtonText: 'افزودن ردیف',
+            denyButtonColor: '#198754',
+            focusConfirm: false,
+            returnFocus: false,
+            confirmButtonText:'ثبت',
+            preDeny: () => {
+                let count = $("#mainDiscountPolicy tr").length;
+                $("#mainDiscountPolicy").append(policyBody(count));
+                const newRow = $(`.countRow_${count}`);
+                newRow.find('input:first').trigger('focus');
+                return false;
+            },
+            preConfirm: () => {
+                let form = $("#mainDiscountForm");
+                let formData = new FormData(form[0]);
+                formData.append('saleTeamId', saleTeamId);
+                $.ajax({
+                    url: '/salesTeam/discountPolicy',
+                    type: 'POST',
+                    data: formData,
+                    cache: false,
+                    processData: false,
+                    contentType: false,
+                    success: result => {
+                        if (result.success){
+                            customAlert('success',result.message)
+                        }else {
+                            customAlert('error',result.message)
+                        }
+                    }
+                })
+            }
+        })
+    })
 
 
 });

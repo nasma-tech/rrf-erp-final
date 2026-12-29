@@ -10,6 +10,7 @@ use App\Controllers\scheme\ControllerScheme;
 use App\Controllers\WarehouseInventory\WarehouseInventory;
 use App\Models\AddendumSaleContractsModel\AddendumSaleContractsModel;
 use App\Models\AddressAnnouncementModel\AddressAnnouncementModel;
+use App\Models\BankModel\BankModel;
 use App\Models\brandsModel\brandsModel;
 use App\Models\CargoExitCarInfoModel\CargoExitCarInfoModel;
 use App\Models\CargoExitModel\CargoExitModel;
@@ -24,6 +25,7 @@ use App\Models\PriceSuggestionModel\PriceSuggestionModel;
 use App\Models\ProductChildModel\ProductChildModel;
 use App\Models\ProductExitPartsModel\ProductExitPartsModel;
 use App\Models\ProductModel\ProductModel;
+use App\Models\ProformaInvoiceApproveLogModel\ProformaInvoiceApproveLogModel;
 use App\Models\ProformaInvoiceDetailsModel\ProformaInvoiceDetailsModel;
 use App\Models\ProformaInvoiceLogModel\ProformaInvoiceLogModel;
 use App\Models\ProformaInvoiceModel\ProformaInvoiceModel;
@@ -32,17 +34,19 @@ use App\Models\ProformaInvoiceSettingsModel\ProformaInvoiceSettingsModel;
 use App\Models\SalesTeamModel\SalesTeamModel;
 use App\Models\StateModel\StateModel;
 use App\Models\WarehousesModel\WarehousesModel;
+use Matrix\Exception;
 use Mpdf\MpdfException;
 use Packages\Helpers\SaleProcessHelper;
 use Packages\Http\Response;
+use Packages\View\handleHttpErrorView;
 use const Dom\VALIDATION_ERR;
 
 class ProformaInvoice extends ControllerScheme
 {
     const string singleName = 'پیشفاکتور';
     const string pluralName = 'پیشفاکتورها';
-
     protected string $defaultModel = ProformaInvoiceModel::class;
+    public array $whiteListRole = [0, 2, 9];
 
     public function main(): void
     {
@@ -53,7 +57,7 @@ class ProformaInvoice extends ControllerScheme
             'user_id'
         );
         $proformaInvoices = $query
-            ->orderByDesc('created_at')
+            ->orderByDesc('id')
             ->withCount('paymentAllocation')
             ->get();
         view->setPageTitle(self::pluralName);
@@ -99,7 +103,12 @@ class ProformaInvoice extends ControllerScheme
 
         $saleTeam = new salesTeam();
         $userSalesTeam = array_keys($saleTeam->getUserSaleTeams(userObject()->userId));
-        $saleTeam = SalesTeamModel::query()->whereIn('id',$userSalesTeam)->get();
+        $saleTeam = SalesTeamModel::query();
+        if (userObject()->roleId != 0) {
+            $saleTeam = $saleTeam->whereIn('id', $userSalesTeam)->get();
+        } else {
+            $saleTeam = $saleTeam->get();
+        }
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
@@ -135,7 +144,12 @@ class ProformaInvoice extends ControllerScheme
     {
         $saleTeam = new salesTeam();
         $userSalesTeam = array_keys($saleTeam->getUserSaleTeams(userObject()->userId));
-        $saleTeam = SalesTeamModel::query()->whereIn('id',$userSalesTeam)->get();
+        $saleTeam = SalesTeamModel::query();
+        if (userObject()->roleId != 0) {
+            $saleTeam = $saleTeam->whereIn('id', $userSalesTeam)->get();
+        } else {
+            $saleTeam = $saleTeam->get();
+        }
         $getData = ProformaInvoiceModel::query()->find($id);
         $getPriceSuggestionData = PriceSuggestionModel::query()->find($getData->price_suggestion_id);
         $invoiceSetting = ProformaInvoiceSettingsModel::query()->where('brand_id', $getData->brand_id)->first();
@@ -188,6 +202,29 @@ class ProformaInvoice extends ControllerScheme
         $today = date('Y-m-d 00:00:00');
         $count = ProformaInvoiceModel::query()->where('created_at', '>=', $today)->count();
         return 'PI-' . jdate("Ymd") . $count . '-' . $id;
+    }
+
+    public function checkDiscount(int $saleTeamId, int $sumDiscount, int $sumInvoice): ?int
+    {
+        if ($sumDiscount <= 0 || $sumInvoice <= 0) {
+            return null;
+        }
+        $saleTeam = SalesTeamModel::query()->find($saleTeamId);
+        if (!$saleTeam) {
+            return null;
+        }
+        $percentDiscount = ($sumDiscount / $sumInvoice) * 100;
+        $policies = json_decode($saleTeam->discount_policy, true);
+        if (empty($policies)) {
+            return null;
+        }
+        $matchedPolicy = collect($policies)->first(function ($policy) use ($percentDiscount) {
+            return $percentDiscount >= $policy['from']
+                && $percentDiscount < $policy['to'];
+        });
+        return isset($matchedPolicy['user'])
+            ? (int)$matchedPolicy['user']
+            : null;
     }
 
     public function add(): void
@@ -552,29 +589,20 @@ class ProformaInvoice extends ControllerScheme
 
         $makeProformaInvoiceDetail = [
             'proforma_invoice_id' => $addProformaInvoice->id,
-
             'charges_deductions' => json_encode(
                 $makeChargesDeductions,
                 JSON_UNESCAPED_UNICODE
             ),
-
             'invoice_sum' => $invoice_sum,
-
             'invoice_sum_discount' => $invoice_sum_discount,
-
             'invoice_net_sum' => $invoice_net_sum,
-
             'invoice_sum_tax' => $invoice_sum_tax,
-
             'invoice_sum_tax_details' => json_encode(
                 $invoice_sum_tax_details,
                 JSON_UNESCAPED_UNICODE
             ),
-
             'invoice_sum_total' => $invoice_sum_total,
-
             'payment_terms' => $paymentTerms,
-
             'bottom_invoice_text' => $bottomInvoiceText,
         ];
 
@@ -582,9 +610,16 @@ class ProformaInvoice extends ControllerScheme
             ->create($makeProformaInvoiceDetail);
 
         if ($addProformaInvoiceDetail) {
+            $userInvoiceConfirmer = $this->checkDiscount($saleTeamId, $invoice_sum_discount, $invoice_sum);
+            if ($userInvoiceConfirmer > 0) {
+                if ($userInvoiceConfirmer != userObject()->userId) {
+                    $addProformaInvoice->update([
+                        'status' => 0
+                    ]);
+                }
+            }
             return $addProformaInvoice;
         }
-
         return false;
     }
 
@@ -877,6 +912,14 @@ class ProformaInvoice extends ControllerScheme
                     'payment_terms' => $data['payment_terms'] ?? null,
                     'bottom_invoice_text' => $data['bottom_invoice_text'] ?? null,
                 ];
+                $userInvoiceConfirm = $this->checkDiscount($data['sale_team_id'], $invoice_sum_discount, $invoice_sum);
+                if ($userInvoiceConfirm > 0) {
+                    if ($userInvoiceConfirm != userObject()->userId) {
+                        $find->update([
+                            'status' => 0
+                        ]);
+                    }
+                }
 
                 $editProformaInvoiceDetail = ProformaInvoiceDetailsModel::query()
                     ->where('proforma_invoice_id', $find->id)
@@ -943,8 +986,8 @@ class ProformaInvoice extends ControllerScheme
             ->withCount('invoiceProduct')
             ->withCount('invoiceLog')
             ->find($invoiceId);
-        if ($getData) {
-
+        $getConfirmUser = $this->checkDiscount($getData->sale_team_id, $getData->invoiceDetail->invoice_sum_discount, $getData->invoiceDetail->invoice_sum);
+        if ($getData && ($getData->status == 1 || userObject()->userId == $getConfirmUser)) {
             $scripts = [
                 'vendors/js/tables/datatable/datatables.min',
                 'vendors/js/tables/datatable/dataTables.bootstrap4.min',
@@ -959,9 +1002,7 @@ class ProformaInvoice extends ControllerScheme
                 'vendors/js/charts/apexcharts4.min',
                 'js/ProformaInvoice/process-ProformaInvoice',
             ];
-
             //*********************** steps configs ***********************//
-
             $stepsConfig = [
                 [
                     'title' => 'خلاصه پیش فاکتور',
@@ -988,6 +1029,11 @@ class ProformaInvoice extends ControllerScheme
                             'condition' => $getData->contract,
                             'errorLabel' => 'warning',
                             'errorMessage' => "در انتظار تبدیل به قرارداد"
+                        ],
+                        [
+                            'condition' => (in_array(userObject()->roleId, $this->whiteListRole)),
+                            'errorLabel' => 'warning',
+                            'errorMessage' => "عدم دسترسی و نمایش"
                         ]
                     ]
                 ],
@@ -1034,7 +1080,6 @@ class ProformaInvoice extends ControllerScheme
                     ]
                 ],
             ];
-
             //*********************** steps configs ***********************//
             //*********************** sections configs ***********************//
             $sectionsConfig = [
@@ -1171,11 +1216,8 @@ class ProformaInvoice extends ControllerScheme
             $sectionsScripts = array_map(function ($data) {
                 return array_column($data, 'scriptFile');
             }, $sectionsConfig);
-
             //*********************** sections configs ***********************//
-
             //*********************** options configs ***********************//
-
             $optionsConfig = [
                 //[
                 //    "name" => ..., //englishName
@@ -1266,7 +1308,6 @@ class ProformaInvoice extends ControllerScheme
                     })()
                 ]
             ];
-
             //*********************** options configs ***********************//
             view->setPageTitle("فرآیند فروش");
             view->setSingleName("فرآیند فروش");
@@ -1317,7 +1358,7 @@ class ProformaInvoice extends ControllerScheme
                 )
             )->display('ProformaInvoice/process-ProformaInvoice.tpl');
         } else {
-            header('location: /notAccess');
+            handleHttpErrorView::handle(403, 'پیشفاکتور در انتظار تایید');
         }
     }
 
@@ -1692,7 +1733,13 @@ class ProformaInvoice extends ControllerScheme
             $chargesDeductions = json_decode($invoiceDetail->charges_deductions, true);
             $invoiceSumTaxDetails = json_decode($invoiceDetail->invoice_sum_tax_details, true);
             $invoiceTaxes = collect($invoiceSumTaxDetails)->keyBy('charges_deduction_id');
-
+            $creditDatas = [];
+            foreach (json_decode($settings->creditCardNumber, true) as $key => $value) {
+                array_push($creditDatas, [
+                    'bank' => BankModel::query()->find($value['bank_id'])?->title ?? '',
+                    'number' => implode('-', str_split($value['Number'], 4)),
+                ]);
+            }
             $data = [
                 'title' => 'پیش فاکتور',
                 'number' => $getInvoice->invoice_number,
@@ -1728,6 +1775,7 @@ class ProformaInvoice extends ControllerScheme
                 })->all(),
 
                 'total' => round($invoiceDetail->invoice_sum_total),
+                'credit_cards' => $creditDatas,
                 'deductions' => collect($chargesDeductions)
                     ->map(static function ($item) use ($invoiceTaxes) {
                         $invoiceTax = $invoiceTaxes->get($item['charges_deduction_id']);
@@ -2174,5 +2222,24 @@ class ProformaInvoice extends ControllerScheme
         );
 
         exit;
+    }
+
+    public function approveInvoice(): void
+    {
+        $data = $this->requestArray();
+        try {
+            $find = ProformaInvoiceModel::query()->findOrFail($data['invoiceId']);
+            $find->update([
+                'status' => $data['confirm']
+            ]);
+            ProformaInvoiceApproveLogModel::query()->create([
+                'proforma_invoice_id' => $data['invoiceId'],
+                'status' => $data['confirm'],
+                'user_id' => userObject()->userId,
+            ]);
+            Response::success(message: 'عملیات با موفقیت انجام شد');
+        } catch (Exception $exception) {
+            Response::error('خطا در اجرای عملیات');
+        }
     }
 }
