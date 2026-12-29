@@ -139,7 +139,7 @@
                                     </thead>
                                     <tbody>
                                     {foreach $waitingExitList as $key=>$item}
-                                        {if in_array($item.productPartExit.proformaInvoice.sale_team_id,$visibleDataWareHouse)}
+                                        {if in_array($item.productPartExit.proformaInvoice.sale_team_id,$visibleDataWareHouse) || $smarty.session.roleId == 0}
                                             <tr>
                                                 <td>
                                                 <span class="erp-row-number">
@@ -267,7 +267,7 @@
 
                                     <tbody>
                                     {foreach $exitedList as $key=>$item}
-                                        {if in_array($item.addressAnnouncement.productPartExit.proformaInvoice.sale_team_id,$visibleDataWareHouse)}
+                                        {if in_array($item.addressAnnouncement.productPartExit.proformaInvoice.sale_team_id,$visibleDataWareHouse) || $.smarty.session.roleId == 0}
                                             <tr>
 
                                                 <td>
