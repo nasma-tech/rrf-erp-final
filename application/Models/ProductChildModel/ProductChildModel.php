@@ -3,8 +3,10 @@
 namespace App\Models\ProductChildModel;
 
 use App\Models\MeasurementUnitModel\MeasurementUnitModel;
+use App\Models\ProductModel\ProductModel;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class ProductChildModel extends Model
@@ -34,6 +36,11 @@ class ProductChildModel extends Model
     public function measurementUnit(): BelongsTo
     {
         return $this->belongsTo(MeasurementUnitModel::class, 'unit_id');
+    }
+
+    public function product(): HasOne
+    {
+        return $this->hasOne(ProductModel::class,'product_id','id');
     }
 
 }
