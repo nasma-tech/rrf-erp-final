@@ -416,7 +416,7 @@ $(function () {
                         window.location.reload()
                     });
                 }
-            },
+            } ,
 
             error: function (xhr) {
                 Swal.fire({

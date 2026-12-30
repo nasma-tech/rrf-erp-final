@@ -66,7 +66,58 @@
                                 </div>
 
                             </div>
+                            <div class="erp-section erp-outbound-section">
 
+                                <div class="erp-section-title">
+                                    <i class="bx bx-file"></i>
+                                    <span>صدور حواله خروج</span>
+                                </div>
+
+                                <div class="erp-outbound-actions">
+
+                                    <a href="javascript:void(0)"
+                                       class="erp-outbound-card erp-outbound-warehouse outboundConfirmFile"
+                                       data-file_user_type="1"
+                                       data-addressdata="{$getData.id}">
+
+                                        <div class="erp-outbound-icon">
+                                            <i class="bx bx-building-house"></i>
+                                        </div>
+
+                                        <div class="erp-outbound-info">
+                                            <strong>حواله انباردار</strong>
+                                            <span>دریافت فایل حواله مخصوص انبار</span>
+                                        </div>
+
+                                        <div class="erp-outbound-arrow">
+                                            <i class="bx bx-download"></i>
+                                        </div>
+
+                                    </a>
+
+                                    <a href="javascript:void(0)"
+                                       class="erp-outbound-card erp-outbound-customer outboundConfirmFile"
+                                       data-file_user_type="2"
+                                       data-addressdata="{$getData.id}">
+
+                                        <div class="erp-outbound-icon">
+                                            <i class="bx bx-user"></i>
+                                        </div>
+
+                                        <div class="erp-outbound-info">
+                                            <strong>پکینگ لیست مشتری</strong>
+                                            <span>دریافت فایل لیست بسته‌بندی مشتری</span>
+                                        </div>
+
+                                        <div class="erp-outbound-arrow">
+                                            <i class="bx bx-download"></i>
+                                        </div>
+
+                                    </a>
+
+                                </div>
+
+                            </div>
                             {* Driver Information *}
                             <div class="erp-section erp-driver-section">
 
@@ -108,4 +159,91 @@
         </div>
     </div>
 </div>
+<style>
+    .erp-outbound-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+        margin-top: 20px;
+    }
+
+    .erp-outbound-card {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 22px;
+        border: 1px solid #e5eaf2;
+        border-radius: 14px;
+        background: #fff;
+        text-decoration: none !important;
+        transition: all .25s ease;
+    }
+
+    .erp-outbound-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, .07);
+    }
+
+    .erp-outbound-icon {
+        width: 58px;
+        height: 58px;
+        min-width: 58px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        font-size: 28px;
+    }
+
+    .erp-outbound-info {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        flex: 1;
+    }
+
+    .erp-outbound-info strong {
+        font-size: 15px;
+        color: #263248;
+    }
+
+    .erp-outbound-info span {
+        font-size: 12px;
+        color: #8492a6;
+    }
+
+    .erp-outbound-arrow {
+        font-size: 22px;
+        color: #8492a6;
+        transition: transform .2s ease;
+    }
+
+    .erp-outbound-card:hover .erp-outbound-arrow {
+        transform: translateX(-4px);
+    }
+
+    .erp-outbound-warehouse .erp-outbound-icon {
+        background: #e8f1ff;
+        color: #3478d4;
+    }
+
+    .erp-outbound-warehouse:hover {
+        border-color: #3478d4;
+    }
+
+    .erp-outbound-customer .erp-outbound-icon {
+        background: #e6f7ef;
+        color: #159765;
+    }
+
+    .erp-outbound-customer:hover {
+        border-color: #159765;
+    }
+
+    @media (max-width: 768px) {
+        .erp-outbound-actions {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
 {include 'sections/footer.tpl'}

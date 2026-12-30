@@ -346,6 +346,25 @@
                                                     {$buttonHelper->customMainButton($item.id,[
                                                     $buttonHelper->customButton('جزئیات','bx-show',"/CargoExit/viewIndex/{$item.id}")
                                                     ])}
+                                                    <div class="dropdown-menu dropdown-menu-right erp-action-dropdown">
+
+                                                        <a class="dropdown-item outboundConfirmFile"
+                                                           href="javascript:void(0)"
+                                                           data-file_user_type="1"
+                                                           data-addressdata="{$item.id}">
+                                                            <i class="bx bx-building-house"></i>
+                                                            <span>حواله انباردار</span>
+                                                        </a>
+
+                                                        <a class="dropdown-item outboundConfirmFile"
+                                                           href="javascript:void(0)"
+                                                           data-file_user_type="2"
+                                                           data-addressdata="{$item.id}">
+                                                            <i class="bx bx-user"></i>
+                                                            <span>پکینگ لیست مشتری</span>
+                                                        </a>
+
+                                                    </div>
                                                 </td>
                                             </tr>
                                         {/if}
