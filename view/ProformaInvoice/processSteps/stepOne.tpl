@@ -10,6 +10,7 @@
                     <th class="border">مقدار</th>
                     <th class="border">واحد</th>
                     <th class="border">قیمت واحد</th>
+                    <th class="border">درصد تخفیف | ریال تخفیف</th>
                     <th class="border">تخفیف</th>
                     <th class="border">جمع تخفیف</th>
                     <th class="border">جمع بدون تخفیف</th>
@@ -26,6 +27,15 @@
                         <td class="border">{$numberNormalizer->floatNumberFormat($item.amount)}</td>
                         <td class="border">{$saleProcessHelper->productUnitBadge($item.id)}</td>
                         <td class="border">{$numberNormalizer->floatNumberFormat($item.unit_price_edit)}</td>
+                        <td class="border">
+                            {if $item.discount_type == 'cash'}
+                                {$item.discount_unit_amount|default:0|number_format}
+                            {elseif $item.discount_type == 'percentage'}
+                                {$item.percentage}
+                            {else}
+                                -
+                            {/if}
+                        </td>
                         <td class="border">{$numberNormalizer->floatNumberFormat($item.discount_unit_amount_cash)}</td>
                         <td class="border">{$numberNormalizer->floatNumberFormat($item.discount_amount)}</td>
                         <td class="border">{$numberNormalizer->floatNumberFormat($item.sum_unit_price)}</td>
@@ -84,7 +94,6 @@
                                         <span>ریال</span>
                                     </span>
                                 </div>
-
                             {/foreach}
 
                         {/if}
