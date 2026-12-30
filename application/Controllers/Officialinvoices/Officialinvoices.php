@@ -19,7 +19,6 @@ class Officialinvoices extends ControllerScheme
 
     public function main(): void
     {
-        $_ENV['APP_DEBUG'] = 1;
         $query = ProductExitPartsModel::query()
             ->whereHas('addressAnnouncement.cargoExit')
             ->get();

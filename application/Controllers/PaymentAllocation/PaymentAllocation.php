@@ -62,7 +62,7 @@ class PaymentAllocation extends ControllerScheme
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
         //name this model
-        view->setModel();
+        view->setModel(PaymentAllocationModel::query()->find($id));
         view->ui([
             //'js/PaymentAllocation/edit-PaymentAllocation'
         ], [], [
