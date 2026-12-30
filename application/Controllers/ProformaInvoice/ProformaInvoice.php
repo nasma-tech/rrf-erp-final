@@ -1987,7 +1987,7 @@ class ProformaInvoice extends ControllerScheme
                     'addressAnnouncement.productPartExit.proformaInvoice.invoiceDetail',
                     'addressAnnouncement.productPartExit.productExitPartItems.productPartItem.invoiceProduct.product.measurementUnit',
                     'addressAnnouncement.productPartExit.productExitPartItems.productPartItem.invoiceProduct.productChild' => function ($query) {
-                        $query->withTrashed();
+                        $query->withTrashed()->with('measurementUnit');
                     },
                 ])
                 ->findOrFail($cargoExitId)
@@ -2142,19 +2142,15 @@ class ProformaInvoice extends ControllerScheme
             );
 
             if (!empty($invoiceProduct['product_child_id'])) {
-                $unitName = $pickText($productChild, [
-                    'label',
-                    'name',
-                    'title',
-                ]);
-
-                $unitName = $unitName ?: 'بسته‌بندی نامشخص';
+                $unitName = $pickText(
+                    $productChild['measurement_unit'] ?? [],
+                    ['label', 'name', 'title']
+                );
             } else {
-                $unitName = $pickText($measurementUnit, [
-                    'label',
-                    'name',
-                    'title',
-                ]);
+                $unitName = $pickText(
+                    $measurementUnit,
+                    ['label', 'name', 'title']
+                );
             }
 
             $products[] = [
