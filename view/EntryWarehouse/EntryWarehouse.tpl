@@ -7,10 +7,15 @@
         <div class="row">
             <div class="col-md-12">
                 <div class="card no-cardLoader">
-                    <div class="card-header">
-                        <h4 class="card-title">لیست {$pluralName}</h4>
-                        <div class="heading-elements">
+                    <div class="card-header d-flex align-items-center justify-content-between">
+                        <h4 class="card-title mb-0">لیست {$pluralName}</h4>
+
+                        <div class="d-flex align-items-center gap-2">
                             {$buttonHelper->createAndBackButton($singleName)}
+
+                            <a type="button" class="erp-btn-add text-white mr-1 searchByProduct">
+                                جستجو با محصول
+                            </a>
                         </div>
                     </div>
                     <div class="card-content">
@@ -433,6 +438,17 @@
     .swal2-container {
         z-index: 20000 !important;
     }
+    .card-header {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+    }
 
+    .card-header .heading-elements {
+        position: static !important;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
 </style>
 {include "sections/footer.tpl"}
