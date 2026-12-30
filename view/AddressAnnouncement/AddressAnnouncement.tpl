@@ -183,7 +183,6 @@
                                             </td>
                                             <td>
                                                 {$buttonHelper->customMainButton($item.id,[
-                                                    $buttonHelper->customButton('جزئیات','bx-show','#'),
                                                     $buttonHelper->customButton('فرایند','bx-git-branch',"/ProformaInvoice/process/{$item.proforma_invoice_id}")
                                                 ])}
                                             </td>

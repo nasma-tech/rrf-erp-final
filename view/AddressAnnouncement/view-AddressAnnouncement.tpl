@@ -188,30 +188,29 @@
                         <div class="cc-address-confirm-grid">
                             <div class="cc-address-confirm-field">
                                 <label>کشور</label>
-                                <input class="form-control" readonly value="{$getData.countryData.persian_title}">
+                                <input class="form-control" readonly value="{$getData.countryData.persian_title|escape}">
                             </div>
                             <div class="cc-address-confirm-field">
                                 <label>استان</label>
-                                <input class="form-control" readonly value="{$getData.stateData.title}">
+                                <input class="form-control" readonly value="{$getData.stateData.title|escape}">
                             </div>
                             <div class="cc-address-confirm-field">
                                 <label>شهر</label>
-                                <input class="form-control" readonly value="{$getData.cityData.title}">
+                                <input class="form-control" readonly value="{$getData.cityData.title|escape}">
                             </div>
                             <div class="cc-address-confirm-field">
                                 <div class="cc-address-confirm-field">
                                     <label>فایل پیوست</label>
                                     <div class="cc-address-confirm-value">
-                                        <a href="" target="_blank" class="cc-address-confirm-file-link">
-                                            <i class="bx bx-file"></i>
-                                            مشاهده فایل پیوست
-                                        </a>
+                                        {if $getData.address_file}
+                                            <span><i class="bx bx-file"></i> فایل پیوست ثبت شده است</span>
+                                        {else}فاقد پیوست{/if}
                                     </div>
                                 </div>
                             </div>
                             <div class="cc-address-confirm-field cc-address-confirm-field-full">
                                 <label>آدرس</label>
-                                <textarea name="address" class="form-control" readonly rows="5" style="resize: none">{$getData.address}</textarea>
+                                <textarea name="address" class="form-control" readonly rows="5" style="resize: none">{$getData.address|escape}</textarea>
                             </div>
                         </div>
                     </div>
@@ -224,35 +223,37 @@
                             <div class="cc-address-confirm-field">
                                 <label>وضعیت تسویه پارت</label>
                                 <div class="cc-address-confirm-value">
-{*                                    {$settlementStatus}*}
+{$settlementStatus|default:'—'|escape}
                                 </div>
                             </div>
 
                             <div class="cc-address-confirm-field">
                                 <label>اعلام‌کننده آدرس</label>
                                 <div class="cc-address-confirm-value">
-{*                                    {$addressAnnouncedBy}*}
+{$addressAnnouncedBy|default:'—'|escape}
                                 </div>
                             </div>
 
                             <div class="cc-address-confirm-field">
                                 <label>خریدار</label>
                                 <div class="cc-address-confirm-value">
-{*                                    {$buyer}*}
+{$buyer|default:'—'|escape}
                                 </div>
                             </div>
 
                             <div class="cc-address-confirm-field">
                                 <label>شرکت خریدار</label>
                                 <div class="cc-address-confirm-value">
-{*                                    {$buyerCompany}*}
+{$buyerCompany|default:'—'|escape}
                                 </div>
                             </div>
 
                             <div class="cc-address-confirm-field cc-address-confirm-field-full">
                                 <label>شماره قرارداد</label>
                                 <div class="cc-address-confirm-value">
-{*                                    {$contractNumber}*}
+{if $contractId}
+                                        <a href="/SaleContracts/saleContractDetail/{$contractId}">{$contractNumber|default:'مشاهده قرارداد'|escape}</a>
+                                    {else}—{/if}
                                 </div>
                             </div>
 
@@ -268,10 +269,41 @@
                         </div>
 
                         <div class="cc-address-confirm-products">
-                            <div class="cc-address-confirm-products-placeholder">
-                                <i class="bx bx-package"></i>
-                                <span>لیست محصولات در این قسمت نمایش داده می‌شود.</span>
+                            <div class="table-responsive">
+                                <table class="table table-hover table-striped text-center mb-0">
+                                    <thead class="thead-dark">
+                                    <tr>
+                                        <th class="border">#</th>
+                                        <th class="border">محصول</th>
+                                        <th class="border">سریال</th>
+                                        <th class="border">واحد</th>
+                                        <th class="border">مقدار قرارداد</th>
+                                        <th class="border">خارج شده (سایر پارت‌ها)</th>
+                                        <th class="border">مقدار این پارت</th>
+                                        <th class="border">مانده پس از این پارت</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    {foreach $products as $item}
+                                        <tr>
+                                            <td class="border">{$item@iteration}</td>
+                                            <td class="border">{$saleProcessHelper->productLabelBadge($item.id)}</td>
+                                            <td class="border">{$saleProcessHelper->productSerialNumberBadge($item.id)}</td>
+                                            <td class="border">{$saleProcessHelper->productUnitBadge($item.id)}</td>
+                                            <td class="border" dir="ltr">{$numberNormalizer->floatNumberFormat($item.contract_amount)}</td>
+                                            <td class="border" dir="ltr">{$numberNormalizer->floatNumberFormat($item.exited_amount)}</td>
+                                            <td class="border" dir="ltr"><span class="badge {if $item.current_amount > 0}badge-light-primary{else}badge-light-secondary{/if}">{$numberNormalizer->floatNumberFormat($item.current_amount)}</span></td>
+                                            <td class="border" dir="ltr"><span class="badge {if $item.remaining_amount < 0}badge-light-danger{elseif $item.remaining_amount == 0}badge-light-success{else}badge-light-warning{/if}">{$numberNormalizer->floatNumberFormat($item.remaining_amount)}</span></td>
+                                        </tr>
+                                    {foreachelse}
+                                        <tr><td colspan="8">محصولی یافت نشد.</td></tr>
+                                    {/foreach}
+                                    </tbody>
+                                </table>
                             </div>
+                            <small class="text-muted d-block mt-1">
+                                {if $currentExited}پارت جاری خارج شده است.{else}مانده با فرض خروج پارت جاری محاسبه شده است.{/if}
+                            </small>
                         </div>
 
                     </div>
