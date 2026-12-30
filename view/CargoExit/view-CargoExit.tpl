@@ -48,6 +48,37 @@
                                                 {/if}
                                             </div>
                                         </div>
+                                        <div class="col-md-12 mt-1">
+                                            <div class="divider">
+                                                <div class="divider-text">
+                                                    فایل حواله خروج از انبار
+                                                </div>
+                                            </div>
+
+                                            <div class="row g-2 justify-content-center">
+
+                                                <button type="button"
+                                                        class="btn btn-sm btn-primary outboundConfirmFile"
+                                                        data-cargo_exit_id="{$row.cargo_exit_id}"
+                                                        data-cargo_exit_car_info_id="{$row.id}"
+                                                        data-file_user_type="1">
+
+                                                    <i class="bx bx-building-house"></i>
+                                                    انباردار
+                                                </button>
+
+                                                <button type="button"
+                                                        class="btn btn-sm btn-primary ml-1 outboundConfirmFile"
+                                                        data-cargo_exit_id="{$row.cargo_exit_id}"
+                                                        data-cargo_exit_car_info_id="{$row.id}"
+                                                        data-file_user_type="2">
+
+                                                    <i class="bx bx-check"></i>
+                                                    مشتری
+                                                </button>
+
+                                            </div>
+                                        </div>
                                         <div class="col-md-4 mt-2"></div>
                                         <div class="col-md-4 mt-2">
                                             <div class="ir-plate-wrapper">
@@ -133,7 +164,8 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="col-md-4 mt-2"></div>
+                                        <div class="col-md-4 mt-2">
+                                        </div>
                                     </div>
                                 </div>
                             </div>
