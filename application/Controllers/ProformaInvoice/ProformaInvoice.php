@@ -47,7 +47,7 @@ class ProformaInvoice extends ControllerScheme
     const string singleName = 'پیشفاکتور';
     const string pluralName = 'پیشفاکتورها';
     protected string $defaultModel = ProformaInvoiceModel::class;
-    public array $whiteListRole = [0, 2, 9];
+    public array $whiteListRole = [0, 2, 9, 12];
 
     public function main(): void
     {
