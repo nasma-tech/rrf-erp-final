@@ -88,7 +88,7 @@ class ProformaInvoice extends ControllerScheme
         $invoiceSetting = ProformaInvoiceSettingsModel::query()
             ->where('brand_id', $getPriceSuggestionData->brand_id)
             ->first();
-        $decodeInvoiceSetting = ((isset($invoiceSetting->charges_deductions_order))?json_decode($invoiceSetting->charges_deductions_order, true):[]);
+        $decodeInvoiceSetting = ((isset($invoiceSetting->charges_deductions_order)) ? json_decode($invoiceSetting->charges_deductions_order, true) : []);
         $result = [];
         foreach ($decodeInvoiceSetting as $item) {
             $chargesDeductions = ChargesDeductionsModel::query()->find($item['charges_deduction_id']);
@@ -1986,6 +1986,9 @@ class ProformaInvoice extends ControllerScheme
                     'addressAnnouncement.productPartExit.proformaInvoice.contact',
                     'addressAnnouncement.productPartExit.proformaInvoice.invoiceDetail',
                     'addressAnnouncement.productPartExit.productExitPartItems.productPartItem.invoiceProduct.product.measurementUnit',
+                    'addressAnnouncement.productPartExit.productExitPartItems.productPartItem.invoiceProduct.productChild' => function ($query) {
+                        $query->withTrashed();
+                    },
                 ])
                 ->findOrFail($cargoExitId)
                 ->toArray();
@@ -2116,17 +2119,21 @@ class ProformaInvoice extends ControllerScheme
         $DriverName = $carInfoData['driver_full_name'] ?? '';
         $DriverNumber = $carInfoData['driver_phone'] ?? '';
         $driver_national_code = $carInfoData['driver_national_id'] ?? '';
+
+
+        /*
+ * محصولات همان پارت
+ */
         $products = [];
         $partItems = $productPart['product_exit_part_items'] ?? [];
 
         foreach ($partItems as $row) {
-
-            $product = $row['product_part_item']['invoice_product']['product'] ?? [];
-
+            $invoiceProduct = $row['product_part_item']['invoice_product'] ?? [];
+            $product = $invoiceProduct['product'] ?? [];
+            $productChild = $invoiceProduct['product_child'] ?? [];
             $measurementUnit = $product['measurement_unit'] ?? [];
 
             $productLabel = $product['label'] ?? '';
-
             $serialNumber = $product['serial_number'] ?? '';
 
             $productTitle = trim(
@@ -2134,17 +2141,25 @@ class ProformaInvoice extends ControllerScheme
                 (!empty($serialNumber) ? ' - ' . $serialNumber : '')
             );
 
-            $unitName = $pickText($measurementUnit, [
-                'label',
-                'name',
-                'title',
-            ]);
+            if (!empty($invoiceProduct['product_child_id'])) {
+                $unitName = $pickText($productChild, [
+                    'label',
+                    'name',
+                    'title',
+                ]);
 
-            $exitAmount = (float)($row['exit_amount'] ?? 0);
+                $unitName = $unitName ?: 'بسته‌بندی نامشخص';
+            } else {
+                $unitName = $pickText($measurementUnit, [
+                    'label',
+                    'name',
+                    'title',
+                ]);
+            }
 
             $products[] = [
                 'title' => $productTitle,
-                'allocation_amount' => $exitAmount,
+                'allocation_amount' => (float)($row['exit_amount'] ?? 0),
                 'unite_name' => $unitName,
             ];
         }
@@ -2274,7 +2289,7 @@ class ProformaInvoice extends ControllerScheme
 
     public function addExitDocument()
     {
-        $files = fileHelper->normalizeFilesArray('exitDocument','file');
+        $files = fileHelper->normalizeFilesArray('exitDocument', 'file');
         $data = $this->requestArray()['exitDocument'];
         $finalData = [];
 
@@ -2295,12 +2310,12 @@ class ProformaInvoice extends ControllerScheme
         }
 
         unset($_FILES['tempExitDocument']);
-        $ProductExitParts = ProductExitPartsModel::query()->where('id',$this->requestArray()['PartDocumentId'])->update([
+        $ProductExitParts = ProductExitPartsModel::query()->where('id', $this->requestArray()['PartDocumentId'])->update([
             'document' => $finalData,
         ]);
-        if($ProductExitParts){
+        if ($ProductExitParts) {
             echo "addSuccess";
-        }else{
+        } else {
             echo "addFailed";
         }
     }
