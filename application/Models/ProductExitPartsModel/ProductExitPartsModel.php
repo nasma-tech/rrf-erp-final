@@ -4,6 +4,7 @@ namespace App\Models\ProductExitPartsModel;
 
 use App\Models\AddressAnnouncementModel\AddressAnnouncementModel;
 use App\Models\ExitPartsExceptionModel\ExitPartsExceptionModel;
+use App\Models\OfficialInvoicesActionsModel\OfficialInvoicesActionsModel;
 use App\Models\PartExitDebtModel\PartExitDebtModel;
 use App\Models\PaymentAllocationPartModel\PaymentAllocationPartModel;
 use App\Models\ProductExitPartItemsModel\ProductExitPartItemsModel;
@@ -87,6 +88,11 @@ class ProductExitPartsModel extends Model
     public function exitException(): HasOne
     {
         return $this->hasOne(ExitPartsExceptionModel::class,'product_exit_part_id','id');
+    }
+
+    public function OfficialInvoicesAction(): HasOne
+    {
+        return $this->hasOne(OfficialInvoicesActionsModel::class,'product_exit_part_id','id');
     }
 
     public function actionCreatedDate(): Attribute

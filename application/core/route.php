@@ -886,7 +886,13 @@ $router->mount('/PriceSuggestionSetting', function () use ($router) {
     dynamicRoute($router, App\Controllers\PriceSuggestionSetting\PriceSuggestionSetting::class);
 });
 $router->mount('/Officialinvoices', function () use ($router) {
-    dynamicRoute($router, App\Controllers\Officialinvoices\Officialinvoices::class);
+    dynamicRoute($router, App\Controllers\Officialinvoices\Officialinvoices::class,[
+        [
+            'method' => 'POST',
+            'path' => '/taxCodeSubmit',
+            'action' => 'taxCodeSubmit'
+        ]
+    ]);
 });
 $router->mount('/ChequeManagement', function () use ($router) {
     dynamicRoute($router, App\Controllers\ChequeManagement\ChequeManagement::class, [
@@ -924,11 +930,9 @@ $router->mount('/AddressAnnouncement', function () use ($router) {
         ]
     ]);
 });
-
 $router->mount('/PaymentAllocation', function () use ($router) {
     dynamicRoute($router, App\Controllers\PaymentAllocation\PaymentAllocation::class);
 });
-
 $router->mount('/RoleDataScopes', function () use ($router) {
     dynamicRoute($router, App\Controllers\RoleDataScopes\RoleDataScopes::class);
 });
