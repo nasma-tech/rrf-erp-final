@@ -30,7 +30,6 @@ class SaleContracts extends ControllerScheme
                     $query->withCount('addendum');
                 }
             ])
-            ->orderByDesc('created_at')
             ->get();
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);

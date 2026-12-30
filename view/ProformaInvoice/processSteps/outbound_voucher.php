@@ -7,14 +7,21 @@ $e = static function ($value): string {
 $destinationText = implode(' / ', array_filter([
         $Destination['state'] ?? '',
         $Destination['city'] ?? '',
+        $Destination['street'] ?? '',
 ]));
 
 $documentDate = jdate('Y/m/d', $outbandDate);
 
-$carPlate = $fa($carInfoData['two_left_digit_plate'] ?? '') . ' ' .
-        ($carInfoData['license_plate_letter'] ?? '') . ' ' .
-        $fa($carInfoData['three_digit_plate'] ?? '') . ' - ' .
-        $fa($carInfoData['two_right_digit_plate'] ?? '');
+$carPlate = '';
+
+if (!empty($carInfoData)) {
+
+    $carPlate = $fa($carInfoData['two_left_digit_plate'] ?? '') . ' ' .
+            ($carInfoData['license_plate_letter'] ?? '') . ' ' .
+            $fa($carInfoData['three_digit_plate'] ?? '') . ' - ' .
+            $fa($carInfoData['two_right_digit_plate'] ?? '');
+
+}
 
 ?>
 

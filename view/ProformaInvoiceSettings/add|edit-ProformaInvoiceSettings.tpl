@@ -181,46 +181,41 @@
                                                 <thead class="thead-dark">
                                                 <tr>
                                                     <th class="border">عنوان بانک</th>
-                                                    <th class="border">شماره حساب</th>
+                                                    <th class="border">شماره شبا</th>
+                                                    <th class="border">شماره کارت</th>
+                                                    <th class="border">تایید</th>
                                                 </tr>
                                                 </thead>
                                                 <tbody id="creditCardNumber">
-
-                                                {foreach json_decode($getData->creditCardNumber)|default:[] as $key => $item}
+                                                {foreach $bankList as $item}
                                                     <tr>
-                                                        <td class="border">
-                                                            <select name="creditCard[{counter}]bank_id" class="form-control select2">
-                                                                {foreach $Bank as $data}
-                                                                    <option value="{$data['id']}">{$data['title']}</option>
-                                                                {/foreach}
-                                                            </select>
+                                                        <td class="border text-center">
+                                                            {$item['bank_person']}
+                                                        </td>
+                                                        <td class="border text-center">
+                                                            <div class="d-flex align-items-center justify-content-center gap-1">
+                                                                <span class="font-weight-bold"
+                                                                      style="letter-spacing: 1px; direction: ltr;">{$item['bank_sheba_number']}
+                                                                </span>
+                                                                <span class="badge badge-light-primary"> - IR</span>
+                                                            </div>
+                                                        </td>
+                                                        <td class="border text-center">
+                                                            {$item['bank_account_number']}
                                                         </td>
 
-                                                        <td class="border">
-                                                            <div class="input-group">
-                                                                <input type="text"
-                                                                       name="creditCard[{counter}]Number"
-                                                                       class="form-control creditCardNumber"
-                                                                       required
-                                                                       value="{$item->Number}">
-
-                                                                <div class="input-group-text bg-primary deleteCreditRow">
-                                                                    <i class="text-white bx bx-trash-alt"></i>
-                                                                </div>
+                                                        <td class="border drag-handle">
+                                                            <div class="checkbox checkbox-primary checkbox-glow">
+                                                                <input type="checkbox" value="1"
+                                                                       {if in_array($item.id,json_decode($getData->creditCardNumber))}checked{/if}
+                                                                       name="bankAccount[{$item.id}][activeOrDeActive]"
+                                                                       id="bankAccountActive_{$item.id}">
+                                                                <label for="bankAccountActive_{$item.id}"></label>
                                                             </div>
                                                         </td>
                                                     </tr>
-                                                    {$creditCardCounter = {counter}}
                                                 {/foreach}
                                                 </tbody>
-                                                <input type="hidden" id="creditCardCounter" value="{$creditCardCounter|default:0}">
-                                                <tfoot>
-                                                <tr>
-                                                    <td colspan="2">
-                                                        <button type="button" class="btn btn-sm btn-primary w-100" id="addCreditRow"><i class="bx bx-plus"></i></button>
-                                                    </td>
-                                                </tr>
-                                                </tfoot>
                                             </table>
                                         </div>
                                     </div>
