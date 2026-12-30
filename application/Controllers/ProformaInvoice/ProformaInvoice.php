@@ -1334,6 +1334,7 @@ class ProformaInvoice extends ControllerScheme
                     'css/ProformaInvoice/process/mainProcess',
                     'css/ProformaInvoice/process/summaryProcess',
                     'css/ProformaInvoice/process/financialProcess',
+                    'css/ProformaInvoice/process/stepOne',
                     'css/ProformaInvoice/process/stepTwo',
                     'css/ProformaInvoice/process/stepThree',
                     'css/ProformaInvoice/process/stepFour',
