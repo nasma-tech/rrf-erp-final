@@ -357,7 +357,7 @@ $(function () {
 
                 result.forEach((item,key) => {
                     options += `
-                        <option value="${escapeHtml(item.id)}">
+                        <option value="${escapeHtml(item.product_id)}">
                             ${escapeHtml(key)} -                         
                             ${escapeHtml(item.product_data?.label)} |
                             ${escapeHtml(item.product_data?.serial_number)}
