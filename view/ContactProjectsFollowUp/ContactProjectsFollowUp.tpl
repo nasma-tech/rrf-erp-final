@@ -42,8 +42,8 @@
                                         <tr>
                                             <td class="border">{$key+1}</td>
                                             <td class="border">{$item.contactProject.contactData.contactFullName}</td>
-                                            <td class="border">{$item.contactProject.contactData.stateDate.title}</td>
-                                            <td class="border">{$item.contactProject.contactData.cityDate.title}</td>
+                                            <td class="border">{$item.contactProject.contactData.stateDate.title|default:'نامشخص'}</td>
+                                            <td class="border">{$item.contactProject.contactData.cityDate.title|default:'نامشخص'}</td>
                                             <td class="border">{$item.followUpActionTitleData.title}</td>
                                             <td class="border">{$item.createdDate}</td>
                                             <td class="border">{jdate("Y/m/d",$item.next_followUp_date)}</td>
