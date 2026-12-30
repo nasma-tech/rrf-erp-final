@@ -1968,6 +1968,9 @@ class ProformaInvoice extends ControllerScheme
                 'addressAnnouncement.productPartExit.proformaInvoice.contact',
                 'addressAnnouncement.productPartExit.proformaInvoice.invoiceDetail',
                 'addressAnnouncement.productPartExit.productExitPartItems.productPartItem.invoiceProduct.product.measurementUnit',
+                'addressAnnouncement.productPartExit.productExitPartItems.productPartItem.invoiceProduct.productChild' => function ($query) {
+                    $query->withTrashed();
+                },
             ])
             ->findOrFail($cargoExitId)
             ->toArray();
@@ -2091,17 +2094,15 @@ class ProformaInvoice extends ControllerScheme
          * محصولات همان پارت
          */
         $products = [];
-
         $partItems = $productPart['product_exit_part_items'] ?? [];
 
         foreach ($partItems as $row) {
-
-            $product = $row['product_part_item']['invoice_product']['product'] ?? [];
-
+            $invoiceProduct = $row['product_part_item']['invoice_product'] ?? [];
+            $product = $invoiceProduct['product'] ?? [];
+            $productChild = $invoiceProduct['product_child'] ?? [];
             $measurementUnit = $product['measurement_unit'] ?? [];
 
             $productLabel = $product['label'] ?? '';
-
             $serialNumber = $product['serial_number'] ?? '';
 
             $productTitle = trim(
@@ -2109,17 +2110,25 @@ class ProformaInvoice extends ControllerScheme
                 (!empty($serialNumber) ? ' - ' . $serialNumber : '')
             );
 
-            $unitName = $pickText($measurementUnit, [
-                'label',
-                'name',
-                'title',
-            ]);
+            if (!empty($invoiceProduct['product_child_id'])) {
+                $unitName = $pickText($productChild, [
+                    'label',
+                    'name',
+                    'title',
+                ]);
 
-            $exitAmount = (float)($row['exit_amount'] ?? 0);
+                $unitName = $unitName ?: 'بسته‌بندی نامشخص';
+            } else {
+                $unitName = $pickText($measurementUnit, [
+                    'label',
+                    'name',
+                    'title',
+                ]);
+            }
 
             $products[] = [
                 'title' => $productTitle,
-                'allocation_amount' => $exitAmount,
+                'allocation_amount' => (float)($row['exit_amount'] ?? 0),
                 'unite_name' => $unitName,
             ];
         }
