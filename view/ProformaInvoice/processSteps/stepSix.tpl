@@ -1,5 +1,5 @@
 {foreach $addressData|default:[] as $item}
-    {if $item.status == 1}
+    {if $item.addressAnnouncement.status == 1}
         <form action="/CargoExit/add" method="post" enctype="multipart/form-data">
             {$csrf->csrfTokenInput()}
             <input type="hidden" name="address_announcement_id" value="{$item.addressAnnouncement.id}">
