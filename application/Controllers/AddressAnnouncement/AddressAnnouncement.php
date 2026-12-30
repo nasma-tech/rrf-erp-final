@@ -6,6 +6,7 @@ use App\Controllers\scheme\ControllerScheme;
 use App\Models\AddressAnnouncementModel\AddressAnnouncementModel;
 use App\Models\ProductExitPartsModel\ProductExitPartsModel;
 use Packages\Cartable\Cartable;
+use Packages\Helpers\SaleProcessHelper;
 
 class AddressAnnouncement extends ControllerScheme
 {
@@ -76,15 +77,73 @@ class AddressAnnouncement extends ControllerScheme
 
     public function viewIndex($id): void
     {
+        $getData = AddressAnnouncementModel::query()->with([
+            'countryData', 'stateData', 'cityData', 'userData',
+            'productPartExit.proformaInvoice.invoiceProduct',
+            'productPartExit.proformaInvoice.contact',
+            'productPartExit.proformaInvoice.company',
+            'productPartExit.proformaInvoice.contract',
+            'productPartExit.paymentPartAllocation',
+        ])->findOrFail($id);
+
+        $part = $getData->productPartExit;
+        $invoice = $part->proformaInvoice;
+        $parts = ProductExitPartsModel::query()
+            ->where('proforma_invoice_id', $invoice->id)
+            ->with(['addressAnnouncement.cargoExit', 'productExitPartItems.productPartItem.invoiceProduct'])
+            ->get();
+
+        $products = [];
+        foreach ($invoice->invoiceProduct as $item) {
+            $products[$item->id] = [
+                'id' => $item->id,
+                'contract_amount' => (float)$item->amount,
+                'exited_amount' => 0,
+                'current_amount' => 0,
+                'remaining_amount' => (float)$item->amount,
+            ];
+        }
+
+        $currentExited = false;
+        foreach ($parts as $exitPart) {
+            $isCurrent = $exitPart->id == $part->id;
+            $isExited = (int)($exitPart->addressAnnouncement?->cargoExit?->exit_status ?? 0) === 1;
+            if ($isCurrent) {
+                $currentExited = $isExited;
+            }
+            foreach ($exitPart->productExitPartItems as $row) {
+                $invoiceProductId = $row->productPartItem?->invoiceProduct?->id;
+                if (!isset($products[$invoiceProductId])) {
+                    continue;
+                }
+                if ($isCurrent) {
+                    $products[$invoiceProductId]['current_amount'] += (float)$row->exit_amount;
+                } elseif ($isExited) {
+                    $products[$invoiceProductId]['exited_amount'] += (float)$row->exit_amount;
+                }
+            }
+        }
+        foreach ($products as &$product) {
+            $product['remaining_amount'] = round($product['contract_amount'] - $product['exited_amount'] - $product['current_amount'], 8);
+        }
+        unset($product);
+
         $cartable = new Cartable(new AddressAnnouncementModel(), $id);
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
-        view->setModel($this->defaultModel::query()->find($id));
-        view->ui([
-            //'js/AddressAnnouncement/edit-AddressAnnouncement'
-        ], [], [
-            'cartable' => $cartable
+        view->setModel($getData);
+        view->ui([], [], [
+            'cartable' => $cartable,
+            'products' => $products,
+            'currentExited' => $currentExited,
+            'settlementStatus' => (float)$part->paymentPartAllocation->sum('amount') >= (float)$part->total_sum_part ? 'تسویه شده' : 'تسویه کامل نشده',
+            'addressAnnouncedBy' => trim(($getData->userData?->first_name ?? '') . ' ' . ($getData->userData?->last_name ?? '')),
+            'buyer' => $invoice->contact?->contactFullName,
+            'buyerCompany' => $invoice->company?->company_name,
+            'contractNumber' => $invoice->contract?->contract_number,
+            'contractId' => $invoice->contract?->id,
+            'saleProcessHelper' => new SaleProcessHelper()
         ])->display('AddressAnnouncement/view-AddressAnnouncement.tpl');
     }
 
