@@ -139,7 +139,7 @@
                                 </div>
                                 <div class="col-12 form-group" id="returnReasonWrapper"
                                         {if $statusData.cheque_status|default:'' != 'returned'}
-                                            style="display:none"
+                                    style="display:none"
                                         {/if}>
                                     <label>علت برگشت چک</label>
                                     <textarea name="return_reason"
@@ -179,7 +179,7 @@
                                         {foreach $bankAccount as $item}
                                             <option value="{$item.id}"
                                                     {(($destinationBank.bank_account_id|default:'' == $item.id)?'selected':'')}
-                                                    data-accountnumber="{$item.bank_account_number}">{$item.bankData.bank_list_name}</option>
+                                                    data-accountnumber="{$item.bank_account_number}">{$item.bankData.bank_list_name} - {$item.bankData.bank_account_number}</option>
                                         {/foreach}
                                     </select>
                                 </div>
