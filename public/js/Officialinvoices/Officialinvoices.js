@@ -11,6 +11,7 @@ $(function () {
     $(".taxApplicationButton").on('click', function () {
         let buttonType = $(this).data('type');
         let options = buttonTypeOptions[buttonType];
+        let exitId = $(this).data('exit')
         swal.fire({
             title: `<h5>${options.title}</h5>`,
             html: `<input class="form-control form-control-lg" id="inputCode" placeholder=" شناسه دریافتی از ${options.title} را وارد کنید">`,
@@ -25,6 +26,22 @@ $(function () {
                     return false;
                 } else {
                     input.addClass('is-valid').removeClass('is-invalid')
+                    $.ajax({
+                        url: '/Officialinvoices/taxCodeSubmit',
+                        type: 'POST',
+                        data: {
+                            exitId,
+                            inputCode: $("#inputCode").val(),
+                            statusType: buttonType
+                        }, success: result => {
+                            if (result.success){
+                                customAlert('success',result.message)
+                                $(this).remove()
+                            }else {
+                                customAlert('error',result.message)
+                            }
+                        }
+                    })
                 }
             },
             allowOutsideClick: false,

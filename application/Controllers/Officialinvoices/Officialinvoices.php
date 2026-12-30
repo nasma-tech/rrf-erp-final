@@ -3,9 +3,12 @@
 namespace App\Controllers\Officialinvoices;
 
 use App\Controllers\scheme\ControllerScheme;
+use App\Models\OfficialInvoicesActionsModel\OfficialInvoicesActionsModel;
 use App\Models\OfficialinvoicesModel\OfficialinvoicesModel;
 use App\Models\ProductExitPartItemsModel\ProductExitPartItemsModel;
 use App\Models\ProductExitPartsModel\ProductExitPartsModel;
+use Matrix\Exception;
+use Packages\Http\Response;
 
 class Officialinvoices extends ControllerScheme
 {
@@ -13,16 +16,13 @@ class Officialinvoices extends ControllerScheme
     const string pluralName = 'فاکتورهای رسمی';
     protected string $defaultModel = OfficialinvoicesModel::class;
 
-    public function test($label)
-    {
-        preg_match('/(\d+(?:\.\d+)?)L\b/i', $label, $matches);
-        return $matches[1] ?? null;
-    }
 
     public function main(): void
     {
         $_ENV['APP_DEBUG'] = 1;
-        $query = ProductExitPartsModel::query()->get();
+        $query = ProductExitPartsModel::query()
+            ->whereHas('addressAnnouncement.cargoExit')
+            ->get();
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
@@ -41,8 +41,58 @@ class Officialinvoices extends ControllerScheme
         ],
             ['vendors/css/tables/datatable/datatables.min'],
             [
-                'list'=>$query,
-//                'exitPartItems'=>$query
+                'list' => $query,
             ])->display('Officialinvoices/Officialinvoices.tpl');
+    }
+
+    public function taxCodeSubmit(): void
+    {
+
+
+        $data = $this->requestArray();
+
+        try {
+
+            $this->checkRequired([
+                'statusType' => 'نوع کد را انتخاب کنید',
+                'inputCode' => 'کد موردنظر را وارد کنید',
+                'exitId' => 'شناسه خروج کالا الزامی است',
+            ], $data);
+
+            $field = match ((string)$data['statusType']) {
+                '1' => 'trade_comprehensive_code',
+                '2' => 'tax_code',
+                default => null,
+            };
+
+            if (!$field) {
+                Response::error('نوع کد نامعتبر است');
+            }
+
+            ProductExitPartsModel::query()->findOrFail($data['exitId']);
+
+            $exists = OfficialInvoicesActionsModel::query()
+                ->where($field, $data['inputCode'])
+                ->where('product_exit_part_id', '!=', $data['exitId'])
+                ->exists();
+
+            if ($exists) {
+                Response::error('این کد قبلاً برای خروج کالای دیگری ثبت شده است');
+            }
+            OfficialInvoicesActionsModel::query()->updateOrCreate(
+                [
+                    'product_exit_part_id' => $data['exitId'],
+                ],
+                [
+                    'user_id' => userObject()->userId,
+                    $field => $data['inputCode'],
+                ]
+            );
+            Response::success(message: 'اطلاعات با موفقیت ثبت شد');
+        } catch (Exception $exception) {
+            Response::error($exception);
+        }
+
+
     }
 }
