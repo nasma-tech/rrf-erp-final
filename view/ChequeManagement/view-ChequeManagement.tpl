@@ -179,7 +179,7 @@
                                         {foreach $bankAccount as $item}
                                             <option value="{$item.id}"
                                                     {(($destinationBank.bank_account_id|default:'' == $item.id)?'selected':'')}
-                                                    data-accountnumber="{$item.bank_account_number}">{$item.bankData.bank_list_name} - {$item.bankData.bank_account_number}</option>
+                                                    data-accountnumber="{$item.bank_account_number}">{$item.bankData.bank_list_name} - {$item.bank_account_number}</option>
                                         {/foreach}
                                     </select>
                                 </div>
