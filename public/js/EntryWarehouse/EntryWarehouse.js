@@ -326,4 +326,87 @@ $(function () {
         });
     });
 
+    $('.searchByProduct').on('click', function () {
+
+        $modal.modal('show');
+
+        $content.html(`
+            <div class="text-center py-5">
+                <i class="bx bx-loader-alt bx-spin font-large-2"></i>
+                <p class="mt-2">در حال دریافت محصولات...</p>
+            </div>
+        `);
+
+        $.ajax({
+            url: '/EntryWarehouse/FindAllProduct',
+            method: 'POST',
+            dataType: 'JSON',
+
+            success: result => {
+
+                if (!result || !result.length) {
+                    $content.html(`
+                        <div class="alert alert-warning">
+                            محصولی یافت نشد
+                        </div>
+                    `);
+                    return;
+                }
+
+                let options = `<option selected disabled value="">یک محصول انتخاب کنید</option>`;
+
+                result.forEach((item,key) => {
+                    options += `
+                        <option value="${escapeHtml(item.id)}">
+                            ${escapeHtml(key)} -                         
+                            ${escapeHtml(item.product_data?.label)} |
+                            ${escapeHtml(item.product_data?.serial_number)}
+                        </option>
+                    `;
+                });
+
+                $content.html(`
+                    <div class="group-search-box">
+                        <div class="row align-items-end">
+
+                            <div class="col-md-5">
+                                <label class="group-product-label">
+                                    <i class="bx bx-package mr-1"></i>
+                                    انتخاب محصول
+                                </label>
+
+                                <select id="productSelector" class="form-control">
+                                    ${options}
+                                </select>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div id="packageSelectorContainer">
+                        <div class="text-center text-muted py-5">
+                            <i class="bx bx-search font-large-2"></i>
+                            <p class="mt-2">برای مشاهده سوابق، محصول موردنظر را انتخاب کنید.</p>
+                        </div>
+                    </div>
+                `);
+
+                $('#productSelector').select2({
+                    width: '100%',
+                    placeholder: 'یک محصول انتخاب کنید',
+                    dropdownParent: $modal
+                });
+            },
+
+            error: () => {
+                $content.html(`
+                    <div class="alert alert-danger">
+                        خطا در دریافت محصولات
+                    </div>
+                `);
+            }
+        });
+    });
+
+
 });
