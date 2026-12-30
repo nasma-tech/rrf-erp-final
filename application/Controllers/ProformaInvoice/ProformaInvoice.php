@@ -987,6 +987,7 @@ class ProformaInvoice extends ControllerScheme
             ->withCount('invoiceLog')
             ->find($invoiceId);
         $getConfirmUser = $this->checkDiscount($getData->sale_team_id, $getData->invoiceDetail->invoice_sum_discount, $getData->invoiceDetail->invoice_sum);
+        $_ENV['APP_DEBUG'] = 1;
         if ($getData && ($getData->status == 1 || userObject()->userId == $getConfirmUser)) {
             $scripts = [
                 'vendors/js/tables/datatable/datatables.min',
