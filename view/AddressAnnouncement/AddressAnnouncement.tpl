@@ -59,7 +59,7 @@
                                     <span class="dispatch-tab-info">
                                         <span class="dispatch-tab-title">اعلام آدرس نشده</span>
                                         <span class="dispatch-tab-description">
-                                            در انتظار انجام عملیات خروج
+                                            در انتظار اعلام آدرس
                                         </span>
                                     </span>
 
@@ -103,7 +103,7 @@
                             <div class="erp-table-toolbar">
                                 <div class="erp-table-title">
                                     <span class="erp-table-title-indicator"></span>
-                                    <span>لیست محصولات خارج نشده</span>
+                                    <span>لیست اعلام آدرس نشده ها</span>
                                     <span class="erp-table-total">
                                         {$unannouncedAddress->count()} رکورد
                                     </span>
@@ -111,7 +111,7 @@
                             </div>
 
                             <div class="table-responsive erp-dispatch-table-wrapper">
-                                <table class="table erp-dispatch-table text-center">
+                                <table class="table erp-dispatch-table text-center tableDataShow">
                                     <thead>
                                     <tr>
                                         <th class="erp-col-index">#</th>
@@ -231,7 +231,7 @@
                             </div>
 
                             <div class="table-responsive erp-dispatch-table-wrapper">
-                                <table class="table erp-dispatch-table text-center">
+                                <table class="table erp-dispatch-table text-center tableDataShow">
 
                                     <thead>
                                     <tr>
