@@ -17,10 +17,10 @@ class AddressAnnouncement extends ControllerScheme
     {
         $unannouncedAddress = ProductExitPartsModel::query();
         $unannouncedAddress = dataVisibility()->apply($unannouncedAddress, 'ProductExitParts', 'user_id');
-        $unannouncedAddress = $unannouncedAddress->whereDoesntHave('addressAnnouncement')->get();
+        $unannouncedAddress = $unannouncedAddress->whereDoesntHave('addressAnnouncement')->orderByDesc('id')->get();
         $addressAnnounced = AddressAnnouncementModel::query();
         $addressAnnounced = dataVisibility()->apply($addressAnnounced, 'AddressAnnouncement', 'user_id');
-        $addressAnnounced = $addressAnnounced->get();
+        $addressAnnounced = $addressAnnounced->orderByDesc('id')->get();
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
@@ -66,7 +66,7 @@ class AddressAnnouncement extends ControllerScheme
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
         //name this model
-        view->setModel();
+        view->setModel(ProductExitPartsModel::query()->find($id));
         view->ui([
             //'js/AddressAnnouncement/edit-AddressAnnouncement'
         ], [], [
