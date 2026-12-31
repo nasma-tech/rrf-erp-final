@@ -30,29 +30,6 @@ class PaymentManagement extends ControllerScheme
 
     public function main(): void
     {
-        $get = PaymentManagementModel::query()
-            ->where('payment_method_id', '!=', 1)
-            ->get();
-
-        foreach ($get as $item) {
-            $decode = json_decode($item->payment_documents, true);
-            $test = [];
-            if (!empty($item->payment_documents) && json_last_error() !== JSON_ERROR_NONE) {
-                $filePath = __SOURCE__ . 'Storage/PaymentManagement/' .$item->id . '/' . $item->payment_documents;
-                $test[] = [
-                    'name' => $item->payment_documents,
-                    'size' => file_exists($filePath) ? filesize($filePath) : 0,
-                ];
-            }
-
-            if (!empty($test)) {
-                $item->update([
-                    'payment_documents'=>json_encode($test)
-                ]);
-            }
-        }
-
-        die();
         $query = PaymentManagementModel::query();
         $query = dataVisibility()->apply($query, 'PaymentManagement', 'user_id')->orderBy('payment_status', 'asc')->get();
         view->setPageTitle(self::pluralName);
