@@ -150,6 +150,7 @@ class dashboard
                 'condition' => true,
                 'tabHeaders' => [
                     'عنوان کارتابل',
+                    'مرجع',
                     'وضعیت',
                     'درخواست دهنده',
                     'ارجاع دهنده',
@@ -162,14 +163,23 @@ class dashboard
                     $output = [];
                     foreach ($cartables as $cartableData) {
                         foreach ($cartableData['data'] as $cartableItem) {
+                            $model = $cartableData['definitionData']['cartable_model'];
+
+                            $requestModel = $model::query()->find(
+                                $cartableItem['dataCartable']['requestId']
+                            );
+
                             $output[] = [
                                 'dateSend' => $cartableItem['dataCartable']['dateSend'],
                                 'timeSend' => $cartableItem['dataCartable']['timeSend'],
                                 'description' => $cartableItem['dataCartable']['description'],
-                                'viewAddress' => preg_replace_callback(
-                                    '/\{(\w+)\}/',
-                                    fn($matches) => $cartableItem['dataCartable']['requestData'][$matches[1]] ?? $matches[0],
-                                    $cartableData['definitionData']['view_address']
+                                'viewAddress' => $this->resolveCartableSchema(
+                                    $cartableData['definitionData']['view_address'],
+                                    $cartableItem['dataCartable']['requestData']
+                                ),
+                                'reference' => $this->resolveCartableSchema(
+                                    $cartableData['definitionData']['reference_schema'],
+                                    $requestModel
                                 ),
                                 'cartableData' => [
                                     'definitionId' => $cartableData['definitionData']['id'],
@@ -289,6 +299,9 @@ class dashboard
                 $contract->stage_color = 'danger';
             }
         }
+
+//        var_print($tabData);
+//        die();
         view->ui([
             'vendors/js/tables/datatable/datatables.min',
             'vendors/js/tables/datatable/dataTables.bootstrap4.min',
@@ -315,7 +328,12 @@ class dashboard
             [
                 'user' => UserModel::query()->find(userObject()->userId),
                 'role' => RoleModel::query()->find(userObject()->userId),
-                'tabData' => $tabData,
+                'tabData' => array_map(static function (array $item): array {
+                    usort($item['data'], static fn($a, $b) => [$b['dateSend'], $b['timeSend']] <=> [$a['dateSend'], $a['timeSend']]
+                    );
+
+                    return $item;
+                }, $tabData),
                 'labelColorData' => [
                     0 => 'bg-rgba-info',
                     1 => 'bg-rgba-success',
@@ -328,5 +346,32 @@ class dashboard
                 'invoiceListNotification' => $invoiceList
             ]
         )->display('dashboard/dashboard.tpl');
+    }
+
+    private function resolveCartableSchema(?string $schema, mixed $data): string
+    {
+        return preg_replace_callback(
+            '/\{(\w+(?:->\w+)*)\}/',
+            static function ($matches) use ($data) {
+                $value = $data;
+
+                foreach (explode('->', $matches[1]) as $key) {
+                    if (is_array($value)) {
+                        $value = $value[$key] ?? null;
+                    } elseif (is_object($value)) {
+                        $value = $value->{$key} ?? null;
+                    } else {
+                        return '';
+                    }
+
+                    if (is_null($value)) {
+                        return '';
+                    }
+                }
+
+                return is_scalar($value) ? (string)$value : '';
+            },
+            $schema ?? ''
+        );
     }
 }

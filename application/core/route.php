@@ -290,7 +290,7 @@ $router->mount('/ProformaInvoice', function () use ($router) {
             'method' => 'POST',
             'path' => '/AddressAnnouncement(/\d+)',
             'action' => 'AddressAnnouncement'
-        ],[
+        ], [
             'method' => 'POST',
             'path' => '/outboundConfirmFile',
             'action' => 'outboundConfirmFile'
@@ -886,7 +886,7 @@ $router->mount('/PriceSuggestionSetting', function () use ($router) {
     dynamicRoute($router, App\Controllers\PriceSuggestionSetting\PriceSuggestionSetting::class);
 });
 $router->mount('/Officialinvoices', function () use ($router) {
-    dynamicRoute($router, App\Controllers\Officialinvoices\Officialinvoices::class,[
+    dynamicRoute($router, App\Controllers\Officialinvoices\Officialinvoices::class, [
         [
             'method' => 'POST',
             'path' => '/taxCodeSubmit',

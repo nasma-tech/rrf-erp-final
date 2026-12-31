@@ -20,6 +20,7 @@ class CartableDefinitionModel extends Model
         "cartable_model",
         "view_address",
         "service_address",
+        "reference_schema",
         "user_id",
         "updated_at",
         "deleted_at",
