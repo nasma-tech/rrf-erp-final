@@ -139,7 +139,7 @@
                                                                     پیشفاکتور</a>
                                                             {elseif $item.priceSuggestionData.proformaInvoice|default:''}
                                                                 <a class="dropdown-item text-warning"
-                                                                   href="/ProformaInvoice/editIndex/{$item.priceSuggestionData.id}"
+                                                                   href="/ProformaInvoice/editIndex/{$item.priceSuggestionData.proformaInvoice.id}"
                                                                    style="cursor: pointer">
                                                                     <i class="bx bxs-file-blank mr-1 text-warning"></i>ویرایش
                                                                     پیشفاکتور</a>
