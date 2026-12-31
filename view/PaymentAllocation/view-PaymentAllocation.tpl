@@ -125,7 +125,7 @@
                                     </div>
 
                                     <strong>
-                                        {$getData.payment.bankAccountData.bankData.bank_account_number|default:'-'}
+                                        {$getData.payment.bankAccountData.bankData.bank_list_name|default:'-'}
                                     </strong>
                                 </div>
                             </div>
