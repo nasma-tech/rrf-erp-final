@@ -23,6 +23,7 @@
                     <th>واحد</th>
                     <th>قیمت واحد</th>
                     <th>نوع تخفیف</th>
+                    <th>مقدار تخفیف</th>
                     <th>مبلغ تخفیف واحد</th>
                     <th>جمع تخفیف</th>
                     <th>جمع بدون تخفیف</th>
@@ -53,15 +54,28 @@
                         <td class="erp-number">
                             {$numberNormalizer->floatNumberFormat($item.unit_price_edit)}
                         </td>
+                        <td class="erp-number">
+                            {if $item.discount_type == 'cash'}
+                                <span class="erp-discount-type cash">
+                                    نقدی
+                                </span>
+                            {elseif $item.discount_type == 'percentage'}
+                                <span class="erp-discount-type percentage">
+                                    درصدی
+                                </span>
+                            {else}
+                                <span class="erp-no-discount">بدون تخفیف</span>
+                            {/if}
+                        </td>
                         <td>
                             {if $item.discount_type == 'cash'}
                                 <span class="erp-discount-type cash">
-                                    {$item.discount_unit_amount|default:0|number_format}
+                                    {$item.discount_unit_amount|number_format|default:0}
                                     ریال
                                 </span>
                             {elseif $item.discount_type == 'percentage'}
                                 <span class="erp-discount-type percentage">
-                                    {$item.percentage|default:0}٪
+                                    {$item.discount_unit_amount|default:0}٪
                                 </span>
                             {else}
                                 <span class="erp-no-discount">بدون تخفیف</span>
