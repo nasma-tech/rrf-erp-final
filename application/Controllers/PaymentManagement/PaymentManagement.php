@@ -30,8 +30,31 @@ class PaymentManagement extends ControllerScheme
 
     public function main(): void
     {
+        $get = PaymentManagementModel::query()
+            ->where('payment_method_id', '!=', 1)
+            ->get();
+
+        foreach ($get as $item) {
+            $decode = json_decode($item->payment_documents, true);
+            $test = [];
+            if (!empty($item->payment_documents) && json_last_error() !== JSON_ERROR_NONE) {
+                $filePath = __SOURCE__ . 'Storage/PaymentManagement/' .$item->id . '/' . $item->payment_documents;
+                $test[] = [
+                    'name' => $item->payment_documents,
+                    'size' => file_exists($filePath) ? filesize($filePath) : 0,
+                ];
+            }
+
+            if (!empty($test)) {
+                $item->update([
+                    'payment_documents'=>json_encode($test)
+                ]);
+            }
+        }
+
+        die();
         $query = PaymentManagementModel::query();
-        $query = dataVisibility()->apply($query,'PaymentManagement','user_id')->orderByDesc('id')->get();
+        $query = dataVisibility()->apply($query, 'PaymentManagement', 'user_id')->orderBy('payment_status', 'asc')->get();
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
@@ -88,7 +111,7 @@ class PaymentManagement extends ControllerScheme
     public function viewIndex($id): void
     {
         $getData = PaymentManagementModel::query()->find($id);
-        if ($getData->payment_method_id == 1){
+        if ($getData->payment_method_id == 1) {
             //در صورتی که چک باشد به این صفحه ریدایرکت میشود
             redirect("/ChequeManagement/viewIndex/$getData->cheque_management_id");
         }
@@ -96,13 +119,13 @@ class PaymentManagement extends ControllerScheme
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
         view->setModel($getData);
-        $cartable = new Cartable(new PaymentManagementModel(),$id);
+        $cartable = new Cartable(new PaymentManagementModel(), $id);
         view->ui([
             //'js/PaymentManagement/edit-PaymentManagement'
         ], [
             'css/PaymentManagement/view-PaymentManagement'
         ], [
-            'cartable'=>$cartable
+            'cartable' => $cartable
         ])->display('PaymentManagement/view-PaymentManagement.tpl');
     }
 
