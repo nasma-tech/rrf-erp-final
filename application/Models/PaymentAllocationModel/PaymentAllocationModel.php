@@ -3,6 +3,7 @@
 namespace App\Models\PaymentAllocationModel;
 
 use App\Models\PaymentAllocationPartModel\PaymentAllocationPartModel;
+use App\Models\PaymentAllocationTypeModel\PaymentAllocationTypeModel;
 use App\Models\PaymentManagementModel\PaymentManagementModel;
 use App\Models\ProformaInvoiceDetailsModel\ProformaInvoiceDetailsModel;
 use App\Models\ProformaInvoiceModel\ProformaInvoiceModel;
@@ -70,6 +71,8 @@ class PaymentAllocationModel extends Model
         return $this->hasMany(PaymentAllocationPartModel::class,'payment_allocation_id','id');
     }
 
-
-
+    public function allocationType(): hasOne
+    {
+        return $this->hasOne(PaymentAllocationTypeModel::class,'id','payment_allocation_type_id');
+    }
 }
