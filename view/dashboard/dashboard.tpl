@@ -94,77 +94,81 @@
                         <div class="tab-content" style="height: 400px;overflow-y: auto">
                             {foreach $tabData as $tabItem}
                                 {if $tabItem['condition']}
-                                <div class="tab-pane fade {(($tabItem['isActive']) ? 'show active' : '')}"
-                                     id="{$tabItem['englishTitle']}"
-                                     aria-labelledby="{$tabItem['englishTitle']}-tab"
-                                     role="tabpanel">
-                                    <div class="cc-dashboard-table-wrapper">
-                                        <div class="table-responsive">
-                                            <table class="table cc-dashboard-table">
+                                    <div class="tab-pane fade {(($tabItem['isActive']) ? 'show active' : '')}"
+                                         id="{$tabItem['englishTitle']}"
+                                         aria-labelledby="{$tabItem['englishTitle']}-tab"
+                                         role="tabpanel">
+                                        <div class="cc-dashboard-table-wrapper">
+                                            <div class="table-responsive">
+                                                <table class="table cc-dashboard-table">
 
-                                                <thead>
-                                                <tr>
-                                                    {foreach $tabItem['tabHeaders'] as $tabHeader}
-                                                        <th class="text-center">
-                                                            {$tabHeader}
-                                                        </th>
-                                                    {/foreach}
-                                                </tr>
-                                                </thead>
-
-                                                <tbody>
-                                                {foreach $tabItem['data'] as $cartableItem}
-                                                    <tr class="text-center {$labelColorData[$cartableItem['statusData']['code']]}">
-
-                                                        <td>
-                                                            {$cartableItem['cartableData']['persianTitle']}
-                                                        </td>
-
-                                                        <td>
-                                                            {$cartableItem['statusData']['title']}
-                                                        </td>
-
-                                                        <td>
-                                                            {$cartableItem['requesterData']['userFullName']}
-                                                        </td>
-
-                                                        <td>
-                                                            {$cartableItem['senderData']['userFullName']}
-                                                        </td>
-
-                                                        <td>
-                                                            {$cartableItem['dateSend']}
-                                                        </td>
-
-                                                        <td>
-                                                            {$cartableItem['timeSend']}
-                                                        </td>
-
-                                                        <td>
-                                                            <a class="btn btn-primary cc-dashboard-view-btn"
-                                                               href="{$cartableItem['viewAddress']}"
-                                                               title="مشاهده درخواست">
-                                                                <i class="bx bx-show"></i>
-                                                            </a>
-                                                        </td>
-
-                                                    </tr>
-                                                    {foreachelse}
+                                                    <thead>
                                                     <tr>
-                                                        <td colspan="{count($tabItem['tabHeaders'])}"
-                                                            class="cc-dashboard-empty">
-                                                            <i class="bx bx-inbox"></i>
-                                                            <span>درخواستی برای نمایش وجود ندارد.</span>
-                                                        </td>
+                                                        {foreach $tabItem['tabHeaders'] as $tabHeader}
+                                                            <th class="text-center">
+                                                                {$tabHeader}
+                                                            </th>
+                                                        {/foreach}
                                                     </tr>
-                                                {/foreach}
-                                                </tbody>
+                                                    </thead>
 
-                                            </table>
+                                                    <tbody>
+                                                    {foreach $tabItem['data'] as $cartableItem}
+                                                        <tr class="text-center {$labelColorData[$cartableItem['statusData']['code']]}">
+
+                                                            <td>
+                                                                {$cartableItem['cartableData']['persianTitle']}
+                                                            </td>
+
+                                                            <td>
+                                                                {(($cartableItem['reference']) ? $cartableItem['reference'] : '-')}
+                                                            </td>
+
+                                                            <td>
+                                                                {$cartableItem['statusData']['title']}
+                                                            </td>
+
+                                                            <td>
+                                                                {$cartableItem['requesterData']['userFullName']}
+                                                            </td>
+
+                                                            <td>
+                                                                {$cartableItem['senderData']['userFullName']}
+                                                            </td>
+
+                                                            <td>
+                                                                {$cartableItem['dateSend']}
+                                                            </td>
+
+                                                            <td>
+                                                                {$cartableItem['timeSend']}
+                                                            </td>
+
+                                                            <td>
+                                                                <a class="btn btn-primary cc-dashboard-view-btn"
+                                                                   href="{$cartableItem['viewAddress']}"
+                                                                   title="مشاهده درخواست">
+                                                                    <i class="bx bx-show align-bottom"></i>
+                                                                </a>
+                                                            </td>
+
+                                                        </tr>
+                                                        {foreachelse}
+                                                        <tr>
+                                                            <td colspan="{count($tabItem['tabHeaders'])}"
+                                                                class="cc-dashboard-empty">
+                                                                <i class="bx bx-inbox"></i>
+                                                                <span>درخواستی برای نمایش وجود ندارد.</span>
+                                                            </td>
+                                                        </tr>
+                                                    {/foreach}
+                                                    </tbody>
+
+                                                </table>
+                                            </div>
                                         </div>
-                                    </div>
 
-                                </div>
+                                    </div>
                                 {/if}
                             {/foreach}
                         </div>
@@ -610,7 +614,8 @@
 
                         <div class="erp-overdue-items">
                             {foreach $dashboardStats['cheque']['overdueData']|default:[] as $item}
-                                <a href="/ChequeManagement/viewIndex/{$item.id}" target="_blank" class="erp-overdue-item">
+                                <a href="/ChequeManagement/viewIndex/{$item.id}" target="_blank"
+                                   class="erp-overdue-item">
                                     <div class="erp-overdue-item-icon">
                                         <i class="bx bx-receipt"></i>
                                     </div>
