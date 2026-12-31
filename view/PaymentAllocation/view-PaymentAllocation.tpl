@@ -3,7 +3,6 @@
 {include 'sections/side-menu.tpl'}
 
 
-
 <div class="app-content content cc-payment-view">
     <div class="content-wrapper">
         {$flashMessageHelper->formCallBack()}
@@ -85,21 +84,21 @@
                             <div class="cc-pv-info-item">
                                 <span>واریزکننده</span>
                                 <strong>
-                                    {$getData.payment.contact.full_name|default:'-'}
+                                    {$getData.payment.contact.contactFullName|default:'-'}
                                 </strong>
                             </div>
 
                             <div class="cc-pv-info-item">
                                 <span>تاریخ واریز</span>
                                 <strong>
-                                    {$getData->payment_date|default:'-'}
+                                    {jdate("Y/m/d",$getData.payment.date_deposit)|default:'-'}
                                 </strong>
                             </div>
 
                             <div class="cc-pv-info-item">
                                 <span>مبلغ کل واریزی</span>
                                 <strong>
-                                    {$getData->payment_amount|number_format}
+                                    {$getData.payment.amount_paid|number_format}
                                     ریال
                                 </strong>
                             </div>
@@ -107,7 +106,33 @@
                             <div class="cc-pv-info-item">
                                 <span>شماره پیگیری</span>
                                 <strong>
-                                    {$getData->tracking_code|default:'-'}
+                                    {$getData.payment.reference_no|default:'-'}
+                                </strong>
+                            </div>
+
+                            <div class="cc-pv-info-item cc-pv-bank-item">
+                                <span>عنوان بانک مقصد</span>
+
+                                <div class="cc-pv-bank-info">
+                                    <div class="cc-pv-bank-logo">
+                                        {if $getData.payment.bankAccountData.bankData.bank_list_logo}
+                                            <img
+                                                    src="/Storage/bankLogo/{$getData.payment.bankAccountData.bankData.bank_list_logo}"
+                                                    alt="{$getData.payment.bankAccountData.bankData.bank_list_name|default:'بانک'}">
+                                        {else}
+                                            <i class="bx bx-buildings"></i>
+                                        {/if}
+                                    </div>
+
+                                    <strong>
+                                        {$getData.payment.bankAccountData.bankData.bank_account_number|default:'-'}
+                                    </strong>
+                                </div>
+                            </div>
+                            <div class="cc-pv-info-item">
+                                <span>شماره حساب</span>
+                                <strong>
+                                    {$getData.payment.bankAccountData.bank_account_number|default:'-'}
                                 </strong>
                             </div>
 
@@ -134,14 +159,14 @@
                             <div class="cc-pv-info-item">
                                 <span>نوع تخصیص</span>
                                 <strong>
-                                    {$getData->allocation_type_name|default:'-'}
+                                    {$getData.allocationType.allocation_title|default:'-'}
                                 </strong>
                             </div>
 
                             <div class="cc-pv-info-item">
                                 <span>شماره پیش‌فاکتور</span>
                                 <strong>
-                                    {$getData->invoice_number|default:'-'}
+                                    {$getData.proformaInvoice.invoice_number|default:'-'}
                                 </strong>
                             </div>
 
@@ -170,41 +195,29 @@
                                 <span>مدرک مربوط به تخصیص واریزی</span>
                             </div>
                         </div>
+                        <div class="cc-pv-export-card">
 
-                        {if !empty($paymentAllocation->allocation_document)}
-
-                            <div class="cc-pv-document">
-
-                                <div class="cc-pv-document-icon">
-                                    <i class="bx bxs-file-pdf"></i>
-                                </div>
-
-                                <div class="cc-pv-document-info">
-                                    <strong>سند تخصیص واریزی</strong>
-                                    <span>فایل پیوست‌شده به این تخصیص</span>
-                                </div>
-
-                                <a
-                                        href="{$getData->allocation_document}"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        class="cc-pv-document-btn"
-                                >
-                                    <i class="bx bx-show"></i>
-                                    مشاهده سند
-                                </a>
-
+                            <div class="cc-pv-export-icon">
+                                <i class="bx bx-download"></i>
                             </div>
 
-                        {else}
-
-                            <div class="cc-pv-no-document">
-                                <i class="bx bx-file-blank"></i>
-                                سندی برای این تخصیص ثبت نشده است.
+                            <div class="cc-pv-export-info">
+                                <strong>خروجی پیش‌فاکتور</strong>
+                                <span>
+            نسخه خروجی پیش‌فاکتور تخصیص‌یافته را مشاهده یا دریافت کنید.
+        </span>
                             </div>
 
-                        {/if}
+                            <a href="/ProformaInvoice/ExportInvoice/{$getData.invoice_id}"
+                               class="cc-pv-export-btn">
 
+                                <i class="bx bx-download"></i>
+                                <span>مشاهده خروجی پیش‌فاکتور</span>
+                                <i class="bx bx-left-arrow-alt cc-pv-export-arrow"></i>
+
+                            </a>
+
+                        </div>
                     </div>
 
                 </div>
@@ -214,7 +227,6 @@
 
     </div>
 </div>
-
 
 
 {include 'sections/footer.tpl'}
