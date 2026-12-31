@@ -330,3 +330,140 @@
         grid-template-columns: 1fr;
     }
 }
+/* Proforma Invoice Export */
+
+.cc-payment-view .cc-pv-export-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 20px;
+    background: linear-gradient(135deg, #f8fafd 0%, #f1f5fa 100%);
+    border: 1px solid #e1e8f0;
+    border-radius: 9px;
+    transition: .25s ease;
+}
+
+.cc-payment-view .cc-pv-export-card:hover {
+    border-color: #cbd8e7;
+    box-shadow: 0 5px 16px rgba(20, 43, 73, .06);
+}
+
+.cc-payment-view .cc-pv-export-icon {
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e5edf7;
+    color: #142B49;
+    border-radius: 10px;
+    font-size: 27px;
+}
+
+.cc-payment-view .cc-pv-export-info {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex: 1;
+    min-width: 0;
+}
+
+.cc-payment-view .cc-pv-export-info strong {
+    color: #25364b;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.cc-payment-view .cc-pv-export-info span {
+    color: #8993a1;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.cc-payment-view .cc-pv-export-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 16px;
+    background: #142B49;
+    color: #fff !important;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none !important;
+    white-space: nowrap;
+    transition: .2s ease;
+}
+
+.cc-payment-view .cc-pv-export-btn:hover {
+    background: #25496f;
+    box-shadow: 0 4px 10px rgba(20, 43, 73, .18);
+    transform: translateY(-2px);
+}
+
+.cc-payment-view .cc-pv-export-btn > i {
+    font-size: 17px;
+}
+
+.cc-payment-view .cc-pv-export-btn .cc-pv-export-arrow {
+    margin-right: 3px;
+    opacity: .65;
+}
+
+/* Responsive */
+
+@media (max-width: 767px) {
+    .cc-payment-view .cc-pv-export-card {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 15px;
+    }
+
+    .cc-payment-view .cc-pv-export-info {
+        width: calc(100% - 65px);
+    }
+
+    .cc-payment-view .cc-pv-export-btn {
+        width: 100%;
+    }
+}.cc-payment-view .cc-pv-bank-item {
+     gap: 10px;
+ }
+
+.cc-payment-view .cc-pv-bank-info {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.cc-payment-view .cc-pv-bank-logo {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    border: 1px solid #e9edf2;
+    border-radius: 8px;
+    padding: 5px;
+}
+
+.cc-payment-view .cc-pv-bank-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.cc-payment-view .cc-pv-bank-logo i {
+    font-size: 21px;
+    color: #8993a1;
+}
+
+.cc-payment-view .cc-pv-bank-info strong {
+    color: #35465b;
+    font-size: 13px;
+    font-weight: 700;
+}
