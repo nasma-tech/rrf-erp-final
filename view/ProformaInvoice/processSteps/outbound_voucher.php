@@ -260,7 +260,8 @@ if (!empty($carInfoData)) {
         </td>
 
         <td class="header-logo">
-            آراسب پیشتاز
+            <img src="<?php echo $brandLogoPath; ?>"
+                 alt="<?php echo htmlspecialchars($brandName); ?>" style="width: 100px; height: auto; max-height: 55px;">
         </td>
 
     </tr>

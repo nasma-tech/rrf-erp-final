@@ -1942,7 +1942,6 @@ class ProformaInvoice extends ControllerScheme
     public function outboundConfirmFile()
     {
         $data = $this->requestArray();
-
         $cargoExitId = (int)($data['cargo_exit_id'] ?? 0);
         $carInfoId = (int)($data['cargo_exit_car_info_id'] ?? 0);
         $addressData = (int)($data['addressData'] ?? 0);
@@ -1985,6 +1984,7 @@ class ProformaInvoice extends ControllerScheme
                 ->with([
                     'addressAnnouncement.stateData',
                     'addressAnnouncement.cityData',
+                    'addressAnnouncement.productPartExit.proformaInvoice.brand',
                     'addressAnnouncement.productPartExit.proformaInvoice.contact',
                     'addressAnnouncement.productPartExit.proformaInvoice.invoiceDetail',
                     'addressAnnouncement.productPartExit.productExitPartItems.productPartItem.invoiceProduct.product.measurementUnit',
@@ -2012,13 +2012,12 @@ class ProformaInvoice extends ControllerScheme
                 ->with([
                     'stateData',
                     'cityData',
+                    'productPartExit.proformaInvoice.brand',
                     'productPartExit.proformaInvoice.contact',
                     'productPartExit.proformaInvoice.invoiceDetail',
                     'productPartExit.productExitPartItems.productPartItem.invoiceProduct.product.measurementUnit',
                 ])
-                ->findOrFail($addressData)
-                ->toArray();
-
+                ->findOrFail($addressData)->toArray();
             // در حالت دستی اطلاعات خودرو نداریم.
             $carInfoData = [];
         }
@@ -2071,7 +2070,10 @@ class ProformaInvoice extends ControllerScheme
             $proformaInvoice['invoice_detail']['invoice_sum_total'] ?? 0
         );
 
-
+        /*برند*/
+        $brands = $addressAnnouncement['product_part_exit']['proforma_invoice']['brand'];
+        $brandName = $brands['label'];
+        $brandLogoPath = "Storage/brands/" . $brands['logo_address'];
         /*
          * شماره سند و تاریخ
          */
